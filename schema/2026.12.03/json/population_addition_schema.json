@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/jordiSpider/Weaver/main/schema/2026.12.03/json/population_addition_schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "species",
+    "individualsPerInstar"
+  ],
+  "properties": {
+    "species": {
+      "type": "string",
+      "minLength": 1
+    },
+    "individualsPerInstar": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 4294967295
+      }
+    }
+  }
+}

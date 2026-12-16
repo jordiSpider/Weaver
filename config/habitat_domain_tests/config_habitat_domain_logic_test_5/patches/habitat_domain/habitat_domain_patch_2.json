@@ -1,0 +1,34 @@
+{
+  "patch": {
+    "priority": 1,
+    "shape": {
+      "cubicParams": {
+        "bottomLeftCorner": [
+          50,
+          400
+        ],
+        "topRightCorner": [
+          100,
+          450
+        ]
+      },
+      "gaussianParams": {},
+      "homogeneousParams": {},
+      "randomGaussianParams": {},
+      "sphericalParams": {
+        "center": null,
+        "radius": null
+      },
+      "type": "Cubic"
+    },
+    "source": {
+      "affectedAnimalSpecies": [
+        {
+          "name": "Cricotopus_spx",
+          "affectedInstars": [ 5 ]
+        }
+      ]
+    }
+  },
+  "version": "2026.12.03"
+}

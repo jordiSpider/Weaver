@@ -115,7 +115,7 @@
         },
         "runDays": {
           "type": "integer",
-          "minimum": 1,
+          "minimum": 0,
           "description": "Configuration parameter: run days."
         },
         "timeStepsPerDay": {

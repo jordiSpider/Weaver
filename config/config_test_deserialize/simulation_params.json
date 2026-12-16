@@ -1,0 +1,44 @@
+{
+  "simulation": {
+    "checkpoints": {
+      "binaryEnabled": false,
+      "enabled": true,
+      "recordEach": 10
+    },
+    "breakConditions": {
+      "exitAtFirstExtinction": true,
+      "stability": {
+        "enabled": false,
+        "coefficientOfVariationThreshold": null,
+        "stabilityCalculationInterval": null
+      }
+    },
+    "growthAndReproTest": false,
+    "initFromFixedSeed": {
+      "enabled": true,
+      "fixedSeedValue": 1234
+    },
+    "outputs": {
+      "saveAnimalConstitutiveTraits": true,
+      "saveGenetics": false,
+      "saveExtendedDailySummary": true,
+      "saveMovements": false,
+      "saveEdibilitiesFile": false,
+      "savePredationEventsOnOtherSpecies": false,
+      "recordEach": 1,
+      "saveSnapshots": false,
+      "saveSnapshotsPeriodicity": 100000,
+      "saveAnimalsEachDayStart": true,
+      "saveAnimalsEachDayEnd": false,
+      "saveCellsEachDay": false,
+      "saveAnimalsEachDayVoracities": false,
+      "saveAnimalsEachDayPredationProbabilities": false,
+      "saveActivity": false,
+      "saveMassInfo": false
+    },
+    "numberOfCombinations": 1000,
+    "runDays": 100, /*change: 10000 -> 100*/
+    "timeStepsPerDay": 1.0
+  },
+  "version": "2026.10.21"
+}

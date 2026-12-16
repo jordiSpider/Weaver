@@ -1,0 +1,27 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jordiSpider/Weaver/main/schema/configuration_structure.schema.json",
+  "$id": "https://raw.githubusercontent.com/jordiSpider/Weaver/main/schema/2026.12.03/configuration_structure_from_checkpoint.json",
+  "version": "1.0.0",
+  "root": {
+    "directories": [
+      {"name":"checkpoint","required":true,"files":{"pattern":"*.???","type":"checkpoint","minCount":1}},
+      {"name":"animals","required":true,"files":{"pattern":"*.json","schema":"json/species_schema.json","minCount":0}},
+      {"name":"resources","required":true,"files":{"pattern":"*.json","schema":"json/resource_schema.json","minCount":0}},
+      {"name":"population_changes","required":true,"directories":[
+        {"name":"additions","required":true,"files":{"pattern":"*.json","schema":"json/population_addition_schema.json","minCount":0}}
+      ]},
+      {"name":"patches","required":true,"directories":[
+        {"name":"habitat_domain","required":true,"files":{"pattern":"*.json","schema":"json/habitat_domain_patch_schema.json","minCount":0}},
+        {"name":"moisture","required":true,"files":{"pattern":"*.json","schema":"json/moisture_patch_schema.json","minCount":0}},
+        {"name":"obstacle","required":true,"files":{"pattern":"*.json","schema":"json/obstacle_patch_schema.json","minCount":0}},
+        {"name":"resource","required":true,"files":{"pattern":"*.json","schema":"json/resource_patch_schema.json","minCount":0}}
+      ]}
+    ],
+    "files": [
+      {"name":"simulation_params.json","required":true,"schema":"json/simulation_params_schema.json"},
+      {"name":"landscape_life_params.json","required":true,"schema":"json/landscape_life_params_schema.json"},
+      {"name":"ontogeneticLinksPreference.csv","required":false,"type":"csv"},
+      {"name":"ontogeneticLinksProfitability.csv","required":false,"type":"csv"}
+    ]
+  }
+}

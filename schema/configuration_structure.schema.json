@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/jordiSpider/Weaver/main/schema/configuration_structure.schema.json",
   "title": "Weaver configuration directory structure",
-  "description": "Defines required directories, JSON file patterns, minimum counts, and the schema used for each file group.",
+  "description": "Defines required directories, JSON file patterns, named root files, minimum counts, and the schema used for each file group.",
   "type": "object",
   "additionalProperties": false,
   "required": ["$schema", "version", "root"],
@@ -14,12 +14,14 @@
   },
   "$defs": {
     "fileGroup": {
-      "type": "object", "additionalProperties": false, "required": ["pattern", "schema"],
+      "type": "object", "additionalProperties": false, "required": ["pattern"],
       "properties": {
         "pattern": {"type": "string", "minLength": 1, "description": "Glob pattern selecting files in this directory."},
         "schema": {"type": "string", "minLength": 1, "description": "Schema path relative to the versioned schema directory."},
+        "type": {"enum": ["csv", "checkpoint"], "description": "Format of non-JSON files selected by the pattern; validation rules are implemented by the configuration validator."},
         "minCount": {"type": "integer", "minimum": 0, "description": "Minimum number of matching files."}
-      }
+      },
+      "anyOf": [{"required": ["schema"]}, {"required": ["type"]}]
     },
     "directory": {
       "type": "object", "additionalProperties": false, "required": ["name"],
@@ -41,12 +43,14 @@
       }
     },
     "rootFile": {
-      "type": "object", "additionalProperties": false, "required": ["name", "schema"],
+      "type": "object", "additionalProperties": false, "required": ["name"],
       "properties": {
         "name": {"type": "string", "minLength": 1, "description": "File name relative to the containing directory."},
         "required": {"type": "boolean", "default": false, "description": "Whether this file must exist."},
-        "schema": {"type": "string", "minLength": 1, "description": "Schema path relative to the versioned schema directory."}
-      }
+        "schema": {"type": "string", "minLength": 1, "description": "Schema path relative to the versioned schema directory."},
+        "type": {"enum": ["csv"], "description": "Format of a named data file; validation rules are implemented by the configuration validator."}
+      },
+      "anyOf": [{"required": ["schema"]}, {"required": ["type"]}]
     },
     "level": {
       "type": "object", "additionalProperties": false,

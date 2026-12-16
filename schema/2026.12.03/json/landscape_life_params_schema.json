@@ -1,0 +1,49 @@
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string",
+      "description": "Configuration parameter: version."
+    },
+    "landscape": {
+      "type": "object",
+      "properties": {
+        "life": {
+          "type": "object",
+          "properties": {
+            "minExploitableResource": {
+              "type": "number",
+              "minimum": 0.0,
+              "exclusiveMinimum": true,
+              "description": "Configuration parameter: min exploitable resource."
+            },
+            "competitionAmongResourceSpecies": {
+              "type": "boolean",
+              "description": "Configuration parameter: competition among resource species."
+            },
+            "exitTimeThreshold": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Configuration parameter: exit time threshold."
+            },
+            "pdfThreshold": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "description": "Configuration parameter: pdf threshold."
+            },
+            "multiplierForFieldMetabolicRate": {
+              "type": "number",
+              "description": "Configuration parameter: multiplier for field metabolic rate."
+            }
+          },
+          "description": "Configuration parameter: life."
+        }
+      },
+      "description": "Configuration parameter: landscape."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/jordiSpider/Weaver/main/schema/2026.12.03/json/landscape_life_params_schema.json"
+}
+

@@ -8,9 +8,9 @@
         "breakConditions": {
             "exitAtFirstExtinction": false,
             "stability": {
-                "enabled": true,
-                "coefficientOfVariationThreshold": 0.0,
-                "stabilityCalculationInterval": 0.4
+              "enabled": false,
+              "coefficientOfVariationThreshold": null,
+              "stabilityCalculationInterval": null
             }
         },
         "growthAndReproTest": false,
