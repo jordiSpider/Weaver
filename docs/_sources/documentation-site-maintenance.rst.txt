@@ -42,11 +42,14 @@ Generated files are stored under ``docs/``:
 
    docs/index.html
    docs/weaver/versions.json
-   docs/weaver/<version>/
+	 docs/weaver/<version>/
+   docs/weaver/latest/
    docs/weaver-manager/versions.json
    docs/weaver-manager/<version>/
+   docs/weaver-manager/latest/
 
 The catalogs are JSON files generated from eligible GitHub releases and local version source directories.
+Each product's ``latest/`` directory is a generated copy of the version marked latest in its catalog. It provides a stable URL independent of release version numbers and is not itself a catalog version.
 
 CMake presets and commands
 ==========================
@@ -67,11 +70,17 @@ Generate one selected Weaver Manager version:
    $env:DOCS_MANAGER_VERSION = "1.0.0-manager"
    cmake --workflow --preset generate-manager
 
-Refresh both release catalogs, update the version selectors in existing product HTML, and regenerate the landing page without rebuilding product documentation:
+Refresh both release catalogs, update the version selectors in existing product HTML, regenerate the landing page, and synchronize both latest aliases:
 
 .. code-block:: console
 
-   cmake --workflow --preset generate-landing
+	 cmake --workflow --preset generate-landing
+
+Synchronize both latest aliases without rebuilding the landing page. If a catalog's latest version has no generated HTML yet, this preset builds it first:
+
+.. code-block:: console
+
+   cmake --workflow --preset sync-latest-docs
 
 Remove a documentation version:
 
@@ -83,7 +92,9 @@ Remove a documentation version:
    $env:DOCS_MANAGER_VERSION = "1.0.0-manager"
    cmake --workflow --preset remove-manager-version
 
-The available build targets are ``generate-weaver``, ``generate-manager``, ``generate-landing``, ``remove-weaver-version``, and ``remove-manager-version``. Their workflow presets have the same names. The configure presets are ``docs-weaver``, ``docs-manager``, ``docs-landing``, ``remove-weaver``, and ``remove-manager``.
+The ``generate-weaver`` and ``generate-manager`` presets also synchronize the corresponding product's ``latest/`` alias. ``generate-landing`` and ``sync-latest-docs`` synchronize both aliases. Removal presets refresh the alias for the affected product after updating its catalog.
+
+The available build targets are ``generate-weaver``, ``generate-manager``, ``generate-landing``, ``sync-latest-docs``, ``remove-weaver-version``, and ``remove-manager-version``. Their workflow presets have the same names. The configure presets are ``docs-weaver``, ``docs-manager``, ``docs-landing``, ``docs-sync-latest``, ``remove-weaver``, and ``remove-manager``.
 
 GitHub Actions on ``gh-pages``
 ==============================
@@ -100,7 +111,7 @@ For automatic runs, the workflow selects the smallest applicable preset:
 
 When a push changes several versions or products, every affected version is generated. This also applies when landing files change in the same push: each product generation preset rebuilds the landing from its current sources, so a separate ``generate-landing`` run is not needed. A landing-only change uses ``generate-landing``. These rules also apply to branding files under each component's ``_static/branding/`` directory.
 
-Actions runs the build-selection regression tests before detecting affected documentation. The selected Sphinx generation is also the validation: Actions does not run a second, duplicate documentation build. If generation succeeds, it commits updated sources (for a manual removal), generated HTML, and catalogs to ``gh-pages``. Runs are serialized, and the last processed source revision is recorded so a later run can include changes from pushes queued while another build was running.
+Actions runs the build-selection regression tests before detecting affected documentation. After generation or removal, it ensures both catalog-selected latest versions have generated HTML, then synchronizes the two ``latest/`` aliases. If a latest version has no HTML yet, the workflow builds it before syncing. The selected Sphinx generation is also the validation: Actions does not run a second, duplicate documentation build. If generation succeeds, it commits updated sources (for a manual removal), generated HTML, aliases, and catalogs to ``gh-pages``. Runs are serialized, and the last processed source revision is recorded so a later run can include changes from pushes queued while another build was running.
 
 Manual workflow scopes
 ----------------------
@@ -148,16 +159,16 @@ GitHub's ``prerelease`` field determines whether a catalog entry is ``stable`` o
 Generation and selector refresh behavior
 ========================================
 
-``generate-weaver`` and ``generate-manager`` first update both product catalogs. They then render the selected version and its available languages into a temporary directory. If Sphinx succeeds, the selected version's HTML directory is replaced. A selector updater subsequently changes only the version-switcher markup in the existing HTML pages for that product. Other page content is not rebuilt. Finally, the landing page is regenerated so its links use the latest values from both catalogs.
+``generate-weaver`` and ``generate-manager`` first update both product catalogs. They then render the selected version and its available languages into a temporary directory. If Sphinx succeeds, the selected version's HTML directory is replaced. A selector updater subsequently changes only the version-switcher markup in the existing HTML pages for that product. Other page content is not rebuilt. The target then synchronizes the affected product's ``latest/`` alias and regenerates the landing page.
 
-``generate-landing`` updates both catalogs first, refreshes the selectors in both products' existing HTML trees, and then builds the landing page. It does not run Sphinx over Weaver or Manager version documentation. ``BuildLanding.py`` reads the catalog ``latest`` values and uses them to define the landing links to each product. It publishes only landing-owned files and preserves the product HTML trees.
+``generate-landing`` updates both catalogs first, refreshes the selectors in both products' existing version HTML trees, builds the landing page, and synchronizes both ``latest/`` aliases. It does not run Sphinx over Weaver or Manager version documentation unless the catalog's latest HTML is missing; in that case, the synchronizer generates the missing version first. The landing links point to the stable ``weaver/latest/`` and ``weaver-manager/latest/`` paths. It publishes only landing-owned files and preserves the product HTML trees. ``UpdateVersionSelectors.py`` deliberately skips the aliases so they are not treated as releases. The standalone ``sync-latest-docs`` preset updates both aliases without rebuilding the landing page.
 
 Version removal
 ===============
 
 A removal workflow queries the Releases API and computes the resulting catalog with the requested version excluded before it deletes anything. It fails if no eligible documentation version would remain, or if no eligible stable release would remain to identify ``latest``. In that case the error explains the reason and no source, HTML, or catalog file is removed.
 
-When validation succeeds, the workflow removes ``source/<product>/<version>/`` and ``docs/<product>/<version>/``, writes the new catalog, updates only that product's selectors, and rebuilds the landing page. The GitHub release itself is not deleted or changed.
+When validation succeeds, the workflow removes ``source/<product>/<version>/`` and ``docs/<product>/<version>/``, writes the new catalog, updates only that product's version selectors, rebuilds the landing page, and refreshes the affected ``latest/`` alias from its catalog. Removing the latest version therefore moves the alias to the replacement version. The GitHub release itself is not deleted or changed.
 
 CMake settings
 ==============

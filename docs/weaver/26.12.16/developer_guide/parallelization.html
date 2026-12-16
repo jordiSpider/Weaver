@@ -1,0 +1,1299 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Parallel execution &#8212; Weaver  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/branding/branding.css?v=c6050ee8" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=a95f357e85573c9b56d5"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
+
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'developer_guide/parallelization';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/js/os-tabs.js?v=8ab84111"></script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Checkpoint Serialization" href="serialization.html" />
+    <link rel="prev" title="Animal navigation" href="animal_navigation.html" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="26.11.18" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+<link rel="icon" type="image/svg+xml" href="../_static/branding/favicon/favicon.svg">
+<link rel="icon" type="image/png" sizes="96x96" href="../_static/branding/favicon/favicon-96x96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../_static/branding/favicon/apple-touch-icon.png">
+<link rel="manifest" href="../_static/branding/favicon/site.webmanifest">
+
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/weaver-logo-horizontal.svg" class="logo__image only-light" alt="Weaver  documentation - Home"/>
+    <img src="../_static/weaver-logo-horizontal-dark.svg" class="logo__image only-dark pst-js-only" alt="Weaver  documentation - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+
+<nav aria-label="Documentation sections">
+  <ul class="bd-navbar-elements navbar-nav weaver-top-nav">
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+        
+      
+        
+          
+        
+      
+        
+      
+      <li class="nav-item dropdown weaver-top-nav-group">
+        <button class="btn dropdown-toggle nav-link weaver-top-nav-toggle active" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="fa-solid fa-book-open weaver-top-nav-icon" aria-hidden="true"></i>
+          User guide
+        </button>
+        <ul class="dropdown-menu weaver-top-nav-menu">
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../user_guide/installation.html">
+                  Installation
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../user_guide/configuration.html">
+                  Configuration
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../user_guide/usage.html">
+                  Usage
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../user_guide/examples.html">
+                  Examples
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../user_guide/troubleshooting.html">
+                  Troubleshooting
+                </a>
+              </li>
+            
+          
+        </ul>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+        
+      
+        
+          
+        
+      
+        
+      
+      <li class="nav-item dropdown weaver-top-nav-group">
+        <button class="btn dropdown-toggle nav-link weaver-top-nav-toggle active" type="button" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside">
+          <i class="fa-solid fa-code weaver-top-nav-icon" aria-hidden="true"></i>
+          Developer guide
+        </button>
+        <ul class="dropdown-menu weaver-top-nav-menu">
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="build_system.html">
+                  Build system
+                </a>
+              </li>
+            
+          
+            
+              <li class="dropend weaver-top-nav-submenu">
+                <button class="dropdown-item dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  Project features
+                </button>
+                <ul class="dropdown-menu">
+                  
+                    <li>
+                      <a class="dropdown-item nav-internal" href="animal_navigation.html">
+                        Animal navigation
+                      </a>
+                    </li>
+                  
+                    <li>
+                      <a class="dropdown-item nav-internal active" href="#" aria-current="page">
+                        Parallelization
+                      </a>
+                    </li>
+                  
+                    <li>
+                      <a class="dropdown-item nav-internal" href="serialization.html">
+                        Serialization
+                      </a>
+                    </li>
+                  
+                </ul>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="adding_features.html">
+                  Adding features
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="code_style.html">
+                  Code style
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="contribution.html">
+                  Contribution
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="json_validator.html">
+                  JSON validator
+                </a>
+              </li>
+            
+          
+        </ul>
+      </li>
+    
+      
+      
+        
+      
+      
+        
+      
+        
+          
+        
+      
+        
+      
+      <li class="nav-item dropdown weaver-top-nav-group">
+        <button class="btn dropdown-toggle nav-link weaver-top-nav-toggle active" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="fa-solid fa-diagram-project weaver-top-nav-icon" aria-hidden="true"></i>
+          API reference
+        </button>
+        <ul class="dropdown-menu weaver-top-nav-menu">
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../reference/api.html">
+                  API reference
+                </a>
+              </li>
+            
+          
+        </ul>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+        
+      
+        
+          
+        
+      
+        
+      
+      <li class="nav-item dropdown weaver-top-nav-group">
+        <button class="btn dropdown-toggle nav-link weaver-top-nav-toggle active" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="fa-solid fa-vial weaver-top-nav-icon" aria-hidden="true"></i>
+          Testing and deployment
+        </button>
+        <ul class="dropdown-menu weaver-top-nav-menu">
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../testing/overview.html">
+                  Testing overview
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../testing/unit_tests.html">
+                  Unit tests
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../testing/serialization_tests.html">
+                  Serialization tests
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../testing/ci_cd.html">
+                  CI/CD
+                </a>
+              </li>
+            
+          
+        </ul>
+      </li>
+    
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item"><div class="dropdown">
+  <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="version-switcher" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Select version" style="color: #198754 !important">
+    26.12.16 (stable, latest)
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="version-switcher">
+    <li>
+      <a class="dropdown-item active" style="color: #198754 !important" href="../index.html">
+        26.12.16 (stable, latest)
+      </a>
+    </li>
+    <li>
+      <a class="dropdown-item" style="color: #0d6efd !important" href="../../26.11.27/index.html">
+        26.11.27 (stable)
+      </a>
+    </li>
+    <li>
+      <a class="dropdown-item" style="color: #0d6efd !important" href="../../26.11.18/index.html">
+        26.11.18 (stable)
+      </a>
+    </li>
+    </ul>
+</div></div>
+      
+        <div class="navbar-item"><div class="dropdown">
+  <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="language-switcher" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Select language">
+    en
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="language-switcher">
+    
+    <li>
+      <a class="dropdown-item active" href="index.html">
+        en
+      </a>
+    </li>
+    
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+
+<nav aria-label="Documentation sections">
+  <ul class="bd-navbar-elements navbar-nav weaver-top-nav">
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+        
+      
+        
+          
+        
+      
+        
+      
+      <li class="nav-item dropdown weaver-top-nav-group">
+        <button class="btn dropdown-toggle nav-link weaver-top-nav-toggle active" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="fa-solid fa-book-open weaver-top-nav-icon" aria-hidden="true"></i>
+          User guide
+        </button>
+        <ul class="dropdown-menu weaver-top-nav-menu">
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../user_guide/installation.html">
+                  Installation
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../user_guide/configuration.html">
+                  Configuration
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../user_guide/usage.html">
+                  Usage
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../user_guide/examples.html">
+                  Examples
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../user_guide/troubleshooting.html">
+                  Troubleshooting
+                </a>
+              </li>
+            
+          
+        </ul>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+        
+      
+        
+          
+        
+      
+        
+      
+      <li class="nav-item dropdown weaver-top-nav-group">
+        <button class="btn dropdown-toggle nav-link weaver-top-nav-toggle active" type="button" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside">
+          <i class="fa-solid fa-code weaver-top-nav-icon" aria-hidden="true"></i>
+          Developer guide
+        </button>
+        <ul class="dropdown-menu weaver-top-nav-menu">
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="build_system.html">
+                  Build system
+                </a>
+              </li>
+            
+          
+            
+              <li class="dropend weaver-top-nav-submenu">
+                <button class="dropdown-item dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  Project features
+                </button>
+                <ul class="dropdown-menu">
+                  
+                    <li>
+                      <a class="dropdown-item nav-internal" href="animal_navigation.html">
+                        Animal navigation
+                      </a>
+                    </li>
+                  
+                    <li>
+                      <a class="dropdown-item nav-internal active" href="#" aria-current="page">
+                        Parallelization
+                      </a>
+                    </li>
+                  
+                    <li>
+                      <a class="dropdown-item nav-internal" href="serialization.html">
+                        Serialization
+                      </a>
+                    </li>
+                  
+                </ul>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="adding_features.html">
+                  Adding features
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="code_style.html">
+                  Code style
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="contribution.html">
+                  Contribution
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="json_validator.html">
+                  JSON validator
+                </a>
+              </li>
+            
+          
+        </ul>
+      </li>
+    
+      
+      
+        
+      
+      
+        
+      
+        
+          
+        
+      
+        
+      
+      <li class="nav-item dropdown weaver-top-nav-group">
+        <button class="btn dropdown-toggle nav-link weaver-top-nav-toggle active" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="fa-solid fa-diagram-project weaver-top-nav-icon" aria-hidden="true"></i>
+          API reference
+        </button>
+        <ul class="dropdown-menu weaver-top-nav-menu">
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../reference/api.html">
+                  API reference
+                </a>
+              </li>
+            
+          
+        </ul>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+        
+      
+        
+          
+        
+      
+        
+      
+      <li class="nav-item dropdown weaver-top-nav-group">
+        <button class="btn dropdown-toggle nav-link weaver-top-nav-toggle active" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="fa-solid fa-vial weaver-top-nav-icon" aria-hidden="true"></i>
+          Testing and deployment
+        </button>
+        <ul class="dropdown-menu weaver-top-nav-menu">
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../testing/overview.html">
+                  Testing overview
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../testing/unit_tests.html">
+                  Unit tests
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../testing/serialization_tests.html">
+                  Serialization tests
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../testing/ci_cd.html">
+                  CI/CD
+                </a>
+              </li>
+            
+          
+        </ul>
+      </li>
+    
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item"><div class="dropdown">
+  <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="version-switcher" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Select version" style="color: #198754 !important">
+    26.12.16 (stable, latest)
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="version-switcher">
+    <li>
+      <a class="dropdown-item active" style="color: #198754 !important" href="../index.html">
+        26.12.16 (stable, latest)
+      </a>
+    </li>
+    <li>
+      <a class="dropdown-item" style="color: #0d6efd !important" href="../../26.11.27/index.html">
+        26.11.27 (stable)
+      </a>
+    </li>
+    <li>
+      <a class="dropdown-item" style="color: #0d6efd !important" href="../../26.11.18/index.html">
+        26.11.18 (stable)
+      </a>
+    </li>
+    </ul>
+</div></div>
+        
+          <div class="navbar-item"><div class="dropdown">
+  <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="language-switcher" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Select language">
+    en
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="language-switcher">
+    
+    <li>
+      <a class="dropdown-item active" href="index.html">
+        en
+      </a>
+    </li>
+    
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Parallel execution</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="parallel-execution">
+<span id="parallelization-guide"></span><h1>Parallel execution<a class="headerlink" href="#parallel-execution" title="Link to this heading">#</a></h1>
+<p>Weaver’s CLI and GUI run the same model inside a oneTBB task arena. The
+simulation advances through its phases in order; selected operations within a
+phase can run concurrently. Parallel execution is not a separate simulation
+mode, and requesting multiple threads does not make every loop parallel.</p>
+<p>This page describes the current implementation, primarily in
+<code class="docutils literal notranslate"><span class="pre">include/App/Manager/TbbManager.h</span></code>, <code class="docutils literal notranslate"><span class="pre">TbbAdaptiveWrapper.h</span></code>,
+<code class="docutils literal notranslate"><span class="pre">src/App/Model/IBM/Landscape/Landscape.cpp</span></code> and the spatial-tree map. The
+<a class="reference internal" href="../reference/api.html#reference-api-parallelization"><span class="std std-ref">parallel execution API</span></a> contains the
+Doxygen-generated declarations referenced below.</p>
+<section id="thread-configuration-and-entry-points">
+<h2>Thread configuration and entry points<a class="headerlink" href="#thread-configuration-and-entry-points" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../reference/api.html#_CPPv414configure_pooljb" title="configure_pool"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">TbbManager::configure_pool</span></code></a> uses <code class="docutils literal notranslate"><span class="pre">std::thread::hardware_concurrency()</span></code>
+with a minimum of one as its hardware limit. A positive request is capped at
+that limit; zero selects the limit. It creates a oneTBB <code class="docutils literal notranslate"><span class="pre">global_control</span></code> and
+an arena with the resulting concurrency. <a class="reference internal" href="../reference/api.html#_CPPv424initialize_and_name_poolv" title="initialize_and_name_pool"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">TbbManager::initialize_and_name_pool</span></code></a> runs a
+small parallel loop in the arena; a <a class="reference internal" href="../reference/api.html#_CPPv4N10TbbManager13NamedObserverE" title="TbbManager::NamedObserver"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">TbbManager::NamedObserver</span></code></a> names threads entering it
+<code class="docutils literal notranslate"><span class="pre">Sim_Worker_&lt;index&gt;</span></code> or <code class="docutils literal notranslate"><span class="pre">Main_IO_Worker</span></code> for the participating non-worker
+at index one. Linux names are truncated to 15 characters. These names are for
+diagnostics, not dedicated roles: <code class="docutils literal notranslate"><span class="pre">Main_IO_Worker</span></code> is not a separate I/O
+service.</p>
+<section id="cli">
+<h3>CLI<a class="headerlink" href="#cli" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">--parallel</span> <span class="pre">N</span></code> passes the requested count to the manager without reserving a
+UI slot. If omitted or set to zero, the console asks for a count; Enter selects
+<code class="docutils literal notranslate"><span class="pre">hardware_concurrency()</span></code>. The interactive prompt accepts positive values up
+to the reported hardware concurrency, whereas an explicit larger command-line
+value is capped by the manager. The calling thread enters the arena and runs
+<code class="docutils literal notranslate"><span class="pre">model-&gt;run</span></code>; it can participate in TBB work. A count of one selects the
+sequential branch of the adaptive loops described below.</p>
+</section>
+<section id="gui">
+<h3>GUI<a class="headerlink" href="#gui" title="Link to this heading">#</a></h3>
+<p>The Nana event loop runs on the UI thread. The <strong>Threads</strong> selector ranges from
+one to the reported hardware concurrency and initially selects the maximum.
+The GUI calls <code class="docutils literal notranslate"><span class="pre">configure_pool</span></code> with UI reservation enabled: after capping the
+request, the arena receives one fewer slot than the requested total. At least
+two slots are required; choosing one, or running on hardware reporting fewer
+than two, causes configuration to fail. For example, a request of four gives a
+simulation arena concurrency of three, not four. The UI reservation is an
+accounting limit, not CPU affinity or a guarantee of dedicated cores.</p>
+<p>Once configured, the GUI disables the start button and launches a detached
+<code class="docutils literal notranslate"><span class="pre">std::thread</span></code> that enters the simulation arena and calls <code class="docutils literal notranslate"><span class="pre">model-&gt;run</span></code>.
+An atomic <code class="docutils literal notranslate"><span class="pre">simulationRunning</span></code> flag prevents a second start while it runs.
+Messages from the model reach the screen through the mechanism described in
+<a class="reference internal" href="#parallelization-gui-log"><span class="std std-ref">Message display in the GUI</span></a>, and the same timer re-enables the button when
+the run ends. Exceptions from the
+simulation thread are queued as errors. The worker is detached, not joined by
+the GUI destructor; code changing shutdown or object lifetimes must account
+for that distinction.</p>
+</section>
+</section>
+<section id="message-display-in-the-gui">
+<span id="parallelization-gui-log"></span><h2>Message display in the GUI<a class="headerlink" href="#message-display-in-the-gui" title="Link to this heading">#</a></h2>
+<p>Nana widgets may only be touched from the UI thread, while the model emits
+messages from the simulation thread and from oneTBB workers. The GUI therefore
+never writes to the log widget from the model side: messages travel through a
+queue and are displayed by the UI thread.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>model / TBB workers          UI thread (Nana)
+-------------------          ----------------
+LogManager::emit*()
+  -&gt; GUI handler (lambda)
+     -&gt; SafeQueue::push()  -&gt;  logUpdateTimer (100 ms)
+                                 -&gt; SafeQueue::try_pop() loop
+                                 -&gt; LogTextbox::append()
+</pre></div>
+</div>
+<ol class="arabic simple">
+<li><p><strong>Emission.</strong> The model reports through the <code class="docutils literal notranslate"><span class="pre">LogManager</span></code> namespace
+(<code class="docutils literal notranslate"><span class="pre">emit</span></code>, <code class="docutils literal notranslate"><span class="pre">emitWarning</span></code>, <code class="docutils literal notranslate"><span class="pre">emitError</span></code>), which knows nothing about the
+view. Each call builds a <code class="docutils literal notranslate"><span class="pre">LogMessage</span></code> and invokes the handler installed
+with <a class="reference internal" href="../reference/api.html#_CPPv410setHandler10LogHandler" title="setHandler"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">LogManager::setHandler</span></code></a>. The handler runs on the emitting
+thread, and <code class="docutils literal notranslate"><span class="pre">LogManager</span></code> adds no locking, so the handler must be
+thread-safe.</p></li>
+<li><p><strong>Handler.</strong> <code class="docutils literal notranslate"><span class="pre">GUI::startSimulation</span></code> installs the handler before starting
+the run. It discards messages that are not marked <code class="docutils literal notranslate"><span class="pre">ignore_silent</span></code> when the
+<em>Verbose</em> checkbox is off, prefixes the rest with a coloured <code class="docutils literal notranslate"><span class="pre">[SIM]</span></code> or
+<code class="docutils literal notranslate"><span class="pre">[IO</span> <span class="pre">]</span></code> tag and level (<code class="docutils literal notranslate"><span class="pre">INFO</span></code>, <code class="docutils literal notranslate"><span class="pre">WARNING</span></code>, <code class="docutils literal notranslate"><span class="pre">ERROR</span></code>), and calls
+<a class="reference internal" href="../reference/api.html#_CPPv4N9SafeQueue4pushERKNSt6stringE" title="SafeQueue::push"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">SafeQueue::push()</span></code></a>. Nothing else happens on the emitting thread, so
+workers never block on the UI.</p></li>
+<li><p><strong>Queue.</strong> <a class="reference internal" href="../reference/api.html#_CPPv49SafeQueue" title="SafeQueue"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">SafeQueue</span></code></a> wraps a <code class="docutils literal notranslate"><span class="pre">std::queue</span></code> with a mutex.
+<code class="docutils literal notranslate"><span class="pre">push</span></code> locks, appends and notifies a condition variable. The blocking
+<a class="reference internal" href="../reference/api.html#_CPPv4N9SafeQueue3popEv" title="SafeQueue::pop"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">SafeQueue::pop()</span></code></a> waits on that condition variable, whereas
+<a class="reference internal" href="../reference/api.html#_CPPv4N9SafeQueue7try_popERNSt6stringE" title="SafeQueue::try_pop"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">SafeQueue::try_pop()</span></code></a> returns immediately with <code class="docutils literal notranslate"><span class="pre">false</span></code> when the
+queue is empty. The GUI only uses <code class="docutils literal notranslate"><span class="pre">try_pop</span></code>, because a blocking wait would
+freeze the event loop.</p></li>
+<li><p><strong>Drain.</strong> A <code class="docutils literal notranslate"><span class="pre">nana::timer</span></code> fires every 100 ms on the UI thread. Its
+callback pops messages until the queue is empty, appends each one to the
+<code class="docutils literal notranslate"><span class="pre">LogTextbox</span></code> and refreshes the widget. It also re-enables the start button
+once <code class="docutils literal notranslate"><span class="pre">simulationRunning</span></code> is false. Messages are therefore displayed in
+queue order with up to 100 ms of delay, and many messages are shown in a
+single refresh.</p></li>
+<li><p><strong>Run end and errors.</strong> The simulation thread pushes the final
+<code class="docutils literal notranslate"><span class="pre">Simulation</span> <span class="pre">complete.</span></code> message itself, or an <code class="docutils literal notranslate"><span class="pre">[SIM][ERROR]</span></code> message built
+from the caught exception, and only then clears <code class="docutils literal notranslate"><span class="pre">simulationRunning</span></code>. The
+timer thus always drains the closing message before the button is
+re-enabled.</p></li>
+</ol>
+<p>The messages carry ANSI colour codes (<code class="docutils literal notranslate"><span class="pre">LogManager::RED</span></code>, <code class="docutils literal notranslate"><span class="pre">GREEN</span></code>,
+<code class="docutils literal notranslate"><span class="pre">CYAN</span></code>, <code class="docutils literal notranslate"><span class="pre">YELLOW</span></code> and <code class="docutils literal notranslate"><span class="pre">RESET</span></code>) that are meant for the CLI console; the
+GUI queues the same strings unchanged.</p>
+<p>See <a class="reference internal" href="../reference/api.html#_CPPv49SafeQueue" title="SafeQueue"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">SafeQueue</span></code></a> and the <em>Parallel execution</em> section of the
+<a class="reference internal" href="../reference/api.html#reference-api-parallelization"><span class="std std-ref">API reference</span></a>.</p>
+</section>
+<section id="adaptive-loops-sequential-or-parallel-by-crossover">
+<h2>Adaptive loops: sequential or parallel by crossover<a class="headerlink" href="#adaptive-loops-sequential-or-parallel-by-crossover" title="Link to this heading">#</a></h2>
+<p>Most per-animal and per-cell loops do not call <code class="docutils literal notranslate"><span class="pre">tbb::parallel_for</span></code>
+directly. They go through <a class="reference internal" href="../reference/api.html#_CPPv4I000EN18TbbAdaptiveWrapper7ExecuteEvR9Container6size_t6size_td5SeqOp5ParOp" title="TbbAdaptiveWrapper::Execute"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">TbbAdaptiveWrapper::Execute()</span></code></a>, which receives the
+container, a half-open range <code class="docutils literal notranslate"><span class="pre">[start,</span> <span class="pre">end)</span></code>, a <code class="docutils literal notranslate"><span class="pre">crossoverPerThread</span></code> value
+and two callbacks that perform the same operation:</p>
+<ul class="simple">
+<li><p><strong>Sequential mode</strong> (<code class="docutils literal notranslate"><span class="pre">seqOp</span></code>): one thread processes the whole range with a
+plain <code class="docutils literal notranslate"><span class="pre">for</span></code> loop. It avoids the cost of creating and scheduling tasks.</p></li>
+<li><p><strong>Parallel mode</strong> (<code class="docutils literal notranslate"><span class="pre">parOp</span></code>): the range is processed with
+<code class="docutils literal notranslate"><span class="pre">tbb::parallel_for</span></code> over a <code class="docutils literal notranslate"><span class="pre">tbb::blocked_range</span></code>. oneTBB decides how to
+split the range and which threads take part.</p></li>
+</ul>
+<p>The wrapper first clamps the range to the container size and returns if it is
+empty. It then reads the arena’s maximum concurrency and chooses the mode:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>activeThreads = tbb::this_task_arena::max_concurrency()
+threshold     = activeThreads * crossoverPerThread
+
+parallel   if (endIndex - startIndex) &gt;= threshold and activeThreads &gt; 1
+sequential otherwise
+</pre></div>
+</div>
+<p>Small ranges therefore stay sequential, where task overhead would cost more
+than it saves, and large ranges are distributed. Because the threshold is
+multiplied by the arena concurrency, the same constant adapts to the thread
+count selected in the CLI or GUI; with one thread the sequential mode is always
+used. Both callbacks must be equivalent and finish before the next phase starts.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">crossoverPerThread</span></code> constant is passed at each call site in
+<code class="docutils literal notranslate"><span class="pre">Landscape.cpp</span></code> and differs per operation, since each has a different cost
+per element (for example 1 for cell output formatting, 19 for the animals’
+background actions and 1321 for the very cheap
+<code class="docutils literal notranslate"><span class="pre">updateTimeStepsWithoutFood</span></code>). These values come from
+<code class="docutils literal notranslate"><span class="pre">benchmarks/parallel_treshold_benchmark</span></code>, not from a general rule.</p>
+<section id="calculating-a-crossover">
+<h3>Calculating a crossover<a class="headerlink" href="#calculating-a-crossover" title="Link to this heading">#</a></h3>
+<p>For each operation, the benchmark runs the sequential and parallel versions on
+the first <em>N</em> elements, using 4 threads and <em>N</em> between 1 and 2048. It takes the
+median of 5 runs per mode, each in a freshly created context, and considers the
+parallel version better when it is at least 5% faster. A binary search finds the
+smallest <em>N</em> where this holds, and the result is divided by the thread count and
+rounded up.</p>
+<p>Example: if the smallest winning size is <em>N</em> = 76 with 4 threads, the value to
+store is <span class="math notranslate nohighlight">\(\lceil 76 / 4 \rceil = 19\)</span> elements per thread. With an arena
+of 8 threads the wrapper then uses the parallel mode from
+<span class="math notranslate nohighlight">\(8 \times 19 = 152\)</span> elements; with 2 threads, from 38. The measurement is
+specific to the machine and workload, so it should be repeated if the loop body
+changes significantly.</p>
+<p>The simulation phases run in sequence, and parallelism exists only inside a
+phase. Some steps stay sequential regardless of size, notably predation
+execution, initial animal placement and removal of dead animals. Values that
+workers accumulate (maxima, counters, output text) are kept in
+<code class="docutils literal notranslate"><span class="pre">tbb::enumerable_thread_specific</span></code> containers and merged by the calling thread
+after the loop, so tasks do not share them.</p>
+</section>
+<section id="spatial-tree-updates">
+<h3>Spatial-tree updates<a class="headerlink" href="#spatial-tree-updates" title="Link to this heading">#</a></h3>
+<p>The spatial tree has a separate form of parallelism. <code class="docutils literal notranslate"><span class="pre">SpatialTree::update</span></code>
+starts at the root with <code class="docutils literal notranslate"><span class="pre">MAX_PARALLEL_DEPTH</span></code>, initialized as
+<code class="docutils literal notranslate"><span class="pre">min(4u,</span> <span class="pre">mapDepth</span> <span class="pre">-</span> <span class="pre">2u)</span></code>. A branch below that depth uses
+<code class="docutils literal notranslate"><span class="pre">tbb::parallel_invoke</span></code> for its children (see <a class="reference internal" href="../reference/api.html#_CPPv4I_Dp6size_tE24invoke_children_parallelvP17BranchTerrainCellRK8TimeStepjNSt14index_sequenceIDp2IsEE" title="invoke_children_parallel"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">invoke_children_parallel()</span></code></a>). At or beyond the limit it visits
+children sequentially in shuffled order. In either case it updates the parent
+after the child calls complete. This recursion uses the same arena as the
+model; it is not governed by <code class="docutils literal notranslate"><span class="pre">TbbAdaptiveWrapper</span></code>’s crossover thresholds.
+The map update is skipped at time step zero in <code class="docutils literal notranslate"><span class="pre">Landscape::updateMap</span></code>.</p>
+</section>
+</section>
+<section id="file-writing">
+<h2>File writing<a class="headerlink" href="#file-writing" title="Link to this heading">#</a></h2>
+<p>Worker threads never write to files. Output is split into a parallel
+<em>formatting</em> stage and a serialized <em>writing</em> stage.</p>
+<ol class="arabic simple">
+<li><p><strong>Header.</strong> Before the loop, the calling thread asks <code class="docutils literal notranslate"><span class="pre">StorageBridge</span></code> to
+open the file and write its header
+(<a class="reference internal" href="../reference/api.html#_CPPv4N13StorageBridge21writeHeaderPackToDiskERKNSt10filesystem4pathERKNSt6stringE" title="StorageBridge::writeHeaderPackToDisk"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">StorageBridge::writeHeaderPackToDisk()</span></code></a>).</p></li>
+<li><p><strong>Formatting in parallel.</strong> Inside the sequential or parallel callback each
+thread obtains its own <code class="docutils literal notranslate"><span class="pre">fmt::memory_buffer</span></code> through
+<code class="docutils literal notranslate"><span class="pre">enumerable_thread_specific::local()</span></code> and appends formatted text to it.
+Buffers are reserved from an estimated size, divided by the arena
+concurrency in parallel mode. No lock is needed because no buffer is shared.</p></li>
+<li><p><strong>Writing serialized.</strong> After the loop returns, the calling thread iterates
+over all thread buffers and passes each nonempty one to
+<a class="reference internal" href="../reference/api.html#_CPPv4N13StorageBridge22writeContentPackToDiskERKNSt10filesystem4pathERN3fmt13memory_bufferE" title="StorageBridge::writeContentPackToDisk"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">StorageBridge::writeContentPackToDisk()</span></code></a>. The call appends the block to the file and clears
+the buffer, so it can be reused in the next phase.</p></li>
+<li><p><strong>Close.</strong> <a class="reference internal" href="../reference/api.html#_CPPv4N13StorageBridge20writeClosePackToDiskERKNSt10filesystem4pathE" title="StorageBridge::writeClosePackToDisk"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">StorageBridge::writeClosePackToDisk()</span></code></a> closes the file when its output for that
+time step is complete. Single-shot files use <a class="reference internal" href="../reference/api.html#_CPPv4N13StorageBridge23writeFullFilePackToDiskERKNSt10filesystem4pathERKNSt6stringERN3fmt13memory_bufferE" title="StorageBridge::writeFullFilePackToDisk"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">StorageBridge::writeFullFilePackToDisk()</span></code></a>,
+which writes header and content and closes in one call.</p></li>
+</ol>
+<p>There is no dedicated writer thread: the write happens synchronously on the
+thread that called the wrapper, between parallel loops. Because each worker’s
+block is contiguous, lines are never interleaved within a record, but blocks
+appear in buffer-iteration order. Row order in these files therefore does not
+match the container order and can vary between runs or thread counts;
+consumers should not rely on it.</p>
+<section id="storagebridge-details">
+<h3><code class="docutils literal notranslate"><span class="pre">StorageBridge</span></code> details<a class="headerlink" href="#storagebridge-details" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>It keeps a process-wide map of open <code class="docutils literal notranslate"><span class="pre">FILE*</span></code> streams keyed by path and opens
+files in append-binary mode. Each stream gets a 64 KiB buffer to reduce
+system calls. An opening failure is logged as an I/O error and the block is
+not written.</p></li>
+<li><p>Writes use unlocked C functions (<code class="docutils literal notranslate"><span class="pre">_fwrite_nolock</span></code> on MSVC/MinGW,
+<code class="docutils literal notranslate"><span class="pre">fwrite_unlocked</span></code> on Linux, <code class="docutils literal notranslate"><span class="pre">std::fwrite</span></code> elsewhere), and neither the map
+nor the streams are protected by a mutex. The bridge is therefore <strong>not
+thread-safe</strong>: all calls must come from one thread at a time. The pattern
+above guarantees this, and new code must not call it from inside a parallel
+loop.</p></li>
+<li><p>In disk-output mock mode (CLI <code class="docutils literal notranslate"><span class="pre">--enableDiskOutputMock</span></code>, GUI checkbox,
+<a class="reference internal" href="../reference/api.html#_CPPv4N13StorageBridge24setDiskOutputMockEnabledEb" title="StorageBridge::setDiskOutputMockEnabled"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">StorageBridge::setDiskOutputMockEnabled()</span></code></a>) the
+bridge clears the submitted buffers without opening or writing files. This
+is useful for benchmarks. Output that bypasses the bridge, such as
+checkpoints, is not mocked.</p></li>
+</ul>
+</section>
+<section id="other-shared-state">
+<h3>Other shared state<a class="headerlink" href="#other-shared-state" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">TerrainCell::addAnimal</span></code>/<code class="docutils literal notranslate"><span class="pre">eraseAnimal</span></code> and <code class="docutils literal notranslate"><span class="pre">Landscape::registerAnimal</span></code>
+lock a mutex around insertion or removal. These locks protect only those
+operations, not arbitrary concurrent access to the vectors.</p>
+</section>
+</section>
+<section id="randomness-and-reproducibility">
+<h2>Randomness and reproducibility<a class="headerlink" href="#randomness-and-reproducibility" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">Random</span></code> maintains separate 32-bit and 64-bit thread-local generators.
+The first access on each thread assigns a seed using the master seed and an
+atomic incrementing offset; the 64-bit generator also adds 10000. This avoids
+sharing a generator between workers, but offsets and work assignment depend
+on thread scheduling. Consequently the same master seed does not guarantee
+identical results or output ordering across runs, thread counts or execution
+modes. Initialization is performed once; changing the master seed later in
+the same process is not a reset of existing thread-local engines.</p>
+<p>When extending parallel work, keep shared mutations synchronized or confined
+to a phase, reduce thread-local results only after tasks finish, and keep disk
+writes serialized. Check correctness with both one and multiple arena slots,
+as well as ranges below and above the relevant crossover.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="animal_navigation.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Animal navigation</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="serialization.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Checkpoint Serialization</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#thread-configuration-and-entry-points">Thread configuration and entry points</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cli">CLI</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gui">GUI</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#message-display-in-the-gui">Message display in the GUI</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#adaptive-loops-sequential-or-parallel-by-crossover">Adaptive loops: sequential or parallel by crossover</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#calculating-a-crossover">Calculating a crossover</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#spatial-tree-updates">Spatial-tree updates</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#file-writing">File writing</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#storagebridge-details"><code class="docutils literal notranslate"><span class="pre">StorageBridge</span></code> details</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#other-shared-state">Other shared state</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#randomness-and-reproducibility">Randomness and reproducibility</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/developer_guide/parallelization.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2025, Jordi Moya Laraño.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.19.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

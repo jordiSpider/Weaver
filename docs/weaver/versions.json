@@ -1,13 +1,21 @@
 {
   "schema_version": 1,
   "product": "weaver",
-  "latest": "26.11.27",
+  "latest": "26.12.16",
   "versions": [
+    {
+      "version": "26.12.16",
+      "tag": "v26.12.16",
+      "channel": "stable",
+      "latest": true,
+      "published_at": "2026-12-16T15:14:44Z",
+      "html_url": "https://github.com/jordiSpider/Weaver/releases/tag/v26.12.16"
+    },
     {
       "version": "26.11.27",
       "tag": "v26.11.27",
       "channel": "stable",
-      "latest": true,
+      "latest": false,
       "published_at": "2026-11-27T11:12:43Z",
       "html_url": "https://github.com/jordiSpider/Weaver/releases/tag/v26.11.27"
     },

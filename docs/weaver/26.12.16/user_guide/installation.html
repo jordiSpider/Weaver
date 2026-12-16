@@ -1,0 +1,1420 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Installation &#8212; Weaver  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/branding/branding.css?v=c6050ee8" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=a95f357e85573c9b56d5"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
+
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/installation';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/js/os-tabs.js?v=8ab84111"></script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Configuration" href="configuration.html" />
+    <link rel="prev" title="Weaver — Documentation" href="../index.html" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="26.11.18" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+<link rel="icon" type="image/svg+xml" href="../_static/branding/favicon/favicon.svg">
+<link rel="icon" type="image/png" sizes="96x96" href="../_static/branding/favicon/favicon-96x96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../_static/branding/favicon/apple-touch-icon.png">
+<link rel="manifest" href="../_static/branding/favicon/site.webmanifest">
+
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/weaver-logo-horizontal.svg" class="logo__image only-light" alt="Weaver  documentation - Home"/>
+    <img src="../_static/weaver-logo-horizontal-dark.svg" class="logo__image only-dark pst-js-only" alt="Weaver  documentation - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+
+<nav aria-label="Documentation sections">
+  <ul class="bd-navbar-elements navbar-nav weaver-top-nav">
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+        
+      
+        
+      
+        
+      
+      <li class="nav-item dropdown weaver-top-nav-group">
+        <button class="btn dropdown-toggle nav-link weaver-top-nav-toggle active" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="fa-solid fa-book-open weaver-top-nav-icon" aria-hidden="true"></i>
+          User guide
+        </button>
+        <ul class="dropdown-menu weaver-top-nav-menu">
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal active" href="#" aria-current="page">
+                  Installation
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="configuration.html">
+                  Configuration
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="usage.html">
+                  Usage
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="examples.html">
+                  Examples
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="troubleshooting.html">
+                  Troubleshooting
+                </a>
+              </li>
+            
+          
+        </ul>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+        
+      
+        
+      
+        
+      
+      <li class="nav-item dropdown weaver-top-nav-group">
+        <button class="btn dropdown-toggle nav-link weaver-top-nav-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside">
+          <i class="fa-solid fa-code weaver-top-nav-icon" aria-hidden="true"></i>
+          Developer guide
+        </button>
+        <ul class="dropdown-menu weaver-top-nav-menu">
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../developer_guide/build_system.html">
+                  Build system
+                </a>
+              </li>
+            
+          
+            
+              <li class="dropend weaver-top-nav-submenu">
+                <button class="dropdown-item dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  Project features
+                </button>
+                <ul class="dropdown-menu">
+                  
+                    <li>
+                      <a class="dropdown-item nav-internal" href="../developer_guide/animal_navigation.html">
+                        Animal navigation
+                      </a>
+                    </li>
+                  
+                    <li>
+                      <a class="dropdown-item nav-internal" href="../developer_guide/parallelization.html">
+                        Parallelization
+                      </a>
+                    </li>
+                  
+                    <li>
+                      <a class="dropdown-item nav-internal" href="../developer_guide/serialization.html">
+                        Serialization
+                      </a>
+                    </li>
+                  
+                </ul>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../developer_guide/adding_features.html">
+                  Adding features
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../developer_guide/code_style.html">
+                  Code style
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../developer_guide/contribution.html">
+                  Contribution
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../developer_guide/json_validator.html">
+                  JSON validator
+                </a>
+              </li>
+            
+          
+        </ul>
+      </li>
+    
+      
+      
+        
+      
+      
+        
+      
+        
+      
+        
+      
+      <li class="nav-item dropdown weaver-top-nav-group">
+        <button class="btn dropdown-toggle nav-link weaver-top-nav-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="fa-solid fa-diagram-project weaver-top-nav-icon" aria-hidden="true"></i>
+          API reference
+        </button>
+        <ul class="dropdown-menu weaver-top-nav-menu">
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../reference/api.html">
+                  API reference
+                </a>
+              </li>
+            
+          
+        </ul>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+        
+      
+        
+      
+        
+      
+      <li class="nav-item dropdown weaver-top-nav-group">
+        <button class="btn dropdown-toggle nav-link weaver-top-nav-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="fa-solid fa-vial weaver-top-nav-icon" aria-hidden="true"></i>
+          Testing and deployment
+        </button>
+        <ul class="dropdown-menu weaver-top-nav-menu">
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../testing/overview.html">
+                  Testing overview
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../testing/unit_tests.html">
+                  Unit tests
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../testing/serialization_tests.html">
+                  Serialization tests
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../testing/ci_cd.html">
+                  CI/CD
+                </a>
+              </li>
+            
+          
+        </ul>
+      </li>
+    
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item"><div class="dropdown">
+  <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="version-switcher" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Select version" style="color: #198754 !important">
+    26.12.16 (stable, latest)
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="version-switcher">
+    <li>
+      <a class="dropdown-item active" style="color: #198754 !important" href="../index.html">
+        26.12.16 (stable, latest)
+      </a>
+    </li>
+    <li>
+      <a class="dropdown-item" style="color: #0d6efd !important" href="../../26.11.27/index.html">
+        26.11.27 (stable)
+      </a>
+    </li>
+    <li>
+      <a class="dropdown-item" style="color: #0d6efd !important" href="../../26.11.18/index.html">
+        26.11.18 (stable)
+      </a>
+    </li>
+    </ul>
+</div></div>
+      
+        <div class="navbar-item"><div class="dropdown">
+  <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="language-switcher" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Select language">
+    en
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="language-switcher">
+    
+    <li>
+      <a class="dropdown-item active" href="index.html">
+        en
+      </a>
+    </li>
+    
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+
+<nav aria-label="Documentation sections">
+  <ul class="bd-navbar-elements navbar-nav weaver-top-nav">
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+        
+      
+        
+      
+        
+      
+      <li class="nav-item dropdown weaver-top-nav-group">
+        <button class="btn dropdown-toggle nav-link weaver-top-nav-toggle active" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="fa-solid fa-book-open weaver-top-nav-icon" aria-hidden="true"></i>
+          User guide
+        </button>
+        <ul class="dropdown-menu weaver-top-nav-menu">
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal active" href="#" aria-current="page">
+                  Installation
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="configuration.html">
+                  Configuration
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="usage.html">
+                  Usage
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="examples.html">
+                  Examples
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="troubleshooting.html">
+                  Troubleshooting
+                </a>
+              </li>
+            
+          
+        </ul>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+        
+      
+        
+      
+        
+      
+      <li class="nav-item dropdown weaver-top-nav-group">
+        <button class="btn dropdown-toggle nav-link weaver-top-nav-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside">
+          <i class="fa-solid fa-code weaver-top-nav-icon" aria-hidden="true"></i>
+          Developer guide
+        </button>
+        <ul class="dropdown-menu weaver-top-nav-menu">
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../developer_guide/build_system.html">
+                  Build system
+                </a>
+              </li>
+            
+          
+            
+              <li class="dropend weaver-top-nav-submenu">
+                <button class="dropdown-item dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  Project features
+                </button>
+                <ul class="dropdown-menu">
+                  
+                    <li>
+                      <a class="dropdown-item nav-internal" href="../developer_guide/animal_navigation.html">
+                        Animal navigation
+                      </a>
+                    </li>
+                  
+                    <li>
+                      <a class="dropdown-item nav-internal" href="../developer_guide/parallelization.html">
+                        Parallelization
+                      </a>
+                    </li>
+                  
+                    <li>
+                      <a class="dropdown-item nav-internal" href="../developer_guide/serialization.html">
+                        Serialization
+                      </a>
+                    </li>
+                  
+                </ul>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../developer_guide/adding_features.html">
+                  Adding features
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../developer_guide/code_style.html">
+                  Code style
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../developer_guide/contribution.html">
+                  Contribution
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../developer_guide/json_validator.html">
+                  JSON validator
+                </a>
+              </li>
+            
+          
+        </ul>
+      </li>
+    
+      
+      
+        
+      
+      
+        
+      
+        
+      
+        
+      
+      <li class="nav-item dropdown weaver-top-nav-group">
+        <button class="btn dropdown-toggle nav-link weaver-top-nav-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="fa-solid fa-diagram-project weaver-top-nav-icon" aria-hidden="true"></i>
+          API reference
+        </button>
+        <ul class="dropdown-menu weaver-top-nav-menu">
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../reference/api.html">
+                  API reference
+                </a>
+              </li>
+            
+          
+        </ul>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+        
+      
+        
+      
+        
+      
+      <li class="nav-item dropdown weaver-top-nav-group">
+        <button class="btn dropdown-toggle nav-link weaver-top-nav-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="fa-solid fa-vial weaver-top-nav-icon" aria-hidden="true"></i>
+          Testing and deployment
+        </button>
+        <ul class="dropdown-menu weaver-top-nav-menu">
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../testing/overview.html">
+                  Testing overview
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../testing/unit_tests.html">
+                  Unit tests
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../testing/serialization_tests.html">
+                  Serialization tests
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../testing/ci_cd.html">
+                  CI/CD
+                </a>
+              </li>
+            
+          
+        </ul>
+      </li>
+    
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item"><div class="dropdown">
+  <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="version-switcher" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Select version" style="color: #198754 !important">
+    26.12.16 (stable, latest)
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="version-switcher">
+    <li>
+      <a class="dropdown-item active" style="color: #198754 !important" href="../index.html">
+        26.12.16 (stable, latest)
+      </a>
+    </li>
+    <li>
+      <a class="dropdown-item" style="color: #0d6efd !important" href="../../26.11.27/index.html">
+        26.11.27 (stable)
+      </a>
+    </li>
+    <li>
+      <a class="dropdown-item" style="color: #0d6efd !important" href="../../26.11.18/index.html">
+        26.11.18 (stable)
+      </a>
+    </li>
+    </ul>
+</div></div>
+        
+          <div class="navbar-item"><div class="dropdown">
+  <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="language-switcher" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Select language">
+    en
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="language-switcher">
+    
+    <li>
+      <a class="dropdown-item active" href="index.html">
+        en
+      </a>
+    </li>
+    
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Installation</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="installation">
+<h1>Installation<a class="headerlink" href="#installation" title="Link to this heading">#</a></h1>
+<p>Choose the installation guide that matches how you plan to use Weaver:</p>
+<ul class="simple">
+<li><p><strong>End users</strong> can install a ready-to-use release package.</p></li>
+<li><p><strong>Developers</strong> can obtain the source code, install the required tools, and build Weaver.</p></li>
+</ul>
+<section id="end-user-installation">
+<h2>End-user installation<a class="headerlink" href="#end-user-installation" title="Link to this heading">#</a></h2>
+<p>For most users, we recommend installing Weaver and managing its versions with <strong>Weaver Manager</strong>. Download Weaver Manager from the <a class="reference external" href="https://github.com/jordiSpider/Weaver/releases?q=manager">Weaver Manager releases</a> page.</p>
+<p>See the <a class="reference external" href="../../../weaver-manager/latest/getting-started.html#install-weaver-manager">Weaver Manager installation instructions</a>, then follow the instructions for <a class="reference external" href="../../../weaver-manager/latest/getting-started.html#install-a-version">installing a specific Weaver version from the Manager</a>.</p>
+<p>The instructions below describe installing Weaver independently, outside Weaver Manager. This option is intended for users who are already familiar with the project. Download the installer included with a Weaver release from the <a class="reference external" href="https://github.com/jordiSpider/Weaver/releases">Releases</a> page, then follow the instructions for your operating system.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-0">
+Windows</label><div class="sd-tab-content docutils">
+<p>Download the Windows MSI for the Weaver version and edition you want from the <a class="reference external" href="https://github.com/jordiSpider/Weaver/releases">Releases</a> page. The installer guides you through the following phases.</p>
+<p><strong>Phase 1 — Windows Defender SmartScreen</strong></p>
+<p>Windows may show a <strong>Windows protected your PC</strong> message when you start the installer. Continue only if you downloaded the MSI from the official Weaver <a class="reference external" href="https://github.com/jordiSpider/Weaver/releases">Releases</a> page. If Windows offers <strong>More info</strong> and <strong>Run anyway</strong>, verify the source before choosing <strong>Run anyway</strong>; otherwise, cancel the installer.</p>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../_images/01-smartscreen.png"><img alt="Windows Defender SmartScreen warning shown when starting the Weaver installer." src="../_images/01-smartscreen.png" style="width: 85%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Windows Defender SmartScreen warning. Continue only after verifying that the installer came from the official Weaver releases page.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p><strong>Phase 2 — Administrator permission and welcome</strong></p>
+<p>Weaver installs for all users on the computer, so Windows asks for administrator permission. Review the User Account Control prompt and allow the installer to make changes only if you started the official Weaver MSI. The installer then opens its welcome page; select <strong>Next</strong> to continue.</p>
+<p><strong>Phase 3 — Software license</strong></p>
+<p>Review the Weaver license agreement. Accept its terms and select <strong>Next</strong> to continue.</p>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="../_images/03-license.png"><img alt="License agreement page in the Weaver Windows installer." src="../_images/03-license.png" style="width: 85%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">License agreement page. Review and accept the terms to continue.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p><strong>Phase 4 — Program installation folder</strong></p>
+<p>Choose the program installation root, or keep the default <code class="docutils literal notranslate"><span class="pre">C:\Program</span> <span class="pre">Files\Weaver</span></code>. The installer places this version and edition in a separate subfolder, such as <code class="docutils literal notranslate"><span class="pre">Weaver\&lt;version&gt;\Desktop</span></code> or <code class="docutils literal notranslate"><span class="pre">Weaver\&lt;version&gt;\Server</span></code>. This lets different versions and editions be installed side by side. Select <strong>Change…</strong> to choose another root, then continue.</p>
+<figure class="align-center" id="id3">
+<a class="reference internal image-reference" href="../_images/04-program-folder.png"><img alt="Weaver installer page for choosing the program installation folder." src="../_images/04-program-folder.png" style="width: 85%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Program installation folder page showing the default <code class="docutils literal notranslate"><span class="pre">C:\Program</span> <span class="pre">Files\Weaver</span></code> root.</span><a class="headerlink" href="#id3" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p><strong>Phase 5 — Choose components to install</strong></p>
+<p>The available components depend on the edition and on what the release package contains. <strong>Weaver CLI Tools</strong> is required. The <strong>Weaver Graphical Interface</strong> is optional when included in a Desktop installer; it is not available in a Server installer. Some packages also include optional <strong>R packages</strong>. These require R and internet access to install dependencies that are not bundled with R. Select or clear optional components as needed, then continue.</p>
+<figure class="align-center" id="id4">
+<a class="reference internal image-reference" href="../_images/05-components.png"><img alt="Component selection page showing the Weaver features available in this installer." src="../_images/05-components.png" style="width: 85%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Component selection page. The available choices depend on the edition and release package.</span><a class="headerlink" href="#id4" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p><strong>Phase 6 — Application data folder</strong></p>
+<p>Choose where Weaver should store its configuration and user data, or keep the default <code class="docutils literal notranslate"><span class="pre">Documents\Weaver</span></code> root. The installer creates a separate subfolder for this version and edition, for example <code class="docutils literal notranslate"><span class="pre">Documents\Weaver\&lt;version&gt;\Desktop</span></code>. Select <strong>Change…</strong> to choose another root, then continue.</p>
+<figure class="align-center" id="id5">
+<a class="reference internal image-reference" href="../_images/06-application-data-folder.png"><img alt="Weaver installer page for choosing the application data folder." src="../_images/06-application-data-folder.png" style="width: 85%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Application data folder page showing the default <code class="docutils literal notranslate"><span class="pre">Documents\Weaver</span></code> root.</span><a class="headerlink" href="#id5" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p><strong>Phase 7 — Start Menu shortcut</strong></p>
+<p>The installer creates Start Menu entries in a folder named for Weaver, the edition, and the version. Depending on the installed components, the entries launch the <strong>Simulator</strong> and/or <strong>Terminal</strong>. On the shortcut page, you can optionally select <strong>Create a desktop shortcut for all users</strong>; it is unchecked by default. A Desktop installer creates a Simulator shortcut only when the graphical interface is installed, while a Server installer creates a Terminal shortcut. Select <strong>Next</strong> to continue.</p>
+<figure class="align-center" id="id6">
+<a class="reference internal image-reference" href="../_images/07-desktop-shortcut.png"><img alt="Weaver installer option to create a desktop shortcut for all users." src="../_images/07-desktop-shortcut.png" style="width: 85%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Optional desktop shortcut setting. Start Menu entries are created by the installer automatically.</span><a class="headerlink" href="#id6" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p><strong>Phase 8 — Install and finish</strong></p>
+<p>Review the installation summary and select <strong>Install</strong>. Wait for setup to complete without closing the installer. Installing the optional R packages may take longer because their dependencies are downloaded and installed during setup. When the completion page appears, select <strong>Finish</strong> to close the installer.</p>
+<figure class="align-center" id="id7">
+<a class="reference internal image-reference" href="../_images/08-installation-complete.png"><img alt="Weaver installer completion page confirming installation has finished." src="../_images/08-installation-complete.png" style="width: 85%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Installation complete. Select <strong>Finish</strong> to close setup.</span><a class="headerlink" href="#id7" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>After installation, open the version-specific Weaver folder in the Start Menu. Launch <strong>Simulator</strong> if you installed the Desktop edition with the graphical interface, or <strong>Terminal</strong> to run Weaver’s command-line tools.</p>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-1">
+Linux</label><div class="sd-tab-content docutils">
+<p><strong>Supported systems</strong></p>
+<p>Weaver’s Linux installers are available only in Debian <code class="docutils literal notranslate"><span class="pre">.deb</span></code> format. Installers for other Linux distributions are not currently available.</p>
+<p><strong>Editions and components</strong></p>
+<p>Each installation requires one matching core package. The GUI is available only for Desktop; R integration is optional for either edition, with different functionality in each:</p>
+<div class="pst-scrollable-table-container"><table class="table" id="id8">
+<caption><span class="caption-text">Linux package components</span><a class="headerlink" href="#id8" title="Link to this table">#</a></caption>
+<colgroup>
+<col style="width: 18.0%" />
+<col style="width: 41.0%" />
+<col style="width: 41.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Package</p></th>
+<th class="head"><p>Desktop</p></th>
+<th class="head"><p>Server</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Core (required)</p></td>
+<td><p>Command-line tools and shared Weaver files.</p></td>
+<td><p>Command-line tools and shared Weaver files.</p></td>
+</tr>
+<tr class="row-odd"><td><p>GUI (optional)</p></td>
+<td><p>Graphical simulator, application-menu entry, and <code class="docutils literal notranslate"><span class="pre">weaver-gui</span></code> command.</p></td>
+<td><p>Not available.</p></td>
+</tr>
+<tr class="row-even"><td><p>R (optional)</p></td>
+<td><p>R modules and the Shiny web hub.</p></td>
+<td><p>Headless R integration; no web hub.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The filenames end in <code class="docutils literal notranslate"><span class="pre">-Core.deb</span></code>, <code class="docutils literal notranslate"><span class="pre">-GUI.deb</span></code>, or <code class="docutils literal notranslate"><span class="pre">-R.deb</span></code>. Optional packages depend on the matching core package, so they cannot be installed by themselves. The core package displays the complete MIT license for acceptance before unpacking; declining or not accepting stops its installation. The license is also installed at <code class="docutils literal notranslate"><span class="pre">/usr/share/doc/weaver-VERSION-EDITION/copyright</span></code>.</p>
+<p><strong>Install Weaver</strong></p>
+<p>Open a terminal in a directory accessible to the package manager and use the exact filenames downloaded from the <a class="reference external" href="https://github.com/jordiSpider/Weaver/releases">Releases</a> page. Replace <code class="docutils literal notranslate"><span class="pre">EDITION</span></code> with <code class="docutils literal notranslate"><span class="pre">Desktop</span></code> or <code class="docutils literal notranslate"><span class="pre">Server</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>update
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>./Weaver-EDITION-VERSION-OS-ARCH-Core.deb
+</pre></div>
+</div>
+<p>This installs the mandatory core and CLI only. To install all Desktop components in one transaction, provide all three matching assets:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>./Weaver-Desktop-VERSION-OS-ARCH-Core.deb<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>./Weaver-Desktop-VERSION-OS-ARCH-GUI.deb<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>./Weaver-Desktop-VERSION-OS-ARCH-R.deb
+</pre></div>
+</div>
+<p>For Server with R integration, install the matching core and R assets together:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>./Weaver-Server-VERSION-OS-ARCH-Core.deb<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>./Weaver-Server-VERSION-OS-ARCH-R.deb
+</pre></div>
+</div>
+<p>You can also add a component later by installing its matching asset: <code class="docutils literal notranslate"><span class="pre">-GUI.deb</span></code> for Desktop, or <code class="docutils literal notranslate"><span class="pre">-R.deb</span></code> for either edition. Installing the R component requires internet access while its R dependencies are downloaded. APT installs the declared system development-library dependencies when it installs that package.</p>
+<p><strong>Unattended installation</strong></p>
+<p>Preseed explicit license acceptance, then select APT’s non-interactive Debconf frontend. Add any optional package files to the install command if needed:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="s1">'weaver/license-accepted boolean true'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>debconf-set-selections
+sudo<span class="w"> </span>env<span class="w"> </span><span class="nv">DEBIAN_FRONTEND</span><span class="o">=</span>noninteractive<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>./Weaver-EDITION-VERSION-OS-ARCH-Core.deb
+</pre></div>
+</div>
+<p><strong>Launch Weaver</strong></p>
+<p>If you installed the Desktop GUI, open <strong>Weaver Desktop</strong> from your application menu or run <code class="docutils literal notranslate"><span class="pre">weaver-gui</span></code> from a terminal. The CLI is available as <code class="docutils literal notranslate"><span class="pre">weaver-cli</span></code>. In automatic mode, each command selects the highest installed version; for <code class="docutils literal notranslate"><span class="pre">weaver-cli</span></code>, Desktop wins when Desktop and Server have the same version.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>weaver-cli
+weaver-gui
+</pre></div>
+</div>
+<p>Select a CLI version or restore automatic priority selection with:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--config<span class="w"> </span>weaver-cli
+sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--auto<span class="w"> </span>weaver-cli
+</pre></div>
+</div>
+<p>If you installed the GUI, manage its version independently:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--config<span class="w"> </span>weaver-gui
+sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--auto<span class="w"> </span>weaver-gui
+</pre></div>
+</div>
+<p>You can also run a particular installation directly by replacing <code class="docutils literal notranslate"><span class="pre">VERSION</span></code> with its installed version:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>/opt/Weaver/VERSION/Desktop/bin/weaver-cli
+/opt/Weaver/VERSION/Server/bin/weaver-cli
+/opt/Weaver/VERSION/Desktop/bin/weaver-gui
+</pre></div>
+</div>
+<p>See <a class="reference internal" href="usage.html"><span class="doc">Usage</span></a> for command-line options and examples.</p>
+<p><strong>Install another version or remove Weaver</strong></p>
+<p>Each version has a separate package name and installation directory. Install a newer version using its matching core and optional assets; the existing version remains installed until you remove it.</p>
+<p>Removing the optional GUI package also removes its <code class="docutils literal notranslate"><span class="pre">weaver-gui</span></code> command. If another GUI version is still installed, automatic selection switches to the highest-priority remaining version.</p>
+<p>To remove Weaver, remove any optional packages first, then the core. Replace <code class="docutils literal notranslate"><span class="pre">VERSION</span></code> with the installed version and use the commands for the relevant edition; omit optional packages that are not installed:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Desktop</span>
+sudo<span class="w"> </span>apt<span class="w"> </span>remove<span class="w"> </span>weaver-VERSION-desktop-gui
+sudo<span class="w"> </span>apt<span class="w"> </span>remove<span class="w"> </span>weaver-VERSION-desktop-r
+sudo<span class="w"> </span>apt<span class="w"> </span>remove<span class="w"> </span>weaver-VERSION-desktop
+
+<span class="c1"># Server</span>
+sudo<span class="w"> </span>apt<span class="w"> </span>remove<span class="w"> </span>weaver-VERSION-server-r
+sudo<span class="w"> </span>apt<span class="w"> </span>remove<span class="w"> </span>weaver-VERSION-server
+</pre></div>
+</div>
+<p>Removing or purging the core clears the stored license response, so reinstalling it asks for acceptance again.</p>
+<p><strong>Troubleshooting</strong></p>
+<ul class="simple">
+<li><p><strong>APT warns that it is downloading unsandboxed as root.</strong> This usually means the <code class="docutils literal notranslate"><span class="pre">.deb</span></code> or one of its parent directories is not accessible to APT’s <code class="docutils literal notranslate"><span class="pre">_apt</span></code> user. Copy it to <code class="docutils literal notranslate"><span class="pre">/tmp</span></code> and install it there, for example: <code class="docutils literal notranslate"><span class="pre">cp</span> <span class="pre">./file.deb</span> <span class="pre">/tmp/file.deb</span> <span class="pre">&amp;&amp;</span> <span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">install</span> <span class="pre">/tmp/file.deb</span></code>. The warning is not itself an installation failure, but using an accessible location avoids the fallback.</p></li>
+<li><p><strong>The R component fails while installing R packages.</strong> It needs internet access to download its R dependencies. Check connectivity and retry the package configuration after restoring access with <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">dpkg</span> <span class="pre">--configure</span> <span class="pre">-a</span></code>. APT should install the system development libraries declared by the R package; if it cannot resolve them, verify that the asset matches a supported operating system and release.</p></li>
+<li><p><strong>APT reports unmet dependencies.</strong> Run <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">update</span></code> and confirm that the core and optional package files are from the same release, operating system, and architecture. Install the local <code class="docutils literal notranslate"><span class="pre">.deb</span></code> with <code class="docutils literal notranslate"><span class="pre">apt</span> <span class="pre">install</span> <span class="pre">./file.deb</span></code> rather than <code class="docutils literal notranslate"><span class="pre">dpkg</span> <span class="pre">-i</span></code>, so APT can resolve its dependencies.</p></li>
+</ul>
+</div>
+</div>
+</section>
+<section id="developer-installation">
+<h2>Developer installation<a class="headerlink" href="#developer-installation" title="Link to this heading">#</a></h2>
+<p>This guide will cover the source-code workflow: required software, obtaining the repository, building Weaver, and using the project’s tools.</p>
+<section id="requirements-by-operating-system">
+<h3>Requirements by operating system<a class="headerlink" href="#requirements-by-operating-system" title="Link to this heading">#</a></h3>
+<section id="required-tools-for-building-weaver">
+<h4>Required tools for building Weaver<a class="headerlink" href="#required-tools-for-building-weaver" title="Link to this heading">#</a></h4>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-2" name="sd-tab-set-1" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-2">
+Windows</label><div class="sd-tab-content docutils">
+<p>Requirements depend on the part of Weaver you want to build. The following tools are needed for the native application and are shared by its CLI, optional GUI, tests, and benchmarks:</p>
+<ul>
+<li><p><strong>Git</strong> to obtain the source code (see the section above).</p></li>
+<li><p><strong>Visual Studio 2026</strong> (Community, Professional, or Enterprise) with the <strong>Desktop development with C++</strong> workload. The current Windows presets target x64, use the Visual Studio 18 2026 generator, and compile as C++20; install the MSVC compiler and a Windows SDK through the workload.</p></li>
+<li><p><strong>CMake 3.25 or newer.</strong> The project declares 3.25 as its minimum, but the current presets request the Visual Studio 18 2026 generator, so use a CMake release that supports that generator. Visual Studio’s <strong>Desktop development with C++</strong> workload includes a compatible CMake version; a separate CMake installation is not required when using it.</p></li>
+<li><p><strong>vcpkg.</strong> The Weaver presets require <code class="docutils literal notranslate"><span class="pre">VCPKG_ROOT</span></code> to point to a vcpkg root containing <code class="docutils literal notranslate"><span class="pre">scripts/buildsystems/vcpkg.cmake</span></code>. Visual Studio 2026 sets this environment variable automatically for its bundled vcpkg, so you do not need to define it yourself when using that copy. If <code class="docutils literal notranslate"><span class="pre">VCPKG_ROOT</span></code> is missing or the Visual Studio toolchain is damaged, follow <a class="reference internal" href="#troubleshooting-visual-studio-vcpkg-installation"><span class="std std-ref">Troubleshooting: Visual Studio vcpkg installation</span></a> to repair or modify Visual Studio.</p>
+<p>If you install vcpkg externally to Visual Studio, bootstrap it with <code class="docutils literal notranslate"><span class="pre">bootstrap-vcpkg.bat</span></code> and set <code class="docutils literal notranslate"><span class="pre">VCPKG_ROOT</span></code> to that installation’s root. For example, in PowerShell, replace the path with your external vcpkg directory:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nv">$root</span> <span class="p">=</span> <span class="s1">'C:\dev\vcpkg'</span><span class="p">;</span> <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="p">(</span><span class="nb">Test-Path</span> <span class="s2">"$root\scripts\buildsystems\vcpkg.cmake"</span><span class="p">))</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'The vcpkg toolchain was not found at that path'</span> <span class="p">};</span> <span class="no">[Environment]</span><span class="p">::</span><span class="n">SetEnvironmentVariable</span><span class="p">(</span><span class="s1">'VCPKG_ROOT'</span><span class="p">,</span> <span class="nv">$root</span><span class="p">,</span> <span class="s1">'User'</span><span class="p">);</span> <span class="nv">$env:VCPKG_ROOT</span> <span class="p">=</span> <span class="nv">$root</span>
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Restart any terminal and Visual Studio instances that were already open before setting or changing <code class="docutils literal notranslate"><span class="pre">VCPKG_ROOT</span></code>. They retain the old environment and will not see the updated value.</p>
+</div>
+<div class="admonition-troubleshooting-visual-studio-vcpkg-installation admonition" id="troubleshooting-visual-studio-vcpkg-installation">
+<p class="admonition-title">Troubleshooting: Visual Studio vcpkg installation</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">VCPKG_ROOT</span></code> is not defined when using Visual Studio’s bundled vcpkg, or CMake reports a parse error in <code class="docutils literal notranslate"><span class="pre">VC\vcpkg\scripts\buildsystems\vcpkg.cmake:1</span></code> (for example, the file appears to start with <code class="docutils literal notranslate"><span class="pre">--</span> <span class="pre">Configuring</span> <span class="pre">incomplete,</span> <span class="pre">errors</span> <span class="pre">occurred!</span></code>), the Visual Studio installation may have been interrupted or the bundled vcpkg files may be damaged.</p>
+<ol class="arabic">
+<li><p>Close Visual Studio and any terminals using it.</p></li>
+<li><p>Open <strong>Visual Studio Installer</strong>, select the Visual Studio 2026 instance, choose <strong>More &gt; Repair</strong>, and let the repair finish. Restart Windows if requested.</p></li>
+<li><p>Open a new PowerShell window. Confirm that Visual Studio defined <code class="docutils literal notranslate"><span class="pre">VCPKG_ROOT</span></code>, then verify the toolchain file:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nv">$env:VCPKG_ROOT</span>
+<span class="nv">$toolchain</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$env:VCPKG_ROOT</span> <span class="s1">'scripts\buildsystems\vcpkg.cmake'</span>
+<span class="nb">Test-Path</span> <span class="nv">$toolchain</span>
+<span class="nb">Get-Content</span> <span class="nv">$toolchain</span> <span class="n">-TotalCount</span> <span class="n">3</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">VCPKG_ROOT</span></code> should show the Visual Studio vcpkg directory, <code class="docutils literal notranslate"><span class="pre">Test-Path</span></code> should return <code class="docutils literal notranslate"><span class="pre">True</span></code>, and the file should contain CMake code or comments, not a CMake error message. If the repair does not restore them, use <strong>Modify</strong> in Visual Studio Installer and verify that the C++ workload and vcpkg component are installed. Then rerun the CMake workflow.</p>
+</li>
+</ol>
+</div>
+<p>The presets use vcpkg manifest mode to install the dependencies listed in <code class="docutils literal notranslate"><span class="pre">vcpkg.json</span></code> during configuration, so network access is needed the first time those dependencies are fetched.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">builtin-baseline</span></code> in <code class="docutils literal notranslate"><span class="pre">vcpkg.json</span></code> pins the built-in registry snapshot used to resolve dependency versions. Weaver currently uses commit <a class="reference external" href="https://github.com/microsoft/vcpkg/commit/9e593bb18ea69cc5095e012465dcd675a822ed0">9e593bb18ea69cc5095e012465dcd675a822ed0</a>. This pins the port versions, not the version of the vcpkg executable itself.</p>
+</li>
+</ul>
+<div class="pst-scrollable-table-container"><table class="table" id="id9">
+<caption><span class="caption-text">vcpkg dependencies declared by Weaver</span><a class="headerlink" href="#id9" title="Link to this table">#</a></caption>
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 40.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Manifest feature</p></th>
+<th class="head"><p>Ports</p></th>
+<th class="head"><p>Included when</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Root <code class="docutils literal notranslate"><span class="pre">dependencies</span></code> (always enabled)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">magic-enum</span></code>, <code class="docutils literal notranslate"><span class="pre">fmt</span></code>, <code class="docutils literal notranslate"><span class="pre">nlohmann-json</span></code></p></td>
+<td><p>Every configuration.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">app</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cxxopts</span></code>, <code class="docutils literal notranslate"><span class="pre">boost-geometry</span></code>, <code class="docutils literal notranslate"><span class="pre">boost-serialization</span></code>, <code class="docutils literal notranslate"><span class="pre">rapidcsv</span></code>, <code class="docutils literal notranslate"><span class="pre">tbb</span></code>, <code class="docutils literal notranslate"><span class="pre">vcpkg-pkgconfig-get-modules</span></code></p></td>
+<td><p>Building the application or benchmarks. Provides CLI argument parsing, geometry and serialization, CSV support, parallelism, and pkg-config modules.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">obstacle-engine</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">libnoise</span></code></p></td>
+<td><p>Building the application or benchmarks, or building/packaging the R integration.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gui</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nana</span></code></p></td>
+<td><p>When the GUI is enabled.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">benchmarks</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">benchmark</span></code></p></td>
+<td><p>When benchmark targets are enabled.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">unit-tests</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gtest</span></code></p></td>
+<td><p>When the C++ unit tests are enabled.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<input id="sd-tab-item-3" name="sd-tab-set-1" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-3">
+Linux</label><div class="sd-tab-content docutils">
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Linux support is currently available only for Ubuntu distributions. Other distributions are not officially supported.</p>
+</div>
+<p>The Linux presets use <strong>GCC/G++</strong> with <strong>C++20</strong> and the <strong>Unix Makefiles</strong> generator. The following tools are required for the CLI and are shared by Linux builds, tests, and benchmarks:</p>
+<ul class="simple">
+<li><p><strong>Git</strong> to obtain Weaver and vcpkg.</p></li>
+<li><p><strong>GCC/G++</strong> with C++20 support and <strong>GNU Make</strong>.</p></li>
+<li><p><strong>CMake 3.25 or newer.</strong> Check the installed version with <code class="docutils literal notranslate"><span class="pre">cmake</span> <span class="pre">--version</span></code>; some distribution repositories may provide an older release. If so, install a newer version from the <a class="reference external" href="https://cmake.org/download/">official CMake downloads</a>.</p></li>
+<li><p><strong>curl</strong> and <strong>pkg-config</strong>, used by vcpkg when resolving and building dependencies.</p></li>
+</ul>
+<p>On Ubuntu, install the system packages with:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>update
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>git<span class="w"> </span>build-essential<span class="w"> </span>cmake<span class="w"> </span>curl<span class="w"> </span>pkg-config<span class="w"> </span>zip<span class="w"> </span>unzip<span class="w"> </span>tar
+</pre></div>
+</div>
+<p>Weaver uses vcpkg in manifest mode to install the C++ libraries declared in <code class="docutils literal notranslate"><span class="pre">vcpkg.json</span></code>. Install vcpkg separately from the Weaver source tree, bootstrap it, and configure <code class="docutils literal notranslate"><span class="pre">VCPKG_ROOT</span></code> to persist across Bash terminals:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/microsoft/vcpkg.git<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/vcpkg"</span>
+<span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/vcpkg/bootstrap-vcpkg.sh"</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s1">'export VCPKG_ROOT="$HOME/vcpkg"'</span><span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.bashrc"</span>
+<span class="nb">source</span><span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.bashrc"</span>
+</pre></div>
+</div>
+<p>Run the <code class="docutils literal notranslate"><span class="pre">echo</span></code> command once to add the setting to Bash’s startup file; <code class="docutils literal notranslate"><span class="pre">source</span></code> applies it immediately to the current terminal, and future interactive Bash terminals will load it automatically. If you use another shell, add the same <code class="docutils literal notranslate"><span class="pre">export</span></code> line to that shell’s startup file instead. The first CMake configuration downloads and builds the selected vcpkg dependencies, so an internet connection is required.</p>
+</div>
+</div>
+</section>
+<section id="additional-requirements-for-specific-tasks">
+<span id="additional-task-requirements"></span><h4>Additional requirements for specific tasks<a class="headerlink" href="#additional-requirements-for-specific-tasks" title="Link to this heading">#</a></h4>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-4" name="sd-tab-set-2" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-4">
+Windows</label><div class="sd-tab-content docutils">
+<ul class="simple">
+<li><p><strong>GUI:</strong> no separate GUI library installation is needed; its dependencies are declared in the vcpkg manifest and fetched when configuring a GUI preset. Choose a CLI-only preset if you do not need the GUI.</p></li>
+<li><p><strong>R packages or R integration:</strong> install <a class="reference external" href="https://cran.r-project.org/bin/windows/base/">R for Windows</a> version <strong>4.2.0 or newer</strong>, including <code class="docutils literal notranslate"><span class="pre">Rscript</span></code>. When preparing a bundled R library, use the same R major and minor version as the target environment.</p></li>
+<li><p><strong>Windows installer packages:</strong> install the <a class="reference external" href="https://github.com/wixtoolset/wix3/releases">WiX Toolset 3.x</a> command-line tools (<code class="docutils literal notranslate"><span class="pre">candle.exe</span></code> and <code class="docutils literal notranslate"><span class="pre">light.exe</span></code>) and make them discoverable by CPack, for example by adding them to <code class="docutils literal notranslate"><span class="pre">PATH</span></code> or setting <code class="docutils literal notranslate"><span class="pre">WIX</span></code> to the WiX installation root. CPack is included with CMake. WiX is only needed to create the Windows MSI installer, not to compile or run Weaver.</p></li>
+<li><p><strong>Python scripts:</strong> install Python <strong>3.10 or newer</strong> with <code class="docutils literal notranslate"><span class="pre">pip</span></code> and ensure CMake can find its interpreter.</p></li>
+<li><p><strong>Ninja:</strong> the local documentation presets use it as their CMake generator. The <strong>Desktop development with C++</strong> workload for Visual Studio 2026 includes Ninja, so no separate installation is needed.</p></li>
+<li><p><strong>HTML documentation:</strong> install <a class="reference external" href="https://www.doxygen.nl/download.html">Doxygen</a> <strong>1.9.8 or newer</strong> and add it to <code class="docutils literal notranslate"><span class="pre">PATH</span></code>. Doxygen generates the API XML used by the local Weaver documentation.</p></li>
+</ul>
+</div>
+<input id="sd-tab-item-5" name="sd-tab-set-2" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-5">
+Linux</label><div class="sd-tab-content docutils">
+<ul>
+<li><p><strong>R packages or R integration:</strong> install <strong>R 4.2.0 or newer</strong>, including <code class="docutils literal notranslate"><span class="pre">Rscript</span></code>, development tools, and the native libraries required by its package dependencies. On Ubuntu, install them with:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>r-base-dev<span class="w"> </span>libcurl4-openssl-dev<span class="w"> </span>libuv1-dev<span class="w"> </span>libssl-dev<span class="w"> </span>libfontconfig1-dev<span class="w"> </span>libharfbuzz-dev<span class="w"> </span>libfribidi-dev<span class="w"> </span>libfreetype-dev
+</pre></div>
+</div>
+</li>
+<li><p><strong>GUI:</strong> its libraries are declared in the vcpkg manifest and fetched when configuring a GUI preset. Building the GUI also requires <code class="docutils literal notranslate"><span class="pre">autoconf</span></code>, <code class="docutils literal notranslate"><span class="pre">autoconf-archive</span></code>, <code class="docutils literal notranslate"><span class="pre">automake</span></code>, and <code class="docutils literal notranslate"><span class="pre">libtool</span></code> (which provides <code class="docutils literal notranslate"><span class="pre">libtoolize</span></code>) to build the <code class="docutils literal notranslate"><span class="pre">gperf</span></code> dependency. The <code class="docutils literal notranslate"><span class="pre">nana</span></code> GUI library additionally requires the Xorg development packages <code class="docutils literal notranslate"><span class="pre">libx11-dev</span></code>, <code class="docutils literal notranslate"><span class="pre">libxft-dev</span></code>, and <code class="docutils literal notranslate"><span class="pre">libxcursor-dev</span></code>. On Ubuntu, install all of these packages with:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>autoconf<span class="w"> </span>autoconf-archive<span class="w"> </span>automake<span class="w"> </span>libtool<span class="w"> </span>libx11-dev<span class="w"> </span>libxft-dev<span class="w"> </span>libxcursor-dev
+</pre></div>
+</div>
+<p>Choose a CLI-only preset if you do not need the GUI.</p>
+</li>
+<li><p><strong>Python scripts:</strong> install Python <strong>3.10 or newer</strong> with <code class="docutils literal notranslate"><span class="pre">pip</span></code> and virtual-environment support, and ensure CMake can find its interpreter. On Ubuntu, install them with:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>python3-full<span class="w"> </span>python3-pip
+</pre></div>
+</div>
+</li>
+<li><p><strong>Linux installer packages:</strong> make sure <code class="docutils literal notranslate"><span class="pre">dpkg-deb</span></code> (provided by the <code class="docutils literal notranslate"><span class="pre">dpkg</span></code> package) is available. CPack, included with CMake, uses it to generate Debian <code class="docutils literal notranslate"><span class="pre">.deb</span></code> packages.</p></li>
+<li><p><strong>Ninja:</strong> the local documentation presets use it as their CMake generator. On Ubuntu, install it with:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>ninja-build
+</pre></div>
+</div>
+</li>
+<li><p><strong>HTML documentation:</strong> on Ubuntu, install Doxygen with:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>doxygen
+</pre></div>
+</div>
+<p>Use version <strong>1.9.8 or newer</strong> and ensure <code class="docutils literal notranslate"><span class="pre">doxygen</span></code> is available on <code class="docutils literal notranslate"><span class="pre">PATH</span></code>. Doxygen generates the API XML used by the local Weaver documentation.</p>
+</li>
+<li><p><strong>Code coverage:</strong> install <code class="docutils literal notranslate"><span class="pre">gcovr</span></code> and ensure it is available on <code class="docutils literal notranslate"><span class="pre">PATH</span></code>. On Ubuntu, install it with:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>gcovr
+</pre></div>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</section>
+</section>
+<section id="get-the-source-code">
+<h3>Get the source code<a class="headerlink" href="#get-the-source-code" title="Link to this heading">#</a></h3>
+<p>This procedure is the same on Windows and Linux. Install <a class="reference external" href="https://git-scm.com/downloads">Git</a> first, then open a terminal (or PowerShell on Windows) and choose a directory where you want to keep the project source.</p>
+<p>Clone the Weaver repository and change into the new working directory:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">git clone https://github.com/jordiSpider/Weaver.git</span>
+<span class="go">cd Weaver</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">Weaver</span></code> directory is now the source tree. Run subsequent CMake configure and build commands from this directory unless the relevant instructions specify otherwise.</p>
+<p>For more information about the project structure, available CMake presets, and build workflows, see the <a class="reference internal" href="../developer_guide/build_system.html"><span class="doc">Build system</span></a> section.</p>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Weaver — Documentation</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="configuration.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Configuration</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#end-user-installation">End-user installation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#developer-installation">Developer installation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#requirements-by-operating-system">Requirements by operating system</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#required-tools-for-building-weaver">Required tools for building Weaver</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#additional-requirements-for-specific-tasks">Additional requirements for specific tasks</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#get-the-source-code">Get the source code</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/user_guide/installation.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2025, Jordi Moya Laraño.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.19.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

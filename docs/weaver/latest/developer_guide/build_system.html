@@ -1,0 +1,1546 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Build System &#8212; Weaver  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/branding/branding.css?v=c6050ee8" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=a95f357e85573c9b56d5"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
+
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'developer_guide/build_system';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/js/os-tabs.js?v=8ab84111"></script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Adding Features" href="adding_features.html" />
+    <link rel="prev" title="Troubleshooting" href="../user_guide/troubleshooting.html" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="26.11.18" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+<link rel="icon" type="image/svg+xml" href="../_static/branding/favicon/favicon.svg">
+<link rel="icon" type="image/png" sizes="96x96" href="../_static/branding/favicon/favicon-96x96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../_static/branding/favicon/apple-touch-icon.png">
+<link rel="manifest" href="../_static/branding/favicon/site.webmanifest">
+
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/weaver-logo-horizontal.svg" class="logo__image only-light" alt="Weaver  documentation - Home"/>
+    <img src="../_static/weaver-logo-horizontal-dark.svg" class="logo__image only-dark pst-js-only" alt="Weaver  documentation - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+
+<nav aria-label="Documentation sections">
+  <ul class="bd-navbar-elements navbar-nav weaver-top-nav">
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+        
+      
+        
+      
+        
+      
+      <li class="nav-item dropdown weaver-top-nav-group">
+        <button class="btn dropdown-toggle nav-link weaver-top-nav-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="fa-solid fa-book-open weaver-top-nav-icon" aria-hidden="true"></i>
+          User guide
+        </button>
+        <ul class="dropdown-menu weaver-top-nav-menu">
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../user_guide/installation.html">
+                  Installation
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../user_guide/configuration.html">
+                  Configuration
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../user_guide/usage.html">
+                  Usage
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../user_guide/examples.html">
+                  Examples
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../user_guide/troubleshooting.html">
+                  Troubleshooting
+                </a>
+              </li>
+            
+          
+        </ul>
+      </li>
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+        
+      
+        
+      
+        
+      
+      <li class="nav-item dropdown weaver-top-nav-group">
+        <button class="btn dropdown-toggle nav-link weaver-top-nav-toggle active" type="button" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside">
+          <i class="fa-solid fa-code weaver-top-nav-icon" aria-hidden="true"></i>
+          Developer guide
+        </button>
+        <ul class="dropdown-menu weaver-top-nav-menu">
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal active" href="#" aria-current="page">
+                  Build system
+                </a>
+              </li>
+            
+          
+            
+              <li class="dropend weaver-top-nav-submenu">
+                <button class="dropdown-item dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  Project features
+                </button>
+                <ul class="dropdown-menu">
+                  
+                    <li>
+                      <a class="dropdown-item nav-internal" href="animal_navigation.html">
+                        Animal navigation
+                      </a>
+                    </li>
+                  
+                    <li>
+                      <a class="dropdown-item nav-internal" href="parallelization.html">
+                        Parallelization
+                      </a>
+                    </li>
+                  
+                    <li>
+                      <a class="dropdown-item nav-internal" href="serialization.html">
+                        Serialization
+                      </a>
+                    </li>
+                  
+                </ul>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="adding_features.html">
+                  Adding features
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="code_style.html">
+                  Code style
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="contribution.html">
+                  Contribution
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="json_validator.html">
+                  JSON validator
+                </a>
+              </li>
+            
+          
+        </ul>
+      </li>
+    
+      
+      
+        
+      
+      
+        
+      
+        
+      
+        
+      
+      <li class="nav-item dropdown weaver-top-nav-group">
+        <button class="btn dropdown-toggle nav-link weaver-top-nav-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="fa-solid fa-diagram-project weaver-top-nav-icon" aria-hidden="true"></i>
+          API reference
+        </button>
+        <ul class="dropdown-menu weaver-top-nav-menu">
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../reference/api.html">
+                  API reference
+                </a>
+              </li>
+            
+          
+        </ul>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+        
+      
+        
+      
+        
+      
+      <li class="nav-item dropdown weaver-top-nav-group">
+        <button class="btn dropdown-toggle nav-link weaver-top-nav-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="fa-solid fa-vial weaver-top-nav-icon" aria-hidden="true"></i>
+          Testing and deployment
+        </button>
+        <ul class="dropdown-menu weaver-top-nav-menu">
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../testing/overview.html">
+                  Testing overview
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../testing/unit_tests.html">
+                  Unit tests
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../testing/serialization_tests.html">
+                  Serialization tests
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../testing/ci_cd.html">
+                  CI/CD
+                </a>
+              </li>
+            
+          
+        </ul>
+      </li>
+    
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item"><div class="dropdown">
+  <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="version-switcher" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Select version" style="color: #198754 !important">
+    26.12.16 (stable, latest)
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="version-switcher">
+    <li>
+      <a class="dropdown-item active" style="color: #198754 !important" href="../index.html">
+        26.12.16 (stable, latest)
+      </a>
+    </li>
+    <li>
+      <a class="dropdown-item" style="color: #0d6efd !important" href="../../26.11.27/index.html">
+        26.11.27 (stable)
+      </a>
+    </li>
+    <li>
+      <a class="dropdown-item" style="color: #0d6efd !important" href="../../26.11.18/index.html">
+        26.11.18 (stable)
+      </a>
+    </li>
+    </ul>
+</div></div>
+      
+        <div class="navbar-item"><div class="dropdown">
+  <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="language-switcher" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Select language">
+    en
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="language-switcher">
+    
+    <li>
+      <a class="dropdown-item active" href="index.html">
+        en
+      </a>
+    </li>
+    
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+
+<nav aria-label="Documentation sections">
+  <ul class="bd-navbar-elements navbar-nav weaver-top-nav">
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+        
+      
+        
+      
+        
+      
+      <li class="nav-item dropdown weaver-top-nav-group">
+        <button class="btn dropdown-toggle nav-link weaver-top-nav-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="fa-solid fa-book-open weaver-top-nav-icon" aria-hidden="true"></i>
+          User guide
+        </button>
+        <ul class="dropdown-menu weaver-top-nav-menu">
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../user_guide/installation.html">
+                  Installation
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../user_guide/configuration.html">
+                  Configuration
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../user_guide/usage.html">
+                  Usage
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../user_guide/examples.html">
+                  Examples
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../user_guide/troubleshooting.html">
+                  Troubleshooting
+                </a>
+              </li>
+            
+          
+        </ul>
+      </li>
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+        
+      
+        
+      
+        
+      
+      <li class="nav-item dropdown weaver-top-nav-group">
+        <button class="btn dropdown-toggle nav-link weaver-top-nav-toggle active" type="button" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside">
+          <i class="fa-solid fa-code weaver-top-nav-icon" aria-hidden="true"></i>
+          Developer guide
+        </button>
+        <ul class="dropdown-menu weaver-top-nav-menu">
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal active" href="#" aria-current="page">
+                  Build system
+                </a>
+              </li>
+            
+          
+            
+              <li class="dropend weaver-top-nav-submenu">
+                <button class="dropdown-item dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  Project features
+                </button>
+                <ul class="dropdown-menu">
+                  
+                    <li>
+                      <a class="dropdown-item nav-internal" href="animal_navigation.html">
+                        Animal navigation
+                      </a>
+                    </li>
+                  
+                    <li>
+                      <a class="dropdown-item nav-internal" href="parallelization.html">
+                        Parallelization
+                      </a>
+                    </li>
+                  
+                    <li>
+                      <a class="dropdown-item nav-internal" href="serialization.html">
+                        Serialization
+                      </a>
+                    </li>
+                  
+                </ul>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="adding_features.html">
+                  Adding features
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="code_style.html">
+                  Code style
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="contribution.html">
+                  Contribution
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="json_validator.html">
+                  JSON validator
+                </a>
+              </li>
+            
+          
+        </ul>
+      </li>
+    
+      
+      
+        
+      
+      
+        
+      
+        
+      
+        
+      
+      <li class="nav-item dropdown weaver-top-nav-group">
+        <button class="btn dropdown-toggle nav-link weaver-top-nav-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="fa-solid fa-diagram-project weaver-top-nav-icon" aria-hidden="true"></i>
+          API reference
+        </button>
+        <ul class="dropdown-menu weaver-top-nav-menu">
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../reference/api.html">
+                  API reference
+                </a>
+              </li>
+            
+          
+        </ul>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+        
+      
+        
+      
+        
+      
+      <li class="nav-item dropdown weaver-top-nav-group">
+        <button class="btn dropdown-toggle nav-link weaver-top-nav-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="fa-solid fa-vial weaver-top-nav-icon" aria-hidden="true"></i>
+          Testing and deployment
+        </button>
+        <ul class="dropdown-menu weaver-top-nav-menu">
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../testing/overview.html">
+                  Testing overview
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../testing/unit_tests.html">
+                  Unit tests
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../testing/serialization_tests.html">
+                  Serialization tests
+                </a>
+              </li>
+            
+          
+            
+              <li>
+                <a class="dropdown-item nav-internal" href="../testing/ci_cd.html">
+                  CI/CD
+                </a>
+              </li>
+            
+          
+        </ul>
+      </li>
+    
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item"><div class="dropdown">
+  <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="version-switcher" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Select version" style="color: #198754 !important">
+    26.12.16 (stable, latest)
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="version-switcher">
+    <li>
+      <a class="dropdown-item active" style="color: #198754 !important" href="../index.html">
+        26.12.16 (stable, latest)
+      </a>
+    </li>
+    <li>
+      <a class="dropdown-item" style="color: #0d6efd !important" href="../../26.11.27/index.html">
+        26.11.27 (stable)
+      </a>
+    </li>
+    <li>
+      <a class="dropdown-item" style="color: #0d6efd !important" href="../../26.11.18/index.html">
+        26.11.18 (stable)
+      </a>
+    </li>
+    </ul>
+</div></div>
+        
+          <div class="navbar-item"><div class="dropdown">
+  <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="language-switcher" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Select language">
+    en
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="language-switcher">
+    
+    <li>
+      <a class="dropdown-item active" href="index.html">
+        en
+      </a>
+    </li>
+    
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Build System</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="build-system">
+<h1>Build System<a class="headerlink" href="#build-system" title="Link to this heading">#</a></h1>
+<section id="weaver-cli-application">
+<h2>Weaver CLI application<a class="headerlink" href="#weaver-cli-application" title="Link to this heading">#</a></h2>
+<p>Weaver’s CLI is the command-line application and can be built without the graphical interface. The workflow presets configure and build the CLI in one step. Run one of the commands below from the root of the Weaver source tree, after installing the requirements for that operating system. On the first configuration, vcpkg downloads and builds the dependencies for the selected preset; this requires an internet connection.</p>
+<p>Choose a build configuration for your needs:</p>
+<ul class="simple">
+<li><p><strong>Debug</strong> includes debug information and is intended for development.</p></li>
+<li><p><strong>Release</strong> enables release optimizations.</p></li>
+<li><p><strong>RelWithDebInfo</strong> combines release optimizations with debug information.</p></li>
+<li><p>Linux also provides a <strong>Debug with AddressSanitizer</strong> preset for detecting memory errors.</p></li>
+</ul>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-0">
+Windows</label><div class="sd-tab-content docutils">
+<p>Run one command to select the configuration:</p>
+<p><strong>Debug</strong></p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">cmake</span> <span class="p">-</span><span class="n">-workflow</span> <span class="p">-</span><span class="n">-preset</span> <span class="n">windows-cli-only-debug</span>
+</pre></div>
+</div>
+<p><strong>Release</strong></p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">cmake</span> <span class="p">-</span><span class="n">-workflow</span> <span class="p">-</span><span class="n">-preset</span> <span class="n">windows-cli-only-release</span>
+</pre></div>
+</div>
+<p><strong>RelWithDebInfo</strong></p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">cmake</span> <span class="p">-</span><span class="n">-workflow</span> <span class="p">-</span><span class="n">-preset</span> <span class="n">windows-cli-only-relWithDebInfo</span>
+</pre></div>
+</div>
+<p>The CLI executable is written to <code class="docutils literal notranslate"><span class="pre">bin/Windows/&lt;Configuration&gt;/WeaverCLI.exe</span></code>. The Debug build adds the <code class="docutils literal notranslate"><span class="pre">_d</span></code> suffix to the executable name (<code class="docutils literal notranslate"><span class="pre">WeaverCLI_d.exe</span></code>).</p>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-1">
+Linux</label><div class="sd-tab-content docutils">
+<p>Run one command to select the configuration:</p>
+<p><strong>Debug</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>--workflow<span class="w"> </span>--preset<span class="w"> </span>linux-cli-only-debug
+</pre></div>
+</div>
+<p><strong>Debug with AddressSanitizer</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>--workflow<span class="w"> </span>--preset<span class="w"> </span>linux-cli-only-debug-asan
+</pre></div>
+</div>
+<p><strong>Release</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>--workflow<span class="w"> </span>--preset<span class="w"> </span>linux-cli-only-release
+</pre></div>
+</div>
+<p><strong>RelWithDebInfo</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>--workflow<span class="w"> </span>--preset<span class="w"> </span>linux-cli-only-relWithDebInfo
+</pre></div>
+</div>
+<p>The CLI executable is written to <code class="docutils literal notranslate"><span class="pre">bin/Linux/&lt;Configuration&gt;/weaver-cli</span></code>. The AddressSanitizer build uses the <code class="docutils literal notranslate"><span class="pre">weaver-cli_d_asan</span></code> executable name.</p>
+</div>
+</div>
+</section>
+<section id="weaver-gui-application">
+<h2>Weaver GUI application<a class="headerlink" href="#weaver-gui-application" title="Link to this heading">#</a></h2>
+<p>The graphical interface is optional and is enabled by the full-suite presets. These workflows build both the GUI and CLI applications; they use the GUI dependencies listed under the <code class="docutils literal notranslate"><span class="pre">gui</span></code> vcpkg feature. Run a command from the root of the Weaver source tree, after installing the requirements for that operating system. On first configuration, vcpkg may need to download and build the GUI dependencies, so an internet connection is required.</p>
+<p>The available configurations are <strong>Debug</strong>, <strong>Release</strong>, and <strong>RelWithDebInfo</strong>. Linux also provides a <strong>Debug with AddressSanitizer</strong> preset. Choose a single command for your operating system and configuration:</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-2" name="sd-tab-set-1" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-2">
+Windows</label><div class="sd-tab-content docutils">
+<p>Run one command to select the configuration:</p>
+<p><strong>Debug</strong></p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">cmake</span> <span class="p">-</span><span class="n">-workflow</span> <span class="p">-</span><span class="n">-preset</span> <span class="n">windows-full-suite-debug</span>
+</pre></div>
+</div>
+<p><strong>Release</strong></p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">cmake</span> <span class="p">-</span><span class="n">-workflow</span> <span class="p">-</span><span class="n">-preset</span> <span class="n">windows-full-suite-release</span>
+</pre></div>
+</div>
+<p><strong>RelWithDebInfo</strong></p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">cmake</span> <span class="p">-</span><span class="n">-workflow</span> <span class="p">-</span><span class="n">-preset</span> <span class="n">windows-full-suite-relWithDebInfo</span>
+</pre></div>
+</div>
+<p>The GUI executable is written to <code class="docutils literal notranslate"><span class="pre">bin/Windows/&lt;Configuration&gt;/WeaverGUI.exe</span></code>.</p>
+</div>
+<input id="sd-tab-item-3" name="sd-tab-set-1" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-3">
+Linux</label><div class="sd-tab-content docutils">
+<p>Before running these workflows, meet the <strong>GUI</strong> requirement under <a class="reference internal" href="../user_guide/installation.html#additional-task-requirements"><span class="std std-ref">Additional requirements for specific tasks</span></a>.</p>
+<p>Run one command to select the configuration:</p>
+<p><strong>Debug</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>--workflow<span class="w"> </span>--preset<span class="w"> </span>linux-full-suite-debug
+</pre></div>
+</div>
+<p><strong>Debug with AddressSanitizer</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>--workflow<span class="w"> </span>--preset<span class="w"> </span>linux-full-suite-debug-asan
+</pre></div>
+</div>
+<p><strong>Release</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>--workflow<span class="w"> </span>--preset<span class="w"> </span>linux-full-suite-release
+</pre></div>
+</div>
+<p><strong>RelWithDebInfo</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>--workflow<span class="w"> </span>--preset<span class="w"> </span>linux-full-suite-relWithDebInfo
+</pre></div>
+</div>
+<p>The GUI executable is written to <code class="docutils literal notranslate"><span class="pre">bin/Linux/&lt;Configuration&gt;/weaver-gui</span></code>. The AddressSanitizer build uses the <code class="docutils literal notranslate"><span class="pre">weaver-gui_d_asan</span></code> executable name.</p>
+</div>
+</div>
+</section>
+<section id="profiler">
+<h2>Profiler<a class="headerlink" href="#profiler" title="Link to this heading">#</a></h2>
+<p>For performance comparisons on Windows, build both CLI variants with <strong>RelWithDebInfo</strong>. This configuration enables release optimizations while retaining debug symbols, which are useful to attribute profiling results to source code. The baseline and candidate presets write their executables, libraries, and archives to separate output directories so the builds do not overwrite each other. Run each workflow from the Weaver source tree, using the baseline preset for the reference revision and the candidate preset for the revision you want to measure:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="c"># Build the reference version</span>
+<span class="n">cmake</span> <span class="p">-</span><span class="n">-workflow</span> <span class="p">-</span><span class="n">-preset</span> <span class="n">windows-cli-only-relWithDebInfo-profile-baseline</span>
+
+<span class="c"># Build the version being evaluated</span>
+<span class="n">cmake</span> <span class="p">-</span><span class="n">-workflow</span> <span class="p">-</span><span class="n">-preset</span> <span class="n">windows-cli-only-relWithDebInfo-profile-candidate</span>
+</pre></div>
+</div>
+<p>The executables are created at <code class="docutils literal notranslate"><span class="pre">bin/Windows/RelWithDebInfo/profiles/baseline/WeaverCLI.exe</span></code> and <code class="docutils literal notranslate"><span class="pre">bin/Windows/RelWithDebInfo/profiles/candidate/WeaverCLI.exe</span></code> respectively. Use each executable with the same input data and profiler settings when comparing results.</p>
+</section>
+<section id="benchmarks">
+<h2>Benchmarks<a class="headerlink" href="#benchmarks" title="Link to this heading">#</a></h2>
+<p>The benchmark workflows build the CLI in <strong>Release</strong> mode with the Google Benchmark targets enabled. The benchmark dependency is fetched through the vcpkg <code class="docutils literal notranslate"><span class="pre">benchmarks</span></code> feature during configuration, so the first run may require an internet connection. Run the workflow for your operating system from the root of the Weaver source tree:</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-4" name="sd-tab-set-2" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-4">
+Windows</label><div class="sd-tab-content docutils">
+<p>Build the benchmark with:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">cmake</span> <span class="p">-</span><span class="n">-workflow</span> <span class="p">-</span><span class="n">-preset</span> <span class="n">windows-benchmarks</span>
+</pre></div>
+</div>
+<p>The executable is written to <code class="docutils literal notranslate"><span class="pre">benchmarks\bin\Windows\Release\weaver_parallel_treshold_benchmark.exe</span></code>. Run it with:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="p">.\</span><span class="n">benchmarks</span><span class="p">\</span><span class="n">bin</span><span class="p">\</span><span class="n">Windows</span><span class="p">\</span><span class="n">Release</span><span class="p">\</span><span class="n">weaver_parallel_treshold_benchmark</span><span class="p">.</span><span class="n">exe</span>
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-5" name="sd-tab-set-2" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-5">
+Linux</label><div class="sd-tab-content docutils">
+<p>Build the benchmark with:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>--workflow<span class="w"> </span>--preset<span class="w"> </span>linux-benchmarks
+</pre></div>
+</div>
+<p>The executable is written to <code class="docutils literal notranslate"><span class="pre">benchmarks/bin/Linux/Release/weaver_parallel_treshold_benchmark</span></code>. Run it with:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./benchmarks/bin/Linux/Release/weaver_parallel_treshold_benchmark
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="project-checks">
+<h2>Project checks<a class="headerlink" href="#project-checks" title="Link to this heading">#</a></h2>
+<p>Both workflows automate project checks, but they have different purposes: the architecture workflow checks the structure and dependencies between CMake modules, while the regression workflow runs the CLI and checks its simulation output against stored reference results. Before running either workflow, meet the <strong>Python scripts</strong> requirement under <a class="reference internal" href="../user_guide/installation.html#additional-task-requirements"><span class="std std-ref">Additional requirements for specific tasks</span></a>. Run them from the root of the Weaver source tree:</p>
+<section id="architecture-check">
+<h3>Architecture check<a class="headerlink" href="#architecture-check" title="Link to this heading">#</a></h3>
+<p>The platform-specific architecture preset analyses module dependencies against the project’s architecture rules and baseline. It runs the <code class="docutils literal notranslate"><span class="pre">architecture_check</span></code> target and does not compile the Weaver CLI or GUI. Run the workflow and open its generated graph using the instructions for your operating system:</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-6" name="sd-tab-set-3" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-6">
+Windows</label><div class="sd-tab-content docutils">
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">cmake</span> <span class="p">-</span><span class="n">-workflow</span> <span class="p">-</span><span class="n">-preset</span> <span class="n">windows-architecture</span>
+</pre></div>
+</div>
+<p>Open the generated graph in your browser:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nb">Start-Process</span> <span class="p">.\</span><span class="n">build</span><span class="p">\</span><span class="n">Windows</span><span class="p">\</span><span class="n">windows-architecture</span><span class="p">\</span><span class="n">architecture</span><span class="p">.</span><span class="n">html</span>
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-7" name="sd-tab-set-3" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-7">
+Linux</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>--workflow<span class="w"> </span>--preset<span class="w"> </span>linux-architecture
+</pre></div>
+</div>
+<p>Open the generated graph in your browser:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>xdg-open<span class="w"> </span>./build/Linux/linux-architecture/architecture.html
+</pre></div>
+</div>
+</div>
+</div>
+<p>Each node represents a CMake module and each arrow shows an include dependency between modules. Hover over a node to see its file count, lines of code, fan-in/fan-out, instability, and cycle status. Drag nodes to rearrange the graph and use the mouse wheel to zoom; red nodes indicate modules in a cycle. The <code class="docutils literal notranslate"><span class="pre">architecture.json</span></code> file beside the HTML contains the underlying data, and the workflow also prints a summary and any detected violations in the terminal.</p>
+</section>
+<section id="deterministic-regression-check">
+<h3>Deterministic regression check<a class="headerlink" href="#deterministic-regression-check" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">windows-regression</span></code> and <code class="docutils literal notranslate"><span class="pre">linux-regression</span></code> presets build the platform’s CLI in <strong>Release</strong> mode, run the fixed-seed scenario in <code class="docutils literal notranslate"><span class="pre">tests/regression/scenario</span></code>, and compare its output with the same references in <code class="docutils literal notranslate"><span class="pre">tests/regression/golden</span></code>. The outputs are intended to match across platforms.</p>
+<p>The check runs the CLI with one thread. Execution times, version information, and the copied <code class="docutils literal notranslate"><span class="pre">config/</span></code> folder are excluded from comparison. Text outputs are kept in full for inspection, and numeric values are compared with a relative tolerance of <code class="docutils literal notranslate"><span class="pre">1e-12</span></code>. Binary snapshots are decoded to JSON: animal counts are compared exactly and floating-point values use the same tolerance. The check never changes the references. If outputs differ, the actual differing files and a <code class="docutils literal notranslate"><span class="pre">differences.txt</span></code> report are saved under <code class="docutils literal notranslate"><span class="pre">build/regression-actual/run_*</span></code>.</p>
+<p>Build and run the regression workflow with the preset for your operating system:</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-8" name="sd-tab-set-4" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-8">
+Windows</label><div class="sd-tab-content docutils">
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">cmake</span> <span class="p">-</span><span class="n">-workflow</span> <span class="p">-</span><span class="n">-preset</span> <span class="n">windows-regression</span>
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-9" name="sd-tab-set-4" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-9">
+Linux</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>--workflow<span class="w"> </span>--preset<span class="w"> </span>linux-regression
+</pre></div>
+</div>
+</div>
+</div>
+<p>To rerun the check without rebuilding, run CTest from the source-tree root with the matching preset. You can also invoke the script directly with an existing Release executable. Pass <code class="docutils literal notranslate"><span class="pre">--repeat</span> <span class="pre">N</span></code> to run the scenario N times and compare every run with the same reference; for example, <code class="docutils literal notranslate"><span class="pre">--repeat</span> <span class="pre">3</span></code> performs three runs:</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-10" name="sd-tab-set-5" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-10">
+Windows</label><div class="sd-tab-content docutils">
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">ctest</span> <span class="p">-</span><span class="n">-preset</span> <span class="n">windows-regression</span>
+<span class="n">python</span> <span class="n">tools</span><span class="p">/</span><span class="n">regression_check</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-exe</span> <span class="p">.\</span><span class="n">bin</span><span class="p">\</span><span class="n">Windows</span><span class="p">\</span><span class="n">Release</span><span class="p">\</span><span class="n">WeaverCLI</span><span class="p">.</span><span class="n">exe</span>
+
+<span class="c"># Example: repeat the scenario three times</span>
+<span class="n">python</span> <span class="n">tools</span><span class="p">/</span><span class="n">regression_check</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-exe</span> <span class="p">.\</span><span class="n">bin</span><span class="p">\</span><span class="n">Windows</span><span class="p">\</span><span class="n">Release</span><span class="p">\</span><span class="n">WeaverCLI</span><span class="p">.</span><span class="n">exe</span> <span class="p">-</span><span class="n">-repeat</span> <span class="n">3</span>
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-11" name="sd-tab-set-5" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-11">
+Linux</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ctest<span class="w"> </span>--preset<span class="w"> </span>linux-regression
+python<span class="w"> </span>tools/regression_check.py<span class="w"> </span>--exe<span class="w"> </span>./bin/Linux/Release/weaver-cli
+
+<span class="c1"># Example: repeat the scenario three times</span>
+python<span class="w"> </span>tools/regression_check.py<span class="w"> </span>--exe<span class="w"> </span>./bin/Linux/Release/weaver-cli<span class="w"> </span>--repeat<span class="w"> </span><span class="m">3</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>If a change intentionally alters simulation outputs, regenerate the shared references with <code class="docutils literal notranslate"><span class="pre">--update</span></code> using the executable built from the intended code. This replaces the files in <code class="docutils literal notranslate"><span class="pre">tests/regression/golden</span></code>; review <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--</span> <span class="pre">tests/regression/golden</span></code> before committing the updated references.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-12" name="sd-tab-set-6" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-12">
+Windows</label><div class="sd-tab-content docutils">
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="n">tools</span><span class="p">/</span><span class="n">regression_check</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-exe</span> <span class="p">.\</span><span class="n">bin</span><span class="p">\</span><span class="n">Windows</span><span class="p">\</span><span class="n">Release</span><span class="p">\</span><span class="n">WeaverCLI</span><span class="p">.</span><span class="n">exe</span> <span class="p">-</span><span class="n">-update</span>
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-13" name="sd-tab-set-6" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-13">
+Linux</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>tools/regression_check.py<span class="w"> </span>--exe<span class="w"> </span>./bin/Linux/Release/weaver-cli<span class="w"> </span>--update
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="c-test-suites">
+<h2>C++ test suites<a class="headerlink" href="#c-test-suites" title="Link to this heading">#</a></h2>
+<p>Windows and Linux provide unit-test and functional-test workflows. Linux also has a separate unit-test coverage workflow.</p>
+<section id="unit-tests">
+<h3>Unit tests<a class="headerlink" href="#unit-tests" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">windows-unit-tests</span></code> and <code class="docutils literal notranslate"><span class="pre">linux-unit-tests</span></code> presets build the C++ unit-test executable in <strong>Debug</strong> mode and run the unit suite.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-14" name="sd-tab-set-7" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-14">
+Windows</label><div class="sd-tab-content docutils">
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">cmake</span> <span class="p">-</span><span class="n">-workflow</span> <span class="p">-</span><span class="n">-preset</span> <span class="n">windows-unit-tests</span>
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-15" name="sd-tab-set-7" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-15">
+Linux</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>--workflow<span class="w"> </span>--preset<span class="w"> </span>linux-unit-tests
+</pre></div>
+</div>
+</div>
+</div>
+<p>To rerun the tests after the workflow has configured and built them, use the matching CTest preset:</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-16" name="sd-tab-set-8" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-16">
+Windows</label><div class="sd-tab-content docutils">
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">ctest</span> <span class="p">-</span><span class="n">-preset</span> <span class="n">windows-unit-tests</span>
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-17" name="sd-tab-set-8" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-17">
+Linux</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ctest<span class="w"> </span>--preset<span class="w"> </span>linux-unit-tests
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="linux-unit-test-coverage">
+<h3>Linux unit-test coverage<a class="headerlink" href="#linux-unit-test-coverage" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">linux-unit-coverage</span></code> preset builds the C++ unit tests with GCC coverage instrumentation, runs them, and generates overall and serialization-specific coverage reports. Before running it, meet the <strong>Python scripts</strong> and <strong>Code coverage</strong> requirements under <a class="reference internal" href="../user_guide/installation.html#additional-task-requirements"><span class="std std-ref">Additional requirements for specific tasks</span></a>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>--workflow<span class="w"> </span>--preset<span class="w"> </span>linux-unit-coverage
+</pre></div>
+</div>
+<p>After the workflow completes, open <code class="docutils literal notranslate"><span class="pre">build/Linux/linux-unit-coverage/coverage/index.html</span></code> for the overall coverage report or <code class="docutils literal notranslate"><span class="pre">build/Linux/linux-unit-coverage/coverage/serialization.html</span></code> for the serialization-function report.</p>
+</section>
+<section id="functional-tests">
+<h3>Functional tests<a class="headerlink" href="#functional-tests" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">windows-functional-tests</span></code> and <code class="docutils literal notranslate"><span class="pre">linux-functional-tests</span></code> presets build the CLI in <strong>RelWithDebInfo</strong> mode and run end-to-end tests, including text and binary checkpoint generation, restoration and comparison, plus configuration-change scenarios. These tests are driven by Python scripts, so meet the <strong>Python scripts</strong> requirement under <a class="reference internal" href="../user_guide/installation.html#additional-task-requirements"><span class="std std-ref">Additional requirements for specific tasks</span></a>. Run the matching workflow:</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-18" name="sd-tab-set-9" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-18">
+Windows</label><div class="sd-tab-content docutils">
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">cmake</span> <span class="p">-</span><span class="n">-workflow</span> <span class="p">-</span><span class="n">-preset</span> <span class="n">windows-functional-tests</span>
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-19" name="sd-tab-set-9" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-19">
+Linux</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>--workflow<span class="w"> </span>--preset<span class="w"> </span>linux-functional-tests
+</pre></div>
+</div>
+</div>
+</div>
+<p>To rerun the suite without rebuilding, use the matching CTest preset:</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-20" name="sd-tab-set-10" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-20">
+Windows</label><div class="sd-tab-content docutils">
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">ctest</span> <span class="p">-</span><span class="n">-preset</span> <span class="n">windows-functional-tests</span>
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-21" name="sd-tab-set-10" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-21">
+Linux</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ctest<span class="w"> </span>--preset<span class="w"> </span>linux-functional-tests
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="installer-packages">
+<h2>Installer packages<a class="headerlink" href="#installer-packages" title="Link to this heading">#</a></h2>
+<p>The packaging workflows configure the selected build, compile it in <strong>Release</strong> mode, and create installer packages. The server variant contains the CLI; the desktop variant contains both the CLI and GUI. Both Windows presets include the <code class="docutils literal notranslate"><span class="pre">weaverR</span></code> package in the installer as a private R library rather than installing it into the developer’s local R library. Linux presets also build <code class="docutils literal notranslate"><span class="pre">weaverR</span></code> as a separate optional package component. Run the workflow from the root of the Weaver source tree:</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-22" name="sd-tab-set-11" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-22">
+Windows</label><div class="sd-tab-content docutils">
+<p>These presets require both the <strong>Windows installer packages</strong> and <strong>R packages or R integration</strong> requirements listed under <a class="reference internal" href="../user_guide/installation.html#additional-task-requirements"><span class="std std-ref">Additional requirements for specific tasks</span></a>, because they bundle the <code class="docutils literal notranslate"><span class="pre">weaverR</span></code> library.</p>
+<p><strong>Server (CLI only)</strong></p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">cmake</span> <span class="p">-</span><span class="n">-workflow</span> <span class="p">-</span><span class="n">-preset</span> <span class="n">windows-pack-server</span>
+</pre></div>
+</div>
+<p><strong>Desktop (GUI and CLI)</strong></p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">cmake</span> <span class="p">-</span><span class="n">-workflow</span> <span class="p">-</span><span class="n">-preset</span> <span class="n">windows-pack-desktop</span>
+</pre></div>
+</div>
+<p>The workflows generate Windows Installer (MSI) packages in the <code class="docutils literal notranslate"><span class="pre">installer</span></code> directory at the root of the source tree.</p>
+</div>
+<input id="sd-tab-item-23" name="sd-tab-set-11" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-23">
+Linux</label><div class="sd-tab-content docutils">
+<p>Before building, meet the <strong>Linux installer packages</strong> and <strong>R packages or R integration</strong> requirements under <a class="reference internal" href="../user_guide/installation.html#additional-task-requirements"><span class="std std-ref">Additional requirements for specific tasks</span></a>. The Desktop preset also requires <strong>GUI</strong> requirement.</p>
+<p><strong>Server (CLI only)</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>--workflow<span class="w"> </span>--preset<span class="w"> </span>linux-pack-server
+</pre></div>
+</div>
+<p><strong>Desktop (GUI and CLI)</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>--workflow<span class="w"> </span>--preset<span class="w"> </span>linux-pack-desktop
+</pre></div>
+</div>
+<p>The workflows generate Debian <code class="docutils literal notranslate"><span class="pre">.deb</span></code> packages in the <code class="docutils literal notranslate"><span class="pre">installer</span></code> directory at the root of the source tree. Each edition has a required Core package; Desktop also has an optional GUI package, and both editions have an optional R package. The optional packages depend on their matching Core package.</p>
+</div>
+</div>
+</section>
+<section id="weaver-r-packages">
+<h2>Weaver R packages<a class="headerlink" href="#weaver-r-packages" title="Link to this heading">#</a></h2>
+<p>These workflows create and install the <code class="docutils literal notranslate"><span class="pre">weaverR</span></code> package and the C++ libraries it needs. These native libraries are also used by Weaver’s C++ executables, but the R-package workflows do <strong>not</strong> build the CLI or GUI executables themselves. Both variants use the Release configuration and install any missing R package dependencies from the configured CRAN mirror, so an internet connection is required.</p>
+<p>Choose the package variant that matches your use case:</p>
+<ul class="simple">
+<li><p><strong>Headless</strong> provides script-based optimisation without the Shiny hub or GUI-related R dependencies.</p></li>
+<li><p><strong>Full</strong> includes the central Shiny hub and GUI-related R modules. This selects the full R package variant; it does not build the Weaver graphical application.</p></li>
+</ul>
+<p>Before building, meet the common build requirements for your operating system, as well as the <strong>R packages or R integration</strong> requirement under <a class="reference internal" href="../user_guide/installation.html#additional-task-requirements"><span class="std std-ref">Additional requirements for specific tasks</span></a>.</p>
+<p>Run the matching workflow from the root of the Weaver source tree:</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-24" name="sd-tab-set-12" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-24">
+Windows</label><div class="sd-tab-content docutils">
+<p><strong>Headless weaverR package</strong></p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">cmake</span> <span class="p">-</span><span class="n">-workflow</span> <span class="p">-</span><span class="n">-preset</span> <span class="n">windows-R-packages</span>
+</pre></div>
+</div>
+<p><strong>Full weaverR package</strong></p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">cmake</span> <span class="p">-</span><span class="n">-workflow</span> <span class="p">-</span><span class="n">-preset</span> <span class="n">windows-R-packages-full</span>
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-25" name="sd-tab-set-12" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-25">
+Linux</label><div class="sd-tab-content docutils">
+<p><strong>Headless weaverR package</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>--workflow<span class="w"> </span>--preset<span class="w"> </span>linux-R-packages
+</pre></div>
+</div>
+<p><strong>Full weaverR package</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>--workflow<span class="w"> </span>--preset<span class="w"> </span>linux-R-packages-full
+</pre></div>
+</div>
+</div>
+</div>
+<p>The package is installed in the first writable R library. If that library is not writable, the workflow uses the personal library specified by <code class="docutils literal notranslate"><span class="pre">R_LIBS_USER</span></code>; make sure it is set to a writable location in that case.</p>
+<p><strong>Using the installed package</strong></p>
+<p>In R, load the package and check which version was installed:</p>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">library</span><span class="p">(</span><span class="n">weaverR</span><span class="p">)</span>
+<span class="nf">packageVersion</span><span class="p">(</span><span class="s">"weaverR"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Both variants provide configuration validation and obstacle-mask generation. For example, validate a configuration directory or generate a small sample mask:</p>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">validation</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">validate_configuration</span><span class="p">(</span><span class="s">"path/to/configuration"</span><span class="p">)</span>
+<span class="n">validation</span><span class="o">$</span><span class="n">valid</span>
+
+<span class="n">mask</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">generate_obstacle_porosity</span><span class="p">(</span>
+<span class="w">  </span><span class="n">map_width_cells</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">40</span><span class="p">,</span>
+<span class="w">  </span><span class="n">map_height_cells</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">30</span><span class="p">,</span>
+<span class="w">  </span><span class="n">cell_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">,</span>
+<span class="w">  </span><span class="n">bottom_left_x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">,</span>
+<span class="w">  </span><span class="n">bottom_left_y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">,</span>
+<span class="w">  </span><span class="n">top_right_x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">40</span><span class="p">,</span>
+<span class="w">  </span><span class="n">top_right_y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">30</span><span class="p">,</span>
+<span class="w">  </span><span class="n">fraction</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.3</span><span class="p">,</span>
+<span class="w">  </span><span class="n">minimum_pore_width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="p">,</span>
+<span class="w">  </span><span class="n">feature_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">8</span><span class="p">,</span>
+<span class="w">  </span><span class="n">octaves</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">3</span><span class="p">,</span>
+<span class="w">  </span><span class="n">seed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1L</span>
+<span class="p">)</span>
+<span class="nf">dim</span><span class="p">(</span><span class="n">mask</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The headless and full variants also export <code class="docutils literal notranslate"><span class="pre">run_optimiser</span></code> for script-based optimisation. It takes an optimisation configuration, an output directory, the absolute path to the Weaver CLI executable, and the base configuration directory. Replace the example paths with files and directories for your project. For example, use <code class="docutils literal notranslate"><span class="pre">bin/Windows/&lt;Configuration&gt;/WeaverCLI.exe</span></code> on Windows or <code class="docutils literal notranslate"><span class="pre">bin/Linux/&lt;Configuration&gt;/weaver-cli</span></code> on Linux, matching the configuration you built:</p>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">optimization_config</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">jsonlite</span><span class="o">::</span><span class="nf">fromJSON</span><span class="p">(</span>
+<span class="w">  </span><span class="s">"path/to/optimization-config.json"</span><span class="p">,</span>
+<span class="w">  </span><span class="n">simplifyVector</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">FALSE</span>
+<span class="p">)</span>
+
+<span class="n">result</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">run_optimiser</span><span class="p">(</span>
+<span class="w">  </span><span class="n">optimization_config</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">optimization_config</span><span class="p">,</span>
+<span class="w">  </span><span class="n">output_path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"path/to/results"</span><span class="p">,</span>
+<span class="w">  </span><span class="n">program</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"C:/path/to/WeaverCLI.exe"</span><span class="p">,</span>
+<span class="w">  </span><span class="n">base_config_path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"path/to/base/configuration"</span><span class="p">,</span>
+<span class="w">  </span><span class="n">seed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">123L</span><span class="p">,</span>
+<span class="w">  </span><span class="n">total_cores</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">8L</span><span class="p">,</span>
+<span class="w">  </span><span class="n">program_cores</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2L</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>The full variant additionally provides the Shiny hub, which can be launched with:</p>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">run_hub</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<section id="local-documentation">
+<h2>Local documentation<a class="headerlink" href="#local-documentation" title="Link to this heading">#</a></h2>
+<p>The local documentation generator is a separate CMake project rooted in <code class="docutils literal notranslate"><span class="pre">docs/</span></code>. Run its workflow from that directory (not from the repository root); the presets use Ninja and generate the Weaver documentation as <code class="docutils literal notranslate"><span class="pre">latest</span></code>:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">cd docs</span>
+<span class="go">cmake --workflow --preset generate-local-weaver</span>
+</pre></div>
+</div>
+<p>The workflow prepares the documentation branding, generates the Doxygen API XML, creates a virtual environment in the CMake build directory, installs the pinned Python dependencies from <code class="docutils literal notranslate"><span class="pre">docs/requirements-docs.txt</span></code> into it, and builds the HTML site. Before running it, meet the <strong>Python scripts</strong>, <strong>Ninja</strong>, and <strong>HTML documentation</strong> requirements under <a class="reference internal" href="../user_guide/installation.html#additional-task-requirements"><span class="std std-ref">Additional requirements for specific tasks</span></a>. The output is written to <code class="docutils literal notranslate"><span class="pre">docs/build/weaver/latest/</span></code>; open <code class="docutils literal notranslate"><span class="pre">index.html</span></code> in that directory to browse the site.</p>
+<p>The local Weaver documentation generator installs these pinned Python packages:</p>
+<div class="pst-scrollable-table-container"><table class="table" id="id1">
+<caption><span class="caption-text">Python dependencies for local documentation</span><a class="headerlink" href="#id1" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Package</p></th>
+<th class="head"><p>Version</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Sphinx</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">8.1.3</span></code></p></td>
+<td><p>Builds the documentation pages from reStructuredText.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pydata-sphinx-theme</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.19.0</span></code></p></td>
+<td><p>Provides the HTML site theme.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sphinx-design</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.6.1</span></code></p></td>
+<td><p>Provides layout components such as tabs and cards.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Breathe</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">4.36.0</span></code></p></td>
+<td><p>Integrates Doxygen XML into the Sphinx API reference.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sphinx-copybutton</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.5.2</span></code></p></td>
+<td><p>Adds copy buttons to code blocks.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="updating-the-vcpkg-baseline">
+<h2>Updating the vcpkg baseline<a class="headerlink" href="#updating-the-vcpkg-baseline" title="Link to this heading">#</a></h2>
+<p>Weaver uses vcpkg in manifest mode. The <code class="docutils literal notranslate"><span class="pre">builtin-baseline</span></code> field in
+<code class="docutils literal notranslate"><span class="pre">vcpkg.json</span></code> pins the registry baseline used to resolve dependency versions.
+When intentionally updating dependency versions, update this baseline and the
+manifest as needed, then configure and build the affected presets to verify the
+dependency changes.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../user_guide/troubleshooting.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Troubleshooting</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="adding_features.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Adding Features</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#weaver-cli-application">Weaver CLI application</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#weaver-gui-application">Weaver GUI application</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#profiler">Profiler</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#benchmarks">Benchmarks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#project-checks">Project checks</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#architecture-check">Architecture check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#deterministic-regression-check">Deterministic regression check</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-test-suites">C++ test suites</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#unit-tests">Unit tests</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#linux-unit-test-coverage">Linux unit-test coverage</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#functional-tests">Functional tests</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#installer-packages">Installer packages</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#weaver-r-packages">Weaver R packages</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#local-documentation">Local documentation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-the-vcpkg-baseline">Updating the vcpkg baseline</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/developer_guide/build_system.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2025, Jordi Moya Laraño.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.19.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

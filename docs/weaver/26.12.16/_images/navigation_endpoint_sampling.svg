@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-labelledby="title desc">
+  <title id="title">Sampling around the endpoints of an exposed segment</title>
+  <desc id="desc">Two semicircles of 17 proposed points are sampled above the highlighted upper edge of an obstacle, one around each endpoint. Each semicircle has sampling radius R.</desc>
+  <defs>
+	<g id="proposals" fill="#2675b8" stroke="white" stroke-width="1">
+	  <circle cx="75" cy="0" r="4"/>
+	  <circle cx="75" cy="0" r="4" transform="rotate(-11.25)"/>
+	  <circle cx="75" cy="0" r="4" transform="rotate(-22.5)"/>
+	  <circle cx="75" cy="0" r="4" transform="rotate(-33.75)"/>
+	  <circle cx="75" cy="0" r="4" transform="rotate(-45)"/>
+	  <circle cx="75" cy="0" r="4" transform="rotate(-56.25)"/>
+	  <circle cx="75" cy="0" r="4" transform="rotate(-67.5)"/>
+	  <circle cx="75" cy="0" r="4" transform="rotate(-78.75)"/>
+	  <circle cx="75" cy="0" r="4" transform="rotate(-90)"/>
+	  <circle cx="75" cy="0" r="4" transform="rotate(-101.25)"/>
+	  <circle cx="75" cy="0" r="4" transform="rotate(-112.5)"/>
+	  <circle cx="75" cy="0" r="4" transform="rotate(-123.75)"/>
+	  <circle cx="75" cy="0" r="4" transform="rotate(-135)"/>
+	  <circle cx="75" cy="0" r="4" transform="rotate(-146.25)"/>
+	  <circle cx="75" cy="0" r="4" transform="rotate(-157.5)"/>
+	  <circle cx="75" cy="0" r="4" transform="rotate(-168.75)"/>
+	  <circle cx="75" cy="0" r="4" transform="rotate(-180)"/>
+	</g>
+  </defs>
+  <rect width="640" height="320" fill="white"/>
+  <rect x="170" y="165" width="300" height="90" fill="#d94b4b"/>
+  <path d="M170 165H470" fill="none" stroke="#b88700" stroke-width="6"/>
+  <path d="M95 165A75 75 0 0 1 245 165 M395 165A75 75 0 0 1 545 165" fill="none" stroke="#579fdf" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <path d="M170 165V90" fill="none" stroke="#173b5b" stroke-width="1.5"/>
+  <use href="#proposals" transform="translate(170 165)"/>
+  <use href="#proposals" transform="translate(470 165)"/>
+  <circle cx="170" cy="165" r="5" fill="#173b5b" stroke="white" stroke-width="1"/>
+  <circle cx="470" cy="165" r="5" fill="#173b5b" stroke="white" stroke-width="1"/>
+  <text x="180" y="130" font-family="sans-serif" font-size="17" fill="#173b5b">R</text>
+  <text x="320" y="35" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#173b5b">Free side</text>
+  <text x="320" y="217" text-anchor="middle" font-family="sans-serif" font-size="17" fill="white">Obstacle</text>
+  <text x="320" y="286" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#173b5b">Blue: proposed positions, before traversability filtering</text>
+  <text x="320" y="307" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#173b5b">Only the highlighted segment is shown; other segments also generate samples</text>
+</svg>
