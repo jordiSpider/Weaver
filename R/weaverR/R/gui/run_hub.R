@@ -9,12 +9,24 @@
 #' @importFrom bslib page_navbar bs_theme card card_header card_footer nav_panel nav_spacer nav_item nav_select page_sidebar sidebar input_dark_mode
 #' @export
 run_hub <- function(...) {
-  
+  branding_directory <- system.file("www/branding", package = "weaverR")
+  if (!nzchar(branding_directory) || !dir.exists(branding_directory)) {
+    stop("The Weaver Hub branding assets could not be found in the installed package.")
+  }
+  branding_resource_path <- "weaver-branding"
+  if (!branding_resource_path %in% names(shiny::resourcePaths())) {
+    shiny::addResourcePath(branding_resource_path, branding_directory)
+  }
+
   # ============================================================================
   # 1. USER INTERFACE (UI) REGISTRATION FRAMEWORK
   # ============================================================================
   hub_ui <- bslib::page_navbar(
-    title = "Weaver EcoHub",
+    title = tags$span(
+      class = "d-inline-flex align-items-center gap-2",
+      tags$img(src = "weaver-branding/weaver-icon.svg", alt = "", width = "32", height = "32"),
+      tags$span("Weaver EcoHub")
+    ),
     id = "main_hub_nav",
     theme = bslib::bs_theme(
       version = 5,
@@ -26,6 +38,11 @@ run_hub <- function(...) {
     header = tagList(
       get_shared_hub_styles(),
       tags$head(
+      tags$link(rel = "icon", type = "image/svg+xml", href = "weaver-branding/favicon.svg"),
+      tags$link(rel = "icon", type = "image/png", sizes = "96x96", href = "weaver-branding/favicon-96x96.png"),
+      tags$link(rel = "shortcut icon", href = "weaver-branding/favicon.ico"),
+      tags$link(rel = "apple-touch-icon", sizes = "180x180", href = "weaver-branding/apple-touch-icon.png"),
+      tags$link(rel = "manifest", href = "weaver-branding/site.webmanifest"),
       tags$script(
         "Shiny.addCustomMessageHandler('close_browser_window', function(message) {
           window.close();
@@ -282,16 +299,16 @@ run_hub <- function(...) {
             entries[!duplicated(vapply(entries, `[[`, character(1), "name"))]
           }
 
-          predator_entries <- read_taxon_entries(file.path(config_path, "species"), "animal")
+          predator_entries <- read_taxon_entries(file.path(config_path, "animals"), "animal")
           prey_entries <- c(predator_entries, read_taxon_entries(file.path(config_path, "resources"), "resource"))
           predator_names <- if (length(predator_entries)) vapply(predator_entries, `[[`, character(1), "name") else character(0)
           prey_names <- if (length(prey_entries)) vapply(prey_entries, `[[`, character(1), "name") else character(0)
           preference_matrix <- tryCatch(
-            read.csv(file.path(config_path, "species", "ontogeneticLinksPreference.csv"), header = TRUE, row.names = 1, sep = ",", check.names = FALSE),
+            read.csv(file.path(config_path, "ontogeneticLinksPreference.csv"), header = TRUE, row.names = 1, sep = ",", check.names = FALSE),
             error = function(e) NULL
           )
           profitability_matrix <- tryCatch(
-            read.csv(file.path(config_path, "species", "ontogeneticLinksProfitability.csv"), header = TRUE, row.names = 1, sep = ",", check.names = FALSE),
+            read.csv(file.path(config_path, "ontogeneticLinksProfitability.csv"), header = TRUE, row.names = 1, sep = ",", check.names = FALSE),
             error = function(e) NULL
           )
 
@@ -385,36 +402,30 @@ run_hub <- function(...) {
           h2("Ecosystem Simulation Tools Directory"),
           p(class = "text-muted", "Select a specialized module below.")
         ),
-        fluidRow(
-          column(width = 4,
-            bslib::card(
-              bslib::card_header(span(icon("cogs"), class = "me-2"), "Simulation Optimiser Engine"),
-              p("Calibrate ecological parameters and optimize ecosystem stability models natively using heuristic GA loops."),
-              bslib::card_footer(actionButton("btn_goto_optimiser", "Open Workspace", class = "btn-primary w-100"))
-            )
+        div(class = "hub-tool-grid",
+          bslib::card(
+            class = "hub-tool-card",
+            bslib::card_header(span(icon("cogs"), class = "me-2"), "Simulation Optimiser Engine"),
+            p("Calibrate ecological parameters and optimize ecosystem stability models natively using heuristic GA loops."),
+            bslib::card_footer(actionButton("btn_goto_optimiser", "Open Workspace", class = "btn-primary w-100"))
           ),
-          column(width = 4,
-            bslib::card(
-              bslib::card_header(span(icon("sliders-h"), class = "me-2"), "Input Configuration Manager"),
-              p("Construct environmental baseline constraints, initial population matrices, and abiotical factor files dynamically."),
-              bslib::card_footer(actionButton("btn_goto_inputs", "Open Workspace", class = "btn-primary w-100"))
-            )
+          bslib::card(
+            class = "hub-tool-card",
+            bslib::card_header(span(icon("sliders-h"), class = "me-2"), "Input Configuration Manager"),
+            p("Construct environmental baseline constraints, initial population matrices, and abiotical factor files dynamically."),
+            bslib::card_footer(actionButton("btn_goto_inputs", "Open Workspace", class = "btn-primary w-100"))
           ),
-          column(width = 4,
-            bslib::card(
-              bslib::card_header(span(icon("th"), class = "me-2"), "Obstacle Generation Simulator"),
-              p("Explore how porosity parameters affect the generated obstacle pattern."),
-              bslib::card_footer(actionButton("btn_goto_obstacle_simulator", "Open Workspace", class = "btn-primary w-100"))
-            )
-          )
-        ),
-        fluidRow(
-          column(width = 4,
-            bslib::card(
-              bslib::card_header(span(icon("search"), class = "me-2"), "Simulation Results Analysis"),
-              p("Inspect simulation results by functionality, starting with movement."),
-              bslib::card_footer(actionButton("btn_goto_simulation_analysis", "Analyze Results", class = "btn-primary w-100"))
-            )
+          bslib::card(
+            class = "hub-tool-card",
+            bslib::card_header(span(icon("th"), class = "me-2"), "Obstacle Generation Simulator"),
+            p("Explore how porosity parameters affect the generated obstacle pattern."),
+            bslib::card_footer(actionButton("btn_goto_obstacle_simulator", "Open Workspace", class = "btn-primary w-100"))
+          ),
+          bslib::card(
+            class = "hub-tool-card",
+            bslib::card_header(span(icon("search"), class = "me-2"), "Simulation Results Analysis"),
+            p("Inspect simulation results."),
+            bslib::card_footer(actionButton("btn_goto_simulation_analysis", "Analyze Results", class = "btn-primary w-100"))
           )
         )
       )

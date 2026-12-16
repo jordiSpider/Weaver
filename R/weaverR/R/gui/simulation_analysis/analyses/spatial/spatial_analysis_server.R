@@ -1,9 +1,25 @@
 mod_movement_analysis_server <- function(id, results_directory) {
+	mod_spatial_analysis_server(id, results_directory)
+}
+
+mod_spatial_analysis_server <- function(id, results_directory) {
   moduleServer(id, function(input, output, session) {
 	cell_records <- reactive({
-	  cell_file <- file.path(results_directory, "cells_each_day", "cells_day_0000000000.txt")
+	  output_frame <- cell_output_frame()
+	  if (!is.null(output_frame$error)) {
+		return(list(error = output_frame$error))
+	  }
+	  cell_file <- file.path(
+		results_directory,
+		"cells_each_day",
+		sprintf("cells_day_%010d.txt", output_frame$time_step)
+	  )
 	  if (!file.exists(cell_file)) {
-		return(list(error = paste("Simulation cell file not found:", cell_file)))
+		return(list(error = paste(
+		  sprintf("Cell records for time step %d were not found.", output_frame$time_step),
+		  "Rerun the simulation with saveCellsEachDay enabled; use recordEach = 1 to save every time step.",
+		  paste("Expected file:", cell_file)
+		)))
 	  }
 
 	  records <- tryCatch(
@@ -68,15 +84,34 @@ mod_movement_analysis_server <- function(id, results_directory) {
 	  }
 
 	  resource_presence <- matrix(FALSE, nrow = nrow(records), ncol = length(resource_species))
+	  resource_hover_by_species <- vector("list", length(resource_species))
 	  if (length(resource_species) > 0L) {
 		for (index in seq_along(resource_species)) {
 		  total_mass <- suppressWarnings(as.numeric(records[[resource_mass_columns[[index]]]]))
+		  available_dry_mass <- suppressWarnings(as.numeric(records[[available_mass_columns[[index]]]]))
 		  if (anyNA(total_mass) || any(!is.finite(total_mass))) {
 			return(list(error = sprintf("Resource mass column '%s' contains invalid values.", resource_species[[index]])))
 		  }
+		  if (anyNA(available_dry_mass) || any(!is.finite(available_dry_mass))) {
+			return(list(error = sprintf("Available dry mass column for '%s' contains invalid values.", resource_species[[index]])))
+		  }
 		  resource_presence[, index] <- total_mass > 0
+		  resource_hover_by_species[[index]] <- sprintf(
+			"&nbsp;&nbsp;- %s<br>&nbsp;&nbsp;&nbsp;&nbsp;- Wet mass: %s<br>&nbsp;&nbsp;&nbsp;&nbsp;- Available dry mass: %s",
+			resource_species[[index]],
+			records[[resource_mass_columns[[index]]]],
+			records[[available_mass_columns[[index]]]]
+		  )
 		}
 	  }
+	  resource_hover_labels <- vapply(seq_len(nrow(records)), function(row) {
+		present_resources <- which(resource_presence[row, ])
+		if (length(present_resources) == 0L) return("")
+		paste(
+		  vapply(present_resources, function(index) resource_hover_by_species[[index]][[row]], character(1)),
+		  collapse = "<br>"
+		)
+	  }, character(1))
 	  resource_combinations <- vapply(seq_len(nrow(records)), function(row) {
 		paste(resource_species[resource_presence[row, ]], collapse = " + ")
 	  }, character(1))
@@ -86,8 +121,10 @@ mod_movement_analysis_server <- function(id, results_directory) {
 		y = as.integer(y),
 		obstacle = as.integer(obstacle),
 		resource_combination = resource_combinations,
+		resource_hover_labels = resource_hover_labels,
 		resource_species = resource_species,
 		animal_species = animal_species,
+		time_step = output_frame$time_step,
 		file = cell_file
 	  )
 	})
@@ -115,16 +152,23 @@ mod_movement_analysis_server <- function(id, results_directory) {
 		character(0)
 	  }
 	  category_labels <- c("Obstacle", "Free cell", resource_combinations)
-	  category_colors <- c("#D9F0E3", "#263238", unname(combination_colors))
 	  hover_labels <- matrix(NA_character_, nrow = nrow(grid), ncol = ncol(grid))
 	  recorded <- !is.na(grid)
 	  hover_labels[recorded] <- category_labels[grid[recorded] + 1L]
+	  resource_records <- which(records$obstacle == 0L & nzchar(records$resource_combination))
+	  if (length(resource_records) > 0L) {
+		resource_positions <- cbind(records$y[resource_records] - y_origin + 1L, records$x[resource_records] - x_origin + 1L)
+		hover_labels[resource_positions] <- paste(
+		  hover_labels[resource_positions],
+		  paste0("Resource quantities (saved time step ", records$time_step, "):<br>", records$resource_hover_labels[resource_records]),
+		  sep = "<br>"
+		)
+	  }
 
 	  list(
 		grid = grid,
 		hover_labels = hover_labels,
 		category_labels = category_labels,
-		category_colors = category_colors,
 		resource_combinations = resource_combinations,
 		combination_colors = combination_colors,
 		x = x_coordinates,
@@ -136,6 +180,7 @@ mod_movement_analysis_server <- function(id, results_directory) {
 		missing_count = sum(is.na(grid)),
 		resource_species = records$resource_species,
 		animal_species = records$animal_species,
+		time_step = records$time_step,
 		file = records$file
 	  )
 	})
@@ -172,12 +217,23 @@ mod_movement_analysis_server <- function(id, results_directory) {
 
 	time_step <- reactiveVal(0L)
 
+	cell_output_frame <- reactive({
+	  config <- simulation_time_steps()
+	  if (!is.null(config$error)) return(config)
+
+	  selected_time_step <- as.integer(time_step())
+	  is_final_time_step <- config$maximum > 0L && selected_time_step == config$maximum
+	  requested_time_step <- if (is_final_time_step) max(0L, selected_time_step - 1L) else selected_time_step
+	  output_time_step <- requested_time_step - (requested_time_step %% config$record_each)
+	  list(time_step = as.integer(output_time_step), is_final = is_final_time_step, error = NULL)
+	})
+
 	observeEvent(simulation_time_steps(), {
 	  config <- simulation_time_steps()
 	  if (is.null(config$error)) {
 		current <- min(max(as.integer(time_step()), 0L), config$maximum)
 		time_step(current)
-		updateSliderInput(session, "time_step", min = 0, max = config$maximum, value = current, step = 1)
+		updateSliderInput(session, "time_step", min = 0, max = config$maximum, value = current, step = config$record_each)
 	  }
 	}, ignoreInit = FALSE)
 
@@ -189,7 +245,12 @@ mod_movement_analysis_server <- function(id, results_directory) {
 	observeEvent(input$previous_time_step, {
 	  config <- simulation_time_steps()
 	  if (is.null(config$error)) {
-		selected <- max(0L, as.integer(time_step()) - 1L)
+		current <- as.integer(time_step())
+		selected <- if (current == config$maximum && current %% config$record_each != 0L) {
+		  current - (current %% config$record_each)
+		} else {
+		  max(0L, current - config$record_each)
+		}
 		time_step(selected)
 		updateSliderInput(session, "time_step", value = selected)
 	  }
@@ -198,7 +259,7 @@ mod_movement_analysis_server <- function(id, results_directory) {
 	observeEvent(input$next_time_step, {
 	  config <- simulation_time_steps()
 	  if (is.null(config$error)) {
-		selected <- min(config$maximum, as.integer(time_step()) + 1L)
+		selected <- min(config$maximum, as.integer(time_step()) + config$record_each)
 		time_step(selected)
 		updateSliderInput(session, "time_step", value = selected)
 	  }
@@ -222,7 +283,7 @@ mod_movement_analysis_server <- function(id, results_directory) {
 		  min = 0,
 		  max = config$maximum,
 		  value = isolate(time_step()),
-		  step = 1,
+		  step = config$record_each,
 		  ticks = TRUE,
 		  sep = ""
 		)
@@ -237,18 +298,20 @@ mod_movement_analysis_server <- function(id, results_directory) {
 	animal_data <- reactive({
 	  cell_metadata <- cell_records()
 	  simulation_steps <- simulation_time_steps()
-	  empty_animals <- data.frame(id = character(0), species = character(0), x = numeric(0), y = numeric(0))
+	  output_frame <- cell_output_frame()
+	  empty_animals <- data.frame(id = character(0), species = character(0), x = numeric(0), y = numeric(0), instar = numeric(0))
 	  if (!is.null(cell_metadata$error)) {
 		return(list(animals = empty_animals, error = cell_metadata$error, cell_size = NULL))
 	  }
 	  if (!is.null(simulation_steps$error)) {
 		return(list(animals = empty_animals, error = simulation_steps$error, cell_size = NULL))
 	  }
+	  if (!is.null(output_frame$error)) {
+		return(list(animals = empty_animals, error = output_frame$error, cell_size = NULL))
+	  }
 
-	  selected_time_step <- as.integer(time_step())
-	  is_final_time_step <- simulation_steps$maximum > 0L && selected_time_step == simulation_steps$maximum
-	  file_time_step <- if (is_final_time_step) max(0L, selected_time_step - 1L) else selected_time_step
-	  animal_directory <- if (is_final_time_step) "animals_each_day_end" else "animals_each_day_start"
+	  file_time_step <- output_frame$time_step
+	  animal_directory <- if (output_frame$is_final) "animals_each_day_end" else "animals_each_day_start"
 	  animal_file <- file.path(
 		results_directory,
 		animal_directory,
@@ -289,6 +352,7 @@ mod_movement_analysis_server <- function(id, results_directory) {
 
 	  column_names <- tolower(trimws(names(records)))
 	  required_columns <- match(c("id", "species", "x", "y", "poreuse"), column_names)
+	  instar_column <- match("instar", column_names)
 	  if (anyNA(required_columns)) {
 		return(list(
 		  animals = empty_animals,
@@ -304,6 +368,7 @@ mod_movement_analysis_server <- function(id, results_directory) {
 	  x <- suppressWarnings(as.numeric(records[[required_columns[[3L]]]]))
 	  y <- suppressWarnings(as.numeric(records[[required_columns[[4L]]]]))
 	  pore_use <- suppressWarnings(as.numeric(records[[required_columns[[5L]]]]))
+	  instar <- if (is.na(instar_column)) rep(NA_real_, nrow(records)) else suppressWarnings(as.numeric(records[[instar_column]]))
 	  if (anyNA(ids) || any(!nzchar(ids)) || anyNA(species) || any(!nzchar(species)) || anyDuplicated(ids)) {
 		return(list(
 		  animals = empty_animals,
@@ -331,9 +396,18 @@ mod_movement_analysis_server <- function(id, results_directory) {
 		  animal_species = cell_metadata$animal_species
 		))
 	  }
+	  if (is.na(instar_column) || anyNA(instar) || any(!is.finite(instar)) || any(instar < 1) || any(instar != floor(instar))) {
+		return(list(
+		  animals = empty_animals,
+		  error = "The animal records must contain a valid instar column to display habitat domains.",
+		  cell_size = NULL,
+		  resource_species = cell_metadata$resource_species,
+		  animal_species = cell_metadata$animal_species
+		))
+	  }
 
-	  animals <- data.frame(id = ids, species = species, x = x, y = y, pore_use = pore_use, stringsAsFactors = FALSE)
-	  config_file <- file.path(results_directory, "config", "landscape_params.json")
+	  animals <- data.frame(id = ids, species = species, x = x, y = y, pore_use = pore_use, instar = instar, stringsAsFactors = FALSE)
+	  config_file <- file.path(results_directory, "config", "landscape_map_params.json")
 	  if (!file.exists(config_file)) {
 		return(list(
 		  animals = animals,
@@ -376,18 +450,111 @@ mod_movement_analysis_server <- function(id, results_directory) {
 		resource_species = cell_metadata$resource_species,
 		animal_species = cell_metadata$animal_species,
 		file = animal_file,
-		time_step = selected_time_step
+		time_step = as.integer(time_step())
 	  )
+	})
+
+	domain_records <- reactive({
+	  domain_file <- file.path(results_directory, "habitat_domain_cells.txt")
+	  if (!file.exists(domain_file)) {
+		return(list(error = paste(
+		  "Habitat domain data is not available in this simulation output.",
+		  "Rerun the simulation with this Weaver version and saveCellsEachDay enabled.",
+		  "Expected file:", domain_file
+		)))
+	  }
+
+	  records <- tryCatch(
+		read.delim(
+		  domain_file,
+		  header = TRUE,
+		  sep = "\t",
+		  check.names = FALSE,
+		  stringsAsFactors = FALSE,
+		  colClasses = "character",
+		  quote = "",
+		  comment.char = ""
+		),
+		error = function(error) error
+	  )
+	  if (inherits(records, "error")) {
+		return(list(error = paste("Unable to read habitat domain data:", conditionMessage(records))))
+	  }
+
+	  column_names <- tolower(trimws(names(records)))
+	  required_columns <- match(c("x", "y", "species", "instar"), column_names)
+	  if (anyNA(required_columns)) {
+		return(list(error = "The habitat domain file must contain X, Y, species and instar columns."))
+	  }
+
+	  x <- suppressWarnings(as.numeric(records[[required_columns[[1L]]]]))
+	  y <- suppressWarnings(as.numeric(records[[required_columns[[2L]]]]))
+	  species <- trimws(records[[required_columns[[3L]]]])
+	  instar <- suppressWarnings(as.numeric(records[[required_columns[[4L]]]]))
+	  if (anyNA(x) || anyNA(y) || any(!is.finite(x)) || any(!is.finite(y)) || any(x != floor(x)) || any(y != floor(y)) ||
+		  anyNA(species) || any(!nzchar(species)) || anyNA(instar) || any(!is.finite(instar)) || any(instar < 1) || any(instar != floor(instar))) {
+		return(list(error = "The habitat domain file contains invalid coordinates, species or instar values."))
+	  }
+
+	  domain <- data.frame(x = as.integer(x), y = as.integer(y), species = species, instar = as.integer(instar), stringsAsFactors = FALSE)
+	  if (anyDuplicated(domain)) {
+		return(list(error = "The habitat domain file contains duplicate cell/species/instar records."))
+	  }
+	  list(error = NULL, records = domain, file = domain_file)
 	})
 
 	selected_animal_ids <- reactiveVal(character(0))
 	pinned_animal_id <- reactiveVal("")
 	animals_initialized <- reactiveVal(FALSE)
+	selected_domain_animal_id <- reactiveVal("")
+
+	observeEvent(animal_data(), {
+	  data <- animal_data()
+	  if (!is.null(data$error) || nrow(data$animals) == 0L) return()
+
+	  available_ids <- data$animals$id
+	  selected_id <- isolate(selected_domain_animal_id())
+	  if (!selected_id %in% available_ids) selected_id <- available_ids[[1L]]
+	  selected_domain_animal_id(selected_id)
+	  choices <- stats::setNames(available_ids, paste(data$animals$species, available_ids, sep = " — "))
+	  updateSelectInput(session, "selected_domain_animal", choices = choices, selected = selected_id)
+	}, ignoreInit = FALSE)
+
+	observeEvent(input$selected_domain_animal, {
+	  selected <- input$selected_domain_animal
+	  if (is.null(selected)) selected <- ""
+	  selected_domain_animal_id(selected)
+	}, ignoreInit = TRUE)
 
 	species_colors <- reactive({
 	  species <- cell_records()$animal_species
 	  colors <- grDevices::hcl.colors(max(length(species), 1L), palette = "Dark 3")	
 	  stats::setNames(colors[seq_along(species)], species)
+	})
+
+	habitat_domain_data <- reactive({
+	  domains <- domain_records()
+	  if (!is.null(domains$error)) return(list(error = domains$error))
+	  animals <- animal_data()
+	  if (!is.null(animals$error)) return(list(error = animals$error))
+
+	  selected_animal <- animals$animals[animals$animals$id == selected_domain_animal_id(), , drop = FALSE]
+	  if (nrow(selected_animal) != 1L) {
+		return(list(error = "The selected animal is not present at this time step."))
+	  }
+
+	  animal_domain <- domains$records[
+		domains$records$species == selected_animal$species[[1L]] & domains$records$instar == selected_animal$instar[[1L]],
+		c("x", "y"), drop = FALSE
+	  ]
+	  list(
+		error = NULL,
+		coordinates = animal_domain,
+		count = nrow(animal_domain),
+		species = selected_animal$species[[1L]],
+		instar = selected_animal$instar[[1L]],
+		id = selected_animal$id[[1L]]
+	  )
 	})
 
 	observeEvent(animal_data(), {
@@ -454,6 +621,21 @@ mod_movement_analysis_server <- function(id, results_directory) {
 	  )
 	})
 
+	output$habitat_domain_controls <- renderUI({
+	  data <- animal_data()
+	  if (!is.null(data$error)) {
+		return(div(class = "alert alert-warning mb-3", role = "alert", data$error))
+	  }
+	  if (nrow(data$animals) == 0L) {
+		return(div(class = "text-muted mb-3", "No animals are available at this time step."))
+	  }
+
+	  choices <- stats::setNames(data$animals$id, paste(data$animals$species, data$animals$id, sep = " — "))
+	  selected <- isolate(selected_domain_animal_id())
+	  if (!selected %in% data$animals$id) selected <- data$animals$id[[1L]]
+	  selectInput(session$ns("selected_domain_animal"), "Animal used for habitat domain", choices = choices, selected = selected, selectize = TRUE)
+	})
+
 	output$animal_summary <- renderUI({
 	  data <- animal_data()
 	  if (!is.null(data$error)) {
@@ -464,10 +646,22 @@ mod_movement_analysis_server <- function(id, results_directory) {
 	  }
 	  species <- cell_records()$animal_species
 	  species <- species[species %in% data$animals$species]
+	  domain <- habitat_domain_data()
+	  domain_summary <- if (!is.null(domain$error)) {
+		div(class = "alert alert-warning mb-2", role = "alert", domain$error)
+	  } else {
+		div(class = "d-flex flex-wrap gap-3 mb-2 text-muted",
+		  span(sprintf("Domain: %s — instar %d", domain$species, domain$instar)),
+		  span(sprintf("Domain cells: %s", format(domain$count, big.mark = ",")))
+		)
+	  }
+	  tagList(
 	  div(class = "d-flex flex-wrap gap-3 mb-2 text-muted",
 		span(sprintf("Animals: %d", nrow(data$animals))),
 		span(sprintf("Species: %s", paste(species, collapse = ", "))),
 		if (nzchar(pinned_animal_id())) span("Pinned animal: ★")
+	  ),
+	  domain_summary
 	  )
 	})
 
@@ -477,36 +671,137 @@ mod_movement_analysis_server <- function(id, results_directory) {
 		shiny::validate(shiny::need(FALSE, data$error))
 	  }
 
-	  color_count <- length(data$category_colors)
-	  if (color_count == 1L) {
-		colorscale <- list(list(0, data$category_colors[[1L]]), list(1, data$category_colors[[1L]]))
-	  } else {
-		colorscale <- unlist(lapply(seq_len(color_count), function(index) {
-		  center <- (index - 1L) / (color_count - 1L)
-		  half_bin <- 0.5 / (color_count - 1L)
-		  lower <- if (index == 1L) 0 else center - half_bin
-		  upper <- if (index == color_count) 1 else center + half_bin
-		  list(list(lower, data$category_colors[[index]]), list(upper, data$category_colors[[index]]))
-		}), recursive = FALSE)
-	  }
-	  plot <- plotly::plot_ly(
-		x = data$x,
-		y = data$y,
-		z = data$grid,
-		text = data$hover_labels,
-		type = "heatmap",
-		colorscale = colorscale,
-		zmin = 0,
-		zmax = color_count - 1L,
-		showscale = FALSE,
-		hoverongaps = FALSE,
-		hovertemplate = "X: %{x}<br>Y: %{y}<br>%{text}<extra></extra>",
-		xgap = 1,
-		ygap = 1
+	  legend_items <- list(
+		list(name = "Obstacle", color = "#D9F0E3", code = 0L, show_legend = TRUE),
+		list(name = "Free cell", color = "#263238", code = 1L, show_legend = FALSE),
+		list(name = "Missing cell record", color = "#B0BEC5", code = NA_integer_, show_legend = FALSE)
 	  )
+	  legend_items <- c(legend_items, lapply(data$resource_combinations, function(combination) {
+		list(
+		  name = combination,
+		  color = unname(data$combination_colors[[combination]]),
+		  code = match(combination, data$resource_combinations) + 1L,
+		  show_legend = TRUE
+		)
+	  }))
+	  plot <- plotly::plot_ly()
+	  for (item in legend_items) {
+		category_cells <- if (is.na(item$code)) {
+		  is.na(data$grid)
+		} else {
+		  !is.na(data$grid) & data$grid == item$code
+		}
+		category_grid <- matrix(NA_real_, nrow = nrow(data$grid), ncol = ncol(data$grid))
+		category_grid[category_cells] <- 1
+		category_hover <- matrix(NA_character_, nrow = nrow(data$grid), ncol = ncol(data$grid))
+		if (is.na(item$code)) {
+		  category_hover[category_cells] <- "Missing cell record"
+		} else {
+		  category_hover[category_cells] <- data$hover_labels[category_cells]
+		}
+		plot <- plot |>
+		  plotly::add_trace(
+			type = "heatmap",
+			x = data$x,
+			y = data$y,
+			z = category_grid,
+			text = category_hover,
+			colorscale = list(list(0, item$color), list(1, item$color)),
+			zmin = 0,
+			zmax = 1,
+			name = item$name,
+			legendgroup = item$name,
+			inherit = FALSE,
+			showscale = FALSE,
+			showlegend = FALSE,
+			hoverongaps = FALSE,
+			hovertemplate = "X: %{x}<br>Y: %{y}<br>%{text}<extra></extra>",
+			xgap = 1,
+			ygap = 1
+		  )
+		if (item$show_legend) {
+		  plot <- plot |>
+			plotly::add_trace(
+			  type = "scatter",
+			  mode = "markers",
+			  x = max(data$x) + 1,
+			  y = max(data$y) + 1,
+			  inherit = FALSE,
+			  xaxis = "x",
+			  yaxis = "y",
+			  name = item$name,
+			  legendgroup = item$name,
+			  marker = list(symbol = "square", color = item$color, size = 10, line = list(color = "#59636A", width = 0.5)),
+			  cliponaxis = TRUE,
+			  hoverinfo = "skip",
+			  showlegend = TRUE
+			)
+		}
+	  }
+	  domain_legend_name <- "Habitat domain (hatched) for selected animal's instar"
+	  plot <- plot |>
+		plotly::add_trace(
+			type = "scatter",
+			mode = "lines",
+			x = c(max(data$x) + 1, max(data$x) + 2),
+			y = c(max(data$y) + 1, max(data$y) + 2),
+			inherit = FALSE,
+			xaxis = "x",
+			yaxis = "y",
+			name = domain_legend_name,
+			legendgroup = domain_legend_name,
+			line = list(color = "#FFD700", width = 3),
+			cliponaxis = TRUE,
+			hoverinfo = "skip",
+			showlegend = TRUE
+		)
+	  domain <- habitat_domain_data()
+	  if (is.null(domain$error) && domain$count > 0L) {
+		in_grid <- domain$coordinates$x >= min(data$x) & domain$coordinates$x <= max(data$x) &
+		  domain$coordinates$y >= min(data$y) & domain$coordinates$y <= max(data$y)
+		domain_coordinates <- domain$coordinates[in_grid, , drop = FALSE]
+		if (nrow(domain_coordinates) > 0L) {
+			stripe_offsets <- c(-0.6, -0.2, 0.2, 0.6)
+			stripe_half_width <- 0.48
+			stripe_segments <- lapply(stripe_offsets, function(offset) {
+			  local_x_start <- pmax(-stripe_half_width, -stripe_half_width - offset)
+			  local_x_end <- pmin(stripe_half_width, stripe_half_width - offset)
+			  list(
+				x_start = domain_coordinates$x + local_x_start,
+				y_start = domain_coordinates$y + local_x_start + offset,
+				x_end = domain_coordinates$x + local_x_end,
+				y_end = domain_coordinates$y + local_x_end + offset
+			  )
+			})
+			hatch_x <- unlist(lapply(stripe_segments, function(segments) {
+			  as.vector(rbind(segments$x_start, segments$x_end, rep(NA_real_, length(segments$x_start))))
+			}), use.names = FALSE)
+			hatch_y <- unlist(lapply(stripe_segments, function(segments) {
+			  as.vector(rbind(segments$y_start, segments$y_end, rep(NA_real_, length(segments$y_start))))
+			}), use.names = FALSE)
+			plot <- plot |>
+			  plotly::add_trace(
+				type = "scatter",
+				mode = "lines",
+				x = hatch_x,
+				y = hatch_y,
+				inherit = FALSE,
+				xaxis = "x",
+				yaxis = "y",
+				name = domain_legend_name,
+				legendgroup = domain_legend_name,
+				line = list(color = "#FFD700", width = 3),
+				hoverinfo = "skip",
+				showlegend = FALSE,
+				connectgaps = FALSE
+			  )
+		}
+	  }
 	  animals <- animal_data()
 	  if (is.null(animals$error) && nrow(animals$animals) > 0L) {
-		visible_animals <- animals$animals[animals$animals$id %in% selected_animal_ids(), , drop = FALSE]
+		visible_ids <- selected_animal_ids()
+		visible_ids <- union(visible_ids, selected_domain_animal_id())
+		visible_animals <- animals$animals[animals$animals$id %in% visible_ids, , drop = FALSE]
 		visible_animals$x <- visible_animals$x / animals$cell_size - 0.5
 		visible_animals$y <- visible_animals$y / animals$cell_size - 0.5
 		visible_animals <- visible_animals[
@@ -575,14 +870,21 @@ mod_movement_analysis_server <- function(id, results_directory) {
 			}
 		}
 	  }
+	  plot_title <- sprintf("World cell grid — time step %d", time_step())
+	  domain <- habitat_domain_data()
+	  if (is.null(domain$error)) {
+		plot_title <- sprintf("Habitat domain — %s, instar %d — time step %d", domain$species, domain$instar, time_step())
+	  }
 	  plot |>
 		plotly::layout(
-		  title = list(text = sprintf("World cell grid — time step %d", time_step()), x = 0.5),
+		  title = list(text = plot_title, x = 0.5),
+		  showlegend = TRUE,
+		  legend = list(font = list(size = 10), groupclick = "togglegroup"),
 		  xaxis = list(title = "X (cell)", range = c(min(data$x) - 0.5, max(data$x) + 0.5), constrain = "domain"),
 		  yaxis = list(title = "Y (cell)", range = c(min(data$y) - 0.5, max(data$y) + 0.5), scaleanchor = "x", scaleratio = 1, constrain = "domain"),
 		  margin = list(l = 60, r = 20, t = 55, b = 50),
 		  paper_bgcolor = "#FFFFFF",
-		  plot_bgcolor = "#B0BEC5",
+		  plot_bgcolor = "#FFFFFF",
 		  dragmode = "zoom"
 		) |>
 		plotly::config(displayModeBar = TRUE, displaylogo = FALSE, scrollZoom = TRUE)
@@ -599,20 +901,6 @@ mod_movement_analysis_server <- function(id, results_directory) {
 		span(sprintf("Obstacles: %s", format(data$obstacle_count, big.mark = ","))),
 		span(sprintf("Free cells: %s", format(data$free_count, big.mark = ","))),
 		if (data$missing_count > 0L) span(sprintf("Unrecorded cells: %s", format(data$missing_count, big.mark = ",")))
-	  )
-	})
-
-	output$resource_legend <- renderUI({
-	  data <- grid_data()
-	  if (!is.null(data$error) || length(data$resource_combinations) == 0L) return(NULL)
-
-	  div(class = "d-flex flex-wrap gap-3 mb-3",
-		lapply(data$resource_combinations, function(combination) {
-		  div(class = "d-flex align-items-center gap-2",
-			span(style = paste0("display:inline-block;width:16px;height:16px;background:", data$combination_colors[[combination]], ";border:1px solid #8FA99B;")),
-			span(combination)
-		  )
-		})
 	  )
 	})
 

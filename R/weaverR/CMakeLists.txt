@@ -87,20 +87,13 @@ list(JOIN _IMPORTS ",\n    " PKG_IMPORTS)
 
 set(PKG_SRC_DIR          "${CMAKE_CURRENT_SOURCE_DIR}")
 set(SCHEMA_SRC_DIR       "${CMAKE_SOURCE_DIR}/schema")
-set(FLATTEN_SCRIPT       "${PKG_SRC_DIR}/flatten_package.ps1")
-set(EMBED_SCHEMAS_SCRIPT "${PKG_SRC_DIR}/embed_schemas.ps1")
+set(BRANDING_SRC_DIR     "${CMAKE_SOURCE_DIR}/assets/branding/generated/favicon")
+set(BRANDING_ICON_SRC    "${CMAKE_SOURCE_DIR}/assets/branding/source/weaver-icon.svg")
+set(PREPARE_PACKAGE_SCRIPT "${PKG_SRC_DIR}/prepare_package.cmake")
 get_filename_component(SCRIPTS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../scripts" ABSOLUTE)
 get_filename_component(RENV_LOCK   "${CMAKE_CURRENT_SOURCE_DIR}/../renv.lock" ABSOLUTE)
 set(CRAN_REPO_FILE "${CMAKE_CURRENT_BINARY_DIR}/cran_repo.txt")
 file(WRITE "${CRAN_REPO_FILE}" "${WEAVER_R_REPO}\n")
-
-# PowerShell runs the flattening / schema embedding scripts
-find_program(POWERSHELL_EXECUTABLE NAMES powershell pwsh)
-if(NOT POWERSHELL_EXECUTABLE)
-    message(FATAL_ERROR
-        "[${PKG_NAME}] PowerShell not found (needed by flatten_package.ps1). "
-        "On Linux install 'pwsh'.")
-endif()
 
 # ------------------------------------------------------------------
 # Package version = project version, injected in DESCRIPTION.in
@@ -144,27 +137,39 @@ endif()
 if(NOT EXISTS "${SCHEMA_SRC_DIR}")
     message(FATAL_ERROR "[${PKG_NAME}] Schema directory not found: ${SCHEMA_SRC_DIR}")
 endif()
+if(NOT EXISTS "${BRANDING_SRC_DIR}/favicon.svg")
+    message(FATAL_ERROR "[${PKG_NAME}] Branding assets not found: ${BRANDING_SRC_DIR}")
+endif()
+if(NOT EXISTS "${BRANDING_ICON_SRC}")
+    message(FATAL_ERROR "[${PKG_NAME}] Branding icon not found: ${BRANDING_ICON_SRC}")
+endif()
 
 # Files that trigger a rebuild when changed
 file(GLOB_RECURSE _PKG_FILES    CONFIGURE_DEPENDS "${PKG_SRC_DIR}/*")
 file(GLOB_RECURSE _SCHEMA_FILES CONFIGURE_DEPENDS "${SCHEMA_SRC_DIR}/*")
+file(GLOB_RECURSE _BRANDING_FILES CONFIGURE_DEPENDS "${BRANDING_SRC_DIR}/*")
+list(APPEND _BRANDING_FILES "${BRANDING_ICON_SRC}")
 
 # ------------------------------------------------------------------
 # Common step: flatten + embed schemas + DESCRIPTION + build tarball
 # ------------------------------------------------------------------
 add_custom_command(
     OUTPUT "${TARBALL_STAMP}"
-    # Copy the package to the staging folder, flatten R/ subfolders, and keep target-file copy format unchanged
-    COMMAND "${POWERSHELL_EXECUTABLE}" -NoProfile -ExecutionPolicy Bypass
-            -File "${FLATTEN_SCRIPT}" "${PKG_SRC_DIR}" "${STAGE_DIR}" "${PKG_VARIANT}"
+    # Copy the package to staging, flatten R/ subfolders and embed schemas.
+    COMMAND "${CMAKE_COMMAND}" -E remove_directory "${STAGE_DIR}"
+    COMMAND "${CMAKE_COMMAND}" -E copy_directory "${PKG_SRC_DIR}" "${STAGE_DIR}"
+    COMMAND "${CMAKE_COMMAND}"
+            "-DPACKAGE_STAGE_DIR=${STAGE_DIR}"
+            "-DPACKAGE_VARIANT=${PKG_VARIANT}"
+            "-DSCHEMA_SRC_DIR=${SCHEMA_SRC_DIR}"
+            -P "${PREPARE_PACKAGE_SCRIPT}"
+    COMMAND "${CMAKE_COMMAND}" -E remove_directory "${STAGE_DIR}/inst/www/branding"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${STAGE_DIR}/inst/www/branding"
+    COMMAND "${CMAKE_COMMAND}" -E copy_directory "${BRANDING_SRC_DIR}" "${STAGE_DIR}/inst/www/branding"
+    COMMAND "${CMAKE_COMMAND}" -E copy "${BRANDING_ICON_SRC}" "${STAGE_DIR}/inst/www/branding/weaver-icon.svg"
     COMMAND "${CMAKE_COMMAND}" -E make_directory "${STAGE_DIR}/inst/native"
     COMMAND "${CMAKE_COMMAND}" -E copy "$<TARGET_FILE:weaver_obstacle_engine>" "${STAGE_DIR}/inst/native/"
     COMMAND "${CMAKE_COMMAND}" -E copy "$<TARGET_FILE:weaver_config_validator_r>" "${STAGE_DIR}/inst/native/"
-    COMMAND "${CMAKE_COMMAND}" -E copy "$<TARGET_FILE:weaver_config_validator>" "${STAGE_DIR}/inst/native/"
-    # Embed the project schemas: available at runtime via
-    # system.file("schema", package = "weaverR")
-    COMMAND "${POWERSHELL_EXECUTABLE}" -NoProfile -ExecutionPolicy Bypass
-            -File "${EMBED_SCHEMAS_SCRIPT}" "${SCHEMA_SRC_DIR}" "${STAGE_DIR}"
     # DESCRIPTION generated from DESCRIPTION.in (version = PROGRAM_VERSION)
     COMMAND "${CMAKE_COMMAND}" -E copy "${GENERATED_DESCRIPTION}" "${STAGE_DIR}/DESCRIPTION"
     COMMAND "${CMAKE_COMMAND}" -E copy "${GENERATED_NAMESPACE}"   "${STAGE_DIR}/NAMESPACE"
@@ -173,7 +178,7 @@ add_custom_command(
     COMMAND "${R_EXECUTABLE}" CMD build --no-build-vignettes "${STAGE_DIR}"
     COMMAND "${CMAKE_COMMAND}" -E touch "${TARBALL_STAMP}"
     WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}"
-    DEPENDS ${_PKG_FILES} ${_SCHEMA_FILES} "${GENERATED_DESCRIPTION}" "${GENERATED_NAMESPACE}" weaver_obstacle_engine weaver_config_validator_r weaver_config_validator
+    DEPENDS ${_PKG_FILES} ${_SCHEMA_FILES} ${_BRANDING_FILES} "${GENERATED_DESCRIPTION}" "${GENERATED_NAMESPACE}" weaver_obstacle_engine weaver_config_validator_r weaver_config_validator
     COMMENT "[${PKG_NAME}] Flattening, embedding schemas and building the tarball..."
     VERBATIM
 )
@@ -190,7 +195,7 @@ if(BUILD_R_PACKAGES)
         COMMAND "${RSCRIPT_EXECUTABLE}" "${SCRIPTS_DIR}/install_local.R"
                 "${TARBALL}" "${GENERATED_DESCRIPTION}" "${WEAVER_R_REPO}"
         COMMAND "${CMAKE_COMMAND}" -E touch "${LOCAL_STAMP}"
-        DEPENDS ${_PKG_FILES} ${_SCHEMA_FILES} "${GENERATED_DESCRIPTION}"
+        DEPENDS "${TARBALL}" ${_PKG_FILES} ${_SCHEMA_FILES} ${_BRANDING_FILES} "${GENERATED_DESCRIPTION}"
                 "${SCRIPTS_DIR}/install_local.R"
         COMMENT "[${PKG_NAME}] Installing in the local R library..."
         VERBATIM

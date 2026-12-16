@@ -250,7 +250,7 @@ config_generator <- function(input, config_name, version, save_directory_path, b
 
 
         # --- Animal Species ---
-        animal_species_folder <- file.path(save_directory_path, config_name, "species")
+        animal_species_folder <- file.path(save_directory_path, config_name, "animals")
         dir.create(animal_species_folder, recursive = TRUE, showWarnings = FALSE)
         animal_species_env <- c()
 
@@ -275,13 +275,13 @@ config_generator <- function(input, config_name, version, save_directory_path, b
         }
 
         if(bibliography) {
-            bibgen2(animal_species_env, file.path(save_directory_path, config_name, "species"))
+            bibgen2(animal_species_env, file.path(save_directory_path, config_name, "animals"))
         }
 
         ontogenetic_links_row_header <- ontogenetic_links_column_header
 
         # --- Resource Species ---
-        resource_species_folder <- file.path(save_directory_path, config_name, "resource")
+        resource_species_folder <- file.path(save_directory_path, config_name, "resources")
         dir.create(resource_species_folder, recursive = TRUE, showWarnings = FALSE)
         resource_species_env <- c()
 
@@ -294,7 +294,7 @@ config_generator <- function(input, config_name, version, save_directory_path, b
         }
 
         # --- Ontogenetic Links ---
-        generate_ontogenetic_links_csv(ontogenetic_links_column_header, ontogenetic_links_row_header, animal_species_folder)
+        generate_ontogenetic_links_csv(ontogenetic_links_column_header, ontogenetic_links_row_header, file.path(save_directory_path, config_name))
 
         # Show success modal
         if(bibliography) {

@@ -1533,7 +1533,7 @@ WeaverOptimiserClass <- R6::R6Class("WeaverOptimiserClass",
             }
 
             if(private$optimise_preferences) {
-                csv_path = file.path(config_path, "species", "ontogeneticLinksPreference.csv")
+                csv_path = file.path(config_path, "ontogeneticLinksPreference.csv")
 
                 preference_data <- read.csv(csv_path, header = TRUE, row.names = 1, sep = ",", check.names = FALSE)
 
@@ -1552,7 +1552,7 @@ WeaverOptimiserClass <- R6::R6Class("WeaverOptimiserClass",
             }
 
             if(private$optimise_profitability) {
-                csv_path = file.path(config_path, "species", "ontogeneticLinksProfitability.csv")
+                csv_path = file.path(config_path, "ontogeneticLinksProfitability.csv")
 
                 profitability_data <- read.csv(csv_path, header = TRUE, row.names = 1, sep = ",", check.names = FALSE)
 
@@ -2349,7 +2349,7 @@ WeaverOptimiserClass <- R6::R6Class("WeaverOptimiserClass",
 
 
             if(private$optimise_preferences) {
-                csv_path = file.path(base_config_path, "species", "ontogeneticLinksPreference.csv")
+                csv_path = file.path(base_config_path, "ontogeneticLinksPreference.csv")
                 preference_data <- read.csv(csv_path, header = TRUE, row.names = 1, sep = ",", check.names = FALSE)
 
                 num_groups <- length(private$preferences_groups)
@@ -2490,7 +2490,7 @@ WeaverOptimiserClass <- R6::R6Class("WeaverOptimiserClass",
             }
 
             if(private$optimise_profitability) {
-                csv_path = file.path(base_config_path, "species", "ontogeneticLinksProfitability.csv")
+                csv_path = file.path(base_config_path, "ontogeneticLinksProfitability.csv")
                 profitability_data <- read.csv(csv_path, header = TRUE, row.names = 1, sep = ",", check.names = FALSE)
 
                 group_names <- names(private$profitability_groups)

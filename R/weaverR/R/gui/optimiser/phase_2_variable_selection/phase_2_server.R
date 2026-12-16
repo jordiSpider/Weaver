@@ -279,7 +279,7 @@ mod_optimiser_phase_2_server <- function(id, global_store, current_phase) {
         })
       }
 
-      species <- Filter(Negate(is.null), read_species_files(file.path(config_root, "species"), "animal"))
+      species <- Filter(Negate(is.null), read_species_files(file.path(config_root, "animals"), "animal"))
       resources <- Filter(Negate(is.null), read_species_files(file.path(config_root, "resources"), "resource"))
 
       # Mantener el primer archivo si hay nombres repetidos y conservar el

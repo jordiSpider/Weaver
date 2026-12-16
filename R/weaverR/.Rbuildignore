@@ -1,5 +1,6 @@
 # Files that belong to the Weaver build system, not to the R package
 ^CMakeLists\.txt$
+^prepare_package\.cmake$
 ^DESCRIPTION\.in$
 ^.*\.ps1$
 ^renv\.lock$
