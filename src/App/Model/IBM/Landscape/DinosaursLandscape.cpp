@@ -1,4 +1,10 @@
 
+#include <boost/archive/binary_iarchive.hpp>
+#include "Misc/SerializationTrace.h"
+#include <boost/archive/binary_oarchive.hpp>
+#include <boost/archive/text_iarchive.hpp>
+#include <boost/archive/text_oarchive.hpp>
+
 #include "App/Model/IBM/Landscape/DinosaursLandscape.h"
 
 using namespace std;
@@ -74,11 +80,11 @@ DinosaursLandscape::Type DinosaursLandscape::getType() const
 
 
 
-BOOST_CLASS_EXPORT(DinosaursLandscape)
+BOOST_CLASS_EXPORT_IMPLEMENT(DinosaursLandscape)
 
 template <class Archive>
 void DinosaursLandscape::serialize(Archive &ar, const unsigned int) {
-    ar & boost::serialization::base_object<Landscape>(*this);
+    WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<Landscape>(*this));
 }
 
 // Specialisation

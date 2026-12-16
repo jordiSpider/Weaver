@@ -1,5 +1,14 @@
 #include "Misc/JsonValidator/Elements/ElementFactory.h"
 
+#include "Misc/EnumClass.h"
+#include "Misc/JsonValidator/Elements/Array.h"
+#include "Misc/JsonValidator/Elements/Boolean.h"
+#include "Misc/JsonValidator/Elements/Integer.h"
+#include "Misc/JsonValidator/Elements/Number.h"
+#include "Misc/JsonValidator/Elements/Object.h"
+#include "Misc/JsonValidator/Elements/String.h"
+#include "Misc/JsonValidator/Elements/Tuple.h"
+#include "Misc/JsonValidator/Exceptions.h"
 
 using namespace std;
 using json = nlohmann::json;

@@ -3,41 +3,103 @@
 Weaver — Documentation
 ======================
 
-Welcome to the official documentation of **Weaver**.
+Welcome to the official documentation for **Weaver**.
 
-This documentation provides information for both **end users** and **developers**:
+Find a clear starting point whether you are installing Weaver, learning how to use it,
+or contributing to the project. New users can begin with the installation guide; the
+sections below group the rest of the documentation by topic.
 
-- End users will learn how to install, configure, and use the program.
-- Developers will find detailed information about the internal architecture, build system, and contribution process.
+Explore the documentation
+=========================
 
-----
+.. grid:: 1 1 2 2
+   :gutter: 3
 
-.. contents::
-   :local:
-   :depth: 1
-   :backlinks: none
+   .. grid-item-card:: User guide
+      :class-card: weaver-doc-card
 
-----
+      .. raw:: html
 
-Getting Started
-===============
+         <i class="fa-solid fa-book-open weaver-card-icon" aria-hidden="true"></i>
 
-If you are new to the project, start here:
+      Install, configure, and use Weaver in your own projects.
 
-- :doc:`user_guide/installation`
-- :doc:`user_guide/usage`
-- :doc:`user_guide/examples`
+      * :doc:`Installation <user_guide/installation>`
+      * :doc:`Configuration <user_guide/configuration>`
+      * :doc:`Usage <user_guide/usage>` and :doc:`examples <user_guide/examples>`
+      * :doc:`Troubleshooting <user_guide/troubleshooting>`
 
-For developers, visit the :doc:`developer_guide/build_system` section.
+   .. grid-item-card:: Developer guide
+      :class-card: weaver-doc-card
 
-----
+      .. raw:: html
 
-Documentation Structure
-=======================
+         <i class="fa-solid fa-code weaver-card-icon" aria-hidden="true"></i>
+
+      Learn about the project internals, development workflow, and contribution standards.
+
+      * :doc:`Build system <developer_guide/build_system>`
+      * .. dropdown:: Project features
+
+           * :doc:`Animal navigation <developer_guide/animal_navigation>`
+           * :doc:`Parallelization <developer_guide/parallelization>`
+           * :doc:`Serialization <developer_guide/serialization>`
+      * :doc:`Adding features <developer_guide/adding_features>` and :doc:`code style <developer_guide/code_style>`
+      * :doc:`Contribution guide <developer_guide/contribution>`
+      * :doc:`JSON validator <developer_guide/json_validator>`
+
+   .. grid-item-card:: API reference
+      :class-card: weaver-doc-card
+
+      .. raw:: html
+
+         <i class="fa-solid fa-diagram-project weaver-card-icon" aria-hidden="true"></i>
+
+      Browse the generated reference for Weaver's public API.
+
+      * :doc:`API reference <reference/api>`
+
+   .. grid-item-card:: Testing and deployment
+      :class-card: weaver-doc-card
+
+      .. raw:: html
+
+         <i class="fa-solid fa-vial weaver-card-icon" aria-hidden="true"></i>
+
+      Find guidance on validating changes and understanding the delivery pipeline.
+
+      * :doc:`Testing overview <testing/overview>`
+      * :doc:`Unit tests <testing/unit_tests>` and :doc:`serialization tests <testing/serialization_tests>`
+      * :doc:`CI/CD <testing/ci_cd>`
+
+Additional resources
+====================
+
+.. grid:: 1 1 2 2
+   :gutter: 3
+
+   .. grid-item-card:: Project repository
+      :class-card: weaver-doc-card
+
+      .. raw:: html
+
+         <i class="fa-solid fa-code-branch weaver-card-icon" aria-hidden="true"></i>
+
+      Browse the source code, releases, and project history in the `Project Repository`_.
+
+   .. grid-item-card:: Report an issue
+      :class-card: weaver-doc-card
+
+      .. raw:: html
+
+         <i class="fa-solid fa-comment-dots weaver-card-icon" aria-hidden="true"></i>
+
+      Found a problem or have an idea? Share it through `Report Issues`_.
 
 .. toctree::
+   :hidden:
    :maxdepth: 2
-   :caption: 📘 User Guide
+   :caption: User Guide
 
    user_guide/installation
    user_guide/configuration
@@ -46,34 +108,32 @@ Documentation Structure
    user_guide/troubleshooting
 
 .. toctree::
+   :hidden:
    :maxdepth: 2
-   :caption: 🧠 Developer Guide
+   :caption: Developer Guide
 
    developer_guide/build_system
    developer_guide/adding_features
+   developer_guide/animal_navigation
+   developer_guide/parallelization
+   developer_guide/serialization
    developer_guide/contribution
    developer_guide/code_style
    developer_guide/json_validator
 
 .. toctree::
+   :hidden:
    :maxdepth: 1
-   :caption: ⚙️ Reference
+   :caption: Reference
 
    reference/api
 
 .. toctree::
+   :hidden:
    :maxdepth: 2
-   :caption: 🧪 Testing and Deployment
+   :caption: Testing and Deployment
 
    testing/overview
    testing/unit_tests
+   testing/serialization_tests
    testing/ci_cd
-
-----
-
-Additional Resources
-====================
-
-- 🏠 `Project Repository`_
-- 🧩 :doc:`API Reference (Sphinx) <reference/api>`
-- 💬 `Report Issues`_

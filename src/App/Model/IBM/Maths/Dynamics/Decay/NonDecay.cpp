@@ -1,4 +1,5 @@
 #include "App/Model/IBM/Maths/Dynamics/Decay/NonDecay.h"
+#include "Misc/SerializationTrace.h"
 
 
 using namespace std;
@@ -35,12 +36,12 @@ std::string NonDecay::showInfo(const std::string& indentation) const
 }
 
 
-BOOST_CLASS_EXPORT(NonDecay)
+BOOST_CLASS_EXPORT_IMPLEMENT(NonDecay)
 
 template <class Archive>
 void NonDecay::serialize(Archive &ar, const unsigned int) 
 {
-	ar & boost::serialization::base_object<Decay>(*this);
+	WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<Decay>(*this));
 }
 
 // Specialisation

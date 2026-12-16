@@ -8,6 +8,7 @@ target_link_libraries(weaver_parallel_treshold_benchmark
 		weaver_options
 		weaver_app_view
 		weaver_core_misc
+		weaver_app_storage
 		benchmark::benchmark
 )
 

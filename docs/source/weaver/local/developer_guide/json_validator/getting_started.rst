@@ -143,12 +143,11 @@ nullProperty
 
     .. warning::
 
-        Ensure that '**nullProperty**' is correctly set based on whether the element is allowed to have null values. Incorrect 
-        settings can lead to unexpected validation behavior.
+        For a property of an object, '**nullProperty**' does not make the property optional.
 
-    Indicates whether an element can have a null value. If **nullProperty** is set 
-    to **true**, the element can be null and, in that case, the element will not be validated and will be considered correct 
-    automatically. If set to **false**, the validator will give an error if the element has a null value.
+        For a property of an object, setting **nullProperty** to **true** means that the
+        property must be present in the configuration, but its value is not validated.
+        If set to **false**, the property value is validated against its type and constraints.
 
     .. code-block:: json
 

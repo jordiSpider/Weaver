@@ -319,8 +319,9 @@ normalize_config_relative_path <- function(path) {
 resolve_config_destinations_by_schema <- function(schema_file, base_config_path) {
   schema_to_target <- list(
     simulation_params_schema.json = list(mode = "file", path = "simulation_params.json"),
-    landscape_params_schema.json = list(mode = "file", path = "landscape_params.json"),
-    species_schema.json = list(mode = "dir", path = "species"),
+    landscape_life_params_schema.json = list(mode = "file", path = "landscape_life_params.json"),
+    landscape_map_params_schema.json = list(mode = "file", path = "landscape_map_params.json"),
+    species_schema.json = list(mode = "dir", path = "animals"),
     resource_schema.json = list(mode = "dir", path = "resources"),
     resource_patch_schema.json = list(mode = "dir", path = "patches/resource"),
     obstacle_patch_schema.json = list(mode = "dir", path = "patches/obstacle"),

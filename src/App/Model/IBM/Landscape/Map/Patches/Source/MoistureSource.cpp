@@ -1,4 +1,5 @@
 #include "App/Model/IBM/Landscape/Map/Patches/Source/MoistureSource.h"
+#include "Misc/SerializationTrace.h"
 
 #include <fmt/format.h>
 
@@ -100,18 +101,18 @@ BOOST_CLASS_EXPORT(MoistureSource)
 
 template<class Archive>
 void MoistureSource::serialize(Archive & ar, const unsigned int) {
-    ar & boost::serialization::base_object<PathSource>(*this);
+    WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<PathSource>(*this));
 
-    ar & inEnemyFreeSpace;
-    ar & inCompetitorFreeSpace;
+    WEAVER_SERIALIZE_FIELD(ar, inEnemyFreeSpace);
+    WEAVER_SERIALIZE_FIELD(ar, inCompetitorFreeSpace);
     
-    ar & maximumResourceCapacityDensity;
+    WEAVER_SERIALIZE_FIELD(ar, maximumResourceCapacityDensity);
 
-    ar & temperatureDynamics;
-    ar & currentTemperature;
+    WEAVER_SERIALIZE_FIELD(ar, temperatureDynamics);
+    WEAVER_SERIALIZE_FIELD(ar, currentTemperature);
 
-    ar & relativeHumidityDynamics;
-    ar & currentRelativeHumidity;
+    WEAVER_SERIALIZE_FIELD(ar, relativeHumidityDynamics);
+    WEAVER_SERIALIZE_FIELD(ar, currentRelativeHumidity);
 }
 
 // Specialisation

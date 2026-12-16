@@ -1,5 +1,6 @@
 #include "Misc/JsonValidator/Operators.h"
 
+#include "Misc/EnumClass.h"
 
 using namespace std;
 using json = nlohmann::json;

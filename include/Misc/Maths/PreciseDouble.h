@@ -12,6 +12,7 @@
 
 
 #include <boost/archive/text_iarchive.hpp>
+#include "Misc/SerializationTrace.h"
 #include <boost/archive/text_oarchive.hpp>
 #include <boost/archive/binary_iarchive.hpp>
 #include <boost/archive/binary_oarchive.hpp>
@@ -500,7 +501,7 @@ public:
      */
     template <class Archive>
     void serialize(Archive &ar, const unsigned int) {
-        ar & value;
+        WEAVER_SERIALIZE_FIELD(ar, value);
     }
 
 private:

@@ -4,7 +4,8 @@
 #include <thread>
 
 #include "App/Manager/TbbManager.h"
-#include "App/Manager/LogManager.h"
+#include "Misc/LogManager.h"
+#include "Misc/PathUtils.h"
 #include "App/IO/StorageBridge.h"
 #include "App/Model/Model.h"
 
@@ -36,29 +37,47 @@ bool Console::isSilentMode() const
 
 RunMode Console::selectRunMode() const
 {
+    const auto runModes = EnumClass<RunMode>::getEnumValues();
+
     cout << "Select Mode:" << endl;
     
-    for(const RunMode runMode : EnumClass<RunMode>::getEnumValues())
+    for (size_t i = 0; i < runModes.size(); ++i)
     {
-        cout << "\t" << static_cast<int>(runMode) << ") " << getRunModesTitles()[runMode] << endl;
+        cout << "\t" << i + 1 << ") " << getRunModesTitles()[runModes[i]] << endl;
     }
 
     cout << endl;
 
     cout << "Enter mode number: ";
-    unsigned int selectedRunMode;
+    size_t selectedRunMode = 0;
+    while (true)
+    {
+        if (!(cin >> selectedRunMode))
+        {
+            if (cin.eof())
+            {
+                throwLineInfoException("Error: Unable to read the selected run mode.");
+            }
 
-    if (!(cin >> selectedRunMode)) {
-        cin.clear();
-        selectedRunMode = 0;
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Invalid selection. Please enter a number from 1 to " << runModes.size() << "." << endl;
+            continue;
+        }
+
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        if (selectedRunMode >= 1 && selectedRunMode <= runModes.size())
+        {
+            break;
+        }
+
+        cout << "Invalid selection. Please enter a number from 1 to " << runModes.size() << "." << endl;
     }
-
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
     cout << endl;
     cout << "---------------------------------------------" << endl;
 
-    return static_cast<RunMode>(selectedRunMode);
+    return runModes[selectedRunMode - 1];
 }
 
 bool Console::isValidFolderPath(const fs::path& folderPath) const
@@ -79,9 +98,7 @@ fs::path Console::requestInputConfig() const
         cout << "Input config: ";
         std::getline(cin, inputStr);
 
-        inputConfigPath = fs::path(inputStr);
-
-        inputConfigPath = std::filesystem::weakly_canonical(inputConfigPath);
+        inputConfigPath = resolvePath(fs::path(inputStr));
     } 
     while(!isValidFolderPath(inputConfigPath));
 
@@ -114,7 +131,7 @@ fs::path Console::requestOutputFolder() const
             outputFolderPath = fs::path(inputStr);
         }
 
-        outputFolderPath = std::filesystem::weakly_canonical(outputFolderPath);
+        outputFolderPath = resolvePath(outputFolderPath);
     } 
     while(!isValidFolderPath(outputFolderPath));
 
@@ -220,7 +237,7 @@ void Console::run(const string& runMode, const string& inputConfig, const string
     }
     else
     {
-		inputConfigPath = std::filesystem::weakly_canonical(fs::path(inputConfig));
+        inputConfigPath = resolvePath(fs::path(inputConfig));
 
         if(!isValidFolderPath(inputConfigPath))
         {
@@ -237,7 +254,7 @@ void Console::run(const string& runMode, const string& inputConfig, const string
     }
     else
     {
-        outputFolderPath = std::filesystem::weakly_canonical(fs::path(outputFolder));
+        outputFolderPath = resolvePath(fs::path(outputFolder));
 
         if(!isValidFolderPath(outputFolderPath))
         {

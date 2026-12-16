@@ -1,5 +1,6 @@
 
 #include "App/Model/IBM/Landscape/Map/SpatialTree/TerrainCells/PatchApplicator/Moisture/BranchCellMoisture.h"
+#include "Misc/SerializationTrace.h"
 
 #include "App/Model/IBM/Landscape/Map/SpatialTree/TerrainCells/BranchTerrainCell.h"
 #include "App/Model/IBM/Landscape/Map/SpatialTree.h"
@@ -234,22 +235,19 @@ void BranchCellMoisture::deserializeCellMoisture(vector<pair<size_t, MoistureSou
         summaryTerrainCell = static_cast<BranchTerrainCell*>(newTerrainCell);
     }
 }
-
-
-
-BOOST_CLASS_EXPORT(BranchCellMoisture)
+BOOST_CLASS_EXPORT_IMPLEMENT(BranchCellMoisture)
 
 template <class Archive>
 void BranchCellMoisture::serialize(Archive &ar, const unsigned int) 
 {
-    ar & boost::serialization::base_object<CellMoistureInterface>(*this);
+    WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<CellMoistureInterface>(*this));
 
-    ar & isSource;
+    WEAVER_SERIALIZE_FIELD(ar, isSource);
 
-    ar & inEnemyFreeSpace;
-    ar & inCompetitorFreeSpace;
-    ar & temperature;
-    ar & moisture;
+    WEAVER_SERIALIZE_FIELD(ar, inEnemyFreeSpace);
+    WEAVER_SERIALIZE_FIELD(ar, inCompetitorFreeSpace);
+    WEAVER_SERIALIZE_FIELD(ar, temperature);
+    WEAVER_SERIALIZE_FIELD(ar, moisture);
 }
 
 // Specialisation

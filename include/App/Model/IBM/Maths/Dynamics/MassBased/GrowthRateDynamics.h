@@ -130,6 +130,7 @@ private:
     PreciseDouble getRateOfIncrease(const Temperature& temperature, const PreciseDouble& moisture, const PreciseDouble& minRH, const PreciseDouble& maxRH) const;
 };
 
+BOOST_CLASS_EXPORT_KEY(GrowthRateDynamics)
 
 #endif // GROWTH_RATE_DYNAMICS_H
 

@@ -1,5 +1,6 @@
 
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Growth/AnimalSpeciesGrowth.h"
+#include "Misc/SerializationTrace.h"
 
 
 using namespace std;
@@ -494,57 +495,57 @@ const vector<Instar>& AnimalSpeciesGrowth::getMatureInstarsRange() const
 
 
 
-BOOST_CLASS_EXPORT(AnimalSpeciesGrowth)
+BOOST_CLASS_EXPORT_IMPLEMENT(AnimalSpeciesGrowth)
 
 template <class Archive>
 void AnimalSpeciesGrowth::serialize(Archive &ar, const unsigned int) {
-    ar & boost::serialization::base_object<SpeciesGrowth>(*this);
+    WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<SpeciesGrowth>(*this));
     
-    ar & femaleWetMass;
+    WEAVER_SERIALIZE_FIELD(ar, femaleWetMass);
 
-    ar & eggDryMass;
+    WEAVER_SERIALIZE_FIELD(ar, eggDryMass);
 
-    ar & defaultGrowthModel;
+    WEAVER_SERIALIZE_FIELD(ar, defaultGrowthModel);
 
-    ar & growthModelTemperatureDependent;
-    ar & lowerGrowthModelThermalChanges;
-    ar & upperGrowthModelThermalChanges;
+    WEAVER_SERIALIZE_FIELD(ar, growthModelTemperatureDependent);
+    WEAVER_SERIALIZE_FIELD(ar, lowerGrowthModelThermalChanges);
+    WEAVER_SERIALIZE_FIELD(ar, upperGrowthModelThermalChanges);
 
-    ar & indeterminateGrowth;
-    ar & instarFirstReproduction;
+    WEAVER_SERIALIZE_FIELD(ar, indeterminateGrowth);
+    WEAVER_SERIALIZE_FIELD(ar, instarFirstReproduction);
 
-    ar & matureInstarsRange;
+    WEAVER_SERIALIZE_FIELD(ar, matureInstarsRange);
 
-    ar & instarAgeVector;
+    WEAVER_SERIALIZE_FIELD(ar, instarAgeVector);
 
-    ar & maxPlasticityKVonBertalanffy;
-    ar & minPlasticityKVonBertalanffy;
+    WEAVER_SERIALIZE_FIELD(ar, maxPlasticityKVonBertalanffy);
+    WEAVER_SERIALIZE_FIELD(ar, minPlasticityKVonBertalanffy);
 
-    ar & coefficientForMassAforMature;
+    WEAVER_SERIALIZE_FIELD(ar, coefficientForMassAforMature);
 
-    ar & scaleForMassBforMature;
+    WEAVER_SERIALIZE_FIELD(ar, scaleForMassBforMature);
 
-    ar & coefficientForMassA;
-	ar & scaleForMassB;
+    WEAVER_SERIALIZE_FIELD(ar, coefficientForMassA);
+	WEAVER_SERIALIZE_FIELD(ar, scaleForMassB);
 
-    ar & betaScaleTank;
-    ar & excessInvestInSize;
+    WEAVER_SERIALIZE_FIELD(ar, betaScaleTank);
+    WEAVER_SERIALIZE_FIELD(ar, excessInvestInSize);
 
-    ar & moltingAgeThreshold;
+    WEAVER_SERIALIZE_FIELD(ar, moltingAgeThreshold);
 
-    ar & eggsPerBatchFromEquation;
-    ar & eggsPerBatch;
-    ar & interceptForEggBatchFromEquation;
-	ar & slopeForEggBatchFromEquation;
+    WEAVER_SERIALIZE_FIELD(ar, eggsPerBatchFromEquation);
+    WEAVER_SERIALIZE_FIELD(ar, eggsPerBatch);
+    WEAVER_SERIALIZE_FIELD(ar, interceptForEggBatchFromEquation);
+	WEAVER_SERIALIZE_FIELD(ar, slopeForEggBatchFromEquation);
 
-    ar & capitalBreeding;
-	ar & timeOfReproEventDuringCapitalBreeding;
-	ar & numberOfCapitalBreeds;
+    WEAVER_SERIALIZE_FIELD(ar, capitalBreeding);
+	WEAVER_SERIALIZE_FIELD(ar, timeOfReproEventDuringCapitalBreeding);
+	WEAVER_SERIALIZE_FIELD(ar, numberOfCapitalBreeds);
 
-    ar & assignedForMolt;
+    WEAVER_SERIALIZE_FIELD(ar, assignedForMolt);
 
-    ar & habitatShiftPerInstar;
-	ar & habitatShiftFactor;
+    WEAVER_SERIALIZE_FIELD(ar, habitatShiftPerInstar);
+	WEAVER_SERIALIZE_FIELD(ar, habitatShiftFactor);
 }
 
 // Specialisation

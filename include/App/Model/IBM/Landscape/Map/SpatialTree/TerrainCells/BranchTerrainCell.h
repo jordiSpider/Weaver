@@ -30,7 +30,7 @@
 #include "App/Model/IBM/Landscape/Map/Points/Axis.h"
 #include "Misc/Maths/OptimisedOperators.h"
 #include "Exceptions/LineInfoException.h"
-#include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/LifeStage.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Core/LifeStage.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/AnimalSpeciesID.h"
 #include "App/Model/IBM/Landscape/Map/SpatialTree/TerrainCells/LeafTerrainCell.h"
 #include "App/Model/IBM/Landscape/Map/SpatialTree/TerrainCells/PatchApplicator/BranchPatchApplicator.h"
@@ -74,7 +74,7 @@ protected:
      * @param childPos Continuous position to locate.
      * @return Index in the children vector corresponding to childPos.
      */
-    size_t calculateChildPositionOnVector(Landscape* const landscape, const PointContinuous &childPos) const;
+    size_t calculateChildPositionOnVector(MapWorld* const landscape, const PointContinuous &childPos) const;
 
     /**
      * @brief Calculate the index of a child cell from a spatial tree position.
@@ -148,7 +148,7 @@ public:
     void addAnimalSpecies(const AnimalSpecies& animalSpecies) override;
     
     /// Add a resource species to all children.
-    void addResourceSpecies(Landscape* const landscape, std::vector<std::vector<std::vector<CellResource*>>>& landscapeResources, ResourceSpecies& resourceSpecies, ResourceSource* const resourceBaseSource);
+    void addResourceSpecies(MapWorld* const landscape, std::vector<std::vector<std::vector<CellResource*>>>& landscapeResources, ResourceSpecies& resourceSpecies, ResourceSource* const resourceBaseSource);
 
     /// Check if a given spatial position belongs to one of the children.
     bool isChild(const PointSpatialTree &childPos) const;
@@ -248,9 +248,13 @@ public:
      * @brief Updates the state of the object over a given number of time steps.
      * 
      * This method overrides the base class update and applies the update logic
-     * for the current object.
+     * for the current object. Children are updated concurrently with
+     * `tbb::parallel_invoke` while this cell's depth is below `maxParallelDepth`,
+     * and one after another in random order from that depth on. The branch's own
+     * update runs after all children finish.
      * 
      * @param numberOfTimeSteps The number of time steps to advance.
+     * @param maxParallelDepth Tree depth from which children are no longer updated in parallel.
      */
     void update(const TimeStep& numberOfTimeSteps, unsigned int maxParallelDepth) override;
     ///@}
@@ -278,8 +282,21 @@ public:
     void serialize(Archive &ar, const unsigned int version);
 };
 
+BOOST_CLASS_EXPORT_KEY(BranchTerrainCell)
 
 
+/**
+ * @brief Updates all children of a branch concurrently with `tbb::parallel_invoke`.
+ * @ingroup weaver_parallelization
+ *
+ * The index pack expands at compile time into one task per child and returns
+ * after all of them finish.
+ *
+ * @tparam Is Child indices, one for each child of the tree.
+ * @param node Branch whose children are updated.
+ * @param numberOfTimeSteps Number of time steps to advance.
+ * @param maxParallelDepth Depth limit forwarded to the children's update.
+ */
 template <size_t... Is>
 void invoke_children_parallel(BranchTerrainCell* node, const TimeStep& numberOfTimeSteps, unsigned int maxParallelDepth, std::index_sequence<Is...>) {
     tbb::parallel_invoke(

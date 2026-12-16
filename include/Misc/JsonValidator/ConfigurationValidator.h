@@ -28,8 +28,13 @@ struct ValidationResult {
     WEAVER_CONFIG_VALIDATOR_API std::string toPrettyString(int indent = 2) const;
 };
 
-// Owns the embedded validation assets and validates the complete configuration
-// (directory structure, each JSON document, and cross-file constraints).
+enum class ConfigurationValidationMode {
+    FromConfig,
+    FromCheckpoint
+};
+
+// Owns the embedded validation assets and validates a configuration directory
+// (directory structure, JSON documents, and applicable cross-file constraints).
 class ConfigurationValidator {
 public:
     WEAVER_CONFIG_VALIDATOR_API ConfigurationValidator(
@@ -39,7 +44,8 @@ public:
 
     WEAVER_CONFIG_VALIDATOR_API ValidationResult validate(
         const std::filesystem::path& configDirectory,
-        std::string_view expectedSchemaVersion) const;
+        std::string_view expectedSchemaVersion,
+        ConfigurationValidationMode mode = ConfigurationValidationMode::FromConfig) const;
 
 private:
     std::string configurationStructure_;

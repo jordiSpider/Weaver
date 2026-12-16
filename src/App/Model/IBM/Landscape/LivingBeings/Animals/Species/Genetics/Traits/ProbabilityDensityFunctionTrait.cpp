@@ -1,4 +1,5 @@
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Genetics/Traits/ProbabilityDensityFunctionTrait.h"
+#include "Misc/SerializationTrace.h"
 
 
 using namespace std;
@@ -115,7 +116,7 @@ BOOST_CLASS_EXPORT(ProbabilityDensityFunctionTrait)
 
 template <class Archive>
 void ProbabilityDensityFunctionTrait::serialize(Archive &ar, const unsigned int) {
-	ar & boost::serialization::base_object<Trait>(*this);
+	WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<Trait>(*this));
 } 
 
 // Specialisation

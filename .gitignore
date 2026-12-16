@@ -62,6 +62,7 @@ _deps
 build/*
 manager/build/*
 CMakeUserPresets.json
+out/
 
 bin
 
@@ -238,3 +239,5 @@ R/packages/*.tar.gz
 *.diagsession
 *.pdb
 /manager/signature.bin
+
+session-state/

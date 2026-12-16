@@ -1,4 +1,8 @@
-
+#include <boost/archive/binary_iarchive.hpp>
+#include "Misc/SerializationTrace.h"
+#include <boost/archive/binary_oarchive.hpp>
+#include <boost/archive/text_iarchive.hpp>
+#include <boost/archive/text_oarchive.hpp>
 
 #include "App/Model/IBM/Landscape/Map/SpatialTree/TerrainCells/RootTerrainCell.h"
 
@@ -78,12 +82,12 @@ void RootTerrainCell::applyFunctionToEdiblesInRadius(
 
 
 
-BOOST_CLASS_EXPORT(RootTerrainCell)
+BOOST_CLASS_EXPORT_IMPLEMENT(RootTerrainCell)
 
 template <class Archive>
 void RootTerrainCell::serialize(Archive &ar, const unsigned int) 
 {
-    ar & boost::serialization::base_object<BranchTerrainCell>(*this);
+    WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<BranchTerrainCell>(*this));
 }
 
 // Specialisation

@@ -1,4 +1,10 @@
 
+#include <boost/archive/binary_iarchive.hpp>
+#include "Misc/SerializationTrace.h"
+#include <boost/archive/binary_oarchive.hpp>
+#include <boost/archive/text_iarchive.hpp>
+#include <boost/archive/text_oarchive.hpp>
+
 #include "App/Model/IBM/Landscape/ArthropodsLandscape.h"
 
 using namespace std;
@@ -91,11 +97,11 @@ ArthropodsLandscape::Type ArthropodsLandscape::getType() const
 }
 
 
-BOOST_CLASS_EXPORT(ArthropodsLandscape)
+BOOST_CLASS_EXPORT_IMPLEMENT(ArthropodsLandscape)
 
 template <class Archive>
 void ArthropodsLandscape::serialize(Archive &ar, const unsigned int) {
-    ar & boost::serialization::base_object<Landscape>(*this);
+    WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<Landscape>(*this));
 }
 
 // Specialisation

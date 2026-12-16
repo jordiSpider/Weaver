@@ -1,4 +1,5 @@
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Genetics/Traits/IndividualTrait.h"
+#include "Misc/SerializationTrace.h"
 
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Genetics/Traits/PawarIndividualTraitTemperatureSection.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Genetics/Traits/TempSizeRuleIndividualTraitTemperatureSection.h"
@@ -165,10 +166,10 @@ void IndividualTrait::setTrait(Trait* newTrait)
 
 template <class Archive>
 void IndividualTrait::serialize(Archive &ar, const unsigned int) {
-	ar & constitutiveValue;
-    ar & phenotypicValue;
+	WEAVER_SERIALIZE_FIELD(ar, constitutiveValue);
+    WEAVER_SERIALIZE_FIELD(ar, phenotypicValue);
 
-    ar & temperatureSection;
+    WEAVER_SERIALIZE_FIELD(ar, temperatureSection);
 } 
 
 // Specialisation

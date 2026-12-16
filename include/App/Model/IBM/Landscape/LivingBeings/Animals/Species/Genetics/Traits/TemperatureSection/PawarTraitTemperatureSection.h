@@ -124,5 +124,7 @@ protected:
     bool strictlyPositive;
 };
 
+BOOST_CLASS_EXPORT_KEY(PawarTraitTemperatureSection)
+
 
 #endif // PAWAR_TRAIT_TEMPERATURE_SECTION_H_

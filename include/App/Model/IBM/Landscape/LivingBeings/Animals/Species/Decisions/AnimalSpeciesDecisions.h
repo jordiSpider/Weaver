@@ -39,7 +39,8 @@
 
 class Edible;
 class Animal;
-class AnimalNonStatistical;
+class DecisionAgent;
+class AnimalSpeciesGenetics;
 
 
 /**
@@ -145,7 +146,7 @@ public:
      * @param preyDryMass Dry mass of the prey.
      * @return Predation probability.
      */
-    PreciseDouble calculatePredationProbability(const AnimalNonStatistical& predator, const Edible& prey, const DryMass& preyDryMass);
+    PreciseDouble calculatePredationProbability(const DecisionAgent& predator, const Edible& prey, const DryMass& preyDryMass);
 
     /**
      * @brief Calculates edibility value of a prey for a predator.
@@ -155,7 +156,7 @@ public:
      * @param preyDryMass Dry mass of the prey.
      * @return Edibility value.
      */
-    PreciseDouble calculateEdibilityValue(const AnimalNonStatistical& predator, const Edible& prey, const DryMass& preyDryMass);
+    PreciseDouble calculateEdibilityValue(const DecisionAgent& predator, const Edible& prey, const DryMass& preyDryMass);
     
     /**
      * @brief Calculates the cell quality for a predator-prey interaction.
@@ -165,7 +166,7 @@ public:
      * @param preyDryMass Dry mass of the prey.
      * @return Cell quality value.
      */
-    PreciseDouble calculateCellQuality(const AnimalNonStatistical& predator, const Edible& prey, const DryMass& preyDryMass);
+    PreciseDouble calculateCellQuality(const DecisionAgent& predator, const Edible& prey, const DryMass& preyDryMass);
 
     /**
      * @brief Deserializes probability functions from saved state.

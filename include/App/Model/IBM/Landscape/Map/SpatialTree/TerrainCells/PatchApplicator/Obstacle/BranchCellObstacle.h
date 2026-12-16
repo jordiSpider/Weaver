@@ -87,4 +87,6 @@ private:
     static size_t calculateObstaclePatchPriority(BranchTerrainCell* const summaryTerrainCell);
 };
 
+BOOST_CLASS_EXPORT_KEY(BranchCellObstacle)
+
 #endif /* BRANCH_CELL_OBSTACLE_H_ */

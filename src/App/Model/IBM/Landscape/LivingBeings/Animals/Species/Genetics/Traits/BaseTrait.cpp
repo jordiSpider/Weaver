@@ -1,4 +1,5 @@
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Genetics/Traits/BaseTrait.h"
+#include "Misc/SerializationTrace.h"
 
 
 #include <fmt/format.h>
@@ -159,13 +160,13 @@ bool BaseTrait::canBeNegative() const
 
 
 
-BOOST_CLASS_EXPORT(BaseTrait)
+BOOST_CLASS_EXPORT_IMPLEMENT(BaseTrait)
 
 template <class Archive>
 void BaseTrait::serialize(Archive &ar, const unsigned int) {
-	ar & boost::serialization::base_object<Trait>(*this);
+	WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<Trait>(*this));
 
-	ar & type;
+	WEAVER_SERIALIZE_FIELD(ar, type);
 } 
 
 // Specialisation

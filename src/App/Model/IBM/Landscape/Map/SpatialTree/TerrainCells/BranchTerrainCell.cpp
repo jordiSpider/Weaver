@@ -1,11 +1,11 @@
 
 
 #include "App/Model/IBM/Landscape/Map/SpatialTree/TerrainCells/BranchTerrainCell.h"
+#include "Misc/SerializationTrace.h"
 
 #include "App/Model/IBM/Landscape/Map/SpatialTree.h"
-#include "App/Model/IBM/Landscape/Map/TerrainCells/EdibleSearchParams.h"
-#include "App/Model/IBM/Landscape/Landscape.h"
-
+#include "App/Model/IBM/Landscape/LivingBeings/Search/EdibleSearchParams.h"
+#include "App/Model/IBM/Landscape/Map/MapWorld.h"
 
 using namespace std;
 using json = nlohmann::json;
@@ -95,7 +95,7 @@ void BranchTerrainCell::addAnimalSpecies(const AnimalSpecies& animalSpecies)
     }
 }
 
-void BranchTerrainCell::addResourceSpecies(Landscape* const landscape, vector<vector<vector<CellResource*>>>& landscapeResources, ResourceSpecies& resourceSpecies, ResourceSource* const resourceBaseSource)
+void BranchTerrainCell::addResourceSpecies(MapWorld* const landscape, vector<vector<vector<CellResource*>>>& landscapeResources, ResourceSpecies& resourceSpecies, ResourceSource* const resourceBaseSource)
 {
     for(const auto &child : getChildrenTerrainCells())
     {
@@ -125,7 +125,7 @@ SpatialTreeTerrainCell* BranchTerrainCell::getMutableChildTerrainCell(const size
     return getMutableChildrenTerrainCells()[childIndex];
 }
 
-size_t BranchTerrainCell::calculateChildPositionOnVector(Landscape* const landscape, const PointContinuous &childPos) const
+size_t BranchTerrainCell::calculateChildPositionOnVector(MapWorld* const landscape, const PointContinuous &childPos) const
 {
     unsigned int depth = static_cast<const SpatialTree * const>(landscape->getMap())->getMapDepth()-1;
 
@@ -460,15 +460,14 @@ void BranchTerrainCell::saveWaterSnapshot(ofstream &file) const
 }
 
 
-
-BOOST_CLASS_EXPORT(BranchTerrainCell)
+BOOST_CLASS_EXPORT_IMPLEMENT(BranchTerrainCell)
 
 template <class Archive>
 void BranchTerrainCell::serialize(Archive &ar, const unsigned int) 
 {
-    ar & boost::serialization::base_object<SpatialTreeTerrainCell>(*this);
+    WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<SpatialTreeTerrainCell>(*this));
     
-    ar & childrenTerrainCells;
+    WEAVER_SERIALIZE_FIELD(ar, childrenTerrainCells);
     for(SpatialTreeTerrainCell*& newChildrenTerrainCell : childrenTerrainCells)
 	{
         newChildrenTerrainCell->setParent(this);

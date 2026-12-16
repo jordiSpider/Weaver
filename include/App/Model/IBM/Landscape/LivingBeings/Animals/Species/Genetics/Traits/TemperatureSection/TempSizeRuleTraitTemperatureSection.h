@@ -16,6 +16,7 @@
 
 
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Genetics/Traits/TemperatureSection/TraitTemperatureSection.h"
+#include "Misc/Units/StructuralUnits.h"
 #include "App/Model/IBM/Physics/Temperature.h"
 
 
@@ -94,5 +95,6 @@ protected:
     std::map<Temperature, DryMass> tempSizeRuleVector;
 };
 
+BOOST_CLASS_EXPORT_KEY(TempSizeRuleTraitTemperatureSection)
 
 #endif // TEMP_SIZE_RULE_TRAIT_TEMPERATURE_SECTION_H_

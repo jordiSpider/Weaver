@@ -1,5 +1,6 @@
 
 #include "App/Model/IBM/Landscape/Map/SpatialTree/TerrainCells/PatchApplicator/Obstacle/BranchCellObstacle.h"
+#include "Misc/SerializationTrace.h"
 
 #include "App/Model/IBM/Landscape/Map/SpatialTree/TerrainCells/BranchTerrainCell.h"
 
@@ -74,15 +75,12 @@ void BranchCellObstacle::applyBranch(BranchTerrainCell* const newSummaryTerrainC
     setObstacleValue(calculateObstacleValue(newSummaryTerrainCell));
 }
 
-
-
-
-BOOST_CLASS_EXPORT(BranchCellObstacle)
+BOOST_CLASS_EXPORT_IMPLEMENT(BranchCellObstacle)
 
 template <class Archive>
 void BranchCellObstacle::serialize(Archive &ar, const unsigned int) 
 {
-    ar & boost::serialization::base_object<CellObstacleInterface>(*this);
+    WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<CellObstacleInterface>(*this));
 }
 
 // Specialisation

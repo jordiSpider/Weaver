@@ -12,8 +12,8 @@
       "description": "Base preset defining common cache variables shared by all builds.",
       "binaryDir": "$env{HOST_BUILD_DIR}/${presetName}",
       "cacheVariables": {
-        "SCHEMA_VERSION": "2026.10.21",
-        "SERIALIZATION_VERSION": "2026.10.21"
+        "SCHEMA_VERSION": "2026.12.03",
+        "SERIALIZATION_VERSION": "2026.12.03"
       },
       "environment": {
         "HOST_BUILD_DIR": "${sourceDir}/build/${hostSystemName}"
@@ -34,7 +34,7 @@
         "CMAKE_LIBRARY_OUTPUT_DIRECTORY": "${sourceDir}/lib/${hostSystemName}/$<CONFIG>",
         "CMAKE_ARCHIVE_OUTPUT_DIRECTORY": "${sourceDir}/lib/${hostSystemName}/$<CONFIG>",
         "X_VCPKG_APPLOCAL_DEPS_INSTALL": "ON",
-        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/external/vcpkg/scripts/buildsystems/vcpkg.cmake",
+        "CMAKE_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
         "VCPKG_INSTALL_OPTIONS": "--clean-after-build",
         "VCPKG_INSTALLED_DIR": "$env{HOST_BUILD_DIR}/vcpkg_installed"
       },
@@ -92,6 +92,14 @@
         "VCPKG_HOST_TRIPLET": "x64-linux",
         "CMAKE_MAKE_PROGRAM": "make",
         "CMAKE_CXX_COMPILER": "g++"
+      },
+      "vendor": {
+        "microsoft.com/VisualStudioRemoteSettings/CMake/1.0": {
+          "sourceDir": "$env{HOME}/.vs/$ms{projectDirName}",
+          "copySourcesOptions": {
+            "exclusionList": [ ".vs", ".git", "out", "bin", "lib", "build", "installer", "output", "out" ]
+          }
+        }
       }
     },
     {
@@ -122,7 +130,7 @@
       "description": "Enables Google Benchmark targets.",
       "cacheVariables": {
         "BUILD_BENCHMARKS": "ON",
-        "CMAKE_RUNTIME_OUTPUT_DIRECTORY": "${sourceDir}/benchmarks/bin/${hostSystemName}"
+        "CMAKE_RUNTIME_OUTPUT_DIRECTORY": "${sourceDir}/benchmarks/bin/${hostSystemName}/$<CONFIG>"
       }
     },
     {
@@ -142,6 +150,47 @@
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug",
         "CMAKE_POSITION_INDEPENDENT_CODE": "ON"
+      }
+    },
+    {
+      "name": "architecture-check",
+      "hidden": true,
+      "description": "Enables the module architecture check target.",
+      "cacheVariables": {
+        "WEAVER_ARCH_CHECK": "ON"
+      }
+    },
+    {
+      "name": "regression-check",
+      "hidden": true,
+      "description": "Enables the deterministic regression check target.",
+      "cacheVariables": {
+        "WEAVER_REGRESSION_CHECK": "ON"
+      }
+    },
+    {
+      "name": "unit-tests",
+      "hidden": true,
+      "description": "Enables the C++ unit test suite.",
+      "cacheVariables": {
+        "WEAVER_BUILD_UNIT_TESTS": "ON"
+      }
+    },
+    {
+      "name": "coverage",
+      "hidden": true,
+      "inherits": [ "debug" ],
+      "description": "Enables GCC coverage instrumentation with debug symbols.",
+      "cacheVariables": {
+        "WEAVER_ENABLE_COVERAGE": "ON"
+      }
+    },
+    {
+      "name": "functional-tests",
+      "hidden": true,
+      "description": "Enables the functional test suite.",
+      "cacheVariables": {
+        "WEAVER_BUILD_FUNCTIONAL_TESTS": "ON"
       }
     },
     {
@@ -202,6 +251,26 @@
       "description": "Windows CLI Debug configuration."
     },
     {
+      "name": "windows-architecture",
+      "inherits": [ "app", "windows", "cli", "debug", "architecture-check" ],
+      "description": "Windows CLI Debug configuration with the architecture check enabled."
+    },
+    {
+      "name": "windows-regression",
+      "inherits": [ "app", "windows", "cli", "release", "regression-check" ],
+      "description": "Windows CLI Release configuration with the deterministic regression check enabled."
+    },
+    {
+      "name": "windows-unit-tests",
+      "inherits": [ "app", "windows", "cli", "debug", "unit-tests" ],
+      "description": "Windows CLI Debug configuration with the C++ unit test suite enabled."
+    },
+    {
+      "name": "windows-functional-tests",
+      "inherits": [ "app", "windows", "cli", "relWithDebInfo", "functional-tests" ],
+      "description": "Windows CLI RelWithDebInfo configuration with the functional test suite enabled."
+    },
+    {
       "name": "windows-cli-only-release",
       "inherits": [ "app", "windows", "cli", "release" ],
       "description": "Windows CLI Release configuration."
@@ -250,6 +319,31 @@
       "name": "linux-cli-only-debug",
       "inherits": [ "app", "linux", "cli", "debug" ],
       "description": "Linux CLI Debug configuration."
+    },
+    {
+      "name": "linux-architecture",
+      "inherits": [ "app", "linux", "cli", "debug", "architecture-check" ],
+      "description": "Linux CLI Debug configuration with the architecture check enabled."
+    },
+    {
+      "name": "linux-regression",
+      "inherits": [ "app", "linux", "cli", "release", "regression-check" ],
+      "description": "Linux CLI Release configuration with the deterministic regression check enabled."
+    },
+    {
+      "name": "linux-unit-tests",
+      "inherits": [ "app", "linux", "cli", "debug", "unit-tests" ],
+      "description": "Linux CLI Debug configuration with the C++ unit test suite enabled."
+    },
+    {
+      "name": "linux-unit-coverage",
+      "inherits": [ "app", "linux", "cli", "coverage", "unit-tests" ],
+      "description": "Linux CLI unit tests with GCC coverage instrumentation."
+    },
+    {
+      "name": "linux-functional-tests",
+      "inherits": [ "app", "linux", "cli", "relWithDebInfo", "functional-tests" ],
+      "description": "Linux CLI RelWithDebInfo configuration with the functional test suite enabled."
     },
     {
       "name": "linux-cli-only-debug-asan",
@@ -314,12 +408,12 @@
     {
       "name": "linux-pack-server",
       "inherits": [ "app", "linux", "cli", "release", "installer-r" ],
-      "description": "Linux CLI Release configuration used to build the server package (includes the R library)."
+      "description": "Linux CLI release producing a mandatory core DEB and optional R integration DEB."
     },
     {
       "name": "linux-pack-desktop",
       "inherits": [ "app", "linux", "gui", "release", "installer-r" ],
-      "description": "Linux GUI & CLI Release configuration used to build the desktop package (includes the R library)."
+      "description": "Linux Desktop release producing a mandatory core DEB and optional GUI and R integration DEBs."
     }
   ],
   "buildPresets": [
@@ -328,14 +422,14 @@
       "hidden": true,
       "description": "Base package for Windows builds",
       "configuration": "Release",
-      "jobs": 8
+      "jobs": 2
     },
     {
       "name": "linux-common-build-options",
       "hidden": true,
       "description": "Base package for Linux builds",
       "configuration": "Release",
-      "jobs": 0
+      "jobs": 2
     },
     {
       "name": "windows-full-suite-debug",
@@ -364,6 +458,38 @@
       "configurePreset": "windows-cli-only-debug",
       "description": "Build the Windows CLI Debug configuration.",
       "configuration": "Debug"
+    },
+    {
+      "name": "windows-architecture",
+      "inherits": [ "windows-common-build-options" ],
+      "configurePreset": "windows-architecture",
+      "description": "Run the module architecture check (no compilation).",
+      "configuration": "Debug",
+      "targets": [ "architecture_check" ]
+    },
+    {
+      "name": "windows-regression",
+      "inherits": [ "windows-common-build-options" ],
+      "configurePreset": "windows-regression",
+      "description": "Build WeaverCLI for the deterministic regression check.",
+      "configuration": "Release",
+      "targets": [ "WeaverCLI" ]
+    },
+    {
+      "name": "windows-unit-tests",
+      "inherits": [ "windows-common-build-options" ],
+      "configurePreset": "windows-unit-tests",
+      "description": "Build the C++ unit test suite.",
+      "configuration": "Debug",
+      "targets": [ "weaver_unit_tests" ]
+    },
+    {
+      "name": "windows-functional-tests",
+      "inherits": [ "windows-common-build-options" ],
+      "configurePreset": "windows-functional-tests",
+      "description": "Build WeaverCLI for the functional test suite.",
+      "configuration": "RelWithDebInfo",
+      "targets": [ "WeaverCLI" ]
     },
     {
       "name": "windows-cli-only-release",
@@ -448,6 +574,54 @@
       "configurePreset": "linux-cli-only-debug",
       "description": "Build the Linux CLI Debug configuration.",
       "configuration": "Debug"
+    },
+    {
+      "name": "linux-architecture",
+      "inherits": [ "linux-common-build-options" ],
+      "configurePreset": "linux-architecture",
+      "description": "Run the module architecture check (no compilation).",
+      "configuration": "Debug",
+      "targets": [ "architecture_check" ]
+    },
+    {
+      "name": "linux-regression",
+      "inherits": [ "linux-common-build-options" ],
+      "configurePreset": "linux-regression",
+      "description": "Build WeaverCLI for the deterministic Linux regression check.",
+      "configuration": "Release",
+      "targets": [ "WeaverCLI" ]
+    },
+    {
+      "name": "linux-unit-tests",
+      "inherits": [ "linux-common-build-options" ],
+      "configurePreset": "linux-unit-tests",
+      "description": "Build the C++ unit test suite.",
+      "configuration": "Debug",
+      "targets": [ "weaver_unit_tests" ]
+    },
+    {
+      "name": "linux-unit-coverage",
+      "inherits": [ "linux-common-build-options" ],
+      "configurePreset": "linux-unit-coverage",
+      "description": "Build the C++ unit tests with coverage instrumentation.",
+      "configuration": "Debug",
+      "targets": [ "weaver_unit_tests" ]
+    },
+    {
+      "name": "linux-unit-coverage-report",
+      "inherits": [ "linux-common-build-options" ],
+      "configurePreset": "linux-unit-coverage",
+      "description": "Generate overall and serialization-specific coverage reports.",
+      "configuration": "Debug",
+      "targets": [ "coverage_report" ]
+    },
+    {
+      "name": "linux-functional-tests",
+      "inherits": [ "linux-common-build-options" ],
+      "configurePreset": "linux-functional-tests",
+      "description": "Build WeaverCLI for the functional test suite.",
+      "configuration": "RelWithDebInfo",
+      "targets": [ "WeaverCLI" ]
     },
     {
       "name": "linux-cli-only-debug-asan",
@@ -563,7 +737,7 @@
             "name": "linux-pack-server",
             "displayName": "Linux Installer - CLI Only",
             "inherits": [ "server" ],
-            "description": "Generate Linux installation packages containing only the server/CLI binaries.",
+            "description": "Generate the Linux server core package and optional headless R integration package.",
             "configurePreset": "linux-pack-server",
             "generators": [ "DEB" ]
         },
@@ -571,11 +745,90 @@
             "name": "linux-pack-desktop",
             "displayName": "Linux Installer - GUI & CLI",
             "inherits": [ "desktop" ],
-            "description": "Generate Linux installer containing full suite desktop application packages.",
+            "description": "Generate the Linux Desktop core package and optional GUI and R integration packages.",
             "configurePreset": "linux-pack-desktop",
             "generators": [ "DEB" ]
         }
     ],
+  "testPresets": [
+    {
+      "name": "windows-regression",
+      "configurePreset": "windows-regression",
+      "configuration": "Release",
+      "execution": {
+        "jobs": 2
+      },
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "linux-regression",
+      "configurePreset": "linux-regression",
+      "configuration": "Release",
+      "execution": {
+        "jobs": 2
+      },
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "windows-unit-tests",
+      "configurePreset": "windows-unit-tests",
+      "configuration": "Debug",
+      "execution": {
+        "jobs": 2
+      },
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "linux-unit-tests",
+      "configurePreset": "linux-unit-tests",
+      "configuration": "Debug",
+      "execution": {
+        "jobs": 2
+      },
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "linux-unit-coverage",
+      "configurePreset": "linux-unit-coverage",
+      "configuration": "Debug",
+      "execution": {
+        "jobs": 2
+      },
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "windows-functional-tests",
+      "configurePreset": "windows-functional-tests",
+      "configuration": "RelWithDebInfo",
+      "execution": {
+        "jobs": 2
+      },
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "linux-functional-tests",
+      "configurePreset": "linux-functional-tests",
+      "configuration": "RelWithDebInfo",
+      "execution": {
+        "jobs": 2
+      },
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ],
   "workflowPresets": [
     {
       "name": "windows-cli-only-debug",
@@ -592,6 +845,132 @@
       ]
     },
     {
+      "name": "linux-unit-coverage",
+      "description": "Workflow to configure, build and run C++ unit tests with coverage instrumentation.",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "linux-unit-coverage"
+        },
+        {
+          "type": "build",
+          "name": "linux-unit-coverage"
+        },
+        {
+          "type": "test",
+          "name": "linux-unit-coverage"
+        },
+        {
+          "type": "build",
+          "name": "linux-unit-coverage-report"
+        }
+      ]
+    },
+    {
+      "name": "windows-functional-tests",
+      "description": "Workflow to configure, build WeaverCLI and run the functional test suite.",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "windows-functional-tests"
+        },
+        {
+          "type": "build",
+          "name": "windows-functional-tests"
+        },
+        {
+          "type": "test",
+          "name": "windows-functional-tests"
+        }
+      ]
+    },
+    {
+      "name": "windows-architecture",
+      "description": "Workflow to configure and run the module architecture check.",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "windows-architecture"
+        },
+        {
+          "type": "build",
+          "name": "windows-architecture"
+        }
+      ]
+    },
+    {
+      "name": "linux-functional-tests",
+      "description": "Workflow to configure, build WeaverCLI and run the functional test suite.",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "linux-functional-tests"
+        },
+        {
+          "type": "build",
+          "name": "linux-functional-tests"
+        },
+        {
+          "type": "test",
+          "name": "linux-functional-tests"
+        }
+      ]
+    },
+    {
+      "name": "windows-regression",
+      "description": "Workflow to configure, build WeaverCLI and run the deterministic regression check.",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "windows-regression"
+        },
+        {
+          "type": "build",
+          "name": "windows-regression"
+        },
+        {
+          "type": "test",
+          "name": "windows-regression"
+        }
+      ]
+    },
+    {
+      "name": "linux-regression",
+      "description": "Workflow to configure, build WeaverCLI and run the Linux deterministic regression check.",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "linux-regression"
+        },
+        {
+          "type": "build",
+          "name": "linux-regression"
+        },
+        {
+          "type": "test",
+          "name": "linux-regression"
+        }
+      ]
+    },
+    {
+      "name": "windows-unit-tests",
+      "description": "Workflow to configure, build and run all C++ unit tests.",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "windows-unit-tests"
+        },
+        {
+          "type": "build",
+          "name": "windows-unit-tests"
+        },
+        {
+          "type": "test",
+          "name": "windows-unit-tests"
+        }
+      ]
+    },
+    {
       "name": "windows-cli-only-release",
       "description": "Workflow to configure and build the Windows CLI Release target.",
       "steps": [
@@ -602,6 +981,24 @@
         {
           "type": "build",
           "name": "windows-cli-only-release"
+        }
+      ]
+    },
+    {
+      "name": "linux-unit-tests",
+      "description": "Workflow to configure, build and run all C++ unit tests.",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "linux-unit-tests"
+        },
+        {
+          "type": "build",
+          "name": "linux-unit-tests"
+        },
+        {
+          "type": "test",
+          "name": "linux-unit-tests"
         }
       ]
     },
@@ -742,6 +1139,20 @@
         {
           "type": "build",
           "name": "linux-cli-only-debug"
+        }
+      ]
+    },
+    {
+      "name": "linux-architecture",
+      "description": "Workflow to configure and run the module architecture check.",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "linux-architecture"
+        },
+        {
+          "type": "build",
+          "name": "linux-architecture"
         }
       ]
     },

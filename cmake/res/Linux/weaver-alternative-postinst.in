@@ -1,0 +1,14 @@
+#!/bin/sh
+set -e
+
+case "$1" in
+	configure)
+		update-alternatives --install \
+			"/usr/bin/@WEAVER_ALTERNATIVE_NAME@" \
+			"@WEAVER_ALTERNATIVE_NAME@" \
+			"@WEAVER_ALTERNATIVE_PATH@" \
+			@WEAVER_ALTERNATIVE_PRIORITY@
+		;;
+esac
+
+exit 0

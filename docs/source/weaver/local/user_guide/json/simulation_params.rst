@@ -1,4 +1,3 @@
-
 =================
 simulation_params
 =================
@@ -54,7 +53,7 @@ Properties:
      - Enables a growth and reproduction test mode.
    * - ``runDays``
      - ``integer``
-     - Number of simulation days. Minimum value: ``1``.
+     - Number of simulation days. ``0`` initializes the landscape and writes the initial checkpoint without advancing simulation steps.
    * - ``timeStepsPerDay``
      - ``number``
      - Number of time steps per day. Must be greater than ``0.0``.
@@ -203,13 +202,15 @@ Properties:
      - Periodicity of intermediate volume saves. Minimum value: ``0``.
    * - ``saveAnimalsEachDayStart``
      - ``boolean``
-     - Saves animal states at the start of each day.
+     - Saves animal states at the start of each day, including instar data used by the simulation analysis.
    * - ``saveAnimalsEachDayEnd``
      - ``boolean``
-     - Saves animal states at the end of each day.
+     - Saves animal states at the end of each day, including instar data used by the simulation analysis.
    * - ``saveCellsEachDay``
      - ``boolean``
-     - Saves cell data each day.
+     - Saves cell resource quantities at each ``recordEach`` interval and the effective
+       species/instar habitat-domain cells to ``habitat_domain_cells.txt``. Use
+       ``recordEach: 1`` to inspect quantities at every time step in Simulation Results Analysis.
    * - ``saveAnimalsEachDayVoracities``
      - ``boolean``
      - Saves voracity data for each animal daily.
@@ -251,7 +252,7 @@ Hierarchical Summary
         │       ├── coefficientOfVariationThreshold: number ≥ 0.0
         │       └── stabilityCalculationInterval: number > 0.0
         ├── growthAndReproTest: boolean
-        ├── runDays: integer ≥ 1
+        ├── runDays: integer ≥ 0
         ├── timeStepsPerDay: number > 0.0
         ├── initFromFixedSeed:
         │   ├── enabled: boolean

@@ -4,6 +4,9 @@ Getting Started
 Install Weaver Manager
 ----------------------
 
+End-user installation
+~~~~~~~~~~~~~~~~~~~~~
+
 Download the Manager package for your operating system from the `Weaver Manager releases <https://github.com/jordiSpider/Weaver/releases?q=manager>`_ page and install it using the standard procedure for that platform. This page filters releases by ``manager``; select the most recent result for Weaver Manager. The repository's ``latest`` release may belong to Weaver, not the Manager.
 
 .. tab-set::
@@ -82,13 +85,34 @@ Download the Manager package for your operating system from the `Weaver Manager 
 
          Installer completion page. Select ``Finish`` to close setup.
 
-   .. tab-item:: macOS
-
-      .. macOS installation instructions will be added later.
-
    .. tab-item:: Linux
 
       .. Linux installation instructions will be added later.
+
+Developer installation
+~~~~~~~~~~~~~~~~~~~~~~
+
+To build and package Weaver Manager from source, install the following prerequisites:
+
+* CMake 3.25 or newer.
+* A bootstrapped vcpkg checkout at ``../external/vcpkg`` relative to the ``manager`` directory. Dependencies are declared in ``manager/vcpkg.json``; the project uses Qt 6.5 or newer and OpenSSL Crypto.
+* Visual Studio 18 2026 (x64) for Windows builds. NSIS 3.03 or newer is required to package Windows installers.
+* Ninja for Linux and macOS builds.
+
+From the ``manager`` directory, run the workflow for your platform:
+
+.. code-block:: console
+
+   # Windows x64 Release
+   cmake --workflow --preset manager-windows-release-pack
+
+   # Linux Release
+   cmake --workflow --preset manager-linux-release-pack
+
+   # macOS Release
+   cmake --workflow --preset manager-macos-release-pack
+
+Each workflow configures, builds, and packages Weaver Manager. Build products are written under ``bin/<platform>/<configuration>`` and installers under ``installer``. For a Windows build with the **Add Test Installer** feature, use ``cmake --workflow --preset manager-windows-test-release-pack`` instead; this test-feature build can coexist with the regular Windows build.
 
 Weaver Manager menus
 --------------------

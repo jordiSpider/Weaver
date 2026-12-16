@@ -1,5 +1,6 @@
 
 #include "App/Model/IBM/Landscape/Map/TerrainCells/PatchApplicator/HabitatDomain/CellHabitatDomain.h"
+#include "Misc/SerializationTrace.h"
 
 
 using namespace std;
@@ -23,14 +24,11 @@ CellHabitatDomain::~CellHabitatDomain()
 {
     
 }
-
-
-
-BOOST_CLASS_EXPORT(CellHabitatDomain)
+BOOST_CLASS_EXPORT_IMPLEMENT(CellHabitatDomain)
 
 template <class Archive>
 void CellHabitatDomain::serialize(Archive &ar, const unsigned int) {
-    ar & boost::serialization::base_object<CellHabitatDomainInterface>(*this);
+    WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<CellHabitatDomainInterface>(*this));
 }
 
 // Specialisation

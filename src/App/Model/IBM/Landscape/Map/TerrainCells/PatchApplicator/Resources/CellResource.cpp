@@ -1,7 +1,10 @@
-#include "App/Model/IBM/Landscape/Map/TerrainCells/PatchApplicator/Resources/CellResource.h"
+#include "App/Model/IBM/Landscape/Map/TerrainCells/PatchApplicator/Resources/CellResource.h"
+#include "App/Model/IBM/Landscape/Map/TerrainCells/TerrainCell.h"
+#include "Misc/SerializationTrace.h"
 
-#include "App/Model/IBM/Landscape/Landscape.h"
-#include "App/Manager/LogManager.h"
+#include "App/Model/IBM/Landscape/Map/MapWorld.h"
+#include "App/Model/IBM/Landscape/Map/Map.h"
+#include "Misc/LogManager.h"
 
 using namespace std;
 
@@ -13,7 +16,7 @@ CellResource::CellResource()
 	
 }
 
-CellResource::CellResource(Landscape* const landscape, TerrainCell* terrainCell, const size_t newResourcePatchPriority, ResourceSpecies& resourceSpecies, ResourceSource* const newResourceSource)
+CellResource::CellResource(MapWorld* const landscape, TerrainCell* terrainCell, const size_t newResourcePatchPriority, ResourceSpecies& resourceSpecies, ResourceSource* const newResourceSource)
 	: CellResourceInterface(landscape->generateEdibleId(), terrainCell, newResourcePatchPriority, resourceSpecies),
 	  growthBuildingBlock(this, &resourceSpecies.getMutableGrowthBuildingBlock(), newResourceSource)
 {
@@ -40,7 +43,7 @@ void CellResource::update()
 	
 }
 
-void CellResource::applySource(Landscape* const landscape, const ResourceSource* const source, const size_t resourcePatchPriority)
+void CellResource::applySource(MapWorld* const landscape, const ResourceSource* const source, const size_t resourcePatchPriority)
 {
 	setPatchPriority(resourcePatchPriority);
 
@@ -48,7 +51,7 @@ void CellResource::applySource(Landscape* const landscape, const ResourceSource*
 	getMutableGrowthBuildingBlock().applySource(landscape->getCompetitionAmongResourceSpecies(), source);
 }
 
-void CellResource::growth(Landscape* const landscape)
+void CellResource::growth(MapWorld* const landscape)
 {
 	const WetMass excess = getMutableGrowthBuildingBlock().growth(
 		landscape, getTerrainCell()->getPatchApplicator().getCellMoisture().getMoisture(),
@@ -62,7 +65,7 @@ void CellResource::growth(Landscape* const landscape)
 	}
 }
 
-void CellResource::spread(Landscape* const landscape, const WetMass& massToSpread)
+void CellResource::spread(MapWorld* const landscape, const WetMass& massToSpread)
 {
 	#ifdef DEBUG
 	if constexpr(DIMENSIONS == 3u)
@@ -72,28 +75,7 @@ void CellResource::spread(Landscape* const landscape, const WetMass& massToSprea
     #endif
 
 
-	vector<TerrainCell*> neighbours;
-
-	for(unsigned char i = 0; i < DIMENSIONS; i++)
-    {
-        Axis axis = magic_enum::enum_cast<Axis>(i).value();
-
-		PointSpatialTree point = static_cast<const SpatialTreeTerrainCell*>(getTerrainCell())->getPosition();
-
-        if(getTerrainCell()->getPosition().get(axis) > 0u)
-		{
-			point.set(axis, getTerrainCell()->getPosition().get(axis) - 1u);
-
-			neighbours.push_back(getMutableTerrainCell()->getCell(point));
-		}
-
-		if(getTerrainCell()->getPosition().get(axis) < static_cast<const SpatialTree*>(landscape->getMap())->getAxisSize(static_cast<const SpatialTreeTerrainCell*>(getTerrainCell())->getPosition().getDepth())-1)
-		{
-			point.set(axis, getTerrainCell()->getPosition().get(axis) + 1u);
-
-			neighbours.push_back(getMutableTerrainCell()->getCell(point));
-		}
-    }
+	const vector<TerrainCell*> neighbours = landscape->getMap()->getAdjacentCellsAtSameResolution(*getMutableTerrainCell());
 
 
 	const WetMass massPerNeighbour(massToSpread.getValue() / static_cast<double>(DIMENSIONS * 2));
@@ -110,7 +92,7 @@ void CellResource::spread(Landscape* const landscape, const WetMass& massToSprea
 	}
 }
 
-void CellResource::addBiomass(Landscape* const landscape, const WetMass& addedMass, const bool competitionAmongResourceSpecies) 
+void CellResource::addBiomass(MapWorld* const landscape, const WetMass& addedMass, const bool competitionAmongResourceSpecies) 
 { 
 	const WetMass excess = getMutableGrowthBuildingBlock().addBiomass(addedMass, competitionAmongResourceSpecies);
 
@@ -170,11 +152,7 @@ void CellResource::setSpeciesGrowth(SpeciesGrowth* newSpeciesGrowth)
 void CellResource::substractBiomass(const DryMass& dryMassToBeSubstracted, bool, const PointContinuous &, const PreciseDouble &, const bool competitionAmongResourceSpecies)
 {
 	getMutableGrowthBuildingBlock().substractBiomass(dryMassToBeSubstracted, competitionAmongResourceSpecies);
-
-	if(static_cast<const SpatialTreeTerrainCell*>(getTerrainCell())->getParent() != nullptr)
-    {
-		static_cast<BranchCellResource&>(static_cast<SpatialTreeTerrainCell*>(getMutableTerrainCell())->getMutableParent()->getMutablePatchApplicator().getMutableCellResource(getSpecies()->getResourceSpeciesId())).substractBiomassUp(dryMassToBeSubstracted);
-	}
+	getMutableTerrainCell()->propagateResourceBiomassSubtraction(getSpecies()->getResourceSpeciesId(), dryMassToBeSubstracted);
 }
 
 void CellResource::substractBiomassDown(const DryMass& dryMassToBeSubstracted, const bool, const PointContinuous &, const PreciseDouble &, const bool competitionAmongResourceSpecies)
@@ -189,9 +167,9 @@ BOOST_CLASS_EXPORT(CellResource)
 
 template <class Archive>
 void CellResource::serialize(Archive &ar, const unsigned int) {
-	ar & boost::serialization::base_object<CellResourceInterface>(*this);
+	WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<CellResourceInterface>(*this));
 
-	ar & growthBuildingBlock;
+	WEAVER_SERIALIZE_FIELD(ar, growthBuildingBlock);
 
 	if (Archive::is_loading::value)
 	{

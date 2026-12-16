@@ -18,6 +18,7 @@
 #include <boost/archive/binary_oarchive.hpp>
 
 
+#include "Misc/Units/StructuralUnits.h"
 #include "App/Model/IBM/Landscape/Map/Patches/Patch.h"
 
 
@@ -33,7 +34,7 @@
 
 
 class TerrainCell;
-class Landscape;
+class MapWorld;
 
 
 /**
@@ -108,6 +109,12 @@ public:
      */
     size_t getNumberOfResources() const;
 
+    void addResourceBiomass(const WetMass& biomassToAdd);
+    void removeResourceBiomass(const WetMass& biomassToRemove);
+    void setTotalFullCapacity(bool newTotalFullCapacityValue);
+    const WetMass& getTotalResourceBiomass() const;
+    bool isTotalFullCapacity() const;
+
     /**
      * @brief Get a const reference to the cell's obstacle interface.
      * @return const reference to CellObstacleInterface
@@ -173,7 +180,7 @@ public:
      * @param resourceSpecies Resource species to add
      * @param resourceBaseSource Base resource source
      */
-    virtual void addResourceSpecies(Landscape* const landscape, std::vector<std::vector<std::vector<CellResource*>>>& landscapeResources, ResourceSpecies& resourceSpecies, ResourceSource* const resourceBaseSource)=0;
+    virtual void addResourceSpecies(MapWorld* const landscape, std::vector<std::vector<std::vector<CellResource*>>>& landscapeResources, ResourceSpecies& resourceSpecies, ResourceSource* const resourceBaseSource)=0;
 
     /**
      * @brief Add an animal species to the cell.
@@ -187,7 +194,7 @@ public:
      * @param patch Patch to apply
      * @return Pair of booleans indicating whether patch was applied and full coverage
      */
-    virtual std::pair<bool, bool> applyPatch(Landscape* const landscape, const Patch &patch)=0;
+    virtual std::pair<bool, bool> applyPatch(MapWorld* const landscape, const Patch &patch)=0;
     
     /**
      * @brief Serialization method.
@@ -211,6 +218,9 @@ protected:
     /// Pointer to the cell habitat domain interface
     CellHabitatDomainInterface* cellHabitatDomain;
 
+    WetMass totalResourceBiomass{0.0};
+    bool totalFullCapacity = false;
+
     /**
      * @brief Check if a patch can be applied as full coverage in the cell.
      * @param patch Patch to check
@@ -224,7 +234,7 @@ protected:
      * @param source PathSource to apply
      * @param newPatchPriority Patch priority
      */
-    void setCellElement(Landscape* const landscape, const PathSource &source, const size_t newPatchPriority);
+    void setCellElement(MapWorld* const landscape, const PathSource &source, const size_t newPatchPriority);
 
     /**
      * @brief Applies a path source to the landscape cell.
@@ -236,7 +246,7 @@ protected:
      * @param source The PathSource to apply.
      * @param newPatchPriority Priority of the patch to apply.
      */
-    virtual void applySource(Landscape* const landscape, const PathSource &source, const size_t newPatchPriority) = 0;
+    virtual void applySource(MapWorld* const landscape, const PathSource &source, const size_t newPatchPriority) = 0;
 
     /**
      * @brief Sets the cell moisture from a MoistureSource.
@@ -247,7 +257,7 @@ protected:
      * @param source The MoistureSource to apply.
      * @param newMoisturePatchPriority Priority of the moisture patch.
      */
-    virtual void setCellMoisture(Landscape* const landscape, const MoistureSource &source, const size_t newMoisturePatchPriority) = 0;
+    virtual void setCellMoisture(MapWorld* const landscape, const MoistureSource &source, const size_t newMoisturePatchPriority) = 0;
 
     /**
      * @brief Sets the cell resource from a ResourceSource.
@@ -258,7 +268,7 @@ protected:
      * @param source The ResourceSource to apply.
      * @param newResourcePatchPriority Priority of the resource patch.
      */
-    virtual void setCellResource(Landscape* const landscape, const ResourceSource &source, const size_t newResourcePatchPriority) = 0;
+    virtual void setCellResource(MapWorld* const landscape, const ResourceSource &source, const size_t newResourcePatchPriority) = 0;
 
     /**
      * @brief Sets the cell obstacle from an ObstacleSource.
@@ -269,7 +279,7 @@ protected:
      * @param source The ObstacleSource to apply.
      * @param newObstaclePatchPriority Priority of the obstacle patch.
      */
-    virtual void setCellObstacle(Landscape* const landscape, const ObstacleSource &source, const size_t newObstaclePatchPriority) = 0;
+    virtual void setCellObstacle(MapWorld* const landscape, const ObstacleSource &source, const size_t newObstaclePatchPriority) = 0;
 
     /**
      * @brief Sets the cell habitat domain from a HabitatDomainSource.
@@ -280,7 +290,7 @@ protected:
      * @param source The HabitatDomainSource to apply.
      * @param newHabitatDomainPatchPriority Priority of the habitat domain patch.
      */
-    virtual void setCellHabitatDomain(Landscape* const landscape, const HabitatDomainSource &source, const size_t newHabitatDomainPatchPriority) = 0;
+    virtual void setCellHabitatDomain(MapWorld* const landscape, const HabitatDomainSource &source, const size_t newHabitatDomainPatchPriority) = 0;
 
 private:
     /**

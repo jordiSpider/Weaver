@@ -68,4 +68,6 @@ public:
     void serialize(Archive &ar, const unsigned int version);
 };
 
+BOOST_CLASS_EXPORT_KEY(CellObstacle)
+
 #endif /* CELL_OBSTACLE_H_ */

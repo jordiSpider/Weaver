@@ -1,6 +1,7 @@
 
 #include "Misc/PathUtils.h"
 
+#include <cstdlib>
 #include <stdexcept>
 
 #ifdef _WIN32
@@ -30,6 +31,27 @@ fs::path getDefaultOutputFolderPath() {
 		return fs::path(std::getenv("HOME")) / "Documents" / WEAVER_PROGRAM_NAME
 			/ WEAVER_PROGRAM_VERSION_DISPLAY / WEAVER_PROGRAM_EDITION / "output";
 	#endif
+}
+
+fs::path resolvePath(const fs::path& path) {
+	fs::path pathToResolve = path;
+
+#ifndef _WIN32
+	const string pathString = path.string();
+	if (pathString == "~" || pathString.rfind("~/", 0) == 0) {
+		const char* home = std::getenv("HOME");
+		if (home == nullptr || home[0] == '\0') {
+			throw std::runtime_error("HOME environment variable not found while expanding '~'.");
+		}
+
+		pathToResolve = fs::path(home);
+		if (pathString.size() > 2) {
+			pathToResolve /= pathString.substr(2);
+		}
+	}
+#endif
+
+	return fs::weakly_canonical(pathToResolve);
 }
 
 #ifdef _WIN32

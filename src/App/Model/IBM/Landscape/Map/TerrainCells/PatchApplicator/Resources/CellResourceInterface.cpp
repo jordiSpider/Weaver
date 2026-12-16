@@ -1,21 +1,24 @@
 
 #include "App/Model/IBM/Landscape/Map/TerrainCells/PatchApplicator/Resources/CellResourceInterface.h"
+#include "Misc/SerializationTrace.h"
 
-#include "App/Model/IBM/Landscape/Map/SpatialTree.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Animals/Feeding/PredationContext.h"
+
+#include <cmath>
 
 using namespace std;
 
 
 
 CellResourceInterface::CellResourceInterface()
-    : Edible(), CellElement()
+    : AvailableResource(), CellElement()
 {
 	
 }
 
 
 CellResourceInterface::CellResourceInterface(id_type id, TerrainCell* terrainCell, const size_t newResourcePatchPriority, ResourceSpecies& resourceSpecies)
-    : Edible(id, &resourceSpecies, terrainCell), CellElement(newResourcePatchPriority), signature(getSpecies()->getResourceSpeciesId())
+    : AvailableResource(id, &resourceSpecies, terrainCell), CellElement(newResourcePatchPriority), signature(getSpecies()->getResourceSpeciesId())
 {
 	
 }
@@ -37,6 +40,11 @@ const ResourceSpecies* CellResourceInterface::getSpecies() const
 	return static_cast<const ResourceSpecies*>(Edible::getSpecies()); 
 }
 
+size_t CellResourceInterface::getResourceSpeciesIndex() const
+{
+	return getSpecies()->getResourceSpeciesId();
+}
+
 ResourceSpecies* CellResourceInterface::getMutableSpecies() 
 { 
 	return static_cast<ResourceSpecies*>(Edible::getMutableSpecies()); 
@@ -52,16 +60,25 @@ DryMass CellResourceInterface::turnIntoDryMass(const DryMass &targetDryMass, con
 	return DryMass(fmin(predatorRemainingVoracity, targetDryMass.getValue()));
 }
 
+DryMass CellResourceInterface::calculateAvailableDryMass(bool fullCoverage, const PointContinuous& position, const PreciseDouble& radius) const
+{
+	return calculateDryMassAvailable(fullCoverage, &position, radius);
+}
 
+void CellResourceInterface::onPredated(const DryMass& mass, bool fullCoverage, const PointContinuous& position,
+	const PreciseDouble& radius, const PredationContext& context)
+{
+	substractBiomass(mass, fullCoverage, position, radius, context.competitionAmongResourceSpecies);
+}
 
 BOOST_SERIALIZATION_ASSUME_ABSTRACT(CellResourceInterface)
 
 template <class Archive>
 void CellResourceInterface::serialize(Archive &ar, const unsigned int) {
-	ar & boost::serialization::base_object<Edible>(*this);
-	ar & boost::serialization::base_object<CellElement>(*this);
+	WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<Edible>(*this));
+	WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<CellElement>(*this));
 
-	ar & signature;
+	WEAVER_SERIALIZE_FIELD(ar, signature);
 }
 
 // // Specialisation

@@ -7,20 +7,9 @@
 #define ELEMENT_FACTORY_H_
 
 
-#include <memory>
+#include <nlohmann/json_fwd.hpp>
 
-#include <nlohmann/json.hpp>
-
-#include "Misc/JsonValidator/Elements/Element.h"
-#include "Misc/JsonValidator/Elements/Array.h"
-#include "Misc/JsonValidator/Elements/Tuple.h"
-#include "Misc/JsonValidator/Elements/String.h"
-#include "Misc/JsonValidator/Elements/Integer.h"
-#include "Misc/JsonValidator/Elements/Number.h"
-#include "Misc/JsonValidator/Elements/Boolean.h"
-#include "Misc/JsonValidator/Elements/Object.h"
-#include "Misc/JsonValidator/Exceptions.h"
-#include "Misc/EnumClass.h"
+class Element;
 
 
 /**

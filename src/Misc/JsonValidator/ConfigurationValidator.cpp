@@ -339,6 +339,8 @@ void validateLevel(const fs::path& dir,const fs::path& configRoot,const json& le
             auto rule=d["files"]; auto pat=globRegex(rule.value("pattern","*.json")); std::regex re(pat); size_t count=0;
             for(const auto& entry:fs::directory_iterator(p)) if(entry.is_regular_file()&&std::regex_match(entry.path().filename().string(),re)) {
                 ++count; auto rel=fs::relative(entry.path(),configRoot).generic_string();
+                const auto fileType = rule.value("type", "");
+                if (fileType == "csv" || fileType == "checkpoint") continue;
                 const auto schemaName=rule.value("schema", "");
                 try { auto doc=readJson(entry.path()); docs[rel]=doc; auto schema=schemas.find(schemaName); if(schema==schemas.end()) throw std::runtime_error("Embedded schema not found: "+schemaName); JsonValidator validator(schema->second,schemaName); validator.validate(entry.path().filename().string(),doc); }
                 catch(const ValidatorConfigJSONException& e){auto [path,message]=configExceptionDetails(e.what());auto schema=schemas.find(schemaName);const auto schemaPath=schema==schemas.end()?std::string{}:schemaPathForInstance(parseJson(schema->second),path,message);issue(result,"schema_validation",message,rel,path,schemaPath);}
@@ -354,6 +356,7 @@ void validateLevel(const fs::path& dir,const fs::path& configRoot,const json& le
         const auto fileSchemaPath = structurePath + "/files/" + std::to_string(fileIndex);
         auto name=f.value("name",""); auto p=dir/name;
         if(!fs::is_regular_file(p)){if(f.value("required",false))issue(result,"required_file_missing","Required file is missing",name,"",fileSchemaPath+"/required");continue;}
+        if (f.value("type", "") == "csv") continue;
         const auto schemaName=f.value("schema", "");
         try {auto doc=readJson(p); docs[name]=doc; auto schema=schemas.find(schemaName); if(schema==schemas.end()) throw std::runtime_error("Embedded schema not found: "+schemaName); JsonValidator v(schema->second,schemaName);v.validate(name,doc);}
         catch(const ValidatorConfigJSONException&e){auto [path,message]=configExceptionDetails(e.what());auto schema=schemas.find(schemaName);const auto schemaPath=schema==schemas.end()?std::string{}:schemaPathForInstance(parseJson(schema->second),path,message);issue(result,"schema_validation",message,name,path,schemaPath);}
@@ -441,8 +444,8 @@ void validateOntogeneticCsv(const fs::path& configRoot, const std::string& filen
                             const std::vector<std::string>& expectedColumns,
                             const std::vector<std::string>& expectedRows,
                             ValidationResult& result, const bool checkColumnSums) {
-    const std::string relativeFile = "species/" + filename;
-    const fs::path path = configRoot / "species" / filename;
+    const std::string relativeFile = filename;
+    const fs::path path = configRoot / filename;
     if (!fs::is_regular_file(path)) return; // The structure validator reports required files.
 
     OntogeneticCsvTable table;
@@ -522,14 +525,14 @@ void validateOntogeneticLinks(const fs::path& configRoot, const std::unordered_m
                               const ValidationResult& jsonValidation, ValidationResult& result) {
     for (const auto& diagnostic : jsonValidation.errors) {
         if (diagnostic.code == "schema_validation" &&
-            (diagnostic.file.rfind("species/", 0) == 0 || diagnostic.file.rfind("resources/", 0) == 0)) return;
+            (diagnostic.file.rfind("animals/", 0) == 0 || diagnostic.file.rfind("resources/", 0) == 0)) return;
     }
 
     std::vector<std::string> predatorLabels;
     std::vector<std::string> preyLabels;
     std::set<std::string> speciesNames;
     for (const auto& [file, document] : docs) {
-        const bool animal = file.rfind("species/", 0) == 0;
+        const bool animal = file.rfind("animals/", 0) == 0;
         const bool resource = file.rfind("resources/", 0) == 0;
         if (!animal && !resource) continue;
         try {
@@ -558,6 +561,55 @@ void validateOntogeneticLinks(const fs::path& configRoot, const std::unordered_m
     validateOntogeneticCsv(configRoot, "ontogeneticLinksPreference.csv", predatorLabels, preyLabels, result, true);
     validateOntogeneticCsv(configRoot, "ontogeneticLinksProfitability.csv", predatorLabels, preyLabels, result, false);
 }
+
+void validateCheckpointOntogeneticMatrices(const fs::path& configRoot,
+                                           const std::unordered_map<std::string, json>& docs,
+                                           ValidationResult& result) {
+    const bool hasTaxonAdditions = std::any_of(docs.begin(), docs.end(), [](const auto& entry) {
+        return entry.first.rfind("animals/", 0) == 0 || entry.first.rfind("resources/", 0) == 0;
+    });
+    const bool hasPreferenceMatrix = fs::is_regular_file(configRoot / "ontogeneticLinksPreference.csv");
+    const bool hasProfitabilityMatrix = fs::is_regular_file(configRoot / "ontogeneticLinksProfitability.csv");
+    const bool matricesRequired = hasTaxonAdditions || (hasPreferenceMatrix != hasProfitabilityMatrix);
+
+    for (const std::string filename : {"ontogeneticLinksPreference.csv", "ontogeneticLinksProfitability.csv"}) {
+        const auto path = configRoot / filename;
+        if (!fs::is_regular_file(path)) {
+            if (matricesRequired) {
+                issue(result, "required_file_missing",
+                      "Both ontogenetic matrices are required when adding animals or resources, or when either matrix is provided.", filename);
+            }
+            continue;
+        }
+
+        try {
+            const auto table = readOntogeneticTable(path);
+            if (table.rows.empty()) {
+                issue(result, "invalid_ontogenetic_csv", "CSV matrix has no data rows.", filename);
+                continue;
+            }
+            for (std::size_t row = 0; row < table.rows.size(); ++row) {
+                if (table.values[row].size() != table.columns.size()) {
+                    issue(result, "invalid_ontogenetic_row_width",
+                          "CSV row '" + table.rows[row] + "' has " + std::to_string(table.values[row].size()) +
+                          " values; expected " + std::to_string(table.columns.size()) + ".", filename,
+                          "/rows/" + escapePointerToken(table.rows[row]));
+                    continue;
+                }
+                for (std::size_t column = 0; column < table.columns.size(); ++column) {
+                    double value = 0.0;
+                    if (!parseCsvNumber(table.values[row][column], value)) {
+                        issue(result, "invalid_ontogenetic_value", "Cell is not a finite number.", filename,
+                              "/rows/" + escapePointerToken(table.rows[row]) +
+                              "/columns/" + escapePointerToken(table.columns[column]));
+                    }
+                }
+            }
+        } catch (const std::exception& e) {
+            issue(result, "invalid_ontogenetic_csv", e.what(), filename);
+        }
+    }
+}
 }
 
 ConfigurationValidator::ConfigurationValidator(std::string_view configurationStructure,
@@ -569,7 +621,9 @@ ConfigurationValidator::ConfigurationValidator(std::string_view configurationStr
 
 ValidationResult ConfigurationValidator::validate(
     const fs::path& configDirectory,
-    const std::string_view expectedSchemaVersion) const {
+    const std::string_view expectedSchemaVersion,
+    const ConfigurationValidationMode mode) const {
+    const bool checkpointConfiguration = mode == ConfigurationValidationMode::FromCheckpoint;
     ValidationResult result; std::unordered_map<std::string,json> docs;
     try {
         auto structure=parseJson(configurationStructure_);
@@ -578,7 +632,8 @@ ValidationResult ConfigurationValidator::validate(
             if(document.is_object()&&document.contains("version")&&document["version"].is_string()&&document["version"].get<std::string>()!=expectedSchemaVersion)
                 issue(result,"schema_version_mismatch","Expected configuration schema version "+std::string(expectedSchemaVersion)+", found "+document["version"].get<std::string>(),file,"/version","#/properties/version");
         }
-        validateOntogeneticLinks(configDirectory, docs, result, result);
+        if (checkpointConfiguration) validateCheckpointOntogeneticMatrices(configDirectory, docs, result);
+        else validateOntogeneticLinks(configDirectory, docs, result, result);
         if(!constraints_.empty()) {
             auto constraints=parseJson(constraints_);
             if(constraints.contains("constraints")&&constraints["constraints"].is_array()) for(std::size_t constraintIndex = 0; constraintIndex < constraints["constraints"].size(); ++constraintIndex) {
@@ -634,6 +689,9 @@ ValidationResult ConfigurationValidator::validate(
                 catch(const std::exception&e){issue(result,"invalid_constraint",e.what(),"constraints.json","",assertSchemaPath);}
             }
         }
-    } catch(const std::exception&e){ issue(result, "validator_setup", e.what(), "configuration_structure.json"); }
+    } catch(const std::exception&e){
+        issue(result, "validator_setup", e.what(), checkpointConfiguration ?
+              "configuration_structure_from_checkpoint.json" : "configuration_structure.json");
+    }
     return result;
 }

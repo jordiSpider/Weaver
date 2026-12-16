@@ -61,7 +61,7 @@ protected:
      * @param timeStepsPerDay Number of timesteps per day.
      * @return Created animal.
      */
-    AnimalNonStatistical* createAnimal(Landscape* const landscape, const Instar &instar, AnimalSpecies* animalSpecies, const Genome* const genome, const bool saveGenetics, std::vector<fmt::memory_buffer>& geneticsText, const TimeStep actualTimeStep, const PreciseDouble& timeStepsPerDay);
+    AnimalNonStatistical* createAnimal(AnimalWorld* const landscape, const Instar &instar, AnimalSpecies* animalSpecies, const Genome* const genome, const bool saveGenetics, std::vector<fmt::memory_buffer>& geneticsText, const TimeStep actualTimeStep, const PreciseDouble& timeStepsPerDay);
 
 public:
     /// Default constructor.
@@ -105,7 +105,7 @@ public:
      * @param newTerrainCell Pointer to the destination cell.
      * @param newPosition New position in the destination cell.
      */
-    void migrateAnimalTo(Landscape* const landscape, Animal* animalToMigrate, TerrainCell* newTerrainCell, const PointContinuous &newPosition);
+    void migrateAnimalTo(AnimalWorld* const landscape, Animal* animalToMigrate, AnimalHabitat* newHabitat, const PointContinuous &newPosition) override;
 
     /// Get the spatial position (const).
     const PointSpatialTree& getPosition() const override;
@@ -125,7 +125,8 @@ public:
      * @param dstPos Destination map position.
      * @return Pointer to the terrain cell at that position.
      */
-    TerrainCell* getCell(const PointMap &dstPos);
+    TerrainCell* getCellAtSameResolution(const PointMap& dstPos) override;
+    void propagateResourceBiomassSubtraction(const ResourceSpecies::ResourceID& resourceSpeciesId, const DryMass& dryMass) override;
 
     /**
      * @brief Get a child cell by spatial position (pure virtual).
@@ -176,6 +177,10 @@ public:
     virtual void getNeighboursCellsOnRadius(
         std::vector<CellValue>& bestEvaluations, const PointContinuous &sourcePosition, const PreciseDouble &radius, const size_t searchDepth, bool searchNeighborsWithFemales, bool searchNeighborsWithMales, AnimalNonStatistical* animalWhoIsEvaluating, CustomIndexedVector<Instar, PreciseDouble>& maximumPatchEdibilityValueGlobal, CustomIndexedVector<Instar, PreciseDouble>& maximumPatchPredationRiskGlobal, CustomIndexedVector<Instar, PreciseDouble>& maximumPatchConspecificBiomassGlobal
     );
+
+    void getNeighboursAtSameResolution(
+        std::vector<CellValue>& bestEvaluations, const PointContinuous& sourcePosition, const PreciseDouble& radius, bool searchNeighborsWithFemales, bool searchNeighborsWithMales, AnimalNonStatistical* animalWhoIsEvaluating, CustomIndexedVector<Instar, PreciseDouble>& maximumPatchEdibilityValueGlobal, CustomIndexedVector<Instar, PreciseDouble>& maximumPatchPredationRiskGlobal, CustomIndexedVector<Instar, PreciseDouble>& maximumPatchConspecificBiomassGlobal
+    ) override;
 
     /** @name Edibles operations
      */

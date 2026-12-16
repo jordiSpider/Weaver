@@ -1,10 +1,11 @@
 
 
 #include "App/Model/IBM/Landscape/Map/SpatialTree/TerrainCells/LeafTerrainCell.h"
+#include "Misc/SerializationTrace.h"
 #include "App/Model/IBM/Landscape/Map/SpatialTree/TerrainCells/BranchTerrainCell.h"
 #include "App/Model/IBM/Landscape/Map/SpatialTree.h"
-#include "App/Model/IBM/Landscape/Map/TerrainCells/EdibleSearchParams.h"
-#include "App/Model/IBM/Landscape/Landscape.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Search/EdibleSearchParams.h"
+#include "App/Model/IBM/Landscape/Map/MapWorld.h"
 
 
 using namespace std;
@@ -83,13 +84,12 @@ const LeafPatchApplicator& LeafTerrainCell::getPatchApplicator() const
     return static_cast<const LeafPatchApplicator&>(SpatialTreeTerrainCell::getPatchApplicator());
 }
 
-
-BOOST_CLASS_EXPORT(LeafTerrainCell)
+BOOST_CLASS_EXPORT_IMPLEMENT(LeafTerrainCell)
 
 template <class Archive>
 void LeafTerrainCell::serialize(Archive &ar, const unsigned int) 
 {
-    ar & boost::serialization::base_object<SpatialTreeTerrainCell>(*this);
+    WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<SpatialTreeTerrainCell>(*this));
 }
 
 // Specialisation

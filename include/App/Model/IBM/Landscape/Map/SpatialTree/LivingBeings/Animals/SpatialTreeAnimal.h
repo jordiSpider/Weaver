@@ -12,11 +12,9 @@
 #include <boost/serialization/export.hpp>
 
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/AnimalNonStatistical.h"
-#include "App/Model/IBM/Landscape/Map/SpatialTree/Points/PointSpatialTree.h"
-#include "App/Model/IBM/Landscape/Map/TerrainCells/CellValue.h"
-#include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Gender.h"
-#include "App/Model/IBM/Landscape/Map/Navigation/NavigationRoute.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Core/Gender.h"
 
+class AnimalNavigation;
 class DestinationSelectionPolicy;
 class RouteCostPolicy;
 class RouteDestinationSelectionPolicy;
@@ -34,25 +32,18 @@ class RouteFollowingPolicy;
  */
 class SpatialTreeAnimal : public AnimalNonStatistical
 {
+private:
+    std::unique_ptr<AnimalNavigation> navigation;
+
 protected:
-    std::shared_ptr<const DestinationSelectionPolicy> destinationSelectionPolicy;
-    std::shared_ptr<const RouteCostPolicy> routeCostPolicy;
-    std::shared_ptr<const RouteDestinationSelectionPolicy> routeDestinationSelectionPolicy;
-    std::shared_ptr<const RoutePlanner> routePlanner;
-    std::shared_ptr<const RouteFollowingPolicy> routeFollowingPolicy;
-    NavigationRoute navigationRoute;
-    size_t nextRouteCellIndex;
-
-    void initializeNavigationPolicies();
-
     /**
      * @brief Searches for a target cell to travel to, with an output flag indicating
      *        if no destinations are available.
      * @param scopeArea Maximum area the animal can travel.
      */
-    bool searchTargetToTravelTo(Landscape* const landscape, const PreciseDouble &scopeArea, CustomIndexedVector<Instar, PreciseDouble>& maximumPatchEdibilityValueGlobal, CustomIndexedVector<Instar, PreciseDouble>& maximumPatchPredationRiskGlobal, CustomIndexedVector<Instar, PreciseDouble>& maximumPatchConspecificBiomassGlobal);
+    bool searchTargetToTravelTo(AnimalWorld* const landscape, const PreciseDouble &scopeArea, CustomIndexedVector<Instar, PreciseDouble>& maximumPatchEdibilityValueGlobal, CustomIndexedVector<Instar, PreciseDouble>& maximumPatchPredationRiskGlobal, CustomIndexedVector<Instar, PreciseDouble>& maximumPatchConspecificBiomassGlobal);
     
-    void move(Landscape* const landscape, const TimeStep numberOfTimeSteps, const PreciseDouble& timeStepsPerDay, 
+    void move(AnimalWorld* const landscape, const TimeStep numberOfTimeSteps, const PreciseDouble& timeStepsPerDay, 
         const bool saveMovements, fmt::memory_buffer& movementsText, const bool saveActivity,
         fmt::memory_buffer& activitiesText) override;
     
@@ -133,5 +124,7 @@ public:
     template <class Archive>
     void serialize(Archive &ar, const unsigned int version);
 };
+
+BOOST_CLASS_EXPORT_KEY(SpatialTreeAnimal)
 
 #endif /* SPATIAL_TREE_ANIMAL_H_ */

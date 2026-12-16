@@ -20,6 +20,12 @@ but differ in how user input is provided:
   or request them **interactively** if some parameters are missing.
 - The **GUI version** provides a **visual interface** to specify the same parameters.
 
+On Windows, when the Non-GUI executable opens its own interactive console (for
+example, when launched by double-clicking it), it waits for a key before
+closing so that its output and errors remain visible. It does not wait when run
+in an existing console or with redirected input or output. On other platforms,
+console closing is controlled by the terminal or launcher.
+
 Each version can also be compiled in two **build modes**:
 
 - **Normal build** — Prioritizes numerical accuracy.  
@@ -33,18 +39,24 @@ The Non-GUI version accepts the following options:
 .. code-block:: text
 
     Options:
-      --mode <string>               Program mode (default: "FromConfig")
+      --mode <string>               Execution mode: FromConfig, FromTextCheckpoint or FromBinaryCheckpoint (prompts if omitted)
       -I, --input_config <string>   Input configuration directory
       -O, --output_folder <string>  Output folder (optional)
       --silent                      Run the program in silent mode
+      --parallel <integer>          Number of threads (0 prompts interactively)
       -h, --help                    Print usage information
 
+The GUI's **Threads** selector includes one slot reserved for the interface,
+so its simulation arena has one fewer slot than the selected total. See
+:ref:`parallelization-guide` for limits, CLI behavior and implementation details.
 
 Modes of Execution
 ==================
 
 The ``--mode`` parameter defines how the simulation is initialized.  
 It directly affects the interpretation of the ``--input_config`` argument.
+If ``--mode`` is omitted, the Non-GUI version asks you to select a mode. For
+non-interactive runs, provide one of the mode names explicitly.
 
 .. list-table::
    :header-rows: 1
@@ -144,6 +156,7 @@ Each field in the interface corresponds to a command-line option:
 - **Input config** → ``--input_config``  
 - **Output Folder** → ``--output_folder``  
 - **Show Output** → ``--silent``  
+- **Threads** → ``--parallel`` (with one slot reserved for the GUI)
 
 Example launch:
 

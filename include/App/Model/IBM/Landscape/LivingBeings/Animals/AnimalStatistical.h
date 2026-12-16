@@ -13,6 +13,7 @@
 
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Growth/AnimalStatisticalGrowth.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Animal.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Core/EdibleIdGenerator.h"
 
 
 /**
@@ -30,13 +31,13 @@ class AnimalStatistical : public Animal
 public:
     /**
      * @brief Constructor for statistical animal.
-     * @param landscape Pointer to the landscape where the animal exists.
+     * @param idGenerator Source of the unique identifier of the new animal.
      * @param instar The current instar (developmental stage) of the animal.
      * @param mySpecies Pointer to the animal's species.
      * @param terrainCell Pointer to the terrain cell occupied by the animal.
      * @param timeStepsPerDay Number of time steps per day in the simulation.
      */
-    AnimalStatistical(Landscape* const landscape, const Instar &instar, AnimalSpecies* const mySpecies, TerrainCell* terrainCell, const PreciseDouble& timeStepsPerDay);
+    AnimalStatistical(EdibleIdGenerator* const idGenerator, const Instar &instar, AnimalSpecies* const mySpecies, TerrainCell* terrainCell, const PreciseDouble& timeStepsPerDay);
 
     /**
      * @brief Destructor.
@@ -104,7 +105,7 @@ public:
      * @param landscape Pointer to the landscape.
      * @param newLifeStage The new life stage.
      */
-    void setNewLifeStage(Landscape* const landscape, const LifeStage newLifeStage);
+    void setNewLifeStage(AnimalWorld* const landscape, const LifeStage newLifeStage);
 
     /**
      * @brief Set a new life stage for the animal with a given number of time steps.
@@ -113,7 +114,7 @@ public:
      * @param numberOfTimeSteps Number of time steps for the transition.
      * @param timeStepsPerDay Number of time steps per day.
      */
-	void setNewLifeStage(Landscape* const landscape, const LifeStage newLifeStage, const TimeStep numberOfTimeSteps, const PreciseDouble& timeStepsPerDay);
+	void setNewLifeStage(AnimalWorld* const landscape, const LifeStage newLifeStage, const TimeStep numberOfTimeSteps, const PreciseDouble& timeStepsPerDay);
 	
     /**
      * @brief Set a new life stage for the animal considering predation.
@@ -123,7 +124,7 @@ public:
      * @param predatorId ID of the predator.
      * @param timeStepsPerDay Number of time steps per day.
      */
-    void setNewLifeStage(Landscape* const landscape, const LifeStage newLifeStage, const TimeStep numberOfTimeSteps, id_type predatorId, const PreciseDouble& timeStepsPerDay);
+    void setNewLifeStage(AnimalWorld* const landscape, const LifeStage newLifeStage, const TimeStep numberOfTimeSteps, id_type predatorId, const PreciseDouble& timeStepsPerDay);
     
     /**
      * @brief Get the remaining voracity of the animal.
@@ -158,7 +159,7 @@ public:
      * @param competitionAmongResourceSpecies Whether competition among resources is considered.
      * @return Pair containing success flag and dry mass consumed.
      */
-    std::pair<bool, DryMass> predateEdible(Landscape* const landscape, Edible &edibleToBePredated, const DryMass &targetDryMass, const PointContinuous &sourcePosition, const PreciseDouble &radius, const TimeStep numberOfTimeSteps, const PreciseDouble& timeStepsPerDay, bool retaliation, std::list<const Edible*> &animalsHasTriedToPredate, std::ostringstream& predationProbabilitiesContent, std::ostringstream& activityContent, const PreciseDouble& predationSpeedRatioAH, const PreciseDouble& predationHunterVoracityAH, const PreciseDouble& predationProbabilityDensityFunctionAH, const PreciseDouble& predationSpeedRatioSAW, const PreciseDouble& predationHunterVoracitySAW, const PreciseDouble& predationProbabilityDensityFunctionSAW, const bool competitionAmongResourceSpecies);
+    std::pair<bool, DryMass> predateEdible(AnimalWorld* const landscape, Edible &edibleToBePredated, const DryMass &targetDryMass, const PointContinuous &sourcePosition, const PreciseDouble &radius, const TimeStep numberOfTimeSteps, const PreciseDouble& timeStepsPerDay, bool retaliation, std::list<const Edible*> &animalsHasTriedToPredate, std::ostringstream& predationProbabilitiesContent, std::ostringstream& activityContent, const PreciseDouble& predationSpeedRatioAH, const PreciseDouble& predationHunterVoracityAH, const PreciseDouble& predationProbabilityDensityFunctionAH, const PreciseDouble& predationSpeedRatioSAW, const PreciseDouble& predationHunterVoracitySAW, const PreciseDouble& predationProbabilityDensityFunctionSAW, const bool competitionAmongResourceSpecies);
     
     /**
      * @brief Compute the dry mass obtained based on target and predator voracity.

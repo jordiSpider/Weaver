@@ -1,4 +1,5 @@
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Genetics/Traits/PawarIndividualTraitTemperatureSection.h"
+#include "Misc/SerializationTrace.h"
 
 #include "App/Model/IBM/Maths/MathFunctions.h"
 #include "Misc/EnumClass.h"
@@ -58,12 +59,12 @@ void PawarIndividualTraitTemperatureSection::formatTraitDirect(fmt::memory_buffe
 
 template <class Archive>
 void PawarIndividualTraitTemperatureSection::serialize(Archive &ar, const unsigned int) {
-	ar & elements;
+	WEAVER_SERIALIZE_FIELD(ar, elements);
 
-    ar & inverse;
-    ar & strictlyPositive;
+    WEAVER_SERIALIZE_FIELD(ar, inverse);
+    WEAVER_SERIALIZE_FIELD(ar, strictlyPositive);
 
-    ar & temperatureRangeTPC;
+    WEAVER_SERIALIZE_FIELD(ar, temperatureRangeTPC);
 } 
 
 // Specialisation

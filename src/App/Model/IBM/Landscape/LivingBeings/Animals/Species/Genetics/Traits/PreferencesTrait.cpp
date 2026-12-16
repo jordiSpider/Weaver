@@ -1,4 +1,5 @@
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Genetics/Traits/PreferencesTrait.h"
+#include "Misc/SerializationTrace.h"
 
 
 using namespace std;
@@ -105,11 +106,11 @@ string PreferencesTrait::getJsonFieldName()
 }
 
 
-BOOST_CLASS_EXPORT(PreferencesTrait)
+BOOST_CLASS_EXPORT_IMPLEMENT(PreferencesTrait)
 
 template <class Archive>
 void PreferencesTrait::serialize(Archive &ar, const unsigned int) {
-	ar & boost::serialization::base_object<DecisionsTrait>(*this);
+	WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<DecisionsTrait>(*this));
 } 
 
 // Specialisation

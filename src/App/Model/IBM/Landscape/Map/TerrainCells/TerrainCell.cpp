@@ -1,8 +1,10 @@
 
 #include "App/Model/IBM/Landscape/Map/TerrainCells/TerrainCell.h"
+#include "Misc/SerializationTrace.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/AnimalSpecies.h"
 
-#include "App/Model/IBM/Landscape/Landscape.h"
-#include "App/Model/IBM/Landscape/Map/TerrainCells/EdibleSearchParams.h"
+#include "App/Model/IBM/Landscape/Map/MapWorld.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Search/EdibleSearchParams.h"
 #include "App/Model/IBM/Landscape/Map/Map.h"
 
 using namespace std;
@@ -40,7 +42,7 @@ void TerrainCell::addAnimalSpecies(const AnimalSpecies& animalSpecies)
     getMutablePatchApplicator().addAnimalSpecies(animalSpecies);
 }
 
-void TerrainCell::addResourceSpecies(Landscape* const landscape, vector<vector<vector<CellResource*>>>& landscapeResources, ResourceSpecies& resourceSpecies, ResourceSource* const resourceBaseSource)
+void TerrainCell::addResourceSpecies(MapWorld* const landscape, vector<vector<vector<CellResource*>>>& landscapeResources, ResourceSpecies& resourceSpecies, ResourceSource* const resourceBaseSource)
 {
     getMutablePatchApplicator().addResourceSpecies(landscape, landscapeResources, resourceSpecies, resourceBaseSource);
 }
@@ -108,6 +110,26 @@ const RingModel& TerrainCell::getEffectiveArea() const
 	return effectiveArea;
 }
 
+// Defined here because it needs the complete TerrainCell type, which the living-being base layer must not include
+const CellEnvironment& Edible::getCellEnvironment() const
+{
+	return *terrainCell;
+}
+
+AnimalHabitat& Animal::getHabitat()
+{
+	return *getMutableTerrainCell();
+}
+
+const Temperature& TerrainCell::getTemperature() const
+{
+	return getPatchApplicator().getCellMoisture().getTemperature();
+}
+
+const PreciseDouble& TerrainCell::getMoisture() const
+{
+	return getPatchApplicator().getCellMoisture().getMoisture();
+}
 
 
 
@@ -121,13 +143,14 @@ const RingModel& TerrainCell::getEffectiveArea() const
 
 
 
-void TerrainCell::insertAnimal(Landscape* const, Animal* const newAnimal)
+
+void TerrainCell::insertAnimal(AnimalWorld* const, Animal* const newAnimal)
 {
     addAnimal(newAnimal);
 }
 
 
-tuple<bool, TerrainCell*, TerrainCell*, Animal*> TerrainCell::randomInsertAnimal(Landscape* const landscape, const Instar &instar, AnimalSpecies* animalSpecies, const bool isStatistical, const Genome* const genome, const bool saveGenetics, std::vector<fmt::memory_buffer>& geneticsText, const TimeStep actualTimeStep, const PreciseDouble& timeStepsPerDay)
+tuple<bool, TerrainCell*, TerrainCell*, Animal*> TerrainCell::randomInsertAnimal(MapWorld* const landscape, const Instar &instar, AnimalSpecies* animalSpecies, const bool isStatistical, const Genome* const genome, const bool saveGenetics, std::vector<fmt::memory_buffer>& geneticsText, const TimeStep actualTimeStep, const PreciseDouble& timeStepsPerDay)
 {
     const optional<PointContinuous> position = generateAnimalPosition(animalSpecies, instar, *landscape->getMap());
     if (!position)
@@ -275,7 +298,7 @@ void TerrainCell::eraseAnimal(Animal* const animalToRemove)
     animals.erase(std::remove(animals.begin(), animals.end(), animalToRemove), animals.end());
 }
 
-void TerrainCell::changeAnimalToSenesced(Landscape* const landscape, Animal* targetAnimal, const TimeStep numberOfTimeSteps)
+void TerrainCell::changeAnimalToSenesced(AnimalWorld* const landscape, Animal* targetAnimal, const TimeStep numberOfTimeSteps)
 {
 	Animal* targetAnimalCast = static_cast<Animal*>(targetAnimal);
 
@@ -339,7 +362,7 @@ void TerrainCell::applyFunctionToResources(const vector<pair<const ResourceSearc
                 for (size_t i = 0; i < getPatchApplicator().getNumberOfResources(); ++i) {
                     CellResourceInterface& resource = getMutablePatchApplicator().getMutableCellResource(i);
 
-                    if (resourceSearchParams.matches(resource)) {
+                    if (resourceSearchParams.matches(resource.getSignature())) {
                         for (const auto& func : functions)
                         {
                             func(resource, true, nullptr, 0.0);
@@ -366,7 +389,7 @@ void TerrainCell::applyFunctionToResources(
                 for (size_t i = 0; i < getPatchApplicator().getNumberOfResources(); ++i) {
                     CellResourceInterface& resource = getMutablePatchApplicator().getMutableCellResource(i);
 
-                    if (resourceSearchParams.matches(resource)) {
+                    if (resourceSearchParams.matches(resource.getSignature())) {
                         for (const auto& func : functions)
                         {
                             func(resource, false, &sourcePosition, radius);
@@ -395,7 +418,8 @@ void TerrainCell::applyFunctionToAnimals(const vector<pair<const AnimalSearchPar
 
         for(Animal* animal : animals)
         {
-            if(animalSearchParams.matches(*animal)) 
+            if(animalSearchParams.matches(animal->getSignature()))
+
             {
                 for (const auto& func : individualFunctions) func(*animal);
             }
@@ -421,7 +445,7 @@ void TerrainCell::applyFunctionToAnimals(
 
         for (Animal* animal : animals)
         {
-            if (animalSearchParams.matches(*animal) && checker(*animal))
+            if (animalSearchParams.matches(animal->getSignature()) && checker(*animal))
             {
                 for (const auto& func : individualFunctions) func(*animal);
             }
@@ -450,7 +474,7 @@ void TerrainCell::randomApplyFunctionToAnimals(const vector<pair<const AnimalSea
         {
             Animal& animal = *animals[index];
 
-            if (animalSearchParams.matches(animal))
+            if (animalSearchParams.matches(animal.getSignature()))
             {
                 for (const auto& func : individualFunctions) func(animal);
             }
@@ -482,7 +506,7 @@ void TerrainCell::randomApplyFunctionToAnimals(
         {
             Animal& animal = *animals[index];
 
-            if (animalSearchParams.matches(animal) && checker(animal))
+            if (animalSearchParams.matches(animal.getSignature()) && checker(animal))
             {
                 for (const auto& func : individualFunctions) func(animal);
             }
@@ -667,7 +691,7 @@ void TerrainCell::getCellEvaluation(vector<CellValue>& bestEvaluations, AnimalNo
         resourceFunctions.emplace_back(
             animalWhoIsEvaluating->getSpecies()->getPreySearchParams(animalWhoIsEvaluating->getInstarToEvaluateCells()).getResourceSearchParams(),
             ResourceFunctions{
-                [&animalWhoIsEvaluating, &bestResourceEdibilityValue, &bestResource, &totalEdibilityValue](CellResourceInterface& resource, bool fullCoverage, const PointContinuous* const sourcePosition, const PreciseDouble &radius) {
+                [&animalWhoIsEvaluating, &bestResourceEdibilityValue, &bestResource, &totalEdibilityValue](AvailableResource& resource, bool fullCoverage, const PointContinuous* const sourcePosition, const PreciseDouble &radius) {
                     const DryMass dryMassAvailable = resource.calculateDryMassAvailable(fullCoverage, sourcePosition, radius);
                     
                     const PreciseDouble edibilityValue = animalWhoIsEvaluating->calculateCellQuality(resource, dryMassAvailable);
@@ -677,7 +701,7 @@ void TerrainCell::getCellEvaluation(vector<CellValue>& bestEvaluations, AnimalNo
                     if(bestResourceEdibilityValue < edibilityValue)
                     {
                         bestResourceEdibilityValue = edibilityValue;
-                        bestResource = &resource;
+                        bestResource = static_cast<const CellResourceInterface*>(&resource);
                     }
                 }
             }
@@ -881,17 +905,17 @@ BOOST_SERIALIZATION_ASSUME_ABSTRACT(TerrainCell)
 
 template <class Archive>
 void TerrainCell::serialize(Archive &ar, const unsigned int) {
-    ar & patchApplicator;
+    WEAVER_SERIALIZE_FIELD(ar, patchApplicator);
 
     if (Archive::is_loading::value)
 	{
         patchApplicator->setOwner(this);
     }
 
-    ar & position;
-    ar & size;
-    ar & hyperVolume;
-    ar & center;
+    WEAVER_SERIALIZE_FIELD(ar, position);
+    WEAVER_SERIALIZE_FIELD(ar, size);
+    WEAVER_SERIALIZE_FIELD(ar, hyperVolume);
+    WEAVER_SERIALIZE_FIELD(ar, center);
 
     if (Archive::is_loading::value)
 	{
@@ -905,7 +929,7 @@ void TerrainCell::serialize(Archive &ar, const unsigned int) {
         }
     #endif
 
-    ar & animals;
+    WEAVER_SERIALIZE_FIELD(ar, animals);
 
     if (Archive::is_loading::value)
 	{

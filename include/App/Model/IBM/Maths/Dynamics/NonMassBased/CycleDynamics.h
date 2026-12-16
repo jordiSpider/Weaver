@@ -145,5 +145,7 @@ private:
     size_t currentIndex;
 };
 
+BOOST_CLASS_EXPORT_KEY(CycleDynamics)
+
 #endif // CYCLE_DYNAMICS_H
 

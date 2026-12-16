@@ -1,6 +1,9 @@
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Animal.h"
+#include "Misc/SerializationTrace.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/AnimalSpecies.h"
 
-#include "App/Model/IBM/Landscape/Map/TerrainCells/TerrainCell.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Animals/Feeding/PredationContext.h"
+
 
 
 using namespace std;
@@ -16,7 +19,7 @@ Animal::Animal(id_type id, AnimalSpecies* const mySpecies, TerrainCell* terrainC
 		const LifeStage& lifeStage)
 	: Edible(id, mySpecies, terrainCell), 
 	  genetics(
-		&getMutableSpecies()->getMutableGenetics(), genome, getTerrainCell()->getPatchApplicator().getCellMoisture().getTemperature(),
+		&getMutableSpecies()->getMutableGenetics(), genome, getCellEnvironment().getTemperature(),
 		getSpecies()->getGrowthBuildingBlock().getCoefficientForMassAforMature(), 
 		getSpecies()->getGrowthBuildingBlock().getScaleForMassBforMature(),
 		getSpecies()->getTempFromLab()
@@ -32,7 +35,7 @@ Animal::Animal(id_type id, AnimalSpecies* const mySpecies, TerrainCell* terrainC
 	: Edible(id, mySpecies, terrainCell), 
 	  genetics(
 		&getMutableSpecies()->getMutableGenetics(), firstParentGamete, secondParentGamete,
-		getTerrainCell()->getPatchApplicator().getCellMoisture().getTemperature(),
+		getCellEnvironment().getTemperature(),
 		getSpecies()->getGrowthBuildingBlock().getCoefficientForMassAforMature(), 
 		getSpecies()->getGrowthBuildingBlock().getScaleForMassBforMature(),
 		getSpecies()->getTempFromLab()
@@ -44,7 +47,17 @@ Animal::Animal(id_type id, AnimalSpecies* const mySpecies, TerrainCell* terrainC
 
 Animal::~Animal()
 {
-	
+
+}
+
+DryMass Animal::calculateAvailableDryMass(bool, const PointContinuous&, const PreciseDouble&) const
+{
+	return getGrowthBuildingBlock().getCurrentTotalDryMass();
+}
+
+void Animal::onPredated(const DryMass&, bool, const PointContinuous&, const PreciseDouble&, const PredationContext& context)
+{
+	setNewLifeStage(context.landscape, LifeStage::PREDATED, context.timeStep, context.predatorId, context.timeStepsPerDay);
 }
 
 void Animal::updateSignature()
@@ -118,85 +131,24 @@ void Animal::setSpecies(Species* newSpecies)
 }
 
 
-void Animal::checkGrowthMinimumValue() const
-{
-	switch(getGrowthBuildingBlock().getIndividualGrowthModel()->getType()) {
-		case IndividualGrowthModel::Type::Linear: {
-			PreciseDouble growthMinimumValue = 0.0;
-
-			if(getGenetics().getBaseIndividualTraits(BaseTraitType::growth).getPhenotypicValue() <= growthMinimumValue)
-			{
-				throwLineInfoException("The value of 'k' is out of range for the Linear model.");
-			}
-			break;
-		}
-		case IndividualGrowthModel::Type::VonBertalanffy: {
-			PreciseDouble growthMinimumValue = 0.0;
-
-			if(getGenetics().getBaseIndividualTraits(BaseTraitType::growth).getPhenotypicValue() <= growthMinimumValue)
-			{
-				throwLineInfoException("The value of 'k' is out of range for the VonBertalanffy model.");
-			}
-			break;
-		}
-		case IndividualGrowthModel::Type::Logistic: {
-			PreciseDouble growthMinimumValue = log(getGenetics().getBaseIndividualTraits(BaseTraitType::lengthAtMaturation).getPhenotypicValue() / getGrowthBuildingBlock().getLengthAtBirth().getValue()) / getGenetics().getBaseIndividualTraits(BaseTraitType::devTime).getPhenotypicValue();
-
-			if(getGenetics().getBaseIndividualTraits(BaseTraitType::growth).getPhenotypicValue() <= growthMinimumValue)
-			{
-				throwLineInfoException("The value of 'k' is out of range for the Logistic model.");
-			}
-			break;
-		}
-		case IndividualGrowthModel::Type::Logistic4P: {
-			PreciseDouble growthMinimumValue = 0.0;
-
-			if(getGenetics().getBaseIndividualTraits(BaseTraitType::growth).getPhenotypicValue() <= growthMinimumValue)
-			{
-				throwLineInfoException("The value of 'k' is out of range for the Logistic4P model.");
-			}
-			break;
-		}
-		case IndividualGrowthModel::Type::Exponential: {
-			PreciseDouble growthMinimumValue = 0.0;
-
-			if(getGenetics().getBaseIndividualTraits(BaseTraitType::growth).getPhenotypicValue() <= growthMinimumValue)
-			{
-				throwLineInfoException("The value of 'k' is out of range for the Exponential model.");
-			}
-			break;
-		}
-		default: {
-			throwLineInfoException("Default case");
-			break;
-		}
-	}
-}
-
-
-
-
-
-
-
 BOOST_SERIALIZATION_ASSUME_ABSTRACT(Animal)
 
 template <class Archive>
 void Animal::serialize(Archive &ar, const unsigned int) 
 {
-	ar & boost::serialization::base_object<Edible>(*this);
+	WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<Edible>(*this));
 
-	ar & genetics;
+	WEAVER_SERIALIZE_FIELD(ar, genetics);
 
-	ar & lifeStage;
+	WEAVER_SERIALIZE_FIELD(ar, lifeStage);
 
-    ar & gender;
+    WEAVER_SERIALIZE_FIELD(ar, gender);
 
-    ar & position;
+    WEAVER_SERIALIZE_FIELD(ar, position);
 
-	ar & animalSpeciesId;
+	WEAVER_SERIALIZE_FIELD(ar, animalSpeciesId);
 
-	ar & signature;
+	WEAVER_SERIALIZE_FIELD(ar, signature);
 }
 
 // // Specialisation

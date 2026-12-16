@@ -1,4 +1,5 @@
 #include "App/Model/IBM/Landscape/Map/SpatialTree/TerrainCells/PatchApplicator/SpatialTreePatchApplicator.h"
+#include "Misc/SerializationTrace.h"
 
 
 #include "App/Model/IBM/Landscape/Map/SpatialTree/TerrainCells/SpatialTreeTerrainCell.h"
@@ -35,7 +36,7 @@ BOOST_SERIALIZATION_ASSUME_ABSTRACT(SpatialTreePatchApplicator)
 
 template <class Archive>
 void SpatialTreePatchApplicator::serialize(Archive &ar, const unsigned int) {
-    ar & boost::serialization::base_object<PatchApplicator>(*this);
+    WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<PatchApplicator>(*this));
 }
 
 

@@ -1,4 +1,6 @@
 #include "App/Model/IBM/Landscape/Map/TerrainCells/PatchApplicator/HabitatDomain/CellHabitatDomainInterface.h"
+#include "Misc/SerializationTrace.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/AnimalSpecies.h"
 
 
 using namespace std;
@@ -67,9 +69,9 @@ BOOST_SERIALIZATION_ASSUME_ABSTRACT(CellHabitatDomainInterface)
 template <class Archive>
 void CellHabitatDomainInterface::serialize(Archive& ar, const unsigned int) 
 {
-    ar & boost::serialization::base_object<CellElement>(*this);
+    WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<CellElement>(*this));
 
-    ar & habitatDomainStatus;
+    WEAVER_SERIALIZE_FIELD(ar, habitatDomainStatus);
 }
 
 // Specialisation

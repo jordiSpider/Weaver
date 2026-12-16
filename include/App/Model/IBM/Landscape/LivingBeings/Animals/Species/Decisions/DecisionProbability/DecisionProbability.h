@@ -22,11 +22,11 @@
 #include "Exceptions/LineInfoException.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Genetics/Traits/IndividualTrait.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Genetics/Traits/Type/DecisionsTraitType.h"
-#include "App/Model/IBM/Landscape/LivingBeings/Animals/Genetics/Genetics.h"
 
 
+class DryMass;
 class Edible;
-class AnimalNonStatistical;
+class DecisionAgent;
 
 
 /**
@@ -72,7 +72,7 @@ public:
      * @param preyDryMass Dry mass of the prey.
      * @return Computed probability as PreciseDouble.
      */
-    virtual PreciseDouble calculateValue(const AnimalNonStatistical& predator, const Edible& prey, const DryMass& preyDryMass) const;
+    virtual PreciseDouble calculateValue(const DecisionAgent& predator, const Edible& prey, const DryMass& preyDryMass) const;
 
     /**
      * @brief Deserializes the probability functions after loading from persistence.
@@ -108,7 +108,7 @@ protected:
      * @param preyDryMass Dry mass of the prey.
      * @return Computed probability as PreciseDouble.
      */
-    virtual PreciseDouble applyProbabilityFunctions(const size_t index, const AnimalNonStatistical& predator, const Edible& prey, const DryMass& preyDryMass) const=0;
+    virtual PreciseDouble applyProbabilityFunctions(const size_t index, const DecisionAgent& predator, const Edible& prey, const DryMass& preyDryMass) const=0;
     
     /**
      * @brief Applies the remaining probability function for unassigned indices.
@@ -120,7 +120,7 @@ protected:
      * @param preyDryMass Dry mass of the prey.
      * @return Computed probability as PreciseDouble.
      */
-    virtual PreciseDouble applyRemainingProbabilityFunctions(const AnimalNonStatistical& predator, const Edible& prey, const DryMass& preyDryMass) const=0;
+    virtual PreciseDouble applyRemainingProbabilityFunctions(const DecisionAgent& predator, const Edible& prey, const DryMass& preyDryMass) const=0;
 
     /**
      * @brief Returns the individual-level traits used for weighting the probabilities.
@@ -130,7 +130,7 @@ protected:
      * @param predator Predator individual.
      * @return Vector of IndividualTrait references.
      */
-    virtual const std::vector<IndividualTrait>& getWeightIndividualTraits(const AnimalNonStatistical& predator) const=0;
+    virtual const std::vector<IndividualTrait>& getWeightIndividualTraits(const DecisionAgent& predator) const=0;
 
 private:
     /// Flag indicating if an additive mechanism is used for combining probabilities.

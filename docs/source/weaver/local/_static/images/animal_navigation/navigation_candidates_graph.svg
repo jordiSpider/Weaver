@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-labelledby="title desc">
+  <title id="title">Route around an obstacle</title>
+  <desc id="desc">The direct connection from start S to goal G crosses a red obstacle and is blocked. A solid path connects S to candidate A, candidate B, and G around the obstacle.</desc>
+  <rect width="640" height="300" fill="white"/>
+  <path d="M80 185H560" fill="none" stroke="#9b2626" stroke-width="3" stroke-dasharray="9 7"/>
+  <rect x="240" y="135" width="160" height="100" fill="#d94b4b" stroke="#9b2626" stroke-width="2"/>
+  <path d="M80 185L185 75H455L560 185" fill="none" stroke="#175a9a" stroke-width="4" stroke-linejoin="round"/>
+  <g fill="#2675b8" stroke="white" stroke-width="2">
+	<circle cx="80" cy="185" r="7"/>
+	<circle cx="185" cy="75" r="7"/>
+	<circle cx="455" cy="75" r="7"/>
+	<circle cx="560" cy="185" r="7"/>
+  </g>
+  <g font-family="sans-serif" font-size="18" font-weight="bold" fill="#173b5b" text-anchor="middle">
+	<text x="80" y="214">S</text>
+	<text x="185" y="57">A</text>
+	<text x="455" y="57">B</text>
+	<text x="560" y="214">G</text>
+  </g>
+  <text x="320" y="191" text-anchor="middle" font-family="sans-serif" font-size="17" fill="white">Obstacle</text>
+  <path d="M115 270h45" stroke="#175a9a" stroke-width="4"/>
+  <text x="169" y="275" font-family="sans-serif" font-size="15" fill="#173b5b">Possible route</text>
+  <path d="M325 270h45" stroke="#9b2626" stroke-width="3" stroke-dasharray="9 7"/>
+  <text x="379" y="275" font-family="sans-serif" font-size="15" fill="#173b5b">Blocked direct segment</text>
+</svg>

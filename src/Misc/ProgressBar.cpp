@@ -1,6 +1,6 @@
 #include "Misc/ProgressBar.h"
 
-#include "App/Manager/LogManager.h"
+#include "Misc/LogManager.h"
 
 
 using namespace std;

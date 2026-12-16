@@ -1,7 +1,8 @@
 #include "App/Model/IBM/Landscape/Map/SpatialTree/TerrainCells/PatchApplicator/Resources/BranchCellResource.h"
+#include "Misc/SerializationTrace.h"
 
 #include "App/Model/IBM/Landscape/Map/SpatialTree/TerrainCells/BranchTerrainCell.h"
-#include "App/Model/IBM/Landscape/Landscape.h"
+#include "App/Model/IBM/Landscape/Map/MapWorld.h"
 #include "App/Model/IBM/Landscape/Map/Map.h"
 
 using namespace std;
@@ -116,12 +117,7 @@ DryMass BranchCellResource::calculateDryMassAvailable(const bool fullCoverage, c
 void BranchCellResource::substractBiomass(const DryMass& dryMassToBeSubstracted, bool fullCoverage, const PointContinuous &sourcePosition, const PreciseDouble &radius, const bool competitionAmongResourceSpecies)
 {
     substractBiomassDown(dryMassToBeSubstracted, fullCoverage, sourcePosition, radius, competitionAmongResourceSpecies);
-    
-
-    if(static_cast<const SpatialTreeTerrainCell*>(getTerrainCell())->getParent() != nullptr)
-    {
-		static_cast<BranchCellResource&>(static_cast<BranchTerrainCell*>(getMutableTerrainCell())->getMutableParent()->getMutablePatchApplicator().getMutableCellResource(getSpecies()->getResourceSpeciesId())).substractBiomassUp(dryMassToBeSubstracted);
-	}
+    getMutableTerrainCell()->propagateResourceBiomassSubtraction(getSpecies()->getResourceSpeciesId(), dryMassToBeSubstracted);
 }
 
 void BranchCellResource::substractBiomassDown(const DryMass& dryMassToBeSubstracted, const bool fullCoverage, const PointContinuous &sourcePosition, const PreciseDouble &radius, const bool competitionAmongResourceSpecies)
@@ -159,12 +155,8 @@ void BranchCellResource::substractBiomassDown(const DryMass& dryMassToBeSubstrac
 
 void BranchCellResource::substractBiomassUp(const DryMass& dryMassToBeSubstracted)
 {
-    getMutableGrowthBuildingBlock().substractBiomass(dryMassToBeSubstracted);
-
-    if(static_cast<const SpatialTreeTerrainCell*>(getTerrainCell())->getParent() != nullptr)
-    {
-		static_cast<BranchCellResource&>(static_cast<BranchTerrainCell*>(getMutableTerrainCell())->getMutableParent()->getMutablePatchApplicator().getMutableCellResource(getSpecies()->getResourceSpeciesId())).substractBiomassUp(dryMassToBeSubstracted);
-	}
+	getMutableGrowthBuildingBlock().substractBiomass(dryMassToBeSubstracted);
+	getMutableTerrainCell()->propagateResourceBiomassSubtraction(getSpecies()->getResourceSpeciesId(), dryMassToBeSubstracted);
 }
 
 
@@ -174,9 +166,9 @@ BOOST_CLASS_EXPORT(BranchCellResource)
 
 template <class Archive>
 void BranchCellResource::serialize(Archive &ar, const unsigned int) {
-    ar & boost::serialization::base_object<CellResourceInterface>(*this);
+    WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<CellResourceInterface>(*this));
 
-    ar & growthBuildingBlock;
+    WEAVER_SERIALIZE_FIELD(ar, growthBuildingBlock);
 
     if (Archive::is_loading::value)
 	{

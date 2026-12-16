@@ -1,4 +1,5 @@
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Genetics/Locus.h"
+#include "Misc/SerializationTrace.h"
 
 using namespace std;
 
@@ -84,10 +85,10 @@ void Locus::modifyAllele(const size_t &affectedAllelesPosition, const PreciseDou
 template<class Archive>
 void Locus::serialize(Archive & ar, const unsigned int)
 {
-	ar & alleles;
+	WEAVER_SERIALIZE_FIELD(ar, alleles);
 
-	ar & minAlleleValue;
-	ar & maxAlleleValue;
+	WEAVER_SERIALIZE_FIELD(ar, minAlleleValue);
+	WEAVER_SERIALIZE_FIELD(ar, maxAlleleValue);
 }
 
 // // Specialisation

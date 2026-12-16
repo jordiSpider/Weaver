@@ -58,6 +58,14 @@
             "name": "benchmark"
           }
         ]
+      },
+      "unit-tests": {
+        "description": "C++ unit test framework",
+        "dependencies": [
+          {
+            "name": "gtest"
+          }
+        ]
       }
     }
 }

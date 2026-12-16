@@ -67,5 +67,7 @@ public:
     void serialize(Archive & ar, const unsigned int version);
 };
 
+BOOST_CLASS_EXPORT_KEY(NonDecay)
+
 #endif // NON_DECAY_H
 

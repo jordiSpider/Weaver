@@ -1,30 +1,13 @@
 
 #include "App/Model/IBM/Landscape/Map/Map.h"
+#include "Misc/SerializationTrace.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/AnimalSpecies.h"
 
-#include "App/Model/IBM/Landscape/Landscape.h"
-#include "App/Model/IBM/Landscape/Map/TerrainCells/AnimalSearchParams.h"
-#include "App/Model/IBM/Landscape/Map/SpatialTree.h"
+#include "App/Model/IBM/Landscape/Map/MapWorld.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Search/AnimalSearchParams.h"
 
 using namespace std;
 using json = nlohmann::json;
-
-
-
-
-
-Map* Map::createInstance(const json &mapInfo, MoistureSource* const moistureBaseSource)
-{
-	switch(EnumClass<Type>::stringToEnumValue(mapInfo["mapType"].get<string>())) {
-		case Type::SpatialTree: {
-			return new SpatialTree(mapInfo["landscapeWideParams"], mapInfo["spatialTreeParams"], moistureBaseSource);
-			break;
-		}
-		default: {
-			throwLineInfoException("Default case");
-			break;
-		}
-	}
-}
 
 
 
@@ -167,10 +150,10 @@ BOOST_SERIALIZATION_ASSUME_ABSTRACT(Map)
 
 template <class Archive>
 void Map::serialize(Archive &ar, const unsigned int) {
-    ar & minCellSize;
-    ar & minHyperVolume;
-    ar & numberOfCellsPerAxis;
-    ar & numberOfCellsByAxis;
+    WEAVER_SERIALIZE_FIELD(ar, minCellSize);
+    WEAVER_SERIALIZE_FIELD(ar, minHyperVolume);
+    WEAVER_SERIALIZE_FIELD(ar, numberOfCellsPerAxis);
+    WEAVER_SERIALIZE_FIELD(ar, numberOfCellsByAxis);
 }
 
 // // Specialisation

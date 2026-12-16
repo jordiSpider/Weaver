@@ -21,10 +21,10 @@
 
 
 #include "App/Model/IBM/Landscape/Map/Patches/Source/PathSource.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/AnimalSpeciesID.h"
 
 #include "Misc/CustomIndexedVector.h"
-#include "App/Model/IBM/Landscape/LivingBeings/Species/Growth/Instar.h"
-#include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/AnimalSpecies.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Core/Instar.h"
 
 
 /**
@@ -36,6 +36,7 @@
  * are suitable for each species and life stage. It can provide a status map and
  * a textual description of the source.
  */
+class AnimalSpecies;
 class HabitatDomainSource : public PathSource {
 public:
     /**

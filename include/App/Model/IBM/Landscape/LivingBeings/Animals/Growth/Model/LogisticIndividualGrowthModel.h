@@ -92,4 +92,6 @@ private:
     PreciseDouble Logistic(const PreciseDouble& k, const Day& t) const;
 };
 
+BOOST_CLASS_EXPORT_KEY(LogisticIndividualGrowthModel)
+
 #endif /* LOGISTIC_INDIVIDUAL_GROWTH_MODEL_H_ */

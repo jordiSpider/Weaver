@@ -21,9 +21,11 @@
 
 #include <nlohmann/json.hpp>
 
+#include "App/IO/StorageBridge.h"
 #include "App/Model/IBM/Landscape/Landscape.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/AnimalSpecies.h"
 #include "App/Manager/TbbManager.h"
-#include "App/Manager/LogManager.h"
+#include "Misc/LogManager.h"
 
 #include "Misc/JsonValidator/ConfigurationValidator.h"
 #include "Misc/JsonValidator/EmbeddedConfigurationSchemas.h"
@@ -51,7 +53,7 @@ namespace
 
 		ConfigurationValidator validator(WeaverEmbeddedSchemas::configurationStructure,
 			WeaverEmbeddedSchemas::configurationConstraints, WeaverEmbeddedSchemas::jsonSchemas());
-		auto validation = validator.validate(configPath);
+		auto validation = validator.validate(configPath, WEAVER_SCHEMA_VERSION);
 		if (!validation.valid()) throw std::runtime_error("Benchmark configuration validation failed:\n" + validation.toPrettyString());
 		nlohmann::json landscapeConfig = readConfigFile(configPath / "landscape_params.json");
 
@@ -1066,6 +1068,8 @@ namespace
 
 int main(int, char**)
 {
+	TbbManager::ShutdownGuard tbbShutdownGuard;
+
 	CrossoverOptimizer::Execute<true>(
 		"UpdateTimeStepsWithoutFood",
 		UpdateTimeStepsWithoutFood_Seq,

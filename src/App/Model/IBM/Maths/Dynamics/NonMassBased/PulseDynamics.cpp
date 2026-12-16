@@ -1,4 +1,5 @@
 #include "App/Model/IBM/Maths/Dynamics/NonMassBased/PulseDynamics.h"
+#include "Misc/SerializationTrace.h"
 
 
 #include <fmt/format.h>
@@ -10,7 +11,13 @@ using json = nlohmann::json;
 
 
 PulseDynamics::PulseDynamics()
-    : NonMassBasedDynamics()
+    : NonMassBasedDynamics(),
+      distanceBetweenPulsesRange(TimeStep(0U), TimeStep(0U)),
+      fixedDistanceBetweenPulses(true),
+      nextPulseEventCountdown(0U),
+      pulsePeakValueRange(PreciseDouble(0.0), PreciseDouble(0.0)),
+      fixedPulsePeakValue(true),
+      decay(nullptr)
 {
 
 }
@@ -170,21 +177,21 @@ TimeStep PulseDynamics::getDistanceBetweenPulses() const
 }
 
 
-BOOST_CLASS_EXPORT(PulseDynamics)
+BOOST_CLASS_EXPORT_IMPLEMENT(PulseDynamics)
 
 template<class Archive>
 void PulseDynamics::serialize(Archive & ar, const unsigned int) {
-    ar & boost::serialization::base_object<NonMassBasedDynamics>(*this);
+    WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<NonMassBasedDynamics>(*this));
 
-    ar & distanceBetweenPulsesRange;
-    ar & fixedDistanceBetweenPulses;
+    WEAVER_SERIALIZE_FIELD(ar, distanceBetweenPulsesRange);
+    WEAVER_SERIALIZE_FIELD(ar, fixedDistanceBetweenPulses);
 
-    ar & nextPulseEventCountdown;
+    WEAVER_SERIALIZE_FIELD(ar, nextPulseEventCountdown);
 
-    ar & pulsePeakValueRange;
-    ar & fixedPulsePeakValue;
+    WEAVER_SERIALIZE_FIELD(ar, pulsePeakValueRange);
+    WEAVER_SERIALIZE_FIELD(ar, fixedPulsePeakValue);
 
-    ar & decay;
+    WEAVER_SERIALIZE_FIELD(ar, decay);
 }
 
 // Specialisation

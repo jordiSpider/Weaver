@@ -1,4 +1,5 @@
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Genetics/Traits/DecisionsTrait.h"
+#include "Misc/SerializationTrace.h"
 
 
 using namespace std;
@@ -52,7 +53,7 @@ BOOST_SERIALIZATION_ASSUME_ABSTRACT(DecisionsTrait)
 
 template <class Archive>
 void DecisionsTrait::serialize(Archive &ar, const unsigned int) {
-	ar & boost::serialization::base_object<Trait>(*this);
+	WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<Trait>(*this));
 } 
 
 

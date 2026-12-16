@@ -1,4 +1,5 @@
 #include "App/Model/IBM/Maths/Dynamics/NonMassBasedDynamics.h"
+#include "Misc/SerializationTrace.h"
 
 #include "App/Model/IBM/Maths/Dynamics/NonMassBased/CycleDynamics.h"
 #include "App/Model/IBM/Maths/Dynamics/NonMassBased/PulseDynamics.h"
@@ -54,7 +55,7 @@ BOOST_SERIALIZATION_ASSUME_ABSTRACT(NonMassBasedDynamics)
 template <class Archive>
 void NonMassBasedDynamics::serialize(Archive &ar, const unsigned int) 
 {
-	ar & boost::serialization::base_object<Dynamics>(*this);
+	WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<Dynamics>(*this));
 }
 
 // Specialisation

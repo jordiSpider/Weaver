@@ -1,4 +1,5 @@
 #include "App/Model/IBM/Landscape/LivingBeings/Resources/Species/ResourceSpecies.h"
+#include "Misc/SerializationTrace.h"
 
 
 using namespace std;
@@ -28,7 +29,7 @@ size_t hash<ResourceSpecies::ResourceID>::operator()(const ResourceSpecies::Reso
 
 template <class Archive>
 void ResourceSpecies::ResourceID::serialize(Archive &ar, const unsigned int) {
-	ar & value;
+	WEAVER_SERIALIZE_FIELD(ar, value);
 }
 
 // Specialisation
@@ -90,11 +91,11 @@ BOOST_CLASS_EXPORT(ResourceSpecies)
 
 template <class Archive>
 void ResourceSpecies::serialize(Archive &ar, const unsigned int) {
-    ar & boost::serialization::base_object<Species>(*this);
+    WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<Species>(*this));
 
-	ar & resourceSpeciesId;
+	WEAVER_SERIALIZE_FIELD(ar, resourceSpeciesId);
 
-	ar & resourceSpeciesGrowth;
+	WEAVER_SERIALIZE_FIELD(ar, resourceSpeciesGrowth);
 }
 
 // // Specialisation

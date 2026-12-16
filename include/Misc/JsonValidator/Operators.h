@@ -12,7 +12,6 @@
 #include <nlohmann/json.hpp>
 
 #include "Misc/JsonValidator/Exceptions.h"
-#include "Misc/EnumClass.h"
 #include "Misc/JsonValidator/Elements/Element.h"
 
 

@@ -1,6 +1,12 @@
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Genetics/Traits/DefinitionSection/IndividualLevelTrait.h"
+#include "Misc/SerializationTrace.h"
+
+#include <algorithm>
+#include <limits>
 
 #include "App/IO/StorageBridge.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Animals/Genetics/Genome.h"
+#include "App/Model/IBM/Maths/MathFunctions.h"
 
 using namespace std;
 using json = nlohmann::json;
@@ -345,28 +351,28 @@ void IndividualLevelTrait::deserializeIndividualLevelTraits(std::vector<Individu
 
 
 
-BOOST_CLASS_EXPORT(IndividualLevelTrait)
+BOOST_CLASS_EXPORT_IMPLEMENT(IndividualLevelTrait)
 
 template <class Archive>
 void IndividualLevelTrait::serialize(Archive &ar, const unsigned int) {
-	ar & boost::serialization::base_object<TraitDefinitionSection>(*this);
+	WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<TraitDefinitionSection>(*this));
 	
-	ar & order;
-    ar & minTraitRange;
-    ar & maxTraitRange;
-    ar & restrictValue;
-    ar & minTraitRestrictedRange;
-    ar & maxTraitRestrictedRange;
-    ar & minTraitLimit;
-    ar & maxTraitLimit;
+	WEAVER_SERIALIZE_FIELD(ar, order);
+    WEAVER_SERIALIZE_FIELD(ar, minTraitRange);
+    WEAVER_SERIALIZE_FIELD(ar, maxTraitRange);
+    WEAVER_SERIALIZE_FIELD(ar, restrictValue);
+    WEAVER_SERIALIZE_FIELD(ar, minTraitRestrictedRange);
+    WEAVER_SERIALIZE_FIELD(ar, maxTraitRestrictedRange);
+    WEAVER_SERIALIZE_FIELD(ar, minTraitLimit);
+    WEAVER_SERIALIZE_FIELD(ar, maxTraitLimit);
 
-    ar & minPseudoValueRange;
-    ar & maxPseudoValueRange;
+    WEAVER_SERIALIZE_FIELD(ar, minPseudoValueRange);
+    WEAVER_SERIALIZE_FIELD(ar, maxPseudoValueRange);
 
-	ar & fileName;
+	WEAVER_SERIALIZE_FIELD(ar, fileName);
 
-	ar & traitStr;
-	ar & elementStr;
+	WEAVER_SERIALIZE_FIELD(ar, traitStr);
+	WEAVER_SERIALIZE_FIELD(ar, elementStr);
 }
 
 // Specialisation

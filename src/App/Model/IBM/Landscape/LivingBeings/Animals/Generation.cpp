@@ -1,4 +1,5 @@
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Generation.h"
+#include "Misc/SerializationTrace.h"
 
 
 
@@ -47,7 +48,7 @@ Generation::operator size_t() const {
 
 template <class Archive>
 void Generation::serialize(Archive &ar, const unsigned int) {
-	ar & value;
+	WEAVER_SERIALIZE_FIELD(ar, value);
 }
 
 // // Specialisation

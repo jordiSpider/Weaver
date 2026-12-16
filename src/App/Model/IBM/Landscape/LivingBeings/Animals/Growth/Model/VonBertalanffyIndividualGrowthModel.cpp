@@ -1,5 +1,6 @@
 
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Growth/Model/VonBertalanffyIndividualGrowthModel.h"
+#include "Misc/SerializationTrace.h"
 
 
 using namespace std;
@@ -52,15 +53,15 @@ PreciseDouble VonBertalanffyIndividualGrowthModel::VonBertalanffy(const PreciseD
 
 
 
-BOOST_CLASS_EXPORT(VonBertalanffyIndividualGrowthModel)
+BOOST_CLASS_EXPORT_IMPLEMENT(VonBertalanffyIndividualGrowthModel)
 
 template <class Archive>
 void VonBertalanffyIndividualGrowthModel::serialize(Archive &ar, const unsigned int) 
 {
-    ar & boost::serialization::base_object<IndividualGrowthModel>(*this);
+    WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<IndividualGrowthModel>(*this));
 
-    ar & Linf;
-    ar & t0;
+    WEAVER_SERIALIZE_FIELD(ar, Linf);
+    WEAVER_SERIALIZE_FIELD(ar, t0);
 }
 
 // Specialisation

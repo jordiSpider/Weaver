@@ -65,7 +65,7 @@ Open Weaver CLI
 * **Desktop edition required:** :bdg-success:`No`
 * **Required programs:** :bdg-success:`None`
 * **Required components:** :bdg-success:`None`
-* **Functionality:** Opens the installed CLI in a terminal: Command Prompt on Windows, Terminal.app on macOS, or an available Linux terminal emulator such as GNOME Terminal, Konsole, XFCE Terminal, or xterm. On Linux, a supported terminal emulator must be installed. The terminal remains open after the CLI exits so you can review its output.
+* **Functionality:** Opens the installed CLI in a terminal: Command Prompt on Windows, Terminal.app on macOS, or an available Linux terminal emulator such as GNOME Terminal, Konsole, XFCE Terminal, or xterm. On Linux, a supported terminal emulator must be installed. On Windows, the terminal waits for a key after the CLI exits, then closes. On macOS and Linux, the terminal remains open so you can review the output.
 
 Open R
 ^^^^^^

@@ -14,6 +14,7 @@
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Decisions/DecisionProbability/EdibleDecisionProbability.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Decisions/DecisionProbability/PredationProbability.h"
 
+class AnimalSpeciesGenetics;
 
 /**
  * @class EdibilityValue
@@ -59,7 +60,7 @@ public:
      * @param preyDryMass Dry mass of the prey.
      * @return Edibility value as PreciseDouble.
      */
-    virtual PreciseDouble calculateValue(const AnimalNonStatistical& predator, const Edible& prey, const DryMass& preyDryMass) const override;
+    virtual PreciseDouble calculateValue(const DecisionAgent& predator, const Edible& prey, const DryMass& preyDryMass) const override;
 
     /**
      * @brief Sets the predation probability object used for calculations.
@@ -97,7 +98,7 @@ protected:
      * @param predator Predator individual.
      * @return Vector of IndividualTrait references.
      */
-    const std::vector<IndividualTrait>& getWeightIndividualTraits(const AnimalNonStatistical& predator) const;
+    const std::vector<IndividualTrait>& getWeightIndividualTraits(const DecisionAgent& predator) const;
 
 private:
     /// Pointer to the predation probability object used in calculations.
@@ -115,7 +116,7 @@ private:
      * @param preyDryMass Dry mass of the prey.
      * @return Predation probability as PreciseDouble.
      */
-    PreciseDouble calculatePredationProbability(const AnimalNonStatistical& predator, const Edible& prey, const DryMass& preyDryMass) const;
+    PreciseDouble calculatePredationProbability(const DecisionAgent& predator, const Edible& prey, const DryMass& preyDryMass) const;
     
     /**
      * @brief Calculates the relative resource value component of edibility.
@@ -125,7 +126,7 @@ private:
      * @param preyDryMass Dry mass of the prey.
      * @return Relative resource value as PreciseDouble.
      */
-    PreciseDouble calculateRelativeResourceValue(const AnimalNonStatistical& predator, const Edible& prey, const DryMass& preyDryMass) const;
+    PreciseDouble calculateRelativeResourceValue(const DecisionAgent& predator, const Edible& prey, const DryMass& preyDryMass) const;
 };
 
 #endif /* EDIBILITY_VALUE_H_ */

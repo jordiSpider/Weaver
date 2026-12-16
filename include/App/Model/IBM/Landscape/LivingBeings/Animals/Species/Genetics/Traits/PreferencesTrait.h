@@ -91,4 +91,6 @@ private:
     static TraitTemperatureSection* createTemperatureSection(std::vector<IndividualLevelTrait*>& individualLevelTraits, const nlohmann::json& temperatureConfig, const std::vector<nlohmann::json>& individualLevelTraitsOrder, const std::string& traitStr, const std::string& fileName);
 };
 
+BOOST_CLASS_EXPORT_KEY(PreferencesTrait)
+
 #endif // PREFERENCES_TRAIT_H_

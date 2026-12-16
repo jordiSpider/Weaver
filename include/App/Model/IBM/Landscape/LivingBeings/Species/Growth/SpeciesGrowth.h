@@ -17,7 +17,7 @@
 #include <boost/archive/binary_oarchive.hpp>
 
 
-#include "App/Model/IBM/Landscape/LivingBeings/Species/Growth/Instar.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Core/Instar.h"
 #include "Misc/CustomIndexedVector.h"
 
 #include "Misc/Maths/PreciseDouble.h"

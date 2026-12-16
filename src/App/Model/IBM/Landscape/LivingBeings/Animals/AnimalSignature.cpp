@@ -1,4 +1,5 @@
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/AnimalSignature.h"
+#include "Misc/SerializationTrace.h"
 
 #include <climits>
 
@@ -60,7 +61,7 @@ void AnimalSignature::configureBits(size_t maxNumberOfInstar, size_t numberOfAni
 
 template <class Archive>
 void AnimalSignature::serialize(Archive &ar, const unsigned int) {
-	ar & value;
+	WEAVER_SERIALIZE_FIELD(ar, value);
 }
 
 // Specialisation

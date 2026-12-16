@@ -223,13 +223,13 @@
           {
             "ref": {
               "file": "$current",
-              "path": "/outputs/recordEach"
+              "path": "/simulation/outputs/recordEach"
             }
           },
           {
             "ref": {
               "file": "$current",
-              "path": "/runDays"
+              "path": "/simulation/runDays"
             }
           }
         ]

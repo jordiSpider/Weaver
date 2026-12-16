@@ -16,8 +16,8 @@
 #include <boost/archive/binary_oarchive.hpp>
 
 #include "Exceptions/LineInfoException.h"
-#include "App/Model/IBM/Landscape/LivingBeings/StructuralUnits.h"
-#include "App/Model/IBM/Landscape/LivingBeings/TimeUnits.h"
+#include "Misc/Units/StructuralUnits.h"
+#include "Misc/Units/TimeUnits.h"
 
 
 /**

@@ -1,4 +1,5 @@
 #include "App/Model/IBM/Physics/Temperature.h"
+#include "Misc/SerializationTrace.h"
 
 
 using namespace std;
@@ -187,9 +188,9 @@ size_t hash<Temperature>::operator()(const Temperature& temp) const
 
 template<class Archive>
 void Temperature::serialize(Archive & ar, const unsigned int) {
-    ar & temperatureCelsius; 
-    ar & temperatureFahrenheit; 
-    ar & temperatureKelvin; 
+    WEAVER_SERIALIZE_FIELD(ar, temperatureCelsius);
+    WEAVER_SERIALIZE_FIELD(ar, temperatureFahrenheit);
+    WEAVER_SERIALIZE_FIELD(ar, temperatureKelvin);
 }
 
 // Specialisation

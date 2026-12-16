@@ -3,7 +3,8 @@
     "checkpoints": {
       "binaryEnabled": null,
       "enabled": false,
-      "recordEach": null
+      "recordEach": null,
+      "serializationDebug": null
     },
     "breakConditions": {
       "exitAtFirstExtinction": true,
@@ -40,5 +41,5 @@
     "runDays": 1000,
     "timeStepsPerDay": 1.0
   },
-  "version": "2026.10.21"
+  "version": "2026.12.03"
 }

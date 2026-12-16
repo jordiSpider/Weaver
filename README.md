@@ -73,6 +73,48 @@ Weaver-Non-GUI.exe -I path/to/config -O path/to/output_folder
 
 If you want to contribute to the project or build it from source, please refer to the [Developer Guide](https://jordiSpider.github.io/Weaver/developer_guide/build_system.html).
 
+#### Deterministic regression test
+
+`tests/regression` holds a fixed-seed scenario (`scenario/`) and its reference outputs (`golden/`). The check runs `WeaverCLI` with `--parallel 1`, with every output enabled, and compares the results with the reference. It ignores execution times, versions and the copied `config/` folder. Text outputs are kept in full and compared number by number (relative tolerance `1e-12`) so they can be inspected visually. Binary snapshots are decoded to JSON values; animal counts compare exactly and floating-point values use the same relative tolerance.
+
+Random sampling and shuffling use explicit algorithms over standard-specified Mersenne Twister output, avoiding standard-library distributions whose sampling algorithms are not specified to match across implementations. This keeps the fixed-seed, single-thread random stream consistent between MSVC and libstdc++. Changes to these algorithms can change simulation outputs and require regenerating and reviewing the shared reference.
+
+Resource and animal species definitions are loaded by scientific name, and their columns in cell and daily-summary outputs use the same alphabetical order. This prevents filesystem directory iteration order from changing species IDs or output columns between platforms.
+
+```bash
+# Build and check (Windows)
+cmake --workflow --preset windows-regression
+
+# Build and check (Linux)
+cmake --workflow --preset linux-regression
+
+# Check an existing build
+python tools/regression_check.py --exe bin/Windows/Release/WeaverCLI.exe
+```
+
+When outputs differ, the actual files are saved under `build/regression-actual/run_*/` (with a `run_0/` subdirectory for each repetition) and `differences.txt` records the comparison results. Only differing or unexpected output files are copied; golden files are not changed. The `build/` directory is ignored by Git.
+
+If a change **intentionally** alters the simulation results, regenerate the shared reference with a build of the intended code and commit the updated `tests/regression/golden`:
+
+```bash
+python tools/regression_check.py --exe bin/Windows/Release/WeaverCLI.exe --update
+
+# Linux
+python tools/regression_check.py --exe bin/Linux/Release/weaver-cli --update
+```
+
+Use `--repeat N` to verify that the scenario is stable across runs. Windows and Linux share the same reference; their simulation outputs are expected to match.
+
+#### C++ unit-test coverage
+
+On Linux, run the coverage workflow preset to instrument the source, build and execute the unit tests, then generate the reports automatically:
+
+```bash
+cmake --workflow --preset linux-unit-coverage
+```
+
+The reports are written under `build/Linux/linux-unit-coverage/coverage/`: `index.html` and `summary.json` contain overall source coverage; `serialization.html` and `serialization-summary.json` list coverage for functions named `serialize`. The serialization breakdown is function-level, not line/branch coverage limited to each serializer body. GitHub Actions uploads the same directory as the `linux-unit-test-coverage` artifact. The coverage preset requires `gcovr` and Python 3 to be installed.
+
 ---
 
 ## 📘 Documentation

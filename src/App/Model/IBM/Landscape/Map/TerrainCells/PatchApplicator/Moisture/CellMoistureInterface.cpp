@@ -1,4 +1,5 @@
 #include "App/Model/IBM/Landscape/Map/TerrainCells/PatchApplicator/Moisture/CellMoistureInterface.h"
+#include "Misc/SerializationTrace.h"
 
 #include "App/Model/IBM/Landscape/Map/TerrainCells/TerrainCell.h"
 
@@ -55,9 +56,9 @@ BOOST_SERIALIZATION_ASSUME_ABSTRACT(CellMoistureInterface)
 template <class Archive>
 void CellMoistureInterface::serialize(Archive& ar, const unsigned int) 
 {
-    ar & boost::serialization::base_object<CellElement>(*this);
+    WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<CellElement>(*this));
 
-    ar & totalMaximumResourceCapacity;
+    WEAVER_SERIALIZE_FIELD(ar, totalMaximumResourceCapacity);
 }
 
 // Specialisation

@@ -6,6 +6,7 @@ function(weaver_embed_configuration_schemas GENERATED_ROOT)
     file(MAKE_DIRECTORY "${GENERATED_DIR}")
     file(GLOB VERSIONED_SCHEMAS CONFIGURE_DEPENDS
         "${SCHEMA_VERSION_DIR}/configuration_structure.json"
+        "${SCHEMA_VERSION_DIR}/configuration_structure_from_checkpoint.json"
         "${SCHEMA_VERSION_DIR}/constraints.json"
         "${SCHEMA_VERSION_DIR}/json/*.json"
     )

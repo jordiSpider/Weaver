@@ -18,8 +18,9 @@
 
 #include "App/Model/IBM/Landscape/LivingBeings/Species/Species.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Growth/EdibleGrowth.h"
-#include "App/Model/IBM/Landscape/LivingBeings/StructuralUnits.h"
-#include "App/Model/IBM/Landscape/LivingBeings/TimeUnits.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Core/CellEnvironment.h"
+#include "Misc/Units/StructuralUnits.h"
+#include "Misc/Units/TimeUnits.h"
 #include "App/Model/IBM/Landscape/Map/Points/PointContinuous.h"
 
 
@@ -27,6 +28,7 @@
 class TerrainCell;
 class Map;
 class Landscape;
+struct PredationContext;
 
 
 /**
@@ -71,13 +73,13 @@ public:
      * @brief Returns the associated species (const).
      * @return Pointer to the Species
      */
-	virtual const Species* getSpecies() const;
+	const Species* getSpecies() const;
 
 	/**
      * @brief Returns the associated species (mutable).
      * @return Pointer to the Species
      */
-	virtual Species* getMutableSpecies();
+	Species* getMutableSpecies();
 
 	/**
      * @brief Sets the species associated with this edible.
@@ -99,6 +101,11 @@ public:
       * @return Pointer to the current TerrainCell.
       */
 	const TerrainCell* getTerrainCell() const;
+
+	/**
+	 * @brief Returns the environmental view of the cell where this edible is located.
+	 */
+	const CellEnvironment& getCellEnvironment() const;
 
 	/**
      * @brief Returns the terrain cell where this edible resides (mutable).
@@ -134,8 +141,12 @@ public:
      */
 	virtual DryMass turnIntoDryMass(const DryMass &targetDryMass, const PreciseDouble& predatorRemainingVoracity) const=0;
 
-     /**
-      * @brief Serializes the object for persistence.
+	virtual DryMass calculateAvailableDryMass(bool fullCoverage, const PointContinuous& position, const PreciseDouble& radius) const = 0;
+	virtual void onPredated(const DryMass& mass, bool fullCoverage, const PointContinuous& position,
+		const PreciseDouble& radius, const PredationContext& context) = 0;
+
+	 /**
+	  * @brief Serializes the object for persistence.
       *
       * @tparam Archive Serialization archive type.
       * @param ar Archive instance.

@@ -1,0 +1,25 @@
+#!/bin/sh
+set -e
+
+case "$1" in
+	install|upgrade)
+		. /usr/share/debconf/confmodule
+		db_version 2.0
+
+		accepted=false
+		if db_get weaver/license-accepted; then
+			accepted=$RET
+		fi
+
+		if [ "$accepted" != "true" ]; then
+			db_fset weaver/license seen false
+			db_fset weaver/license-accepted seen false
+			db_stop
+			echo "Weaver installation aborted before unpacking: the MIT license was not accepted." >&2
+			exit 1
+		fi
+		db_stop
+		;;
+esac
+
+exit 0

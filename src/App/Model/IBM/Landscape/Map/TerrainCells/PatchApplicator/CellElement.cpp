@@ -1,4 +1,5 @@
 #include "App/Model/IBM/Landscape/Map/TerrainCells/PatchApplicator/CellElement.h"
+#include "Misc/SerializationTrace.h"
 
 
 using namespace std;
@@ -39,7 +40,7 @@ BOOST_SERIALIZATION_ASSUME_ABSTRACT(CellElement)
 template <class Archive>
 void CellElement::serialize(Archive& ar, const unsigned int) 
 {
-    ar & patchPriority;
+    WEAVER_SERIALIZE_FIELD(ar, patchPriority);
 }
 
 // Specialisation

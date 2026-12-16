@@ -21,8 +21,8 @@
 #include <sstream>
 #include <nlohmann/json.hpp>
 
-#include "App/Model/IBM/Landscape/LivingBeings/TimeUnits.h"
-#include "App/Model/IBM/Landscape/LivingBeings/StructuralUnits.h"
+#include "Misc/Units/TimeUnits.h"
+#include "Misc/Units/StructuralUnits.h"
 #include "Misc/EnumClass.h"
 #include "App/Model/IBM/Physics/Temperature.h"
 

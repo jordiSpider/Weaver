@@ -2,13 +2,20 @@
 #include "App/View/GUI/GUI.h"
 
 #include "App/Manager/TbbManager.h"
-#include "App/Manager/LogManager.h"
+#include "Misc/LogManager.h"
 #include "App/IO/StorageBridge.h"
 #include "App/Model/Model.h"
 
 #include <thread>
+#include <filesystem>
 #include <fmt/compile.h>
 #include <fmt/format.h>
+#include <system_error>
+
+#if defined(__linux__)
+#include <X11/Xlib.h>
+#include <X11/Xutil.h>
+#endif
 
 
 using namespace std;
@@ -24,6 +31,41 @@ GUI::GUI(Model* newModel)
       threadsSpinbox(fm, "Threads:", std::thread::hardware_concurrency(), 1), startSimulationButton(fm), log(fm)
 {
     fm.caption(WEAVER_PROGRAM_NAME);
+#if defined(__linux__)
+    const auto* nativeDisplay = nana::API::x11::get_display();
+    if (nativeDisplay == nullptr) {
+        std::cerr << "Unable to get the X11 display for Weaver GUI.\n";
+    } else {
+        auto* display = const_cast<Display*>(static_cast<const Display*>(nativeDisplay));
+        char resourceName[] = "weaver-gui";
+        char resourceClass[] = "weaver-gui";
+        XClassHint windowClass{resourceName, resourceClass};
+        const auto nativeWindow = reinterpret_cast<::Window>(fm.native_handle());
+        if (XSetClassHint(display, nativeWindow, &windowClass) == 0) {
+            std::cerr << "Unable to set the Weaver GUI WM_CLASS.\n";
+        }
+        XFlush(display);
+    }
+
+    std::error_code executablePathError;
+    const auto executablePath = fs::read_symlink("/proc/self/exe", executablePathError);
+    if (executablePathError) {
+        std::cerr << "Unable to resolve Weaver GUI executable path: "
+                  << executablePathError.message() << '\n';
+    } else {
+        const auto executableDirectory = executablePath.parent_path();
+        const auto buildIconPath = executableDirectory / "weaver-icon-512.png";
+        const auto installedIconPath = executableDirectory.parent_path()
+            / "share" / "weaver" / "icons" / "weaver-icon-512.png";
+        nana::paint::image windowIcon;
+        if (windowIcon.open(buildIconPath.string()) || windowIcon.open(installedIconPath.string())) {
+            fm.icon(windowIcon);
+        } else {
+            std::cerr << "Unable to load Weaver GUI icon from " << buildIconPath
+                      << " or " << installedIconPath << '\n';
+        }
+    }
+#endif
     fm.zoom(true);
 
     // Define layout structure

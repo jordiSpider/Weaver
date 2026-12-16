@@ -92,4 +92,6 @@ private:
     PreciseDouble VonBertalanffy(const PreciseDouble& k, const Day& t) const;
 };
 
+BOOST_CLASS_EXPORT_KEY(VonBertalanffyIndividualGrowthModel)
+
 #endif /* VON_BERTALANFFY_INDIVIDUAL_GROWTH_MODEL_H_ */

@@ -34,16 +34,17 @@
 #include "Misc/Types.h"
 #include "App/Model/IBM/Landscape/Map/TerrainCells/TerrainCell.h"
 #include "App/Model/IBM/Landscape/Map/Points/PointContinuous.h"
+#include "App/Model/IBM/Landscape/Map/Navigation/NavigationEnvironment.h"
 #include "Misc/EnumClass.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/AnimalStatistical.h"
 #include "Misc/CustomIndexedVector.h"
-#include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/LifeStage.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Core/LifeStage.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/AnimalSpeciesID.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/HuntingMode.h"
 #include "Misc/Maths/PreciseDouble.h"
 
 
-class Landscape;
+class MapWorld;
 class AnimalSearchParams;
 
 
@@ -56,7 +57,7 @@ class AnimalSearchParams;
  * in a spatially explicit landscape. Derived classes implement specific spatial
  * structures such as SpatialTree.
  */
-class Map {
+class Map : public NavigationEnvironment {
 protected:
     PreciseDouble minCellSize; /**< Minimum cell size in the map */
     PreciseDouble minHyperVolume; /**< Minimum hypervolume of a cell */
@@ -128,14 +129,16 @@ public:
     * @param patch Patch to apply.
     * @return True if applied successfully.
     */
-    virtual bool applyPatch(Landscape* const landscape, const Patch& patch, unsigned int seed)=0;
+    virtual bool applyPatch(MapWorld* const landscape, const Patch& patch, unsigned int seed)=0;
     virtual void prepareObstacleGeometry()=0;
-    virtual bool isTraversable(const PointContinuous& position, const PreciseDouble& animalBodySection) const=0;
-    virtual bool isTraversable(const PointContinuous& start, const PointContinuous& end, const PreciseDouble& animalBodySection) const=0;
-    virtual std::vector<PointContinuous> generateRouteCandidatePositions(const PreciseDouble& animalBodySection) const=0;
+    bool isTraversable(const PointContinuous& position, const PreciseDouble& animalBodySection) const override = 0;
+    bool isTraversable(const PointContinuous& start, const PointContinuous& end, const PreciseDouble& animalBodySection) const override = 0;
+    std::vector<PointContinuous> generateRouteCandidatePositions(const PreciseDouble& animalBodySection) const override = 0;
 
-    virtual TerrainCell* getCell(const PointContinuous& position) const = 0;
-    virtual TerrainCell* getCell(const PointMap& position) const = 0;
+    virtual PointMap* createPoint() const = 0;
+    TerrainCell* getCell(const PointContinuous& position) const override = 0;
+    TerrainCell* getCell(const PointMap& position) const override = 0;
+    virtual std::vector<TerrainCell*> getAdjacentCellsAtSameResolution(TerrainCell& cell) const = 0;
 
     /**
     * @brief Adds a terrain cell that can be inhabited.
@@ -200,7 +203,7 @@ public:
     /**
      * @brief Adds a new resource species to the map.
      */
-    virtual void addResourceSpecies(Landscape* const landscape, std::vector<std::vector<std::vector<CellResource*>>>& landscapeResources, ResourceSpecies& resourceSpecies, ResourceSource* const resourceBaseSource)=0;
+    virtual void addResourceSpecies(MapWorld* const landscape, std::vector<std::vector<std::vector<CellResource*>>>& landscapeResources, ResourceSpecies& resourceSpecies, ResourceSource* const resourceBaseSource)=0;
 
     /**
      * @brief Deserializes moisture and resource sources.
@@ -236,7 +239,7 @@ public:
     /**
      * @brief Generates a statistical population for analysis.
      */
-    virtual unsigned int generateStatisticsPopulation(std::vector<CustomIndexedVector<Instar, std::vector<AnimalStatistical*>>>& animalsPopulation, Landscape* const landscape, std::vector<AnimalSpecies*>& existingAnimalSpecies, std::vector<CustomIndexedVector<Instar, std::vector<std::vector<TerrainCell*>::iterator>>> &mapSpeciesInhabitableTerrainCells, const TimeStep actualTimeStep, const PreciseDouble& timeStepsPerDay)=0;
+    virtual unsigned int generateStatisticsPopulation(std::vector<CustomIndexedVector<Instar, std::vector<AnimalStatistical*>>>& animalsPopulation, MapWorld* const landscape, std::vector<AnimalSpecies*>& existingAnimalSpecies, std::vector<CustomIndexedVector<Instar, std::vector<std::vector<TerrainCell*>::iterator>>> &mapSpeciesInhabitableTerrainCells, const TimeStep actualTimeStep, const PreciseDouble& timeStepsPerDay)=0;
     
     /**
      * @brief Returns the header string for map position outputs.

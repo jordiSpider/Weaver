@@ -1,12 +1,13 @@
 
 
 #include "App/Model/IBM/Landscape/Map/SpatialTree/TerrainCells/SpatialTreeTerrainCell.h"
+#include "Misc/SerializationTrace.h"
 
 #include "App/Model/IBM/Landscape/Map/SpatialTree.h"
 #include "App/Model/IBM/Landscape/Map/SpatialTree/TerrainCells/BranchTerrainCell.h"
-#include "App/Model/IBM/Landscape/Map/TerrainCells/EdibleSearchParams.h"
-#include "App/Model/IBM/Landscape/Landscape.h"
-
+#include "App/Model/IBM/Landscape/Map/SpatialTree/TerrainCells/PatchApplicator/Resources/BranchCellResource.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Search/EdibleSearchParams.h"
+#include "App/Model/IBM/Landscape/Map/MapWorld.h"
 
 using namespace std;
 
@@ -49,15 +50,22 @@ BranchTerrainCell* SpatialTreeTerrainCell::getMutableParent() const
 
 
 
-TerrainCell* SpatialTreeTerrainCell::getCell(const PointMap &dstPos)
+TerrainCell* SpatialTreeTerrainCell::getCellAtSameResolution(const PointMap& dstPos)
 {
-    return getCell(static_cast<const PointSpatialTree&>(dstPos));
+    return getCell(PointSpatialTree(dstPos.getAxisValues(), getPosition().getDepth()));
+}
+
+void SpatialTreeTerrainCell::propagateResourceBiomassSubtraction(const ResourceSpecies::ResourceID& resourceSpeciesId, const DryMass& dryMass)
+{
+    BranchTerrainCell* const parent = getMutableParent();
+    if (parent != nullptr)
+    {
+        static_cast<BranchCellResource&>(parent->getMutablePatchApplicator().getMutableCellResource(resourceSpeciesId)).substractBiomassUp(dryMass);
+    }
 }
 
 
-
-
-AnimalNonStatistical* SpatialTreeTerrainCell::createAnimal(Landscape* const landscape, const Instar &instar, AnimalSpecies* animalSpecies, const Genome* const genome, const bool saveGenetics, std::vector<fmt::memory_buffer>& geneticsText, const TimeStep actualTimeStep, const PreciseDouble& timeStepsPerDay)
+AnimalNonStatistical* SpatialTreeTerrainCell::createAnimal(AnimalWorld* const landscape, const Instar &instar, AnimalSpecies* animalSpecies, const Genome* const genome, const bool saveGenetics, std::vector<fmt::memory_buffer>& geneticsText, const TimeStep actualTimeStep, const PreciseDouble& timeStepsPerDay)
 {
     AnimalNonStatistical* newAnimal = new SpatialTreeAnimal(instar, animalSpecies, this, genome, actualTimeStep, timeStepsPerDay);
 
@@ -67,14 +75,14 @@ AnimalNonStatistical* SpatialTreeTerrainCell::createAnimal(Landscape* const land
     return newAnimal;
 }
 
-void SpatialTreeTerrainCell::migrateAnimalTo(Landscape* const landscape, Animal* animalToMigrate, TerrainCell* newTerrainCell, const PointContinuous &newPosition)
+void SpatialTreeTerrainCell::migrateAnimalTo(AnimalWorld* const landscape, Animal* animalToMigrate, AnimalHabitat* newHabitat, const PointContinuous &newPosition)
 {
     AnimalNonStatistical* animalToMigrateCast = static_cast<AnimalNonStatistical*>(animalToMigrate);
 
     eraseAnimal(animalToMigrate);
     animalToMigrateCast->setPosition(newPosition);
 
-    newTerrainCell->insertAnimal(landscape, animalToMigrate);
+    newHabitat->insertAnimal(landscape, animalToMigrate);
 
     IndividualGrowthModel::Type previousGrowthModel = animalToMigrateCast->getMutableGrowthBuildingBlock().getIndividualGrowthModel()->getType();
 
@@ -111,6 +119,12 @@ void SpatialTreeTerrainCell::applyFunctionToEdiblesInRadius(
 
 
 
+
+void SpatialTreeTerrainCell::getNeighboursAtSameResolution(
+    vector<CellValue>& bestEvaluations, const PointContinuous& sourcePosition, const PreciseDouble& radius, bool searchNeighborsWithFemales, bool searchNeighborsWithMales, AnimalNonStatistical* animalWhoIsEvaluating, CustomIndexedVector<Instar, PreciseDouble>& maximumPatchEdibilityValueGlobal, CustomIndexedVector<Instar, PreciseDouble>& maximumPatchPredationRiskGlobal, CustomIndexedVector<Instar, PreciseDouble>& maximumPatchConspecificBiomassGlobal)
+{
+    getNeighboursCellsOnRadius(bestEvaluations, sourcePosition, radius, getPosition().getDepth(), searchNeighborsWithFemales, searchNeighborsWithMales, animalWhoIsEvaluating, maximumPatchEdibilityValueGlobal, maximumPatchPredationRiskGlobal, maximumPatchConspecificBiomassGlobal);
+}
 
 void SpatialTreeTerrainCell::getNeighboursCellsOnRadius(
     vector<CellValue>& bestEvaluations, const PointContinuous &sourcePosition, const PreciseDouble &radius, const size_t searchDepth, bool searchNeighborsWithFemales, bool searchNeighborsWithMales, AnimalNonStatistical* animalWhoIsEvaluating, CustomIndexedVector<Instar, PreciseDouble>& maximumPatchEdibilityValueGlobal, CustomIndexedVector<Instar, PreciseDouble>& maximumPatchPredationRiskGlobal, CustomIndexedVector<Instar, PreciseDouble>& maximumPatchConspecificBiomassGlobal)
@@ -158,7 +172,7 @@ BOOST_SERIALIZATION_ASSUME_ABSTRACT(SpatialTreeTerrainCell)
 template <class Archive>
 void SpatialTreeTerrainCell::serialize(Archive &ar, const unsigned int) 
 {
-    ar & boost::serialization::base_object<TerrainCell>(*this);
+    WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<TerrainCell>(*this));
 }
 
 // // Specialisation

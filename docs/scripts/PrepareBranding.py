@@ -18,6 +18,7 @@ def prepare_branding(source, branding=BRANDING):
 			   for name in FAVICONS]
 	assets += [(SCRIPTS / "branding.css", Path("_static/branding/branding.css")),
 			   (SCRIPTS / "branding-layout.html", Path("_templates/layout.html"))]
+	assets += [(SCRIPTS / "os-tabs.js", Path("_static/js/os-tabs.js"))]
 	if not source.is_dir():
 		raise FileNotFoundError(f"Documentation source directory not found: {source}")
 	for input_path, _ in assets:

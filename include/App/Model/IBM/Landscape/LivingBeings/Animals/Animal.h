@@ -17,17 +17,20 @@
 
 
 #include "App/Model/IBM/Landscape/LivingBeings/Edible.h"
-#include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/AnimalSpecies.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/AnimalSpeciesID.h"
 #include "Exceptions/LineInfoException.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Growth/AnimalGrowth.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Genetics/Genetics.h"
-#include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Gender.h"
-#include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/LifeStage.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Core/Gender.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Core/LifeStage.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/AnimalSignature.h"
 
 
 
 class TerrainCell;
+class AnimalHabitat;
+class AnimalSpecies;
+class AnimalWorld;
 
 
 /**
@@ -82,6 +85,8 @@ public:
     /**
      * @brief Deleted copy constructor to prevent copying.
      */
+    AnimalHabitat& getHabitat();
+
     Animal(const Animal&) = delete;
 
     /**
@@ -213,7 +218,7 @@ public:
      *
      * Pure virtual: must be implemented in derived classes.
      */
-    virtual void setNewLifeStage(Landscape* const landscape, const LifeStage newLifeStage)=0;
+    virtual void setNewLifeStage(AnimalWorld* const landscape, const LifeStage newLifeStage)=0;
 	
     /**
      * @brief Set a new life stage for the animal with a specified number of time steps.
@@ -224,7 +229,7 @@ public:
      *
      * Pure virtual: must be implemented in derived classes.
      */
-    virtual void setNewLifeStage(Landscape* const landscape, const LifeStage newLifeStage, const TimeStep numberOfTimeSteps, const PreciseDouble& timeStepsPerDay)=0;
+    virtual void setNewLifeStage(AnimalWorld* const landscape, const LifeStage newLifeStage, const TimeStep numberOfTimeSteps, const PreciseDouble& timeStepsPerDay)=0;
 	
     /**
      * @brief Set a new life stage for the animal considering predation.
@@ -236,7 +241,11 @@ public:
      *
      * Pure virtual: must be implemented in derived classes.
      */
-    virtual void setNewLifeStage(Landscape* const landscape, const LifeStage newLifeStage, const TimeStep numberOfTimeSteps, id_type predatorId, const PreciseDouble& timeStepsPerDay)=0;
+	virtual void setNewLifeStage(AnimalWorld* const landscape, const LifeStage newLifeStage, const TimeStep numberOfTimeSteps, id_type predatorId, const PreciseDouble& timeStepsPerDay)=0;
+
+	DryMass calculateAvailableDryMass(bool fullCoverage, const PointContinuous& position, const PreciseDouble& radius) const override;
+	void onPredated(const DryMass& mass, bool fullCoverage, const PointContinuous& position,
+		const PreciseDouble& radius, const PredationContext& context) override;
 
 	inline AnimalSignature getSignature() const noexcept {
 		return signature;
@@ -270,11 +279,6 @@ protected:
     AnimalSpeciesID animalSpeciesId;
 
     AnimalSignature signature;
-
-    /**
-     * @brief Check the minimum value for growth and enforce constraints if needed.
-     */
-    void checkGrowthMinimumValue() const;
 };
 
 #endif // ANIMAL_H_

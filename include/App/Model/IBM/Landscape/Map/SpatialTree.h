@@ -32,12 +32,11 @@
 #include "App/Model/IBM/Landscape/Map/Points/PointContinuous.h"
 #include "App/Model/IBM/Landscape/Map/SpatialTree/TerrainCells/SpatialTreeTerrainCell.h"
 #include "App/Model/IBM/Landscape/Map/SpatialTree/TerrainCells/RootTerrainCell.h"
-#include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/AnimalSpecies.h"
 #include "App/Model/IBM/Landscape/Map/SpatialTree/LivingBeings/Animals/SpatialTreeAnimal.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Resources/Species/ResourceSpecies.h"
 #include "Exceptions/LineInfoException.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/AnimalStatistical.h"
-#include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/LifeStage.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Core/LifeStage.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/AnimalSpeciesID.h"
 
 
@@ -57,6 +56,7 @@ constexpr size_t constexpr_pow(size_t base, size_t exp) {
  * of the landscape. It allows fast access to terrain cells, manages active animals,
  * and supports population initialization and resource registration.
  */
+class AnimalSpecies;
 class SpatialTree : public Map
 {
 protected:
@@ -120,8 +120,10 @@ public:
     static constexpr const size_t numbreOfSubdivisions = 2; ///< Number of subdivisions per axis
     static constexpr const size_t numberOfChildren = constexpr_pow(numbreOfSubdivisions, DIMENSIONS); ///< Total number of children per cell
 
+    PointMap* createPoint() const override;
     TerrainCell* getCell(const PointContinuous& position) const;
     TerrainCell* getCell(const PointMap& position) const;
+    std::vector<TerrainCell*> getAdjacentCellsAtSameResolution(TerrainCell& cell) const override;
 
     /**
      * @brief Default constructor.
@@ -150,7 +152,7 @@ public:
      * @param patch Reference to the Patch object to apply.
      * @return True if the patch was applied successfully, false otherwise.
      */
-    bool applyPatch(Landscape* const landscape, const Patch& patch, unsigned int seed);
+    bool applyPatch(MapWorld* const landscape, const Patch& patch, unsigned int seed);
 
     /**
      * @brief Returns the depth of the spatial tree.
@@ -208,7 +210,7 @@ public:
      * @param resourceBaseSource Pointer to the base resource source.
      * @param timeStepsPerDay Number of timesteps per day.
      */
-    void addResourceSpecies(Landscape* const landscape, std::vector<std::vector<std::vector<CellResource*>>>& landscapeResources, ResourceSpecies& resourceSpecies, ResourceSource* const resourceBaseSource);
+    void addResourceSpecies(MapWorld* const landscape, std::vector<std::vector<std::vector<CellResource*>>>& landscapeResources, ResourceSpecies& resourceSpecies, ResourceSource* const resourceBaseSource);
 
     void prepareObstacleGeometry() override;
     bool isTraversable(const PointContinuous& position, const PreciseDouble& animalBodySection) const override;
@@ -265,7 +267,7 @@ public:
     /**
      * @brief Generates statistics population for visualization or analysis.
      */
-    unsigned int generateStatisticsPopulation(std::vector<CustomIndexedVector<Instar, std::vector<AnimalStatistical*>>>& animalsPopulation, Landscape* const landscape, std::vector<AnimalSpecies*>& existingAnimalSpecies, std::vector<CustomIndexedVector<Instar, std::vector<std::vector<TerrainCell*>::iterator>>> &mapSpeciesInhabitableTerrainCells, const TimeStep actualTimeStep, const PreciseDouble& timeStepsPerDay);
+    unsigned int generateStatisticsPopulation(std::vector<CustomIndexedVector<Instar, std::vector<AnimalStatistical*>>>& animalsPopulation, MapWorld* const landscape, std::vector<AnimalSpecies*>& existingAnimalSpecies, std::vector<CustomIndexedVector<Instar, std::vector<std::vector<TerrainCell*>::iterator>>> &mapSpeciesInhabitableTerrainCells, const TimeStep actualTimeStep, const PreciseDouble& timeStepsPerDay);
     
     /**
      * @brief Returns the header string for map position outputs.
@@ -308,5 +310,8 @@ public:
     template <class Archive>
     void serialize(Archive &ar, const unsigned int version);
 };
+
+
+BOOST_CLASS_EXPORT_KEY(SpatialTree)
 
 #endif /* SPATIAL_TREE_H_ */

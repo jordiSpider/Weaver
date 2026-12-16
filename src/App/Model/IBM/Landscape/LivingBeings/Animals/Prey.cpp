@@ -1,4 +1,5 @@
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Prey.h"
+#include "Misc/SerializationTrace.h"
 
 
 
@@ -92,12 +93,12 @@ bool Prey::isThereLeftoverFood() const
 
 template <class Archive>
 void Prey::serialize(Archive &ar, const unsigned int) {
-	ar & id;
-	ar & instar;
-	ar & initialDryMass;
-	ar & handlingTime;
-	ar & foodDryMass;
-	ar & foodDryMassPerTimeStep;
+	WEAVER_SERIALIZE_FIELD(ar, id);
+	WEAVER_SERIALIZE_FIELD(ar, instar);
+	WEAVER_SERIALIZE_FIELD(ar, initialDryMass);
+	WEAVER_SERIALIZE_FIELD(ar, handlingTime);
+	WEAVER_SERIALIZE_FIELD(ar, foodDryMass);
+	WEAVER_SERIALIZE_FIELD(ar, foodDryMassPerTimeStep);
 }
 
 // Specialisation

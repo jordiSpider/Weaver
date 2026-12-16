@@ -1,4 +1,11 @@
 #include "App/Model/IBM/Landscape/Map/TerrainCells/CellValue.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/AnimalSpecies.h"
+
+#include "App/Model/IBM/Landscape/LivingBeings/Animals/AnimalNonStatistical.h"
+#include "App/Model/IBM/Landscape/Map/Geometry/Geometry.h"
+#include "App/Model/IBM/Maths/Random.h"
+
+#include <cmath>
 
 using namespace std;
 

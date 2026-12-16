@@ -1,6 +1,7 @@
 
 /*
 #include "tbb/tbb.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/AnimalSpecies.h"
 */
 #include <thread>
 #include <utility>
@@ -11,15 +12,18 @@
 #include "App/Manager/TbbAdaptiveWrapper.h"
 
 #include "App/Model/IBM/Landscape/Landscape.h"
+#include "Misc/SerializationTrace.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/AnimalSpecies.h"
 
 #include "Misc/Utilities.h"
-#include "App/Model/IBM/Landscape/ArthropodsLandscape.h"
-#include "App/Model/IBM/Landscape/DinosaursLandscape.h"
-#include "App/Model/IBM/Landscape/AquaticLandscape.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/AnimalSignature.h"
-#include "App/Model/IBM/Landscape/Map/TerrainCells/PatchApplicator/Resources/ResourceSignature.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Animals/Decisions/AnimalPredationDensity.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Animals/Decisions/InteractionCalibration.h"
+#include "App/Model/IBM/Landscape/Map/Patches/Shape/CubicPatch.h"
+#include "App/Model/IBM/Landscape/Map/Patches/Source/ObstacleSource.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Search/ResourceSignature.h"
 
-#include "App/Manager/LogManager.h"
+#include "Misc/LogManager.h"
 #include "App/IO/StorageBridge.h"
 
 
@@ -37,31 +41,8 @@ namespace fs = std::filesystem;
 
 
 
-Landscape* Landscape::createInstance(const std::string& simulationType) {
-    switch(EnumClass<Type>::stringToEnumValue(simulationType)) {
-        case Type::Arthropods: {
-            return new ArthropodsLandscape();
-            break;
-        }
-        case Type::Dinosaurs: {
-            return new DinosaursLandscape();
-            break;
-        }
-		case Type::Aquatic: {
-            return new AquaticLandscape();
-            break;
-        }
-        default: {
-            throwLineInfoException("Default case");
-            break;
-        }
-    }
-}
-
-
-
 Landscape::Landscape()
-	: localProgressBarCounter(0), serializationVersion(WEAVER_SERIALIZATION_VERSION)
+	: localProgressBarCounter(0), serializationVersion(WEAVER_SERIALIZATION_VERSION), serializationDebugEnabled(false)
 {
 	
 }
@@ -126,7 +107,12 @@ void Landscape::init(fs::path configPath, fs::path newOutputFolder, bool fromChe
 
 
 	CustomIndexedVector<AnimalSpeciesID, CustomIndexedVector<Instar, unsigned int>> initialPopulation(getExistingAnimalSpecies().size());
+	const size_t existingAnimalSpeciesCount = getExistingAnimalSpecies().size();
 
+	if (fromCheckpoint)
+	{
+		readAnimalPopulationAdditionsFromJSONFiles(configPath, initialPopulation);
+	}
 	bool newAnimalSpecies = readAnimalSpeciesFromJSONFiles(configPath, initialPopulation);
 
 
@@ -165,11 +151,15 @@ void Landscape::init(fs::path configPath, fs::path newOutputFolder, bool fromChe
 
 	CustomIndexedVector<AnimalSpeciesID, std::vector<Genome>> initialGenomesPool(getExistingAnimalSpecies().size());
 
-	if(!fromCheckpoint) {
-		for(AnimalSpecies* animalSpecies : getMutableExistingAnimalSpecies())
-		{
-			animalSpecies->generateInitialGenomesPool(initialPopulation[animalSpecies->getAnimalSpeciesId()], initialGenomesPool[animalSpecies->getAnimalSpeciesId()]);
-		}
+	const auto& animalSpeciesList = getMutableExistingAnimalSpecies();
+	const size_t firstSpeciesNeedingInitialGenomes = fromCheckpoint ? existingAnimalSpeciesCount : 0;
+	for (size_t speciesIndex = firstSpeciesNeedingInitialGenomes; speciesIndex < animalSpeciesList.size(); ++speciesIndex)
+	{
+		AnimalSpecies* animalSpecies = animalSpeciesList[speciesIndex];
+		animalSpecies->generateInitialGenomesPool(
+			initialPopulation[animalSpecies->getAnimalSpeciesId()],
+			initialGenomesPool[animalSpecies->getAnimalSpeciesId()]
+		);
 	}
 
 	readObstaclePatchesFromJSONFiles(configPath);
@@ -187,7 +177,7 @@ void Landscape::init(fs::path configPath, fs::path newOutputFolder, bool fromChe
 	bool newResourcePatches = readResourcePatchesFromJSONFiles(configPath);
 
 
-	fs::path ontogeneticLinksPreferencePath = configPath / SPECIES_FOLDER_NAME / "ontogeneticLinksPreference.csv";
+	fs::path ontogeneticLinksPreferencePath = configPath / "ontogeneticLinksPreference.csv";
 	bool newOntogeneticLinks = fs::exists(ontogeneticLinksPreferencePath) && fs::is_regular_file(ontogeneticLinksPreferencePath);
 
 	if((newResourceSpecies || newAnimalSpecies) && !newOntogeneticLinks) {
@@ -258,6 +248,8 @@ void Landscape::init(fs::path configPath, fs::path newOutputFolder, bool fromChe
 
 
 
+	printAnimalsAlongCellsHeader.clear();
+	printCellAlongCellsHeader.clear();
 	AnimalNonStatistical::getHeader(printAnimalsAlongCellsHeader);
 
 
@@ -266,13 +258,13 @@ void Landscape::init(fs::path configPath, fs::path newOutputFolder, bool fromChe
 
 	printCellAlongCellsHeader.append("\tobstacle");
 
-	for(const auto &resourceSpecies : existingResourceSpecies)
+	for(const ResourceSpecies* resourceSpecies : getResourceSpeciesInAlphabeticalOrder())
 	{
 		printCellAlongCellsHeader.append("\t" + resourceSpecies->getScientificName());
 		printCellAlongCellsHeader.append("\t" + resourceSpecies->getScientificName() + "_available_dry_mass");
 	}
 
-	for(const AnimalSpecies* const& animalSpecies : getExistingAnimalSpecies())
+	for(const AnimalSpecies* animalSpecies : getAnimalSpeciesInAlphabeticalOrder())
 	{
 		printCellAlongCellsHeader.append("\t" + animalSpecies->getScientificName());
 	}
@@ -297,8 +289,10 @@ void Landscape::setSimulationParams(const fs::path& configPath)
 
 
 	checkpointsEnabled = simulationConfiguration["simulation"]["checkpoints"]["enabled"].get<bool>();
+	serializationDebugEnabled = false;
 	if(checkpointsEnabled)
 	{
+		serializationDebugEnabled = simulationConfiguration["simulation"]["checkpoints"]["serializationDebug"].get<bool>();
 		checkpointsRecordEach = simulationConfiguration["simulation"]["checkpoints"]["recordEach"].get<unsigned int>();
 		binaryCheckpointEnabled = simulationConfiguration["simulation"]["checkpoints"]["binaryEnabled"].get<bool>();
 	}
@@ -362,24 +356,24 @@ void Landscape::setSimulationParams(const fs::path& configPath)
 
 void Landscape::setLandscapeParams(const fs::path& configPath, bool fromCheckpoint)
 {
+	json landscapeLifeParams = readConfigFile(configPath / fs::path("landscape_life_params.json"));
 
-	json landscapeConfig = readConfigFile(configPath / fs::path("landscape_params.json"));
 
+	minExploitableResource = landscapeLifeParams["landscape"]["life"]["minExploitableResource"].get<double>();
 
-	minExploitableResource = landscapeConfig["landscape"]["life"]["minExploitableResource"].get<double>();
+	competitionAmongResourceSpecies = landscapeLifeParams["landscape"]["life"]["competitionAmongResourceSpecies"].get<bool>();
 
-	competitionAmongResourceSpecies = landscapeConfig["landscape"]["life"]["competitionAmongResourceSpecies"].get<bool>();
+	pdfThreshold = landscapeLifeParams["landscape"]["life"]["pdfThreshold"].get<double>();
 
-	pdfThreshold = landscapeConfig["landscape"]["life"]["pdfThreshold"].get<double>();
+	setExitTimeThreshold(landscapeLifeParams["landscape"]["life"]["exitTimeThreshold"]);
 
-	setExitTimeThreshold(landscapeConfig["landscape"]["life"]["exitTimeThreshold"]);
-
-	multiplierForFieldMetabolicRate = landscapeConfig["landscape"]["life"]["multiplierForFieldMetabolicRate"].get<double>();
+	multiplierForFieldMetabolicRate = landscapeLifeParams["landscape"]["life"]["multiplierForFieldMetabolicRate"].get<double>();
 
 
 	if(!fromCheckpoint)
 	{
-		initializeMap(landscapeConfig["landscape"]["mapConfig"]);
+		json landscapeMapParams = readConfigFile(configPath / fs::path("landscape_map_params.json"));
+		initializeMap(landscapeMapParams["landscape"]["mapConfig"]);
 	}
 
 	terrainCells.resize(static_cast<size_t>(pow(landscapeMap->getNumberOfCellsPerAxis(), DIMENSIONS)), nullptr);
@@ -521,167 +515,6 @@ Landscape::~Landscape()
 		}
 	}
 }
-
-bool Landscape::readAnimalSpeciesFromJSONFiles(const fs::path& configPath, CustomIndexedVector<AnimalSpeciesID, CustomIndexedVector<Instar, unsigned int>>& initialPopulation)
-{
-	LogManager::emit("Reading all animal species from JSON files ... \n");
-
-	fs::path speciesFolder = configPath / SPECIES_FOLDER_NAME;
-	
-	if (fs::exists(speciesFolder) && fs::is_directory(speciesFolder))
-	{
-		bool newAnimalSpecies = false;
-
-		for (const auto& entry : fs::directory_iterator(speciesFolder))
-		{
-			if (entry.path().extension() == ".json")
-			{
-				json ptMain = readConfigFile(entry.path());
-
-				LogManager::emit(fmt::format(" - Animal scientific name: {}\n", ptMain["animal"]["name"].get<string>()));
-
-				addAnimalSpecies(ptMain, initialPopulation);
-
-				newAnimalSpecies = true;
-			}
-		}
-
-		LogManager::emit("DONE\n\n");
-
-		return newAnimalSpecies;
-	}
-	else
-	{
-		throwLineInfoException("Error: The specified path \"" + speciesFolder.string() + "\" does not exist or it is not a directory");
-	}
-}
-
-void Landscape::setOntogeneticLinks(const fs::path& configPath)
-{
-	rapidcsv::Document ontogeneticLinksPreference((configPath / SPECIES_FOLDER_NAME / "ontogeneticLinksPreference.csv").string(), rapidcsv::LabelParams(0, 0));
-	rapidcsv::Document ontogeneticLinksProfitability((configPath / SPECIES_FOLDER_NAME / "ontogeneticLinksProfitability.csv").string(), rapidcsv::LabelParams(0, 0));
-
-
-	for(AnimalSpecies* animalSpecies : getMutableExistingAnimalSpecies())
-	{
-		LogManager::emit(fmt::format("Animal species {} eats: \n", animalSpecies->getScientificName()));
-
-		animalSpecies->setOntogeneticLinks(getExistingSpecies(), ontogeneticLinksPreference, ontogeneticLinksProfitability);
-	}
-
-
-	for(size_t i = 0; i < landscapeAnimals.size(); i++)
-	{
-		landscapeAnimals[i]->setInitialPreferences(getTimeStepsPerDay());
-	}
-}
-
-bool Landscape::readResourceSpeciesFromJSONFiles(const fs::path& configPath)
-{
-	LogManager::emit("Reading all resource species from JSON files ... \n");
-	
-	fs::path resourceFolder = (configPath / RESOURCE_FOLDER_NAME);
-	
-	if (fs::exists(resourceFolder) && fs::is_directory(resourceFolder))
-	{
-		bool newResourceSpecies = false;
-
-		for (const auto& entry : fs::directory_iterator(resourceFolder))
-		{
-			if (entry.path().extension() == ".json")
-			{
-				json ptMain = readConfigFile(entry.path());
-
-				LogManager::emit(fmt::format(" - Resource scientific name: {}\n\n", ptMain["resource"]["name"].get<string>()));
-
-				addResourceSpecies(ptMain);
-
-				newResourceSpecies = true;
-			}
-		}
-
-		return newResourceSpecies;
-	}
-	else
-	{
-		throwLineInfoException("Error: The specified path \"" + resourceFolder.string() + "\" does not exist or it is not a directory");
-	}
-}
-
-
-bool Landscape::readResourcePatchesFromJSONFiles(const fs::path& configPath)
-{
-	bool newResourcePatches = false;
-
-	LogManager::emit("Reading all resource patches from JSON files ... \n");
-	
-	vector<PatchPriorityQueue> resourcePatchesToAplly(getExistingResourceSpecies().size());
-
-	fs::path resourcePatchesFolder = (configPath / "patches" / "resource");
-
-	if(fs::exists(resourcePatchesFolder) && fs::is_directory(resourcePatchesFolder))
-	{
-
-		for (const auto& entry : fs::directory_iterator(resourcePatchesFolder))
-		{
-			if(entry.path().extension() == ".json")
-			{
-				json ptMain = readConfigFile(entry.path());
-
-				bool foundResourceSpecies = false;
-				size_t resourceSpeciesId = 0u;
-				for(const ResourceSpecies* const &resourceSpecies : getExistingResourceSpecies())
-				{
-					if(resourceSpecies->getScientificName() == ptMain["patch"]["resourceSpecies"].get<string>())
-					{
-						resourceSpeciesId = resourceSpecies->getResourceSpeciesId();
-						foundResourceSpecies = true;
-					}
-				}
-
-				if(!foundResourceSpecies)
-				{
-					throwLineInfoException("The resource species associated with the patch has not been found.");
-				}
-
-				resourcePatchesToAplly[resourceSpeciesId].push(make_unique<Patch>(
-					new ResourceSource(
-						ptMain["patch"]["source"], getMutableExistingResourceSpecies()[resourceSpeciesId], 
-						getMap()->getMinHyperVolume(), getScaleMass(), getTimeStepsPerDay()
-					),
-					ptMain["patch"], entry.path().string()
-				));
-			
-				newResourcePatches = true;
-			}
-		}
-	}
-	else
-	{
-		throwLineInfoException("Error: The specified path \"" + resourcePatchesFolder.string() + "\" does not exist or it is not a directory");
-	}
-
-
-	for(const ResourceSpecies* const &resourceSpecies : getExistingResourceSpecies())
-	{
-		LogManager::emit(fmt::format(" - Resource scientific name: {}\n\n", resourceSpecies->getScientificName()));
-
-		while(!resourcePatchesToAplly[resourceSpecies->getResourceSpeciesId()].empty())
-		{
-			const bool isApplied = applyPatch(*resourcePatchesToAplly[resourceSpecies->getResourceSpeciesId()].top());
-
-			if(isApplied)
-			{
-				addAppliedResource(static_cast<ResourceSource* const>(resourcePatchesToAplly[resourceSpecies->getResourceSpeciesId()].top()->moveSource()), resourcePatchesToAplly[resourceSpecies->getResourceSpeciesId()].top()->getPriority());
-			}
-
-			resourcePatchesToAplly[resourceSpecies->getResourceSpeciesId()].pop();
-		}
-	}
-
-	return newResourcePatches;
-}
-
 
 void Landscape::addResourceSpecies(const json &resourceSpeciesInfo)
 {
@@ -848,6 +681,7 @@ void Landscape::printAnimalsAlongCells(const TimeStep numberOfTimeSteps, const i
 			}
 
 			StorageBridge::writeClosePackToDisk(filePath);
+
 		}
 	}
 }
@@ -865,6 +699,8 @@ void Landscape::printCellAlongCells(const TimeStep numberOfTimeSteps)
 			StorageBridge::writeHeaderPackToDisk(filePath, printCellAlongCellsHeader);
 
 			const size_t numAnimalSpecies = existingAnimalSpecies.size();
+			const vector<ResourceSpecies*> resourceSpeciesInAlphabeticalOrder = getResourceSpeciesInAlphabeticalOrder();
+			const vector<AnimalSpecies*> animalSpeciesInAlphabeticalOrder = getAnimalSpeciesInAlphabeticalOrder();
 
 			size_t estimatedSize = terrainCells.size() * 256;
 
@@ -894,9 +730,9 @@ void Landscape::printCellAlongCells(const TimeStep numberOfTimeSteps)
 
 						fmt::format_to(fmt::appender(localStr), "\t{}", static_cast<unsigned int>(cell->getPatchApplicator().getCellObstacle().isObstacle()));
 
-						for (size_t j = 0; j < cell->getPatchApplicator().getNumberOfResources(); j++)
+						for (const ResourceSpecies* resourceSpecies : resourceSpeciesInAlphabeticalOrder)
 						{
-							const CellResourceInterface& resource = cell->getPatchApplicator().getCellResource(j);
+							const CellResourceInterface& resource = cell->getPatchApplicator().getCellResource(resourceSpecies->getResourceSpeciesId().getValue());
 
 							fmt::format_to(fmt::appender(localStr), "\t{}\t{}",
 								resource.getGrowthBuildingBlock().getCurrentTotalWetMass().getValue().getValue(),
@@ -913,9 +749,9 @@ void Landscape::printCellAlongCells(const TimeStep numberOfTimeSteps)
 							}
 						}
 
-						for (uint32_t count : animalCounts)
+						for (const AnimalSpecies* animalSpecies : animalSpeciesInAlphabeticalOrder)
 						{
-							fmt::format_to(fmt::appender(localStr), "\t{}", count);
+							fmt::format_to(fmt::appender(localStr), "\t{}", animalCounts[animalSpecies->getAnimalSpeciesId()]);
 						}
 
 
@@ -942,9 +778,9 @@ void Landscape::printCellAlongCells(const TimeStep numberOfTimeSteps)
 
 								fmt::format_to(fmt::appender(localStr), "\t{}", static_cast<unsigned int>(cell->getPatchApplicator().getCellObstacle().isObstacle()));
 
-								for (size_t j = 0; j < cell->getPatchApplicator().getNumberOfResources(); j++)
+								for (const ResourceSpecies* resourceSpecies : resourceSpeciesInAlphabeticalOrder)
 								{
-									const CellResourceInterface& resource = cell->getPatchApplicator().getCellResource(j);
+									const CellResourceInterface& resource = cell->getPatchApplicator().getCellResource(resourceSpecies->getResourceSpeciesId().getValue());
 
 									fmt::format_to(fmt::appender(localStr), "\t{}\t{}",
 										resource.getGrowthBuildingBlock().getCurrentTotalWetMass().getValue().getValue(),
@@ -961,9 +797,9 @@ void Landscape::printCellAlongCells(const TimeStep numberOfTimeSteps)
 									}
 								}
 
-								for (uint32_t count : animalCounts)
+								for (const AnimalSpecies* animalSpecies : animalSpeciesInAlphabeticalOrder)
 								{
-									fmt::format_to(fmt::appender(localStr), "\t{}", count);
+									fmt::format_to(fmt::appender(localStr), "\t{}", animalCounts[animalSpecies->getAnimalSpeciesId()]);
 								}
 
 
@@ -984,6 +820,44 @@ void Landscape::printCellAlongCells(const TimeStep numberOfTimeSteps)
 
 
 			StorageBridge::writeClosePackToDisk(filePath);
+
+			if (numberOfTimeSteps == TimeStep(0))
+			{
+				fs::path habitatDomainFilePath = resultFolder / fs::path("habitat_domain_cells.txt");
+				StorageBridge::writeHeaderPackToDisk(habitatDomainFilePath, "X\tY\tspecies\tinstar");
+
+				fmt::memory_buffer habitatDomainBuffer;
+				for (const auto& cell : terrainCells)
+				{
+					const PointMap& position = cell->getPosition();
+					const auto& habitatDomain = cell->getPatchApplicator().getCellHabitatDomain();
+
+					for (const AnimalSpecies* const& animalSpecies : getExistingAnimalSpecies())
+					{
+						const AnimalSpeciesID speciesId = animalSpecies->getAnimalSpeciesId();
+						const size_t numberOfInstars = animalSpecies->getGrowthBuildingBlock().getNumberOfInstars();
+						for (size_t instarIndex = 0; instarIndex < numberOfInstars; ++instarIndex)
+						{
+							const Instar instar = Instar::convertToIndex(static_cast<unsigned int>(instarIndex));
+							if (habitatDomain.isHabitatDomain(speciesId, instar))
+							{
+								fmt::format_to(fmt::appender(habitatDomainBuffer), "{}\t{}\t{}\t{}\n",
+									position.get(magic_enum::enum_cast<Axis>(0).value()),
+									position.get(magic_enum::enum_cast<Axis>(1).value()),
+									animalSpecies->getScientificName(),
+									instar
+								);
+							}
+						}
+					}
+				}
+
+				if (habitatDomainBuffer.size() != 0)
+				{
+					StorageBridge::writeContentPackToDisk(habitatDomainFilePath, habitatDomainBuffer);
+				}
+				StorageBridge::writeClosePackToDisk(habitatDomainFilePath);
+			}
 		}
 	}
 }
@@ -1003,13 +877,15 @@ void Landscape::printExtendedDailySummary(const TimeStep numberOfTimeSteps)
 
 	fmt::format_to(fmt::appender(extendedDailySummaryBuffer), FMT_COMPILE("{}"), numberOfTimeSteps);
 
-	for (const double& resourceBiomass : landscapeResourceBiomass)
+	for (const ResourceSpecies* resourceSpecies : getResourceSpeciesInAlphabeticalOrder())
 	{
-		fmt::format_to(fmt::appender(extendedDailySummaryBuffer), FMT_COMPILE("\t{}"), resourceBiomass);
+		fmt::format_to(fmt::appender(extendedDailySummaryBuffer), FMT_COMPILE("\t{}"),
+			landscapeResourceBiomass[resourceSpecies->getResourceSpeciesId().getValue()]);
 	}
 
-	for (const auto& animalSpeciesPopulation : landscapeAnimalsPopulation)
+	for (const AnimalSpecies* animalSpecies : getAnimalSpeciesInAlphabeticalOrder())
 	{
+		const auto& animalSpeciesPopulation = landscapeAnimalsPopulation[animalSpecies->getAnimalSpeciesId()];
 		for (const auto& lifeStagePopulation : animalSpeciesPopulation)
 		{
 			fmt::format_to(fmt::appender(extendedDailySummaryBuffer), FMT_COMPILE("\t{}"), lifeStagePopulation);
@@ -1433,6 +1309,11 @@ void Landscape::evolveLandscape()
 		}
 	);
 
+	if(isCheckpointsEnabled())
+	{
+		saveCheckpoint(numberOfTimeSteps, true);
+	}
+
 
 	while(numberOfTimeSteps < totalNumberOfTimeSteps)
 	{
@@ -1443,13 +1324,13 @@ void Landscape::evolveLandscape()
 		}
 
 //#####################################################################
-//##########################  UPDATING MAP   ##########################
+//#################  PRINTING ANIMALS ALONG CELLS   ###################
 //#####################################################################
 
-		LogManager::emit(" - Updating map ... \n");
-		
+		LogManager::emit(" - Printing animals along cells ... \n");
+
 		auto t0 = chrono::high_resolution_clock::now();
-		updateMap(numberOfTimeSteps);
+		printAnimalsAlongCells(numberOfTimeSteps, 0);
 		auto t1 = chrono::high_resolution_clock::now();
 
 		LogManager::emit(fmt::format("Time: {} secs.\n", chrono::duration<double>(t1 - t0).count()));
@@ -1457,17 +1338,17 @@ void Landscape::evolveLandscape()
 		fmt::format_to(fmt::appender(timeSpentBuffer), FMT_COMPILE("{}\t"),
 			chrono::duration<double>(t1 - t0).count()
 		);
-		
+
 		LogManager::emit("DONE\n");
 
 //#####################################################################
-//#################  PRINTING ANIMALS ALONG CELLS   ###################
+//##########################  UPDATING MAP   ##########################
 //#####################################################################
 
-		LogManager::emit(" - Printing animals along cells ... \n");
+		LogManager::emit(" - Updating map ... \n");
 
 		t0 = chrono::high_resolution_clock::now();
-		printAnimalsAlongCells(numberOfTimeSteps, 0);
+		updateMap(numberOfTimeSteps);
 		t1 = chrono::high_resolution_clock::now();
 
 		LogManager::emit(fmt::format("Time: {} secs.\n", chrono::duration<double>(t1 - t0).count()));
@@ -1625,7 +1506,7 @@ void Landscape::evolveLandscape()
 	}
 
 
-	if(isCheckpointsEnabled())
+	if(isCheckpointsEnabled() && totalNumberOfTimeSteps.getValue() > 0)
 	{
 		saveCheckpoint(numberOfTimeSteps);
 	}
@@ -1696,7 +1577,7 @@ void Landscape::saveBreakConditionsInfo(const TimeStep& numberOfTimeSteps)
 
 	PreciseDouble coefficientOfVariation;
 
-	if(stabilityEnabled)
+	if(stabilityEnabled && stabilityCalculationInterval.getValue() > 0)
 	{
 		if(numberOfTimeSteps < (stabilityCalculationInterval-TimeStep(1)))
 		{
@@ -1727,29 +1608,86 @@ const fs::path& Landscape::getResultFolder() const
 	return resultFolder;
 }
 
-void Landscape::saveCheckpoint(const TimeStep& numberOfTimeSteps)
+void Landscape::saveCheckpoint(const TimeStep& numberOfTimeSteps, const bool isInitial)
 {
 	const TimeStep totalNumberOfTimeSteps(getRunDays(), getTimeStepsPerDay());
 
 	string timeStepStr = string(MAX_NUM_DIGITS_DAY - to_string(numberOfTimeSteps.getValue()).length(), '0') + to_string(numberOfTimeSteps.getValue());
 	string totalTimeStepsStr = string(MAX_NUM_DIGITS_DAY - to_string(totalNumberOfTimeSteps.getValue()).length(), '0') + to_string(totalNumberOfTimeSteps.getValue());
 	string checkpointFilename = "checkpoint_" + timeStepStr + "_" + totalTimeStepsStr;
+	if(isInitial)
+	{
+		checkpointFilename.append("_initial");
+	}
+	const fs::path checkpointPath = resultFolder / fs::path("checkpoints") / checkpointFilename;
 
 	if(isBinaryCheckpointEnabled())
 	{
-		checkpointFilename.append(".bin");
-		std::ofstream ofs((resultFolder / fs::path("checkpoints") / checkpointFilename).string());
+		const fs::path binaryCheckpointPath = checkpointPath.string() + ".bin";
+		std::ofstream ofs(binaryCheckpointPath, std::ios::binary);
+		if (!ofs)
+		{
+			throwLineInfoException("Error: Could not create checkpoint file '" + binaryCheckpointPath.string() + "'.");
+		}
+		std::ofstream traceOfs;
+		std::unique_ptr<SerializationTrace::Scope> traceScope;
+		if (serializationDebugEnabled)
+		{
+			const fs::path tracePath = binaryCheckpointPath.string() + ".trace.tsv";
+			traceOfs.open(tracePath);
+			if (!traceOfs)
+			{
+				throwLineInfoException("Error: Could not create serialization trace file '" + tracePath.string() + "'.");
+			}
+			traceScope = std::make_unique<SerializationTrace::Scope>(traceOfs, ofs);
+		}
+
 		boost::archive::binary_oarchive oa(ofs);
 		oa << this;
 		ofs.close();
+		if (traceScope)
+		{
+			traceScope->finish();
+			traceOfs.close();
+			if (!traceOfs)
+			{
+				throwLineInfoException("Error: Could not write serialization trace for checkpoint '" + binaryCheckpointPath.string() + "'.");
+			}
+		}
 	}
 	else
 	{
-		checkpointFilename.append(".txt");
-		std::ofstream ofs((resultFolder / fs::path("checkpoints") / checkpointFilename).string());
+		const fs::path textCheckpointPath = checkpointPath.string() + ".txt";
+		std::ofstream ofs(textCheckpointPath);
+		if (!ofs)
+		{
+			throwLineInfoException("Error: Could not create checkpoint file '" + textCheckpointPath.string() + "'.");
+		}
+		std::ofstream traceOfs;
+		std::unique_ptr<SerializationTrace::Scope> traceScope;
+		if (serializationDebugEnabled)
+		{
+			const fs::path tracePath = textCheckpointPath.string() + ".trace.tsv";
+			traceOfs.open(tracePath);
+			if (!traceOfs)
+			{
+				throwLineInfoException("Error: Could not create serialization trace file '" + tracePath.string() + "'.");
+			}
+			traceScope = std::make_unique<SerializationTrace::Scope>(traceOfs, ofs);
+		}
+
 		boost::archive::text_oarchive oa(ofs);
 		oa << this;
 		ofs.close();
+		if (traceScope)
+		{
+			traceScope->finish();
+			traceOfs.close();
+			if (!traceOfs)
+			{
+				throwLineInfoException("Error: Could not write serialization trace for checkpoint '" + textCheckpointPath.string() + "'.");
+			}
+		}
 	}
 }
 
@@ -1788,8 +1726,7 @@ bool Landscape::isGrowthAndReproTest() const
 
 void Landscape::executingActions(const TimeStep& numberOfTimeSteps)
 {
-	auto& localRng = Random::getEngine();
-	std::shuffle(landscapeAnimals.begin(), landscapeAnimals.end(), localRng);
+	Random::shuffle(landscapeAnimals.begin(), landscapeAnimals.end());
 
 
 	size_t totalElements = landscapeAnimals.size();
@@ -2465,6 +2402,11 @@ bool Landscape::isExtinguished() const
 
 bool Landscape::isSimulationStabilised(const TimeStep& numberOfTimeSteps)
 {
+	if(stabilityCalculationInterval.getValue() == 0)
+	{
+		return false;
+	}
+
 	for(AnimalSpecies* animalSpecies : getMutableExistingAnimalSpecies())
 	{
 		animalSpecies->updatePopulationHistory(stabilityCalculationInterval);
@@ -2546,72 +2488,6 @@ bool Landscape::isDinosaurs() const
     return false;
 }
 
-void Landscape::readObstaclePatchesFromJSONFiles(const fs::path& configPath)
-{
-	LogManager::emit("Reading obstacle patches from JSON files ... \n");
-
-	PatchPriorityQueue obstaclePatchesToAplly;
-
-	fs::path obstacleFolder = (configPath / OBSTACLE_FOLDER_NAME);
-
-	if (fs::exists(obstacleFolder) && fs::is_directory(obstacleFolder))
-	{
-
-		for (const auto& entry : fs::directory_iterator(obstacleFolder))
-		{
-			if (entry.path().extension() == ".json")
-			{
-				json ptMain = readConfigFile(entry.path());
-
-				obstaclePatchesToAplly.push(make_unique<Patch>(new ObstacleSource(ptMain["patch"]["porosity"]), ptMain["patch"], entry.path().string()));
-			}
-		}
-	}
-	else
-	{
-		throwLineInfoException("Error: The specified path \"" + obstacleFolder.string() + "\" does not exist or it is not a directory.");
-	}
-
-	while(!obstaclePatchesToAplly.empty())
-	{
-		applyPatch(*obstaclePatchesToAplly.top());
-		obstaclePatchesToAplly.pop();
-	}
-}
-
-void Landscape::readHabitatDomainPatchesFromJSONFiles(const fs::path& configPath)
-{
-	LogManager::emit("Reading habitat domain patches from JSON files ... \n");
-
-	PatchPriorityQueue habitatDomainPatchesToAplly;
-
-	fs::path habitatDomainFolder = (configPath / HABITAT_DOMAIN_FOLDER_NAME);
-
-	if (fs::exists(habitatDomainFolder) && fs::is_directory(habitatDomainFolder))
-	{
-
-		for (const auto& entry : fs::directory_iterator(habitatDomainFolder))
-		{
-			if (entry.path().extension() == ".json")
-			{
-				json ptMain = readConfigFile(entry.path());
-
-				habitatDomainPatchesToAplly.push(make_unique<Patch>(new HabitatDomainSource(ptMain["patch"]["source"], getExistingAnimalSpecies()), ptMain["patch"], entry.path().string()));
-			}
-		}
-	}
-	else
-	{
-		throwLineInfoException("Error: The specified path \"" + habitatDomainFolder.string() + "\" does not exist or it is not a directory.");
-	}
-
-	while(!habitatDomainPatchesToAplly.empty())
-	{
-		applyPatch(*habitatDomainPatchesToAplly.top());
-		habitatDomainPatchesToAplly.pop();
-	}
-}
-
 void Landscape::calculateAnimalSpeciesStatistics()
 {
 	//unique_ptr<unordered_set<Temperature>> globalTemperatureRange = landscapeMap->obtainGlobalTemperatureRange();
@@ -2621,67 +2497,6 @@ void Landscape::calculateAnimalSpeciesStatistics()
 		// animalSpecies->calculateStatistics();
 	}
 }
-
-void Landscape::readMoisturePatchesFromJSONFiles(const fs::path& configPath)
-{
-	LogManager::emit("Reading moisture patches from JSON files ... \n");
-
-	PatchPriorityQueue moisturePatchesToAplly;
-
-	fs::path moistureFolder = (configPath / MOISTURE_FOLDER_NAME);
-
-	if (fs::exists(moistureFolder) && fs::is_directory(moistureFolder))
-	{
-
-		for (const auto& entry : fs::directory_iterator(moistureFolder))
-		{
-			if (entry.path().extension() == ".json")
-			{
-				json ptMain = readConfigFile(entry.path());
-
-				moisturePatchesToAplly.push(make_unique<Patch>(new MoistureSource(ptMain["patch"]["source"], getTimeStepsPerDay()), ptMain["patch"], entry.path().string()));
-			}
-		}
-	}
-	else
-	{
-		throwLineInfoException("Error: The specified path \"" + moistureFolder.string() + "\" does not exist or it is not a directory.");
-	}
-
-	while(!moisturePatchesToAplly.empty())
-	{
-		const bool isApplied = applyPatch(*moisturePatchesToAplly.top());
-
-		if(isApplied)
-		{
-			addAppliedMoisture(static_cast<MoistureSource* const>(moisturePatchesToAplly.top()->moveSource()), moisturePatchesToAplly.top()->getPriority());
-		}
-
-		moisturePatchesToAplly.pop();
-	}
-}
-
-
-
-bool Landscape::applyPatch(Patch& patch)
-{
-	LogManager::emit(fmt::format("{}\n\n", patch.getDescription()));
-
-	return landscapeMap->applyPatch(this, patch, fixedSeedValue);
-}
-
-
-void Landscape::addAppliedMoisture(MoistureSource* const source, const size_t priority)
-{
-	appliedMoisture.push_back(make_pair<>(priority, source));
-}
-
-
-void Landscape::addAppliedResource(ResourceSource* const source, const size_t priority)
-{
-	appliedResource[source->getResourceSpeciesId()].push_back(make_pair<>(priority, source));
-}
-
 
 bool Landscape::getCompetitionAmongResourceSpecies() const
 {
@@ -2696,6 +2511,24 @@ PreciseDouble Landscape::getMinExploitableResource() const
 const vector<ResourceSpecies*>& Landscape::getExistingResourceSpecies() const
 {
 	return existingResourceSpecies;
+}
+
+vector<ResourceSpecies*> Landscape::getResourceSpeciesInAlphabeticalOrder() const
+{
+	vector<ResourceSpecies*> resourceSpecies = existingResourceSpecies;
+	sort(resourceSpecies.begin(), resourceSpecies.end(), [](const ResourceSpecies* left, const ResourceSpecies* right) {
+		return left->getScientificName() < right->getScientificName();
+	});
+	return resourceSpecies;
+}
+
+vector<AnimalSpecies*> Landscape::getAnimalSpeciesInAlphabeticalOrder() const
+{
+	vector<AnimalSpecies*> animalSpecies = existingAnimalSpecies;
+	sort(animalSpecies.begin(), animalSpecies.end(), [](const AnimalSpecies* left, const AnimalSpecies* right) {
+		return left->getScientificName() < right->getScientificName();
+	});
+	return animalSpecies;
 }
 
 vector<ResourceSpecies*>& Landscape::getMutableExistingResourceSpecies()
@@ -3165,7 +2998,12 @@ void Landscape::calculateAttackStatistics(vector<CustomIndexedVector<Instar, vec
 						vectorOfAttacks.push_back(currentAttack);
 
 						//Computing the total mean values.
-						predatorAnimalSpecies->interactionRanges(*predator, *prey, maximumInteractionArea);
+						const PreciseDouble density = AnimalPredationDensity::calculate(*predator, *prey);
+						const PreciseDouble radius = predator->applyAllometricModel(
+							predator->getGenetics().getBaseIndividualTraits(BaseTraitType::coeffMassForInteractionRadius).getPhenotypicValue(),
+							predator->getGenetics().getBaseIndividualTraits(BaseTraitType::scaleMassForInteractionRadius).getPhenotypicValue());
+						InteractionCalibration::update(predator->getInstarToEvaluateCells(), predator->getGrowthBuildingBlock().getInstar(),
+							density, radius, *predatorAnimalSpecies->getMutableDecisionsBuildingBlock(), maximumInteractionArea);
 
 						progressBar.update();
 					}
@@ -3300,7 +3138,7 @@ void Landscape::initializeAnimals(const CustomIndexedVector<AnimalSpeciesID, Cus
 
 						const Genome* genome;
 
-						if (initialGenomesPool.empty()) {
+						if (initialGenomesPool[animalSpecies->getAnimalSpeciesId()].empty()) {
 							genome = nullptr;
 						}
 						else {
@@ -3380,135 +3218,6 @@ void Landscape::initializeAnimals(const CustomIndexedVector<AnimalSpeciesID, Cus
 	LogManager::emit("DONE\n");
 }
 
-void Landscape::initializeOutputFiles(fs::path configPath)
-{
-	fmt::format_to(fmt::appender(versionsBuffer),
-		"PROGRAM_VERSION:{}\nSCHEMA_VERSION:{}\nSERIALIZATION_VERSION:{}\n",
-		WEAVER_PROGRAM_VERSION, WEAVER_SCHEMA_VERSION, WEAVER_SERIALIZATION_VERSION
-	);
-
-	StorageBridge::writeFullFilePackToDisk(resultFolder / fs::path("versions.txt"), "", versionsBuffer);
-
-	///////////////////////////////////////////////////////////////////////////
-
-	fs::create_directories(resultFolder / fs::path("config"));
-
-	// Copy simulation configuration
-	for (const auto& entry : fs::directory_iterator(configPath)) {
-		fs::path destinationPath = resultFolder / fs::path("config") / entry.path().filename();
-
-		if (fs::is_directory(entry.path())) {
-			fs::copy(entry.path(), destinationPath, fs::copy_options::recursive);
-		} else {
-			fs::copy_file(entry.path(), destinationPath, fs::copy_options::overwrite_existing);
-		}
-	}
-
-	///////////////////////////////////////////////////////////////////////////
-
-	if(getSaveAnimalConstitutiveTraits())
-	{
-		fs::create_directories(resultFolder / fs::path("animal_constitutive_traits"));
-
-		animalConstitutiveTraitsFilePath.resize(getExistingAnimalSpecies().size());
-
-
-		std::string animalConstitutiveTraitsHeader;
-
-		animalConstitutiveTraitsHeader.append("id\tspecies");
-
-		for(unsigned int axis = 0; axis < DIMENSIONS; axis++)
-		{
-			animalConstitutiveTraitsHeader.append(fmt::format("\t{}", magic_enum::enum_names<Axis>()[axis]));
-		}
-
-		animalConstitutiveTraitsHeader.append("\tg_numb_prt1\tg_numb_prt2\tID_prt1\tID_prt2\tdateEgg");
-
-
-		for(const auto &animalSpecies : getExistingAnimalSpecies())
-		{
-			std::string header = animalConstitutiveTraitsHeader;
-
-			for (Trait::ExecutionOrder order : EnumClass<Trait::ExecutionOrder>::getEnumValues())
-			{
-				for (Trait* trait : animalSpecies->getMutableGenetics().getAllTraits()[order])
-				{
-					if (trait->getValue()->getType() == IndividualLevelTrait::Type::IndividualLevel)
-					{
-						fmt::format_to(std::back_inserter(header), "\t{}",
-							static_cast<IndividualLevelTrait*>(trait->getValue())->getTraitStr()
-						);
-					}
-				}
-			}
-
-			std::filesystem::path filePath = resultFolder / fs::path("animal_constitutive_traits") / (animalSpecies->getScientificNameReplaced() + ".txt");
-
-			animalConstitutiveTraitsFilePath[animalSpecies->getAnimalSpeciesId()] = filePath;
-
-			StorageBridge::writeHeaderPackToDisk(filePath, header);
-		}
-	}
-
-	///////////////////////////////////////////////////////////////////////////
-
-	if(saveGenetics)
-	{
-		for(const auto &animalSpecies : getExistingAnimalSpecies())
-		{
-			animalSpecies->initializeGeneticFiles(resultFolder / fs::path("genetics"));
-		}
-	}
-
-	///////////////////////////////////////////////////////////////////////////
-
-	if(saveExtendedDailySummary)
-	{
-		std::string header = "day";
-
-		for (auto itResourceSpecies = existingResourceSpecies.begin(); itResourceSpecies != existingResourceSpecies.end(); itResourceSpecies++)
-		{
-			fmt::format_to(std::back_inserter(header), "\t{}_biomass",
-				(*itResourceSpecies)->getScientificNameReplaced()
-			);
-		}
-
-		for (const AnimalSpecies* const& animalSpecies : getExistingAnimalSpecies())
-		{
-			for (const LifeStage& lifeStage : EnumClass<LifeStage>::getEnumValues())
-			{
-				fmt::format_to(std::back_inserter(header), "\t{}_{}",
-					animalSpecies->getScientificNameReplaced(),
-					EnumClass<LifeStage>::to_string(lifeStage)
-				);
-			}
-		}
-
-		StorageBridge::writeHeaderPackToDisk(resultFolder / fs::path("extendedDailySummary.txt"), header);
-	}
-
-	///////////////////////////////////////////////////////////////////////////
-
-	if(saveMovements)
-	{
-		StorageBridge::writeHeaderPackToDisk(resultFolder / (std::string("movements.txt")), "timeStep\tid\tstartPointX\tstartPointY\tendPointX\tendPointY\tdistanceTravelled\tsearchAreaRadius\texhausted");
-	}
-
-	///////////////////////////////////////////////////////////////////////////
-		
-	if(saveEdibilitiesFile)
-	{
-		StorageBridge::writeHeaderPackToDisk(resultFolder / (std::string("edibilities.txt")), "timeStep\tsearcherId\tsearcherSpecies\tfoodMass\tpredatorId\tpredatorSpecies\tpredatorDryMass\tpredatedId\tpredatedSpecies\tpredatedDryMass\tpredationProbability\tedibility\tpreference\texperience");
-	}
-
-	///////////////////////////////////////////////////////////////////////////
-
-	if(isCheckpointsEnabled())
-	{
-		fs::create_directories(resultFolder / fs::path("checkpoints"));
-	}
-}
-
 id_type Landscape::generateEdibleId()
 {
 	return edibleIdCounter++;
@@ -3530,7 +3239,7 @@ BOOST_SERIALIZATION_ASSUME_ABSTRACT(Landscape)
 
 template <class Archive>
 void Landscape::serialize(Archive &ar, const unsigned int) {
-	ar & serializationVersion;
+	WEAVER_SERIALIZE_FIELD(ar, serializationVersion);
 
 	if (Archive::is_loading::value) {
 		if (serializationVersion != WEAVER_SERIALIZATION_VERSION) {
@@ -3541,21 +3250,21 @@ void Landscape::serialize(Archive &ar, const unsigned int) {
 		}
 	}
 
-	ar & edibleIdCounter;
-	ar & resourceIdCounter;
-	ar & animalIdCounter;
+	WEAVER_SERIALIZE_FIELD(ar, edibleIdCounter);
+	WEAVER_SERIALIZE_FIELD(ar, resourceIdCounter);
+	WEAVER_SERIALIZE_FIELD(ar, animalIdCounter);
 
-	ar & appliedMoisture;
+	WEAVER_SERIALIZE_FIELD(ar, appliedMoisture);
 
-	ar & printAnimalsAlongCellsHeader;
+	WEAVER_SERIALIZE_FIELD(ar, printAnimalsAlongCellsHeader);
 
-	ar & printCellAlongCellsHeader;
+	WEAVER_SERIALIZE_FIELD(ar, printCellAlongCellsHeader);
 
-	ar & appliedResource;
+	WEAVER_SERIALIZE_FIELD(ar, appliedResource);
 
-	ar & heatingCodeTemperatureCycle;
+	WEAVER_SERIALIZE_FIELD(ar, heatingCodeTemperatureCycle);
 
-	ar & existingResourceSpecies;
+	WEAVER_SERIALIZE_FIELD(ar, existingResourceSpecies);
 
 	if(Archive::is_loading::value)
 	{
@@ -3565,7 +3274,7 @@ void Landscape::serialize(Archive &ar, const unsigned int) {
 		}
 	}
 
-	ar & existingAnimalSpecies;
+	WEAVER_SERIALIZE_FIELD(ar, existingAnimalSpecies);
 
 	if(Archive::is_loading::value)
 	{
@@ -3575,11 +3284,7 @@ void Landscape::serialize(Archive &ar, const unsigned int) {
 		}
 	}
 	
-	ar & landscapeMap;
-
-	ar & pdfThreshold;
-
-	ar & multiplierForFieldMetabolicRate;
+	WEAVER_SERIALIZE_FIELD(ar, landscapeMap);
 }
 
 template void Landscape::serialize<boost::archive::text_oarchive>(boost::archive::text_oarchive &, const unsigned int);

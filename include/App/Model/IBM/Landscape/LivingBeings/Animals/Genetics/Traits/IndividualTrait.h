@@ -18,11 +18,11 @@
 
 #include <variant>
 
+#include <fmt/format.h>
 
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Genetics/Traits/Trait.h"
 
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Genetics/Traits/IndividualTraitTemperatureSectionVariant.h"
-#include "App/IO/StorageBridge.h"
 
 
 

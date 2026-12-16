@@ -3,15 +3,24 @@
 # 🖥️ Graphical User Interface (GUI) Target Configuration
 # =========================================================
 
-# Dependency Resolution for GUI Tooling
-find_package(unofficial-nana CONFIG REQUIRED)
-
 set(GUI_EXE_NAME "${PROJECT_NAME}GUI")
 
 # ---------------------------------------------------------
 # 🎯 Executable Target Declaration
 # ---------------------------------------------------------
 add_executable(${GUI_EXE_NAME} mainGUI.cpp)
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    find_package(X11 REQUIRED)
+    target_link_libraries(${GUI_EXE_NAME} PRIVATE X11::X11)
+    set_target_properties(${GUI_EXE_NAME} PROPERTIES OUTPUT_NAME "${WEAVER_GUI_EXECUTABLE_NAME}")
+    set(WEAVER_GUI_WINDOW_ICON "${CMAKE_SOURCE_DIR}/assets/branding/generated/weaver-icon-512.png")
+    add_custom_command(TARGET ${GUI_EXE_NAME} POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+            "${WEAVER_GUI_WINDOW_ICON}"
+            "$<TARGET_FILE_DIR:${GUI_EXE_NAME}>/weaver-icon-512.png"
+        VERBATIM
+    )
+endif()
 if(WIN32)
     target_sources(${GUI_EXE_NAME} PRIVATE "${WEAVER_APP_ICON_RC}")
 endif()
@@ -42,8 +51,7 @@ endif()
 target_link_libraries(${GUI_EXE_NAME}
     PRIVATE
         weaver_options
-        weaver_app_view
-        unofficial::nana::nana
+        weaver_app_gui
 )
 
 # ---------------------------------------------------------

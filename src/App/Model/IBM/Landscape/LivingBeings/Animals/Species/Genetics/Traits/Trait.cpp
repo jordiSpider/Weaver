@@ -1,4 +1,5 @@
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Genetics/Traits/Trait.h"
+#include "Misc/SerializationTrace.h"
 
 #include <fmt/format.h>
 #include <iterator>
@@ -132,7 +133,9 @@ void Trait::deserializeIndividualLevelTraits(std::vector<IndividualLevelTrait*>&
 {
 	value->deserializeIndividualLevelTraits(individualLevelTraits);
 	
-	temperatureSection->deserializeIndividualLevelTraits(individualLevelTraits);
+	if (temperatureSection != nullptr) {
+		temperatureSection->deserializeIndividualLevelTraits(individualLevelTraits);
+	}
 }
 
 
@@ -140,11 +143,11 @@ BOOST_SERIALIZATION_ASSUME_ABSTRACT(Trait)
 
 template <class Archive>
 void Trait::serialize(Archive &ar, const unsigned int) {
-	ar & value;
+	WEAVER_SERIALIZE_FIELD(ar, value);
 
-    ar & thermallyDependent;
+    WEAVER_SERIALIZE_FIELD(ar, thermallyDependent);
 
-	ar & temperatureSection;
+	WEAVER_SERIALIZE_FIELD(ar, temperatureSection);
 } 
 
 

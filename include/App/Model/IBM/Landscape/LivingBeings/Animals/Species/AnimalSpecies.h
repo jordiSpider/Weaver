@@ -22,12 +22,9 @@
 #include <boost/serialization/unordered_map.hpp>
 
 
-#include "rapidcsv.h"
-
-
 #include "App/Model/IBM/Landscape/LivingBeings/Species/Species.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Resources/Species/ResourceSpecies.h"
-#include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/OntogeneticLink.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Core/OntogeneticLink.h"
 #include "Exceptions/LineInfoException.h"
 #include "App/Model/IBM/Maths/Random.h"
 #include "App/Model/IBM/Maths/MathFunctions.h"
@@ -36,18 +33,19 @@
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Genetics/AnimalSpeciesGenetics.h"
 #include "Misc/CustomIndexedVector.h"
 #include "Misc/EnumClass.h"
-#include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Gender.h"
-#include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/LifeStage.h"
+#include "Misc/StableUnorderedMap.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Core/Gender.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Core/LifeStage.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/HuntingMode.h"
-#include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/SexualType.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Core/SexualType.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/AnimalSpeciesID.h"
-#include "App/Model/IBM/Landscape/Map/TerrainCells/EdibleSearchParams.h"
-#include "App/Model/IBM/Landscape/Map/TerrainCells/AnimalSearchParams.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Search/EdibleSearchParams.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Search/AnimalSearchParams.h"
 
 
 class Map;
 
-class Animal;
+namespace rapidcsv { class Document; }
 
 
 /**
@@ -89,6 +87,10 @@ class Animal;
 class AnimalSpecies: public Species
 {
 public:
+	using EdibleSpeciesMap = StableUnorderedMap<Species::ID, std::vector<Instar>>;
+	using EdibleSpeciesByType = CustomIndexedVector<SpeciesType, EdibleSpeciesMap>;
+	using EdibleSpeciesByInstar = CustomIndexedVector<Instar, EdibleSpeciesByType>;
+
 	/**
      * @brief Default constructor.
      */
@@ -589,7 +591,7 @@ public:
 	inline virtual void setPercentageMetabolicDownregulation(const float& percentageMetabolicDownregulationValue) { percentageMetabolicDownregulation = percentageMetabolicDownregulationValue; }
 
 	/// Returns instar-edible species structure.
-	const CustomIndexedVector<SpeciesType, std::unordered_map<Species::ID, std::vector<Instar>>>& getInstarEdibleSpecies(const Instar &instar) const;
+	const EdibleSpeciesByType& getInstarEdibleSpecies(const Instar &instar) const;
 	
 	/// Returns instar-edible animal species.
 	const std::unordered_map<Species::ID, std::vector<Instar>>& getInstarEdibleAnimalSpecies(const Instar &instar) const;
@@ -606,11 +608,8 @@ public:
 	/// Returns cost for downregulation affecting speed.
 	virtual float getPercentageCostForMetabolicDownregulationSpeed() const { return percentageCostForMetabolicDownregulationSpeed; };
 
- 	/// Returns probability of background mortality.
+	/// Returns probability of background mortality.
 	virtual const PreciseDouble& getProbabilityDeathFromBackground(const Instar& instar) const { return probabilityDeathFromBackground[instar]; };
-	
-	/// Computes interaction ranges between predator and prey.
-	virtual void interactionRanges(Animal& predator, Animal& prey, CustomIndexedVector<Instar, PreciseDouble>& maximumInteractionArea);
 
 	/// Updates max predation encounters per day.
 	void updateMaximumPredationEncountersPerDay(const size_t& predationEncountersPerDay);
@@ -706,7 +705,7 @@ protected:
 	 */
 
 	/// Species that are edible for each instar, categorized by prey type and instar.
-	CustomIndexedVector<Instar, CustomIndexedVector<SpeciesType, std::unordered_map<ID, std::vector<Instar>>>> edibleSpecies;
+	EdibleSpeciesByInstar edibleSpecies;
 
 	/// Ontogenetic edibility links for each predator instar and prey species/instar pair.
 	CustomIndexedVector<Instar, CustomIndexedVector<Species::ID, CustomIndexedVector<Instar, OntogeneticLink>>> edibleOntogeneticLink;
@@ -963,5 +962,7 @@ protected:
 	 */
 	void setPoreUsePerInstar(const std::vector<double>& newPoreUsePerInstar);
 };
+
+BOOST_CLASS_EXPORT_KEY(AnimalSpecies)
 
 #endif /* ANIMAL_SPECIES_H_ */

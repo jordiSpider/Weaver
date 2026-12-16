@@ -1,5 +1,6 @@
 
 #include "App/Model/IBM/Landscape/Map/SpatialTree/TerrainCells/PatchApplicator/Resources/Growth/BranchCellResourceGrowth.h"
+#include "Misc/SerializationTrace.h"
 
 #include "App/Model/IBM/Landscape/Map/SpatialTree/TerrainCells/BranchTerrainCell.h"
 #include "App/Model/IBM/Landscape/Map/TerrainCells/PatchApplicator/Resources/CellResourceInterface.h"
@@ -61,13 +62,13 @@ const WetMass& BranchCellResourceGrowth::getMinimumEdibleBiomass() const
 
 
 
-BOOST_CLASS_EXPORT(BranchCellResourceGrowth)
+BOOST_CLASS_EXPORT_IMPLEMENT(BranchCellResourceGrowth)
 
 template <class Archive>
 void BranchCellResourceGrowth::serialize(Archive &ar, const unsigned int) {
-    ar & boost::serialization::base_object<CellResourceInterfaceGrowth>(*this);
+    WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<CellResourceInterfaceGrowth>(*this));
 
-    ar & minimumEdibleBiomass;
+    WEAVER_SERIALIZE_FIELD(ar, minimumEdibleBiomass);
 }
 
 // Specialisation

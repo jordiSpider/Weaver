@@ -84,5 +84,7 @@ private:
     PreciseDouble decayOverTime; /**< Linear decay rate applied per time unit. */
 };
 
+BOOST_CLASS_EXPORT_KEY(LinealDecay)
+
 #endif // LINEAL_DECAY_H
 

@@ -60,6 +60,22 @@ get_shared_hub_styles <- function() {
         border-color: var(--bs-border-color);
         box-shadow: 0 0.2rem 0.7rem rgba(28, 43, 33, 0.08);
       }
+      .hub-tool-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.5rem;
+      }
+      @media (max-width: 575.98px) {
+        .hub-tool-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .hub-tool-card {
+        height: 100%;
+      }
+      .hub-tool-card .card-body {
+        flex-grow: 1;
+      }
       .card-header,
       .card-footer {
         background-color: var(--bs-tertiary-bg);

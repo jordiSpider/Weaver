@@ -10,6 +10,8 @@ The file ``ontogeneticLinksProfitability.csv`` defines the **energy gain**, **nu
 or more generally the **profitability** that a species obtains when interacting with another species
 (e.g., feeding on it).
 
+Place this file in the **root of the configuration directory**, alongside the main parameter files.
+
 This file specifies *how valuable* each prey or resource is for each predator or consumer.
 
 Typical uses within the ecosystem model include:

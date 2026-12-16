@@ -63,7 +63,7 @@ public:
      * @param source The patch source to apply.
      * @param newPatchPriority Priority of the patch to apply.
      */
-    virtual void applyDown(Landscape* const landscape, const PathSource &source, const size_t newPatchPriority)=0;
+    virtual void applyDown(MapWorld* const landscape, const PathSource &source, const size_t newPatchPriority)=0;
 
     /**
      * @brief Serialization method for persistence.
@@ -86,7 +86,7 @@ protected:
      * @param patch The patch to apply partially.
      * @return A pair of bool values indicating the status of the patch application.
      */
-    virtual std::pair<bool, bool> applyPartialCoveragePatch(Landscape* const landscape, const Patch &patch)=0;
+    virtual std::pair<bool, bool> applyPartialCoveragePatch(MapWorld* const landscape, const Patch &patch)=0;
 };
 
 

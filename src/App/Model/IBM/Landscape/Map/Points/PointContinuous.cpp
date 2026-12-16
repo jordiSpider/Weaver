@@ -1,5 +1,6 @@
 
 #include "App/Model/IBM/Landscape/Map/Points/PointContinuous.h"
+#include "Misc/SerializationTrace.h"
 
 using namespace std;
 
@@ -56,7 +57,7 @@ namespace boost {
             // For loading
             if(Archive::is_loading::value) 
             {
-                ar & values;
+                WEAVER_SERIALIZE_FIELD(ar, values);
                 for(unsigned char axis = 0; axis < DIMENSIONS; axis++)
                 {
                     setPositionAxisValue(pointContinuous, axis, values[axis]);
@@ -68,7 +69,7 @@ namespace boost {
                 {
                     values.push_back(getPositionAxisValue(pointContinuous, axis));
                 }
-                ar & values;
+                WEAVER_SERIALIZE_FIELD(ar, values);
             }
         }
 
@@ -88,7 +89,7 @@ namespace boost {
                 pointContinuousPtr = new PointContinuous();
             }
 
-            ar & *pointContinuousPtr;
+            WEAVER_SERIALIZE_FIELD(ar, *pointContinuousPtr);
         }
     }
 }

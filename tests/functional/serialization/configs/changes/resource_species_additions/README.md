@@ -1,0 +1,5 @@
+# Resource species changes to a checkpoint
+
+This configuration is used by two tests for both text and binary checkpoints. Both tests enable `saveCellsEachDay` and compare the changed resume against an unchanged resume. The species-addition test adds `Biofilm_clone` without a patch and verifies its output column is absent from the baseline and present after the change. The patch-addition test does not add a species: it clones the existing `Biofilm` patch into a previously uncovered map area and verifies that Biofilm mass increases in the covered cells.
+
+The runner clones the base configuration's `Biofilm` resource JSON and changes its name to `Biofilm_clone`; no cloned resource JSON is stored here. In the separate patch test, the runner clones the base `Biofilm` patch without changing its resource species, and moves its cubic bounds to `x=1050..1250`, `y=0..1000`. The existing Biofilm patch ends at `x=1000`, so this region is not already covered. The species-addition test extends both ontogenetic-link matrices with a zero-preference row; the patch-only test does not modify those matrices.

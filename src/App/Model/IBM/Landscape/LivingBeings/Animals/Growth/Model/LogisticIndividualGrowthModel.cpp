@@ -1,5 +1,6 @@
 
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Growth/Model/LogisticIndividualGrowthModel.h"
+#include "Misc/SerializationTrace.h"
 
 
 using namespace std;
@@ -57,15 +58,15 @@ PreciseDouble LogisticIndividualGrowthModel::Logistic(const PreciseDouble& k, co
 
 
 
-BOOST_CLASS_EXPORT(LogisticIndividualGrowthModel)
+BOOST_CLASS_EXPORT_IMPLEMENT(LogisticIndividualGrowthModel)
 
 template <class Archive>
 void LogisticIndividualGrowthModel::serialize(Archive &ar, const unsigned int) 
 {
-    ar & boost::serialization::base_object<IndividualGrowthModel>(*this);
+    WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<IndividualGrowthModel>(*this));
 
-    ar & Linf;
-    ar & xmid;
+    WEAVER_SERIALIZE_FIELD(ar, Linf);
+    WEAVER_SERIALIZE_FIELD(ar, xmid);
 }
 
 // Specialisation

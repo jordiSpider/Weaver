@@ -59,7 +59,7 @@ public:
      * @param preyDryMass Dry mass of the prey.
      * @return Cell quality value as PreciseDouble.
      */
-    PreciseDouble calculateValue(const AnimalNonStatistical& predator, const Edible& prey, const DryMass& preyDryMass) const;
+    PreciseDouble calculateValue(const DecisionAgent& predator, const Edible& prey, const DryMass& preyDryMass) const;
 
     /**
      * @brief Sets the EdibilityValue object used for cell quality calculations.
@@ -90,7 +90,7 @@ private:
      * @param prey Prey individual.
      * @return Proximity probability as PreciseDouble.
      */
-    PreciseDouble calculateProximityProbability(const AnimalNonStatistical& predator, const Edible& prey) const;
+    PreciseDouble calculateProximityProbability(const DecisionAgent& predator, const Edible& prey) const;
 };
 
 #endif /* CELL_QUALITY_H_ */

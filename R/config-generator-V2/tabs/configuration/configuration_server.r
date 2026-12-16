@@ -466,7 +466,7 @@ config_generator <- function(input, config_name, version, save_directory_path, b
 
         # --- Animal Species ---
         # Export from `species_data` (UI state), preserving user-edited values.
-        animal_species_folder <- file.path(save_directory_path, config_name, "species")
+        animal_species_folder <- file.path(save_directory_path, config_name, "animals")
         dir.create(animal_species_folder, recursive = TRUE, showWarnings = FALSE)
         animal_species_env <- vector("list", length(animal_species))
         animal_species_bibliography <- vector("list", length(animal_species))
@@ -480,7 +480,7 @@ config_generator <- function(input, config_name, version, save_directory_path, b
         }
 
         if (isTRUE(bibliography)) {
-            bibgen2(animal_species_bibliography, file.path(save_directory_path, config_name, "species"))
+            bibgen2(animal_species_bibliography, file.path(save_directory_path, config_name, "animals"))
         }
 
         # --- Resource Species ---
@@ -499,7 +499,7 @@ config_generator <- function(input, config_name, version, save_directory_path, b
 
         # --- Ontogenetic Links ---
         # Build interaction matrices from exported animal/resource runtime metadata.
-        generate_ontogenetic_links_csv(animal_species_env, resource_species_env, animal_species_folder)
+        generate_ontogenetic_links_csv(animal_species_env, resource_species_env, file.path(save_directory_path, config_name))
 
         # Show success modal
         if(bibliography) {

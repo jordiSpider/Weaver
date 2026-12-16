@@ -1,4 +1,3 @@
-
 .. _configuration:
 
 =============
@@ -47,33 +46,23 @@ Folder Structure
 
    my_landscape_config/
    ├── simulation_params.json
-   ├── landscape_params.json
-   ├── habitat_domain/
-   │   ├── habitat_domain_patch_1.json
-   │   ├── habitat_domain_patch_2.json
+   ├── landscape_life_params.json
+   ├── landscape_map_params.json
+   ├── ontogeneticLinksPreference.csv
+   ├── ontogeneticLinksProfitability.csv
+   ├── animals/
+   │   ├── animal_1.json
+   │   ├── animal_2.json
    │   └── .....
-   ├── moisture/
-   │   ├── moisture_patch_1.json
-   │   ├── moisture_patch_2.json
-   │   └── .....
-   ├── obstacle/
-   │   ├── obstacle_patch_1.json
-   │   ├── obstacle_patch_2.json
-   │   └── .....
-   ├── resource/
+   ├── resources/
    │   ├── resource_1.json
    │   ├── resource_2.json
-   │   ├── .....
-   │   └── patches/
-   │       ├── resource_patch_1.json
-   │       ├── resource_patch_2.json
-   │       └── .....
-   └── species/
-       ├── species_1.json
-       ├── species_2.json
-       ├── .....
-       ├── ontogeneticLinksPreference.csv
-       └── ontogeneticLinksProfitability.csv
+   │   └── .....
+   └── patches/
+       ├── habitat_domain/
+       ├── moisture/
+       ├── obstacle/
+       └── resource/
 
 **Checkpoint-based configuration:**
 
@@ -81,35 +70,20 @@ Folder Structure
 
    my_checkpoint_config/
    ├── simulation_params.json
-   ├── landscape_params.json
+   ├── landscape_life_params.json
+   ├── ontogeneticLinksPreference.csv  (when adding species/resources)
+   ├── ontogeneticLinksProfitability.csv  (when adding species/resources)
    ├── checkpoint/
    │   └── checkpoint.bin / checkpoint.txt
-   ├── habitat_domain/
-   │   ├── habitat_domain_patch_1.json
-   │   ├── habitat_domain_patch_2.json
-   │   └── .....
-   ├── moisture/
-   │   ├── moisture_patch_1.json
-   │   ├── moisture_patch_2.json
-   │   └── .....
-   ├── obstacle/
-   │   ├── obstacle_patch_1.json
-   │   ├── obstacle_patch_2.json
-   │   └── .....
-   ├── resource/
-   │   ├── resource_1.json
-   │   ├── resource_2.json
-   │   ├── .....
-   │   └── patches/
-   │       ├── resource_patch_1.json
-   │       ├── resource_patch_2.json
-   │       └── .....
-   └── species/
-       ├── species_1.json
-       ├── species_2.json
-       ├── .....
-       ├── ontogeneticLinksPreference.csv
-       └── ontogeneticLinksProfitability.csv
+   ├── animals/  (required; may be empty)
+   ├── resources/  (required; may be empty)
+    ├── population_changes/
+    │   └── additions/  (required; may be empty)
+   └── patches/  (required; patch subdirectories may be empty)
+       ├── habitat_domain/
+       ├── moisture/
+       ├── obstacle/
+       └── resource/
 
 File Descriptions
 =================
@@ -128,17 +102,29 @@ Defines high-level control aspects of the simulation:
 - Stop and checkpoint conditions.
 - Control of output frequency and verbosity.
 
-landscape_params.json
----------------------
+landscape_life_params.json
+--------------------------
 
 .. important::
-   The file name **must be exactly** ``landscape_params.json``.  
-   This file establishes the global physical and environmental parameters for the simulation.
+   The file name **must be exactly** ``landscape_life_params.json``.
+   These settings are read both for new simulations and when resuming from a checkpoint, and configuration values override checkpoint values.
 
 Defines:
+- Minimum exploitable resource.
+- Competition between resource species.
+- Exit time threshold, PDF threshold, and field metabolic rate multiplier.
+
+landscape_map_params.json
+-------------------------
+
+.. important::
+   The file name **must be exactly** ``landscape_map_params.json``.
+   It defines the landscape type and map configuration and is only needed when starting from a configuration, not when resuming from a checkpoint.
+
+Defines:
+- Landscape simulation type and map type.
 - Landscape dimensions and resolution.
-- Base humidity and temperature.
-- Global baseline for resource capacity.
+- Base humidity, temperature, nutrients, and map-wide settings.
 
 habitat_domain_patch.json  
 -------------------------
@@ -192,21 +178,35 @@ resource_patch.json
 
 Defines prioritized zones that promote resource growth.
 
-species.json  
-------------
+animal.json  
+-----------
 
 .. important::
    The file name **can be arbitrary**, provided it is stored within the appropriate
-   subfolder ``species/``.
+   subfolder ``animals/``.
 
 Defines all the parameters of an animal species.
+
+Population additions
+--------------------
+
+Checkpoint-based configurations can add individuals to animal species already present in the checkpoint by placing JSON files in ``population_changes/additions/``. Each file names the species and gives the number of individuals to add at each instar. Multiple files targeting the same species are accumulated.
+
+.. code-block:: json
+
+   {
+     "species": "Cricotopus_spx",
+     "individualsPerInstar": [0, 2, 0, 0, 0]
+   }
+
+The species name must match an animal species already loaded from the checkpoint; species newly defined in ``animals/`` cannot be targeted by these additions. The array length must match that species' number of instars and at least one count must be greater than zero. The ``population_changes/`` grouping leaves room for a corresponding ``removals/`` directory when removal behavior and its rules are defined.
 
 ontogeneticLinksPreference.csv 
 ------------------------------
 
 .. important::
    The file name **must be exactly** ``ontogeneticLinksPreference.csv``.  
-   The program explicitly loads this file to read inter-species preference data.
+   The file must be in the configuration root. The program loads it to read inter-species preference data.
 
 Defines the **preference relationships** between species (animals and resources).  
 Each entry specifies how much a given species prefers interacting (e.g., feeding) with another.
@@ -220,7 +220,7 @@ ontogeneticLinksProfitability.csv
 
 .. important::
    The file name **must be exactly** ``ontogeneticLinksProfitability.csv``.  
-   This file provides the **profitability relationships** between species.
+   The file must be in the configuration root. It provides the **profitability relationships** between species.
 
 Defines the **energy or benefit gain** that a species obtains when interacting with another.
 
@@ -241,6 +241,13 @@ Every configuration file follows a **strict JSON schema** that defines its expec
 and data types.  
 When a simulation starts, all JSON files are automatically **validated against these schemas**
 before execution.  
+
+Weaver selects the directory-structure definition according to the run mode. A fresh run requires
+the map parameters, animal/resource definitions, and both root-level ontogenetic matrices. A
+checkpoint run instead requires a checkpoint, simulation and life parameters, and the input
+directories used for optional additions or patches; it does not require map parameters. The two
+ontogenetic matrices may be omitted when no animals or resources are being added, but must be
+provided together when either matrix or any such addition is supplied.
 
 For more information on how this validation is implemented and enforced, see :ref:`JSON validator <json-validator>`.
 

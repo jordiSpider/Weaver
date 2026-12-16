@@ -1,8 +1,10 @@
 
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Decisions/DecisionProbability/EscapeProbability.h"
+#include "Misc/SerializationTrace.h"
 
 
-#include "App/Model/IBM/Landscape/LivingBeings/Animals/AnimalNonStatistical.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Animals/DecisionAgent.h"
+#include "App/Model/IBM/Landscape/Map/Geometry/Geometry.h"
 
 
 using namespace std;
@@ -10,7 +12,7 @@ using json = nlohmann::json;
 
 
 EscapeProbability::EscapeProbability()
-    : AnimalDecisionProbability()
+    : AnimalDecisionProbability(), sensoryModel(nullptr)
 {
 
 }
@@ -27,32 +29,37 @@ EscapeProbability::~EscapeProbability()
     
 }
 
+void EscapeProbability::setSensoryModel(const SensoryModel* newSensoryModel)
+{
+    sensoryModel = newSensoryModel;
+}
+
 
 void EscapeProbability::initProbabilityFunctions()
 {
     setProbabilityFunction(
         static_cast<size_t>(EscapeProbabilityWeightType::Pvelocity),
-        [this](const AnimalNonStatistical& predator, const AnimalNonStatistical& prey, const DryMass& preyDryMass) { 
+        [this](const DecisionAgent& predator, const DecisionAgent& prey, const DryMass& preyDryMass) { 
             return calculateVelocityProbability(predator, prey, preyDryMass); 
         }
     );
 
     setProbabilityFunction(
         static_cast<size_t>(EscapeProbabilityWeightType::PattackDistance),
-        [this](const AnimalNonStatistical& predator, const AnimalNonStatistical& prey, const DryMass& preyDryMass) { 
+        [this](const DecisionAgent& predator, const DecisionAgent& prey, const DryMass& preyDryMass) { 
             return calculateAttackDistanceProbability(predator, prey, preyDryMass); 
         }
     );
 
     setRemainingProbabilityFunction(
-        [this](const AnimalNonStatistical& predator, const AnimalNonStatistical& prey, const DryMass& preyDryMass) { 
+        [this](const DecisionAgent& predator, const DecisionAgent& prey, const DryMass& preyDryMass) { 
             return calculateFleeingProbability(predator, prey, preyDryMass); 
         }
     );
 }
 
 
-const std::vector<IndividualTrait>& EscapeProbability::getWeightIndividualTraits(const AnimalNonStatistical& predator) const
+const std::vector<IndividualTrait>& EscapeProbability::getWeightIndividualTraits(const DecisionAgent& predator) const
 {
     return predator.getGenetics().getEscapeProbabilityWeightIndividualTraits();
 }
@@ -64,7 +71,7 @@ const PreciseDouble& EscapeProbability::getCVelocity() const
 }
 
 
-PreciseDouble EscapeProbability::calculateVelocityProbability(const AnimalNonStatistical& predator, const AnimalNonStatistical& prey, const DryMass&)
+PreciseDouble EscapeProbability::calculateVelocityProbability(const DecisionAgent& predator, const DecisionAgent& prey, const DryMass&)
 {
     PreciseDouble tunedPreyVelocity = prey.getSpeed() - getCVelocity() * prey.calculateMassLoad().getValue() * prey.getSpeed();
     PreciseDouble tunedPredatorVelocity = predator.getSpeed() - getCVelocity() * predator.calculateMassLoad().getValue() * predator.getSpeed();
@@ -72,7 +79,7 @@ PreciseDouble EscapeProbability::calculateVelocityProbability(const AnimalNonSta
     return tunedPreyVelocity / (tunedPreyVelocity + tunedPredatorVelocity);
 }
 
-PreciseDouble EscapeProbability::calculateAttackDistanceProbability(const AnimalNonStatistical& predator, const AnimalNonStatistical& prey, const DryMass&)
+PreciseDouble EscapeProbability::calculateAttackDistanceProbability(const DecisionAgent& predator, const DecisionAgent& prey, const DryMass&)
 {
     PreciseDouble predatorPreyDistance = Geometry::calculateDistanceBetweenPoints(predator.getPosition(), prey.getPosition());
 
@@ -83,7 +90,7 @@ PreciseDouble EscapeProbability::calculateAttackDistanceProbability(const Animal
     return attackDistanceProbability;
 }
 
-PreciseDouble EscapeProbability::calculateFleeingProbability(const AnimalNonStatistical& predator, const AnimalNonStatistical& prey, const DryMass&)
+PreciseDouble EscapeProbability::calculateFleeingProbability(const DecisionAgent& predator, const DecisionAgent& prey, const DryMass&)
 {
     PreciseDouble predatorPreyDistance = Geometry::calculateDistanceBetweenPoints(predator.getPosition(), prey.getPosition());
 
@@ -99,9 +106,9 @@ BOOST_CLASS_EXPORT(EscapeProbability)
 
 template <class Archive>
 void EscapeProbability::serialize(Archive &ar, const unsigned int) {
-    ar & boost::serialization::base_object<AnimalDecisionProbability>(*this);
+    WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<AnimalDecisionProbability>(*this));
 
-    ar & cVelocity;
+    WEAVER_SERIALIZE_FIELD(ar, cVelocity);
 }
 
 // Specialisation

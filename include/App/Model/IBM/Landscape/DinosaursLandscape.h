@@ -137,4 +137,6 @@ public:
     void serialize(Archive &ar, const unsigned int version);
 };
 
+BOOST_CLASS_EXPORT_KEY(DinosaursLandscape)
+
 #endif /* DINOSAURS_LANDSCAPE_H_ */

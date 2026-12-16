@@ -385,8 +385,20 @@ QString currentPlatformId() {
 QString weaverCliExecutableName() {
 #if defined(Q_OS_WIN)
     return QStringLiteral("WeaverCLI.exe");
+#elif defined(Q_OS_LINUX)
+    return QStringLiteral("weaver-cli");
 #else
     return QStringLiteral("WeaverCLI");
+#endif
+}
+
+QString weaverGuiExecutableName() {
+#if defined(Q_OS_WIN)
+    return QStringLiteral("WeaverGUI.exe");
+#elif defined(Q_OS_LINUX)
+    return QStringLiteral("weaver-gui");
+#else
+    return QStringLiteral("WeaverGUI");
 #endif
 }
 
@@ -2059,23 +2071,16 @@ void MainWindow::openWeaverCLI(const QString &root) {
         return;
     }
 #if defined(Q_OS_WIN)
-    const auto commandProcessor = QStandardPaths::findExecutable("cmd.exe");
-    if (commandProcessor.isEmpty()) {
-        QMessageBox::warning(this, "Terminal Not Found", "The Windows command prompt (cmd.exe) could not be found.");
-        return;
-    }
-    auto commandLine = QString("\"%1\" /K \"\"%2\" & pause\"")
-                           .arg(QDir::toNativeSeparators(commandProcessor),
-                                QDir::toNativeSeparators(executable));
-    auto commandLineWide = commandLine.toStdWString();
+    const auto executablePath = QDir::toNativeSeparators(executable).toStdWString();
+    const auto workingDirectoryPath = QDir::toNativeSeparators(workingDirectory).toStdWString();
     STARTUPINFOW startup{};
     startup.cb = sizeof(startup);
     startup.dwFlags = STARTF_USESHOWWINDOW;
     startup.wShowWindow = SW_SHOW;
     PROCESS_INFORMATION process{};
-    if (!CreateProcessW(commandProcessor.toStdWString().c_str(), commandLineWide.data(), nullptr, nullptr,
+    if (!CreateProcessW(executablePath.c_str(), nullptr, nullptr, nullptr,
                         FALSE, CREATE_NEW_CONSOLE, nullptr,
-                        QDir::toNativeSeparators(workingDirectory).toStdWString().c_str(),
+                        workingDirectoryPath.c_str(),
                         &startup, &process)) {
         QMessageBox::warning(this, "Could Not Start Weaver CLI",
                              "A terminal could not be opened for:\n" + executable
@@ -2145,7 +2150,7 @@ void MainWindow::openWeaverGUI(const QString &edition, const QString &root) {
         return;
     }
 
-    const auto executable = QDir(root).filePath("bin/WeaverGUI.exe");
+    const auto executable = QDir(root).filePath(QStringLiteral("bin/") + weaverGuiExecutableName());
     if (!QFileInfo(executable).isFile()) {
         QMessageBox::warning(this, "Weaver Graphical Interface Not Installed",
                              "The 'Weaver graphical interface' feature is not installed for this version.\n\n"
@@ -2154,7 +2159,7 @@ void MainWindow::openWeaverGUI(const QString &edition, const QString &root) {
     }
     if (!QProcess::startDetached(executable, {}, QDir(root).filePath("bin")))
         QMessageBox::warning(this, "Could Not Start Weaver GUI",
-                             "WeaverGUI.exe could not be started from:\n" + executable);
+                             weaverGuiExecutableName() + " could not be started from:\n" + executable);
 }
 
 void MainWindow::openRForInstallation(const QString &root) {

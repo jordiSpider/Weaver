@@ -1,4 +1,5 @@
 #include "App/Model/IBM/Landscape/Map/TerrainCells/PatchApplicator/Obstacle/CellObstacleInterface.h"
+#include "Misc/SerializationTrace.h"
 
 
 using namespace std;
@@ -58,10 +59,10 @@ BOOST_SERIALIZATION_ASSUME_ABSTRACT(CellObstacleInterface)
 template <class Archive>
 void CellObstacleInterface::serialize(Archive& ar, const unsigned int) 
 {
-    ar & boost::serialization::base_object<CellElement>(*this);
+    WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<CellElement>(*this));
 
-    ar & obstacle;
-    ar & fullObstacle;
+    WEAVER_SERIALIZE_FIELD(ar, obstacle);
+    WEAVER_SERIALIZE_FIELD(ar, fullObstacle);
 }
 
 // Specialisation

@@ -1,4 +1,5 @@
 #include "App/Model/IBM/Landscape/LivingBeings/Growth/EdibleGrowth.h"
+#include "Misc/SerializationTrace.h"
 
 
 using namespace std;
@@ -76,10 +77,10 @@ BOOST_SERIALIZATION_ASSUME_ABSTRACT(EdibleGrowth)
 
 template <class Archive>
 void EdibleGrowth::serialize(Archive &ar, const unsigned int) {
-    ar & instar;
+    WEAVER_SERIALIZE_FIELD(ar, instar);
 
-    ar & currentTotalDryMass;
-    ar & currentTotalWetMass;
+    WEAVER_SERIALIZE_FIELD(ar, currentTotalDryMass);
+    WEAVER_SERIALIZE_FIELD(ar, currentTotalWetMass);
 }
 
 // Specialisation

@@ -1,8 +1,9 @@
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Decisions/Decisions.h"
+#include "Misc/SerializationTrace.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/AnimalSpecies.h"
 
-#include "App/Model/IBM/Landscape/Map/TerrainCells/PatchApplicator/Resources/CellResourceInterface.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/AnimalNonStatistical.h"
-#include "App/Model/IBM/Landscape/Landscape.h"
+
 
 
 using namespace std;
@@ -71,7 +72,7 @@ PreciseDouble Decisions::calculateEdibilityValue(const AnimalNonStatistical& pre
 }
 
 
-PreciseDouble Decisions::calculateEdibilityValue(const CellResourceInterface& prey, const DryMass& preyDryMass)
+PreciseDouble Decisions::calculateEdibilityValue(const Edible& prey, const DryMass& preyDryMass)
 {
 	return animalSpeciesDecisions->calculateEdibilityValue(*owner, prey, preyDryMass);
 }
@@ -83,7 +84,7 @@ PreciseDouble Decisions::calculateCellQuality(const AnimalNonStatistical& prey)
 }
 
 
-PreciseDouble Decisions::calculateCellQuality(const CellResourceInterface& prey, const DryMass& preyDryMass)
+PreciseDouble Decisions::calculateCellQuality(const Edible& prey, const DryMass& preyDryMass)
 {
 	return animalSpeciesDecisions->calculateCellQuality(*owner, prey, preyDryMass);
 }
@@ -99,59 +100,28 @@ void Decisions::setInitialPreferences(const PreciseDouble& timeStepsPerDay)
 {
 	resetMaximumPatchValuesIndividual();
 
-
-	experienceBuffer.clear();
-	preferences.clear();
-
 	TimeStep memoryDepth(Day(owner->getGenetics().getBaseIndividualTraits(BaseTraitType::memoryDepth).getPhenotypicValue()), timeStepsPerDay);
-
-	const CustomIndexedVector<Species::ID, CustomIndexedVector<Instar, OntogeneticLink>>* const ontogeneticLinks = &owner->getSpecies()->getOntogeneticLinksPerInstar(owner->getGrowthBuildingBlock().getInstar());
-
-	experienceBuffer.resize(ontogeneticLinks->size());
-	preferences.resize(ontogeneticLinks->size());
-
-	for(size_t speciesId = 0; speciesId < ontogeneticLinks->size(); speciesId++)
-	{
-		experienceBuffer[speciesId].resize((*ontogeneticLinks)[speciesId].size());
-		preferences[speciesId].resize((*ontogeneticLinks)[speciesId].size());
-
-		for(size_t preyInstar = 0; preyInstar < (*ontogeneticLinks)[speciesId].size(); preyInstar++)
-		{
-			experienceBuffer[speciesId][preyInstar] = RingBuffer<PreciseDouble>(memoryDepth.getValue(), 0.0);
-			preferences[speciesId][preyInstar] = (*ontogeneticLinks)[speciesId][preyInstar].getPreference();
-		}
-	}
+	feedingPreferences.initialize(owner->getSpecies()->getOntogeneticLinksPerInstar(owner->getGrowthBuildingBlock().getInstar()), memoryDepth.getValue());
 }
 
 
 void Decisions::updatePreferences()
 {
-	const CustomIndexedVector<Species::ID, CustomIndexedVector<Instar, OntogeneticLink>>* const previousInstarLinks = &owner->getSpecies()->getOntogeneticLinksPerInstar(owner->getGrowthBuildingBlock().getInstar() - 1);
-	const CustomIndexedVector<Species::ID, CustomIndexedVector<Instar, OntogeneticLink>>* const currentInstarLinks = &owner->getSpecies()->getOntogeneticLinksPerInstar(owner->getGrowthBuildingBlock().getInstar());
-
-	for(size_t speciesId = 0; speciesId < preferences.size(); speciesId++)
-	{
-		for(size_t preyInstar = 0; preyInstar < preferences[speciesId].size(); preyInstar++)
-		{
-			if((*previousInstarLinks)[speciesId][preyInstar].getPreference() != (*currentInstarLinks)[speciesId][preyInstar].getPreference())
-			{
-				experienceBuffer[speciesId][preyInstar].clear();
-				preferences[speciesId][preyInstar] = (*currentInstarLinks)[speciesId][preyInstar].getPreference();
-			}
-		}
-	}
+	feedingPreferences.changeInstar(
+		owner->getSpecies()->getOntogeneticLinksPerInstar(owner->getGrowthBuildingBlock().getInstar() - 1),
+		owner->getSpecies()->getOntogeneticLinksPerInstar(owner->getGrowthBuildingBlock().getInstar()));
 }
 
 
 const PreciseDouble& Decisions::getPreference(const Species::ID &preySpeciesId, const Instar &preyInstar) const
 {
-	return preferences[preySpeciesId][preyInstar];
+	return feedingPreferences.getPreference(preySpeciesId, preyInstar);
 }
 
 
 PreciseDouble Decisions::getMeanExperience(const Species::ID &preySpeciesId, const Instar &preyInstar) const
 {
-	return experienceBuffer[preySpeciesId][preyInstar].calculateMean();
+	return feedingPreferences.getMeanExperience(preySpeciesId, preyInstar);
 }
 
 
@@ -207,37 +177,12 @@ void Decisions::updatePreferences(
         const DryMass& foodMassEatenCurrentTimeStep
 	)
 {
-	for(size_t speciesId = 0; speciesId < preferences.size(); speciesId++)
-	{
-		for(size_t preyInstar = 0; preyInstar < preferences[speciesId].size(); preyInstar++)
-		{
-			PreciseDouble experience;
-
-			if(foodMassEatenCurrentTimeStep.getValue() > 0.0)
-			{
-				if(animalSpeciesDecisions->getQualityResourceAssessment())
-				{
-					experience = foodMassAssimilatedCurrentTimeStepPerSpecies[speciesId][preyInstar].getValue() / foodMassAssimilatedCurrentTimeStep.getValue();
-				}
-				else
-				{
-					experience = foodMassEatenCurrentTimeStepPerSpecies[speciesId][preyInstar].getValue() / foodMassEatenCurrentTimeStep.getValue();
-				}
-			}
-			else
-			{
-				experience = 0.0;
-			}
-
-			experienceBuffer[speciesId][preyInstar].push(experience);
-
-			const CustomIndexedVector<Species::ID, CustomIndexedVector<Instar, OntogeneticLink>>* const ontogeneticLinks = &owner->getSpecies()->getOntogeneticLinksPerInstar(owner->getGrowthBuildingBlock().getInstar());
-
-			const PreciseDouble experienceInfluenceWithEdibles = owner->getGenetics().getPreferencesIndividualTraits(PreferencesTraitType::experienceInfluenceWithEdibles).getPhenotypicValue();
-
-			preferences[speciesId][preyInstar] = experienceBuffer[speciesId][preyInstar].calculateMean() * experienceInfluenceWithEdibles + (*ontogeneticLinks)[speciesId][preyInstar].getPreference() * (1.0 - experienceInfluenceWithEdibles);
-		}
-	}
+	feedingPreferences.recordIngestion(
+		owner->getSpecies()->getOntogeneticLinksPerInstar(owner->getGrowthBuildingBlock().getInstar()),
+		foodMassAssimilatedCurrentTimeStepPerSpecies, foodMassAssimilatedCurrentTimeStep,
+		foodMassEatenCurrentTimeStepPerSpecies, foodMassEatenCurrentTimeStep,
+		animalSpeciesDecisions->getQualityResourceAssessment(),
+		owner->getGenetics().getPreferencesIndividualTraits(PreferencesTraitType::experienceInfluenceWithEdibles).getPhenotypicValue());
 }
 
 
@@ -323,20 +268,18 @@ void Decisions::resetMaximumPatchValuesIndividual()
 template <class Archive>
 void Decisions::serialize(Archive &ar, const unsigned int) 
 {
-	ar & assimilationEfficiencyBuffer;
-	ar & lastAssimilationEfficiency;
+	WEAVER_SERIALIZE_FIELD(ar, assimilationEfficiencyBuffer);
+	WEAVER_SERIALIZE_FIELD(ar, lastAssimilationEfficiency);
 
-	ar & cumulativePredationProbabilityBuffer;
-	ar & maximumCumulativePredationProbabilityCurrentTimeStep;
-	ar & lastCumulativePredationProbability;
+	WEAVER_SERIALIZE_FIELD(ar, cumulativePredationProbabilityBuffer);
+	WEAVER_SERIALIZE_FIELD(ar, maximumCumulativePredationProbabilityCurrentTimeStep);
+	WEAVER_SERIALIZE_FIELD(ar, lastCumulativePredationProbability);
 
-	ar & experienceBuffer;
+	feedingPreferences.serializeFields(ar);
 
-	ar & preferences;
-
-	ar & maximumPatchEdibilityValueIndividual;
-	ar & maximumPatchPredationRiskIndividual;
-	ar & maximumPatchConspecificBiomassIndividual;
+	WEAVER_SERIALIZE_FIELD(ar, maximumPatchEdibilityValueIndividual);
+	WEAVER_SERIALIZE_FIELD(ar, maximumPatchPredationRiskIndividual);
+	WEAVER_SERIALIZE_FIELD(ar, maximumPatchConspecificBiomassIndividual);
 }
 
 // Specialisation

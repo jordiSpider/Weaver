@@ -21,8 +21,8 @@
 #include "Misc/EnumClass.h"
 #include "Misc/CustomIndexedVector.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Species/Growth/SpeciesGrowth.h"
-#include "App/Model/IBM/Landscape/LivingBeings/StructuralUnits.h"
-#include "App/Model/IBM/Landscape/LivingBeings/TimeUnits.h"
+#include "Misc/Units/StructuralUnits.h"
+#include "Misc/Units/TimeUnits.h"
 #include "App/Model/IBM/Physics/Temperature.h"
 
 
@@ -412,5 +412,7 @@ private:
 
     ///@}
 };
+
+BOOST_CLASS_EXPORT_KEY(AnimalSpeciesGrowth)
 
 #endif /* ANIMAL_SPECIES_GROWTH_H_ */

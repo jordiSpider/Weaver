@@ -119,7 +119,7 @@ Builds the documentation and deploys it to GitHub Pages.
    Pulls the ``main`` branch to access the latest source and documentation files.
 
 2. **Install dependencies**  
-	 Installs **Doxygen**, **Graphviz**, and **Sphinx** (with ``pydata-sphinx-theme`` and ``sphinx-intl``).
+	 Installs **Doxygen** and **Sphinx** (with ``pydata-sphinx-theme`` and ``sphinx-intl``).
 
 3. **Build documentation**  
    Uses the CMake workflow preset ``deploy-docs`` to generate HTML documentation.

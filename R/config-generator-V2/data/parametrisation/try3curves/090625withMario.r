@@ -50,7 +50,7 @@ source_with_script_path(file.path(parametrisation_path, "checker", "check_specie
 
 
 # check_species(
-# 	fileName=file.path(path_to_weaver_result, "config", "species", "Amblyseius_swirskii.json"),
+#	fileName=file.path(path_to_weaver_result, "config", "animals", "Amblyseius_swirskii.json"),
 # 	simulationType = simulationType,
 # 	temperature = "useTempFromLab",
 # 	profitability = 0,
