@@ -2,6 +2,37 @@ cmake_minimum_required(VERSION 3.25)
 
 
 # ------------------------------------------------------------
+# 🧰 Vcpkg Toolchain Configuration
+# ------------------------------------------------------------
+if(NOT DEFINED CMAKE_TOOLCHAIN_FILE OR "${CMAKE_TOOLCHAIN_FILE}" STREQUAL "")
+  if(NOT DEFINED ENV{VCPKG_ROOT} OR "$ENV{VCPKG_ROOT}" STREQUAL "")
+    message(FATAL_ERROR
+      "VCPKG_ROOT environment variable is not set.\n"
+      "Please define VCPKG_ROOT to the vcpkg installation directory, or set CMAKE_TOOLCHAIN_FILE "
+      "to the path of an existing vcpkg toolchain file."
+    )
+  endif()
+
+  set(CMAKE_TOOLCHAIN_FILE "$ENV{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake" CACHE FILEPATH "Vcpkg toolchain file" FORCE)
+endif()
+
+if(NOT EXISTS "${CMAKE_TOOLCHAIN_FILE}")
+  if(NOT DEFINED ENV{VCPKG_ROOT} OR "$ENV{VCPKG_ROOT}" STREQUAL "")
+    message(FATAL_ERROR
+      "CMAKE_TOOLCHAIN_FILE is set to '${CMAKE_TOOLCHAIN_FILE}', but the path does not exist.\n"
+      "VCPKG_ROOT is not set. Define VCPKG_ROOT to the vcpkg installation directory, or set "
+      "CMAKE_TOOLCHAIN_FILE to the path of an existing vcpkg toolchain file."
+    )
+  else()
+    message(FATAL_ERROR
+      "CMAKE_TOOLCHAIN_FILE is set to '${CMAKE_TOOLCHAIN_FILE}', but the path does not exist.\n"
+      "Please set CMAKE_TOOLCHAIN_FILE to an existing vcpkg toolchain file."
+    )
+  endif()
+endif()
+
+
+# ------------------------------------------------------------
 # Create the vcpkg cache directory if it was injected by the preset
 # ------------------------------------------------------------
 if(DEFINED ENV{VCPKG_DEFAULT_BINARY_CACHE})

@@ -14,7 +14,7 @@
         "CMAKE_LIBRARY_OUTPUT_DIRECTORY": "${sourceDir}/lib/${hostSystemName}/$<CONFIG>",
         "CMAKE_ARCHIVE_OUTPUT_DIRECTORY": "${sourceDir}/lib/${hostSystemName}/$<CONFIG>",
         "CPACK_PACKAGE_DIRECTORY": "${sourceDir}/installer",
-        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/../external/vcpkg/scripts/buildsystems/vcpkg.cmake",
+        "CMAKE_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
         "VCPKG_MANIFEST_MODE": "ON",
         "VCPKG_MANIFEST_DIR": "${sourceDir}",
         "VCPKG_INSTALLED_DIR": "${sourceDir}/build/${hostSystemName}/vcpkg_installed",
@@ -83,7 +83,7 @@
   "buildPresets": [
     { "name": "manager-windows-release", "configurePreset": "manager-windows-release", "configuration": "Release" },
     { "name": "manager-windows-test-release", "configurePreset": "manager-windows-test-release", "configuration": "Release" },
-    { "name": "manager-linux-release", "configurePreset": "manager-linux-release" },
+    { "name": "manager-linux-release", "configurePreset": "manager-linux-release", "jobs": 2 },
     { "name": "manager-macos-release", "configurePreset": "manager-macos-release" }
   ],
   "packagePresets": [
