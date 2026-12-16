@@ -9,6 +9,8 @@ Overview
 The file ``ontogeneticLinksPreference.csv`` defines the **preference relationships** between species
 (both animals and resources) within the ecosystem model.  
 
+Place this file in the **root of the configuration directory**, alongside the main parameter files.
+
 Each entry specifies **how strongly a given species prefers to interact with another**, typically in
 the context of feeding, resource consumption, or other ecological interactions.
 

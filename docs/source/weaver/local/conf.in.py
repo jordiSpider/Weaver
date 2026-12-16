@@ -12,6 +12,9 @@
 
 import os
 import json
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "_ext"))
 
 # ----------------------------------------------------------------------------------------------------
 # Project Information
@@ -85,6 +88,7 @@ html_theme = "pydata_sphinx_theme"
 html_sidebars = {"**": []}
 templates_path = ["_templates"]
 html_theme_options = {
+    "navbar_center": ["components/navbar-nav.html"],
     "navbar_end": ["version-switcher", "language-switcher", "theme-switcher"],
     "logo": {
         "image_light": "_static/branding/weaver-logo-horizontal.svg",
@@ -93,6 +97,7 @@ html_theme_options = {
 }
 html_favicon = "_static/branding/favicon/favicon.ico"
 html_css_files = ["branding/branding.css"]
+html_js_files = ["js/os-tabs.js"]
 
 # Additional static files (CSS, JS, images)
 # These files override Sphinx defaults if names match.
@@ -161,7 +166,10 @@ rst_epilog = f"""
 # ----------------------------------------------------------------------------------------------------
 extensions = [
     "sphinx.ext.autosectionlabel",
+    "sphinx_design",
+    "sphinx_copybutton",
     "breathe",
+    "weaver_api_index",
 ]
 
 doxygen_xml_dir = os.path.join(os.path.abspath(r"@DOXYGEN_OUTPUT_DIR@"), "xml").replace("\\", "/")

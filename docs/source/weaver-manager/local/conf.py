@@ -33,6 +33,7 @@ html_theme = "pydata_sphinx_theme"
 html_sidebars = {"**": []}
 templates_path = ["_templates"]
 html_theme_options = {
+	"navbar_center": ["components/navbar-nav.html"],
 	"navbar_end": ["version-switcher", "language-switcher", "theme-switcher"],
 	"logo": {
 		"image_light": "_static/branding/weaver-logo-horizontal.svg",
@@ -42,6 +43,7 @@ html_theme_options = {
 html_favicon = "_static/branding/favicon/favicon.ico"
 html_static_path = ["_static"]
 html_css_files = ["branding/branding.css"]
+html_js_files = ["js/os-tabs.js"]
 exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
 
 site_root = os.environ.get("WEAVER_MANAGER_DOCS_SITE_ROOT")

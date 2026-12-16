@@ -1,0 +1,80 @@
+{% set project_feature_links = [
+  ("Animal navigation", "developer_guide/animal_navigation"),
+  ("Parallelization", "developer_guide/parallelization"),
+  ("Serialization", "developer_guide/serialization"),
+] %}
+{% set navigation_groups = [
+  ("User guide", "fa-book-open", [
+    ("Installation", "user_guide/installation"),
+    ("Configuration", "user_guide/configuration"),
+    ("Usage", "user_guide/usage"),
+    ("Examples", "user_guide/examples"),
+    ("Troubleshooting", "user_guide/troubleshooting"),
+  ]),
+  ("Developer guide", "fa-code", [
+    ("Build system", "developer_guide/build_system"),
+    ("Project features", none),
+    ("Adding features", "developer_guide/adding_features"),
+    ("Code style", "developer_guide/code_style"),
+    ("Contribution", "developer_guide/contribution"),
+    ("JSON validator", "developer_guide/json_validator"),
+  ]),
+  ("API reference", "fa-diagram-project", [
+    ("API reference", "reference/api"),
+  ]),
+  ("Testing and deployment", "fa-vial", [
+    ("Testing overview", "testing/overview"),
+    ("Unit tests", "testing/unit_tests"),
+    ("Serialization tests", "testing/serialization_tests"),
+    ("CI/CD", "testing/ci_cd"),
+  ]),
+] %}
+<nav aria-label="Documentation sections">
+  <ul class="bd-navbar-elements navbar-nav weaver-top-nav">
+    {% for group_title, icon_name, links in navigation_groups %}
+      {% set group_active = namespace(value=false) %}
+      {% for link_title, docname in links %}
+        {% if pagename == docname %}
+          {% set group_active.value = true %}
+        {% endif %}
+      {% endfor %}
+      {% for link_title, docname in project_feature_links %}
+        {% if pagename == docname %}
+          {% set group_active.value = true %}
+        {% endif %}
+      {% endfor %}
+      <li class="nav-item dropdown weaver-top-nav-group">
+        <button class="btn dropdown-toggle nav-link weaver-top-nav-toggle{% if group_active.value %} active{% endif %}" type="button" data-bs-toggle="dropdown" aria-expanded="false"{% if group_title == "Developer guide" %} data-bs-auto-close="outside"{% endif %}>
+          <i class="fa-solid {{ icon_name }} weaver-top-nav-icon" aria-hidden="true"></i>
+          {{ group_title }}
+        </button>
+        <ul class="dropdown-menu weaver-top-nav-menu">
+          {% for link_title, docname in links %}
+            {% if docname is none %}
+              <li class="dropend weaver-top-nav-submenu">
+                <button class="dropdown-item dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  {{ link_title }}
+                </button>
+                <ul class="dropdown-menu">
+                  {% for feature_title, feature_docname in project_feature_links %}
+                    <li>
+                      <a class="dropdown-item nav-internal{% if pagename == feature_docname %} active{% endif %}" href="{{ pathto(feature_docname) }}"{% if pagename == feature_docname %} aria-current="page"{% endif %}>
+                        {{ feature_title }}
+                      </a>
+                    </li>
+                  {% endfor %}
+                </ul>
+              </li>
+            {% else %}
+              <li>
+                <a class="dropdown-item nav-internal{% if pagename == docname %} active{% endif %}" href="{{ pathto(docname) }}"{% if pagename == docname %} aria-current="page"{% endif %}>
+                  {{ link_title }}
+                </a>
+              </li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+      </li>
+    {% endfor %}
+  </ul>
+</nav>

@@ -9,6 +9,26 @@
  */
 
 /**
+ * @defgroup weaver_navigation Animal navigation
+ * @brief Policies, route planning, and environment contracts for animal movement.
+ *
+ * @verbatim embed:rst:leading-asterisk
+ * See the :ref:`animal navigation guide <animal-navigation-guide>`
+ * for the navigation lifecycle, obstacle handling, and extension points.
+ * @endverbatim
+ */
+
+/**
+ * @defgroup weaver_parallelization Parallel execution
+ * @brief Thread pool configuration, adaptive parallel loops and serialized file output.
+ *
+ * @verbatim embed:rst:leading-asterisk
+ * See the :ref:`parallel execution guide <parallelization-guide>`
+ * for thread configuration, crossover thresholds and file writing.
+ * @endverbatim
+ */
+
+/**
  * @defgroup weaver_validation Validation
  * @brief Configuration and JSON validation APIs.
  */

@@ -8,6 +8,12 @@ set(DOCS_WORK_ROOT "${CMAKE_CURRENT_BINARY_DIR}/work" CACHE PATH "Temporary loca
 set(DOCS_DEFAULT_LANGUAGE "en" CACHE STRING "Default Sphinx output language")
 set(DOCS_SPHINX_JOBS "1" CACHE STRING "Number of Sphinx workers")
 set(DOCS_SCRIPT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/scripts")
+set(DOCS_VENV_DIR "${CMAKE_CURRENT_BINARY_DIR}/venv")
+if(WIN32)
+	set(DOCS_VENV_PYTHON "${DOCS_VENV_DIR}/Scripts/python.exe")
+else()
+	set(DOCS_VENV_PYTHON "${DOCS_VENV_DIR}/bin/python")
+endif()
 
 if(NOT DOCS_GENERATION MATCHES "^(weaver|manager)$")
 	message(FATAL_ERROR "DOCS_GENERATION must be weaver or manager")
@@ -24,7 +30,8 @@ if(NOT IS_DIRECTORY "${selected_source}")
 endif()
 
 add_custom_target(install-docs-python-dependencies
-	COMMAND "${Python3_EXECUTABLE}" -m pip install -r "${CMAKE_CURRENT_SOURCE_DIR}/requirements-docs.txt"
+	COMMAND "${Python3_EXECUTABLE}" -m venv "${DOCS_VENV_DIR}"
+	COMMAND "${DOCS_VENV_PYTHON}" -m pip install -r "${CMAKE_CURRENT_SOURCE_DIR}/requirements-docs.txt"
 	VERBATIM
 	COMMENT "Installing Python documentation dependencies"
 )
@@ -44,7 +51,7 @@ foreach(product weaver weaver-manager)
 		COMMENT "Preparing ${product} documentation branding"
 	)
 	add_custom_target(${target}
-		COMMAND "${Python3_EXECUTABLE}" "${DOCS_SCRIPT_DIR}/BuildLocalDocs.py"
+		COMMAND "${DOCS_VENV_PYTHON}" "${DOCS_SCRIPT_DIR}/BuildLocalDocs.py"
 			--product "${product}"
 			--source "${CMAKE_CURRENT_SOURCE_DIR}/source/${product}/local"
 			--output-root "${CMAKE_CURRENT_SOURCE_DIR}/build/${product}"

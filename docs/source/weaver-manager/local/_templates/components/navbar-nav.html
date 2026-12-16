@@ -1,0 +1,41 @@
+{% set navigation_groups = [
+  ("Get started", "fa-rocket", [
+    ("Getting started", "getting-started"),
+  ]),
+  ("Manage installed versions", "fa-layer-group", [
+    ("Available actions", "managing-versions"),
+  ]),
+  ("Publish releases", "fa-box-open", [
+    ("Publishing a Weaver release", "publishing-releases"),
+  ]),
+  ("Troubleshooting", "fa-circle-question", [
+    ("Common issues and solutions", "troubleshooting"),
+  ]),
+] %}
+<nav aria-label="Documentation sections">
+  <ul class="bd-navbar-elements navbar-nav weaver-top-nav">
+    {% for group_title, icon_name, links in navigation_groups %}
+      {% set group_active = namespace(value=false) %}
+      {% for link_title, docname in links %}
+        {% if pagename == docname %}
+          {% set group_active.value = true %}
+        {% endif %}
+      {% endfor %}
+      <li class="nav-item dropdown weaver-top-nav-group">
+        <button class="btn dropdown-toggle nav-link weaver-top-nav-toggle{% if group_active.value %} active{% endif %}" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="fa-solid {{ icon_name }} weaver-top-nav-icon" aria-hidden="true"></i>
+          {{ group_title }}
+        </button>
+        <ul class="dropdown-menu weaver-top-nav-menu">
+          {% for link_title, docname in links %}
+            <li>
+              <a class="dropdown-item nav-internal{% if pagename == docname %} active{% endif %}" href="{{ pathto(docname) }}"{% if pagename == docname %} aria-current="page"{% endif %}>
+                {{ link_title }}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </li>
+    {% endfor %}
+  </ul>
+</nav>
