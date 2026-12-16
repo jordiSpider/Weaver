@@ -28,7 +28,7 @@
 #include <memory>
 
 #include "App/Model/IBM/Physics/Temperature.h"
-#include "App/Model/IBM/Landscape/LivingBeings/StructuralUnits.h"
+#include "Misc/Units/StructuralUnits.h"
 #include "App/Model/IBM/Landscape/Map/Patches/Source/MoistureSource.h"
 #include "App/Model/IBM/Landscape/Map/TerrainCells/PatchApplicator/CellElement.h"
 

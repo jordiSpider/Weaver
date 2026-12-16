@@ -17,7 +17,7 @@
 #include <boost/archive/binary_oarchive.hpp>
 
 
-class Landscape;
+class MapWorld;
 
 /**
  * @class PathSource

@@ -1,5 +1,5 @@
 
-#include "App/Model/IBM/Landscape/Map/TerrainCells/EdibleSearchParams.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Search/EdibleSearchParams.h"
 
 using namespace std;
 

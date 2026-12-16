@@ -1,7 +1,8 @@
 
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Decisions/AnimalSpeciesDecisions.h"
+#include "Misc/SerializationTrace.h"
 
-#include "App/Model/IBM/Landscape/LivingBeings/Animals/AnimalNonStatistical.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Animals/DecisionAgent.h"
 
 
 using namespace std;
@@ -39,6 +40,7 @@ AnimalSpeciesDecisions::~AnimalSpeciesDecisions()
 
 void AnimalSpeciesDecisions::deserializeProbabilityFunctions()
 {
+    predationProbability.setSensoryModel(&sensoryModel);
     predationProbability.deserializeProbabilityFunctions();
     edibilityValue.deserializeProbabilityFunctions();
 }
@@ -119,19 +121,19 @@ void AnimalSpeciesDecisions::updateMaximumPatchConspecificBiomassGlobal(const Cu
 }
 
 
-PreciseDouble AnimalSpeciesDecisions::calculatePredationProbability(const AnimalNonStatistical& predator, const Edible& prey, const DryMass& preyDryMass)
+PreciseDouble AnimalSpeciesDecisions::calculatePredationProbability(const DecisionAgent& predator, const Edible& prey, const DryMass& preyDryMass)
 {
     return predationProbability.calculateValue(predator, prey, preyDryMass);
 }
 
 
-PreciseDouble AnimalSpeciesDecisions::calculateEdibilityValue(const AnimalNonStatistical& predator, const Edible& prey, const DryMass& preyDryMass)
+PreciseDouble AnimalSpeciesDecisions::calculateEdibilityValue(const DecisionAgent& predator, const Edible& prey, const DryMass& preyDryMass)
 {
     return edibilityValue.calculateValue(predator, prey, preyDryMass);
 }
 
 
-PreciseDouble AnimalSpeciesDecisions::calculateCellQuality(const AnimalNonStatistical& predator, const Edible& prey, const DryMass& preyDryMass)
+PreciseDouble AnimalSpeciesDecisions::calculateCellQuality(const DecisionAgent& predator, const Edible& prey, const DryMass& preyDryMass)
 {
     return cellQuality.calculateValue(predator, prey, preyDryMass);
 }
@@ -170,30 +172,30 @@ const SensoryModel& AnimalSpeciesDecisions::getSensoryModel() const
 
 template <class Archive>
 void AnimalSpeciesDecisions::serialize(Archive &ar, const unsigned int) {
-    ar & sensoryModel;
+    WEAVER_SERIALIZE_FIELD(ar, sensoryModel);
 
-    ar & predationProbability;
-    ar & edibilityValue;
-    ar & cellQuality;
+    WEAVER_SERIALIZE_FIELD(ar, predationProbability);
+    WEAVER_SERIALIZE_FIELD(ar, edibilityValue);
+    WEAVER_SERIALIZE_FIELD(ar, cellQuality);
 
     if (Archive::is_loading::value) {
 		edibilityValue.setPredationProbability(&predationProbability);
         cellQuality.setEdibilityValue(&edibilityValue);
 	}
 
-    ar & maximumVoracity;
+    WEAVER_SERIALIZE_FIELD(ar, maximumVoracity);
 
-    ar & maximumPredatorInteractionArea;
+    WEAVER_SERIALIZE_FIELD(ar, maximumPredatorInteractionArea);
 
-    ar & maximumPreyVoracity;
+    WEAVER_SERIALIZE_FIELD(ar, maximumPreyVoracity);
 
-    ar & killProbability;
+    WEAVER_SERIALIZE_FIELD(ar, killProbability);
 
-    ar & weightIndividualToGlobalAssessment;
+    WEAVER_SERIALIZE_FIELD(ar, weightIndividualToGlobalAssessment);
 
-    ar & maximumPatchEdibilityValueGlobal;
-	ar & maximumPatchPredationRiskGlobal;
-	ar & maximumPatchConspecificBiomassGlobal;
+    WEAVER_SERIALIZE_FIELD(ar, maximumPatchEdibilityValueGlobal);
+	WEAVER_SERIALIZE_FIELD(ar, maximumPatchPredationRiskGlobal);
+	WEAVER_SERIALIZE_FIELD(ar, maximumPatchConspecificBiomassGlobal);
 }
 
 // Specialisation

@@ -1,5 +1,6 @@
 
-#include "App/Model/IBM/Landscape/LivingBeings/Species/Growth/Instar.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Core/Instar.h"
+#include "Misc/SerializationTrace.h"
 
 using namespace std;
 
@@ -165,7 +166,7 @@ size_t hash<Instar>::operator()(const Instar& instar) const
 
 template <class Archive>
 void Instar::serialize(Archive &ar, const unsigned int) {
-    ar & value;
+    WEAVER_SERIALIZE_FIELD(ar, value);
 }
 
 // // Specialisation

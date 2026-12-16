@@ -1,4 +1,5 @@
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Growth/AnimalGrowth.h"
+#include "Misc/SerializationTrace.h"
 
 
 using namespace std;
@@ -421,28 +422,28 @@ BOOST_SERIALIZATION_ASSUME_ABSTRACT(AnimalGrowth)
 template <class Archive>
 void AnimalGrowth::serialize(Archive &ar, const unsigned int) 
 {
-	ar & boost::serialization::base_object<EdibleGrowth>(*this);
+	WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<EdibleGrowth>(*this));
 
-	ar & individualInstarAgeVector;
-    ar & instarLengthsVector;
-    ar & instarMassesVector;
+	WEAVER_SERIALIZE_FIELD(ar, individualInstarAgeVector);
+    WEAVER_SERIALIZE_FIELD(ar, instarLengthsVector);
+    WEAVER_SERIALIZE_FIELD(ar, instarMassesVector);
 
-	ar & individualGrowthModel;
+	WEAVER_SERIALIZE_FIELD(ar, individualGrowthModel);
 
-    ar & eggDryMassAtBirth;
-    ar & lengthAtBirth;
+    WEAVER_SERIALIZE_FIELD(ar, eggDryMassAtBirth);
+    WEAVER_SERIALIZE_FIELD(ar, lengthAtBirth);
 
-    ar & baseDevTimeProportion;
+    WEAVER_SERIALIZE_FIELD(ar, baseDevTimeProportion);
 
-    ar & currentBodySize;
+    WEAVER_SERIALIZE_FIELD(ar, currentBodySize);
 
-	ar & currentEnergyTank;
+	WEAVER_SERIALIZE_FIELD(ar, currentEnergyTank);
 
-    ar & temperatureDependent;
+    WEAVER_SERIALIZE_FIELD(ar, temperatureDependent);
 
-	ar & currentAge;
+	WEAVER_SERIALIZE_FIELD(ar, currentAge);
 
-	ar & mature;
+	WEAVER_SERIALIZE_FIELD(ar, mature);
 }
 
 // // Specialisation

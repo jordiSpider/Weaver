@@ -1,8 +1,11 @@
 
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Decisions/DecisionProbability/PredationProbability.h"
+#include "Misc/SerializationTrace.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/AnimalSpecies.h"
 
 
-#include "App/Model/IBM/Landscape/LivingBeings/Animals/AnimalNonStatistical.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Animals/DecisionAgent.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Animals/Decisions/AnimalPredationDensity.h"
 
 
 using namespace std;
@@ -36,45 +39,50 @@ void PredationProbability::deserializeProbabilityFunctions()
     escapeProbability.deserializeProbabilityFunctions();
 }
 
+void PredationProbability::setSensoryModel(const SensoryModel* sensoryModel)
+{
+    escapeProbability.setSensoryModel(sensoryModel);
+}
+
 
 void PredationProbability::initProbabilityFunctions()
 {
     setProbabilityFunction(
         static_cast<size_t>(PredationProbabilityWeightType::Preach),
-        [this](const AnimalNonStatistical& predator, const Edible& prey, const DryMass& preyDryMass) { 
-            return calculateReachProbability(predator, static_cast<const AnimalNonStatistical&>(prey), preyDryMass); 
+        [this](const DecisionAgent& predator, const Edible& prey, const DryMass& preyDryMass) { 
+            return calculateReachProbability(predator, static_cast<const DecisionAgent&>(prey), preyDryMass); 
         }
     );
 
     setProbabilityFunction(
         static_cast<size_t>(PredationProbabilityWeightType::Ppdf),
-        [this](const AnimalNonStatistical& predator, const Edible& prey, const DryMass& preyDryMass) { 
-            return calculateInterpolatedProbabilityDensityFunction(predator, static_cast<const AnimalNonStatistical&>(prey), preyDryMass); 
+        [this](const DecisionAgent& predator, const Edible& prey, const DryMass& preyDryMass) { 
+            return calculateInterpolatedProbabilityDensityFunction(predator, static_cast<const DecisionAgent&>(prey), preyDryMass); 
         }
     );
 
     setProbabilityFunction(
         static_cast<size_t>(PredationProbabilityWeightType::PvorPred),
-        [this](const AnimalNonStatistical& predator, const Edible& prey, const DryMass& preyDryMass) { 
-            return calculateVoracityPredatorProbability(predator, static_cast<const AnimalNonStatistical&>(prey), preyDryMass); 
+        [this](const DecisionAgent& predator, const Edible& prey, const DryMass& preyDryMass) { 
+            return calculateVoracityPredatorProbability(predator, static_cast<const DecisionAgent&>(prey), preyDryMass); 
         }
     );
 
     setRemainingProbabilityFunction(
-        [this](const AnimalNonStatistical& predator, const Edible& prey, const DryMass& preyDryMass) { 
-            return calculateVoracityPreyProbability(predator, static_cast<const AnimalNonStatistical&>(prey), preyDryMass); 
+        [this](const DecisionAgent& predator, const Edible& prey, const DryMass& preyDryMass) { 
+            return calculateVoracityPreyProbability(predator, static_cast<const DecisionAgent&>(prey), preyDryMass); 
         }
     );
 }
 
 
-const std::vector<IndividualTrait>& PredationProbability::getWeightIndividualTraits(const AnimalNonStatistical& predator) const
+const std::vector<IndividualTrait>& PredationProbability::getWeightIndividualTraits(const DecisionAgent& predator) const
 {
     return predator.getGenetics().getPredationProbabilityWeightIndividualTraits();
 }
 
 
-PreciseDouble PredationProbability::calculateValue(const AnimalNonStatistical& predator, const Edible& prey, const DryMass& preyDryMass) const
+PreciseDouble PredationProbability::calculateValue(const DecisionAgent& predator, const Edible& prey, const DryMass& preyDryMass) const
 {
     if(prey.getSpecies()->isMobile())
     {
@@ -94,14 +102,14 @@ PreciseDouble PredationProbability::calculateValue(const AnimalNonStatistical& p
 }
 
 
-PreciseDouble PredationProbability::calculateReachProbability(const AnimalNonStatistical& predator, const AnimalNonStatistical& prey, const DryMass& preyDryMass)
+PreciseDouble PredationProbability::calculateReachProbability(const DecisionAgent& predator, const DecisionAgent& prey, const DryMass& preyDryMass)
 {
     return 1.0 - escapeProbability.calculateValue(predator, prey, preyDryMass);
 }
 
-PreciseDouble PredationProbability::calculateInterpolatedProbabilityDensityFunction(const AnimalNonStatistical& predator, const AnimalNonStatistical& prey, const DryMass&)
+PreciseDouble PredationProbability::calculateInterpolatedProbabilityDensityFunction(const DecisionAgent& predator, const DecisionAgent& prey, const DryMass&)
 {
-    PreciseDouble probabilityDensityFunction = PredationProbability::calculateProbabilityDensityFunction(predator, prey);
+    PreciseDouble probabilityDensityFunction = AnimalPredationDensity::calculate(predator, prey);
 
     if(probabilityDensityFunction < getPdfThreshold())
     {
@@ -113,12 +121,12 @@ PreciseDouble PredationProbability::calculateInterpolatedProbabilityDensityFunct
     return probabilityDensityFunction / getMaximumPDF(predator.getInstarToEvaluateCells());
 }
 
-PreciseDouble PredationProbability::calculateVoracityPredatorProbability(const AnimalNonStatistical& predator, const AnimalNonStatistical&, const DryMass&)
+PreciseDouble PredationProbability::calculateVoracityPredatorProbability(const DecisionAgent& predator, const DecisionAgent&, const DryMass&)
 {
 	return predator.getVoracity() / predator.getSpecies()->getDecisionsBuildingBlock()->getMaximumVoracity(predator.getGrowthBuildingBlock().getInstar());
 }
 
-PreciseDouble PredationProbability::calculateVoracityPreyProbability(const AnimalNonStatistical& predator, const AnimalNonStatistical& prey, const DryMass&)
+PreciseDouble PredationProbability::calculateVoracityPreyProbability(const DecisionAgent& predator, const DecisionAgent& prey, const DryMass&)
 {
     PreciseDouble maximumVoracity;
 
@@ -132,38 +140,6 @@ PreciseDouble PredationProbability::calculateVoracityPreyProbability(const Anima
     }
 
     return prey.getVoracity() / maximumVoracity;
-}
-
-
-
-PreciseDouble PredationProbability::calculateProbabilityDensityFunction(const Animal& predator, const Animal& prey)
-{
-    DryMass predatorDryMass, preyDryMass;
-
-    if(predator.getGrowthBuildingBlock().getInstar() != predator.getInstarToEvaluateCells())
-    {
-        predatorDryMass = predator.getSpecies()->getGrowthBuildingBlock().getEggDryMass() + predator.getSpecies()->getGrowthBuildingBlock().getEggDryMass().getValue()*predator.getGenetics().getBaseIndividualTraits(BaseTraitType::factorEggMass).getPhenotypicValue();
-    }
-    else
-    {
-        predatorDryMass = predator.getGrowthBuildingBlock().getCurrentTotalDryMass();
-    }
-
-    if(prey.getGrowthBuildingBlock().getInstar() != prey.getInstarToEvaluateCells())
-    {
-        preyDryMass = prey.getSpecies()->getGrowthBuildingBlock().getEggDryMass() + prey.getSpecies()->getGrowthBuildingBlock().getEggDryMass().getValue()*prey.getGenetics().getBaseIndividualTraits(BaseTraitType::factorEggMass).getPhenotypicValue();
-    }
-    else
-    {
-        preyDryMass = prey.getGrowthBuildingBlock().getCurrentTotalDryMass();
-    }
-
-
-    PreciseDouble muForPDF = predator.getGenetics().getProbabilityDensityFunctionIndividualTraits(ProbabilityDensityFunctionTraitType::muForPDF).getPhenotypicValue();
-    PreciseDouble sigmaForPDF = predator.getGenetics().getProbabilityDensityFunctionIndividualTraits(ProbabilityDensityFunctionTraitType::sigmaForPDF).getPhenotypicValue();
-
-
-    return exp(-0.5 * pow((log(predatorDryMass.getValue()/preyDryMass.getValue()) - muForPDF) / sigmaForPDF, 2)) / (sigmaForPDF * sqrt(2*PI));
 }
 
 
@@ -189,15 +165,15 @@ BOOST_CLASS_EXPORT(PredationProbability)
 
 template <class Archive>
 void PredationProbability::serialize(Archive &ar, const unsigned int) {
-    ar & boost::serialization::base_object<EdibleDecisionProbability>(*this);
+    WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<EdibleDecisionProbability>(*this));
 
-    ar & escapeProbability;
+    WEAVER_SERIALIZE_FIELD(ar, escapeProbability);
     
-    ar & maximumPDF;
+    WEAVER_SERIALIZE_FIELD(ar, maximumPDF);
 
-    ar & pdfThreshold;
+    WEAVER_SERIALIZE_FIELD(ar, pdfThreshold);
 
-    ar & useGlobalMaximumPreyVoracity;
+    WEAVER_SERIALIZE_FIELD(ar, useGlobalMaximumPreyVoracity);
 }
 
 // Specialisation

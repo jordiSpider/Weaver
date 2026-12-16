@@ -10,6 +10,7 @@
 #include <unordered_map>
 #include <string>
 #include <limits>
+#include <cstdint>
 
 #include <nlohmann/json.hpp>
 
@@ -29,19 +30,19 @@ class Integer : public Element
 {
 protected:
     /// Minimum allowed value for the integer.
-    int minimum;
+    std::int64_t minimum;
 
     /// Flag indicating if the minimum is exclusive.
     bool exclusiveMinimum;
 
     /// Maximum allowed value for the integer.
-    int maximum;
+    std::int64_t maximum;
 
     /// Flag indicating if the maximum is exclusive.
     bool exclusiveMaximum;
 
     /// Optional multiplicity constraint (value must be a multiple of the given integer).
-    std::pair<bool, int> multipleOf;
+    std::pair<bool, std::int64_t> multipleOf;
 
 
     /**
@@ -82,7 +83,7 @@ public:
      * @brief Returns the minimum allowed value.
      * @return Minimum integer.
      */
-    int getMinimum() const;
+    std::int64_t getMinimum() const;
 
     /**
      * @brief Checks if the minimum value is exclusive.
@@ -94,7 +95,7 @@ public:
      * @brief Returns the maximum allowed value.
      * @return Maximum integer.
      */
-    int getMaximum() const;
+    std::int64_t getMaximum() const;
 
     /**
      * @brief Checks if the maximum value is exclusive.
@@ -106,7 +107,7 @@ public:
      * @brief Returns the multiplicity constraint.
      * @return Pair of <isDefined, multipleOfValue>.
      */
-    const std::pair<bool, int>& getMultipleOf() const;
+    const std::pair<bool, std::int64_t>& getMultipleOf() const;
 };
 
 #endif /* INTEGER_H_ */

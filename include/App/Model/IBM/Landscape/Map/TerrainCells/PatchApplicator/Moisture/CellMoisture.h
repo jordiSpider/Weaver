@@ -150,4 +150,6 @@ protected:
     void updateRelativeHumidity();
 };
 
+BOOST_CLASS_EXPORT_KEY(CellMoisture)
+
 #endif /* CELL_MOISTURE_H_ */

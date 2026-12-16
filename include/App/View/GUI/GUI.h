@@ -41,6 +41,14 @@
 
 
 
+/**
+ * @class SafeQueue
+ * @ingroup weaver_parallelization
+ * @brief Mutex-protected queue that carries log messages from the simulation thread to the UI.
+ *
+ * The simulation thread calls push(); the GUI timer drains the queue on the UI
+ * thread with try_pop().
+ */
 class SafeQueue {
 private:
     std::queue<std::string> queue_;
@@ -48,14 +56,20 @@ private:
     std::condition_variable cv_;
 
 public:
-    // Inserta un elemento y notifica a los hilos que esperan
+    /**
+     * @brief Adds a message and wakes one thread blocked in pop().
+     * @param value Message to enqueue.
+     */
     void push(const std::string& value) {
         std::lock_guard<std::mutex> lock(mutex_);
         queue_.push(value);
         cv_.notify_one(); // Despierta a un hilo que esté esperando en pop()
     }
 
-    // Saca un elemento. Si la cola está vacía, bloquea el hilo hasta que haya datos.
+    /**
+     * @brief Removes and returns the oldest message, blocking while the queue is empty.
+     * @return The oldest message.
+     */
     std::string pop() {
         std::unique_lock<std::mutex> lock(mutex_);
 
@@ -67,7 +81,11 @@ public:
         return value;
     }
 
-    // Versión no bloqueante opcional: devuelve falso si está vacía
+    /**
+     * @brief Non-blocking variant of pop().
+     * @param value Receives the oldest message when one is available.
+     * @return False if the queue is empty.
+     */
     bool try_pop(std::string& value) {
         std::lock_guard<std::mutex> lock(mutex_);
         if (queue_.empty()) {
@@ -125,8 +143,8 @@ protected:
     LogTextbox log;                        /**< Textbox displaying logs */
 
     SafeQueue pendingLogs;                 /**< Thread-safe queue of pending log messages */
-    nana::timer logUpdateTimer;            /**< Timer to periodically update log display */
-    std::atomic<bool> simulationRunning{ false };
+    nana::timer logUpdateTimer;            /**< Timer that drains #pendingLogs on the UI thread every 100 ms */
+    std::atomic<bool> simulationRunning{ false }; /**< True while the simulation thread is running; read by the UI timer */
 
     /**
      * @brief Starts the simulation in a separate thread.

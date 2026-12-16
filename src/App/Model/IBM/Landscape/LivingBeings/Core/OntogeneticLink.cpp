@@ -1,4 +1,5 @@
-#include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/OntogeneticLink.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Core/OntogeneticLink.h"
+#include "Misc/SerializationTrace.h"
 
 
 using namespace std;
@@ -40,9 +41,9 @@ const PreciseDouble& OntogeneticLink::getProfitability() const
 
 template<class Archive>
 void OntogeneticLink::serialize(Archive & ar, const unsigned int) {
-    ar & edible;
-    ar & preference;
-    ar & profitability;
+    WEAVER_SERIALIZE_FIELD(ar, edible);
+    WEAVER_SERIALIZE_FIELD(ar, preference);
+    WEAVER_SERIALIZE_FIELD(ar, profitability);
 }
 
 // Specialisation

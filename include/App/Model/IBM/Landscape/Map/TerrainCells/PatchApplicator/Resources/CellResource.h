@@ -48,7 +48,7 @@ public:
      * @param resourceSpecies Reference to the species of this resource.
      * @param newResourceSource Optional pointer to the resource source.
      */
-	CellResource(Landscape* const landscape, TerrainCell* terrainCell, const size_t newResourcePatchPriority, ResourceSpecies& resourceSpecies, ResourceSource* const newResourceSource);
+	CellResource(MapWorld* const landscape, TerrainCell* terrainCell, const size_t newResourcePatchPriority, ResourceSpecies& resourceSpecies, ResourceSource* const newResourceSource);
 	
 	/// Virtual destructor.
 	virtual ~CellResource();
@@ -83,14 +83,14 @@ public:
      * @param source Pointer to the resource source.
      * @param resourcePatchPriority Priority of the resource patch.
      */
-	void applySource(Landscape* const landscape, const ResourceSource* const source, const size_t resourcePatchPriority);
+	void applySource(MapWorld* const landscape, const ResourceSource* const source, const size_t resourcePatchPriority);
 
 	/**
      * @brief Perform growth of the resource based on environmental conditions.
      *
      * @param landscape Pointer to the landscape.
      */
-	void growth(Landscape* const landscape);
+	void growth(MapWorld* const landscape);
 
 	/**
      * @brief Add biomass to the resource.
@@ -99,7 +99,7 @@ public:
      * @param biomass Amount of biomass to add.
      * @param competitionAmongResourceSpecies If true, consider competition with other resources.
      */
-	void addBiomass(Landscape* const landscape, const WetMass& biomass, const bool competitionAmongResourceSpecies);
+	void addBiomass(MapWorld* const landscape, const WetMass& biomass, const bool competitionAmongResourceSpecies);
 
 	/**
      * @brief Calculate the available dry mass for consumption.
@@ -155,7 +155,7 @@ protected:
      * @param landscape Pointer to the landscape.
      * @param massToSpread Amount of biomass to spread.
      */
-	void spread(Landscape* const landscape, const WetMass& massToSpread);
+	void spread(MapWorld* const landscape, const WetMass& massToSpread);
 
 	/**
      * @brief Set the species growth object for this resource.

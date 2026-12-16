@@ -1,26 +1,9 @@
 
 #include "App/Model/IBM/Landscape/Map/Points/PointMap.h"
-
-#include "App/Model/IBM/Landscape/Map/Map.h"
-#include "App/Model/IBM/Landscape/Map/SpatialTree/Points/PointSpatialTree.h"
+#include "Misc/SerializationTrace.h"
 
 using namespace std;
 
-
-
-PointMap* PointMap::createInstance(const Map& map)
-{
-	switch(map.getType()) {
-		case Map::Type::SpatialTree: {
-			return new PointSpatialTree();
-			break;
-		}
-		default: {
-			throwLineInfoException("Default case");
-			break;
-		}
-	}
-}
 
 
 PointMap::PointMap()
@@ -124,7 +107,7 @@ BOOST_SERIALIZATION_ASSUME_ABSTRACT(PointMap)
 
 template <class Archive>
 void PointMap::serialize(Archive &ar, const unsigned int) {
-    ar & axisValues;
+    WEAVER_SERIALIZE_FIELD(ar, axisValues);
 }
 
 // // Specialisation

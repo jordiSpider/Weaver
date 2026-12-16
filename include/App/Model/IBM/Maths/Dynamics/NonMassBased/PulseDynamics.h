@@ -25,7 +25,7 @@
 
 
 #include "App/Model/IBM/Maths/Dynamics/NonMassBasedDynamics.h"
-#include "App/Model/IBM/Landscape/LivingBeings/TimeUnits.h"
+#include "Misc/Units/TimeUnits.h"
 #include "App/Model/IBM/Maths/Random.h"
 #include "App/Model/IBM/Maths/Dynamics/Decay/Decay.h"
 
@@ -175,6 +175,8 @@ protected:
      */
     const std::string showDistanceBetweenPulsesInfo() const;
 };
+
+BOOST_CLASS_EXPORT_KEY(PulseDynamics)
 
 #endif // PULSE_DYNAMICS_H
 

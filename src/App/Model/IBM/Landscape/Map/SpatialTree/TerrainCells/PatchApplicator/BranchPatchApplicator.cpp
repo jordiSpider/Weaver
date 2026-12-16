@@ -1,4 +1,5 @@
 #include "App/Model/IBM/Landscape/Map/SpatialTree/TerrainCells/PatchApplicator/BranchPatchApplicator.h"
+#include "Misc/SerializationTrace.h"
 
 #include "App/Model/IBM/Landscape/Map/SpatialTree/TerrainCells/BranchTerrainCell.h"
 
@@ -66,7 +67,7 @@ BranchCellHabitatDomain& BranchPatchApplicator::getMutableCellHabitatDomain()
 }
 
 
-pair<bool, bool> BranchPatchApplicator::applyPatch(Landscape* const landscape, const Patch &patch)
+pair<bool, bool> BranchPatchApplicator::applyPatch(MapWorld* const landscape, const Patch &patch)
 {
     auto coverage = patch.checkCoverage(owner->getEffectiveArea());
 
@@ -91,7 +92,7 @@ pair<bool, bool> BranchPatchApplicator::applyPatch(Landscape* const landscape, c
 }
 
 
-pair<bool, bool> BranchPatchApplicator::applyPartialCoveragePatch(Landscape* const landscape, const Patch &patch)
+pair<bool, bool> BranchPatchApplicator::applyPartialCoveragePatch(MapWorld* const landscape, const Patch &patch)
 {
     bool isFullApplied = true, isApplied = false;
     
@@ -117,7 +118,7 @@ pair<bool, bool> BranchPatchApplicator::applyPartialCoveragePatch(Landscape* con
 
 
 
-void BranchPatchApplicator::applySource(Landscape* const landscape, const PathSource &source, const size_t newPatchPriority)
+void BranchPatchApplicator::applySource(MapWorld* const landscape, const PathSource &source, const size_t newPatchPriority)
 {
     for(auto &child : static_cast<BranchTerrainCell*>(owner)->getMutableChildrenTerrainCells())
     {
@@ -133,7 +134,7 @@ void BranchPatchApplicator::applySource(Landscape* const landscape, const PathSo
 }
 
 
-void BranchPatchApplicator::applyDown(Landscape* const landscape, const PathSource &source, const size_t newPatchPriority)
+void BranchPatchApplicator::applyDown(MapWorld* const landscape, const PathSource &source, const size_t newPatchPriority)
 {
     for(auto &child : static_cast<BranchTerrainCell*>(owner)->getMutableChildrenTerrainCells())
     {
@@ -155,7 +156,7 @@ void BranchPatchApplicator::applyUp(const PathSource &source)
 }
 
 
-void BranchPatchApplicator::addResourceSpecies(Landscape* const, vector<vector<vector<CellResource*>>>&, ResourceSpecies& resourceSpecies, ResourceSource* const)
+void BranchPatchApplicator::addResourceSpecies(MapWorld* const, vector<vector<vector<CellResource*>>>&, ResourceSpecies& resourceSpecies, ResourceSource* const)
 {
     cellResources.push_back(new BranchCellResource(static_cast<BranchTerrainCell*>(owner), 0u, resourceSpecies));
 }
@@ -193,7 +194,7 @@ void BranchPatchApplicator::setCellMoisture(const MoistureSource &)
     getMutableCellMoisture().applyBranch(static_cast<BranchTerrainCell*>(owner));
 }
 
-void BranchPatchApplicator::setCellMoisture(Landscape* const, const MoistureSource &source, const size_t newMoisturePatchPriority)
+void BranchPatchApplicator::setCellMoisture(MapWorld* const, const MoistureSource &source, const size_t newMoisturePatchPriority)
 {
     getMutableCellMoisture().applySource(&source, newMoisturePatchPriority, owner->getSize());
 }
@@ -203,7 +204,7 @@ void BranchPatchApplicator::setCellResource(const ResourceSource &source)
     getMutableCellResource(source.getResourceSpeciesId()).applyBranch();
 }
 
-void BranchPatchApplicator::setCellResource(Landscape* const, const ResourceSource &source, const size_t)
+void BranchPatchApplicator::setCellResource(MapWorld* const, const ResourceSource &source, const size_t)
 {
     setCellResource(source);
 }
@@ -213,7 +214,7 @@ void BranchPatchApplicator::setCellObstacle(const ObstacleSource &)
     getMutableCellObstacle().applyBranch(static_cast<BranchTerrainCell*>(owner));
 }
 
-void BranchPatchApplicator::setCellObstacle(Landscape* const, const ObstacleSource &, const size_t newObstaclePatchPriority)
+void BranchPatchApplicator::setCellObstacle(MapWorld* const, const ObstacleSource &, const size_t newObstaclePatchPriority)
 {
     getMutableCellObstacle().applySource(newObstaclePatchPriority);
 }
@@ -223,24 +224,18 @@ void BranchPatchApplicator::setCellHabitatDomain(const HabitatDomainSource &)
     getMutableCellHabitatDomain().applyBranch(static_cast<BranchTerrainCell*>(owner));
 }
 
-void BranchPatchApplicator::setCellHabitatDomain(Landscape* const, const HabitatDomainSource &source, const size_t newHabitatDomainPatchPriority)
+void BranchPatchApplicator::setCellHabitatDomain(MapWorld* const, const HabitatDomainSource &source, const size_t newHabitatDomainPatchPriority)
 {
     getMutableCellHabitatDomain().applySource(source, newHabitatDomainPatchPriority);
 }
 
 
 
-
-
-
-
-
-
-BOOST_CLASS_EXPORT(BranchPatchApplicator)
+BOOST_CLASS_EXPORT_IMPLEMENT(BranchPatchApplicator)
 
 template <class Archive>
 void BranchPatchApplicator::serialize(Archive &ar, const unsigned int) {
-    ar & boost::serialization::base_object<SpatialTreePatchApplicator>(*this);
+    WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<SpatialTreePatchApplicator>(*this));
 }
 
 // Specialisation

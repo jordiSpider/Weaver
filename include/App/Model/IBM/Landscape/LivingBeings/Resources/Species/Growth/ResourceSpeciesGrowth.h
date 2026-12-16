@@ -16,7 +16,7 @@
 #include <boost/serialization/export.hpp>
 
 #include "App/Model/IBM/Landscape/LivingBeings/Species/Growth/SpeciesGrowth.h"
-#include "App/Model/IBM/Landscape/LivingBeings/StructuralUnits.h"
+#include "Misc/Units/StructuralUnits.h"
 #include "App/Model/IBM/Maths/Parabola.h"
 #include "App/Model/IBM/Physics/Temperature.h"
 #include "App/Model/IBM/Maths/MathFunctions.h"
@@ -105,5 +105,7 @@ protected:
     PreciseDouble minRH;  ///< Minimum relative humidity required for growth.
     PreciseDouble maxRH;  ///< Maximum relative humidity allowed for growth.
 };
+
+BOOST_CLASS_EXPORT_KEY(ResourceSpeciesGrowth)
 
 #endif /* RESOURCE_SPECIES_GROWTH_H_ */

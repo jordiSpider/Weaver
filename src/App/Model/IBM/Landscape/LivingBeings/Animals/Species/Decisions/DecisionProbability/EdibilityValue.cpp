@@ -1,8 +1,9 @@
 
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Decisions/DecisionProbability/EdibilityValue.h"
+#include "Misc/SerializationTrace.h"
 
 
-#include "App/Model/IBM/Landscape/LivingBeings/Animals/AnimalNonStatistical.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Animals/DecisionAgent.h"
 
 
 using namespace std;
@@ -28,7 +29,7 @@ EdibilityValue::~EdibilityValue()
 }
 
 
-PreciseDouble EdibilityValue::calculateValue(const AnimalNonStatistical& predator, const Edible& prey, const DryMass& preyDryMass) const
+PreciseDouble EdibilityValue::calculateValue(const DecisionAgent& predator, const Edible& prey, const DryMass& preyDryMass) const
 {
     try
     {
@@ -51,26 +52,26 @@ void EdibilityValue::initProbabilityFunctions()
 {
     setProbabilityFunction(
         static_cast<size_t>(EdibilityValueWeightType::Pp),
-        [this](const AnimalNonStatistical& predator, const Edible& prey, const DryMass& preyDryMass) { 
+        [this](const DecisionAgent& predator, const Edible& prey, const DryMass& preyDryMass) { 
             return calculatePredationProbability(predator, prey, preyDryMass); 
         }
     );
 
     setRemainingProbabilityFunction(
-        [this](const AnimalNonStatistical& predator, const Edible& prey, const DryMass& preyDryMass) { 
+        [this](const DecisionAgent& predator, const Edible& prey, const DryMass& preyDryMass) { 
             return calculateRelativeResourceValue(predator, prey, preyDryMass); 
         }
     );
 }
 
 
-const std::vector<IndividualTrait>& EdibilityValue::getWeightIndividualTraits(const AnimalNonStatistical& predator) const
+const std::vector<IndividualTrait>& EdibilityValue::getWeightIndividualTraits(const DecisionAgent& predator) const
 {
     return predator.getGenetics().getEdibilityValueWeightIndividualTraits();
 }
 
 
-PreciseDouble EdibilityValue::calculatePredationProbability(const AnimalNonStatistical& predator, const Edible& prey, const DryMass& preyDryMass) const
+PreciseDouble EdibilityValue::calculatePredationProbability(const DecisionAgent& predator, const Edible& prey, const DryMass& preyDryMass) const
 {
     const PreciseDouble value = predationProbability->calculateValue(predator, prey, preyDryMass);
 
@@ -83,7 +84,7 @@ PreciseDouble EdibilityValue::calculatePredationProbability(const AnimalNonStati
 }
 
 
-PreciseDouble EdibilityValue::calculateRelativeResourceValue(const AnimalNonStatistical& predator, const Edible& prey, const DryMass& preyDryMass) const
+PreciseDouble EdibilityValue::calculateRelativeResourceValue(const DecisionAgent& predator, const Edible& prey, const DryMass& preyDryMass) const
 {
     DryMass relativeResourceValue;
 
@@ -111,9 +112,9 @@ BOOST_CLASS_EXPORT(EdibilityValue)
 
 template <class Archive>
 void EdibilityValue::serialize(Archive &ar, const unsigned int) {
-    ar & boost::serialization::base_object<EdibleDecisionProbability>(*this);
+    WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<EdibleDecisionProbability>(*this));
 
-    ar & qualityResourceAssessment;
+    WEAVER_SERIALIZE_FIELD(ar, qualityResourceAssessment);
 }
 
 // Specialisation

@@ -1,6 +1,8 @@
 #include "App/Model/IBM/Landscape/Map/TerrainCells/PatchApplicator/Resources/Growth/CellResourceGrowth.h"
+#include "Misc/SerializationTrace.h"
 
-#include "App/Model/IBM/Landscape/Landscape.h"
+#include "App/Model/IBM/Landscape/Map/MapWorld.h"
+#include "App/Model/IBM/Landscape/Map/TerrainCells/TerrainCell.h"
 #include "App/Model/IBM/Landscape/Map/TerrainCells/PatchApplicator/Resources/CellResourceInterface.h"
 
 
@@ -56,24 +58,24 @@ void CellResourceGrowth::setCurrentTotalWetMass(const WetMass& newCurrentTotalWe
 		newBiomass = newCurrentTotalWetMass;
 	}
 
-	static_cast<LeafPatchApplicator&>(getMutableOwner()->getMutableTerrainCell()->getMutablePatchApplicator()).removeResourceBiomass(getCurrentTotalWetMass());
+	getMutableOwner()->getMutableTerrainCell()->getMutablePatchApplicator().removeResourceBiomass(getCurrentTotalWetMass());
 
 	EdibleGrowth::setCurrentTotalWetMass(newBiomass);
 
-	static_cast<LeafPatchApplicator&>(getMutableOwner()->getMutableTerrainCell()->getMutablePatchApplicator()).addResourceBiomass(getCurrentTotalWetMass());
+	getMutableOwner()->getMutableTerrainCell()->getMutablePatchApplicator().addResourceBiomass(getCurrentTotalWetMass());
 }
 
 void CellResourceGrowth::updateFullCapacityStatus(const bool competitionAmongResourceSpecies)
 {
 	if(competitionAmongResourceSpecies)
 	{
-		if(static_cast<const LeafPatchApplicator&>(getOwner()->getTerrainCell()->getPatchApplicator()).getTotalResourceBiomass() >= getOwner()->getTerrainCell()->getPatchApplicator().getCellMoisture().getTotalMaximumResourceCapacity())
+		if(getOwner()->getTerrainCell()->getPatchApplicator().getTotalResourceBiomass() >= getOwner()->getTerrainCell()->getPatchApplicator().getCellMoisture().getTotalMaximumResourceCapacity())
 		{
-			static_cast<LeafPatchApplicator&>(getMutableOwner()->getMutableTerrainCell()->getMutablePatchApplicator()).setTotalFullCapacity(true);
+			getMutableOwner()->getMutableTerrainCell()->getMutablePatchApplicator().setTotalFullCapacity(true);
 		}
 		else
 		{
-			static_cast<LeafPatchApplicator&>(getMutableOwner()->getMutableTerrainCell()->getMutablePatchApplicator()).setTotalFullCapacity(false);
+			getMutableOwner()->getMutableTerrainCell()->getMutablePatchApplicator().setTotalFullCapacity(false);
 		}
 	}
 	else
@@ -93,7 +95,7 @@ bool CellResourceGrowth::isFullCapacity(const bool competitionAmongResourceSpeci
 {
 	if(competitionAmongResourceSpecies)
 	{
-		return static_cast<const LeafPatchApplicator&>(getOwner()->getTerrainCell()->getPatchApplicator()).isTotalFullCapacity();
+		return getOwner()->getTerrainCell()->getPatchApplicator().isTotalFullCapacity();
 	}
 	else
 	{
@@ -106,7 +108,7 @@ void CellResourceGrowth::setFullCapacity(const bool newFullCapacityValue)
 	fullCapacity = newFullCapacityValue;
 }
 
-WetMass CellResourceGrowth::growth(Landscape* const landscape, const PreciseDouble& moisture, const Temperature& temperature)
+WetMass CellResourceGrowth::growth(MapWorld* const landscape, const PreciseDouble& moisture, const Temperature& temperature)
 {
 	WetMass excess(0.0);
 
@@ -183,7 +185,7 @@ WetMass CellResourceGrowth::calculateAvailableCapacity(const bool competitionAmo
 {
 	if(competitionAmongResourceSpecies)
 	{
-		return getOwner()->getTerrainCell()->getPatchApplicator().getCellMoisture().getTotalMaximumResourceCapacity() - static_cast<const LeafPatchApplicator&>(getOwner()->getTerrainCell()->getPatchApplicator()).getTotalResourceBiomass();
+		return getOwner()->getTerrainCell()->getPatchApplicator().getCellMoisture().getTotalMaximumResourceCapacity() - getOwner()->getTerrainCell()->getPatchApplicator().getTotalResourceBiomass();
 	}
 	else
 	{
@@ -209,13 +211,13 @@ const WetMass& CellResourceGrowth::getMinimumEdibleBiomass() const
 
 
 
-BOOST_CLASS_EXPORT(CellResourceGrowth)
+BOOST_CLASS_EXPORT_IMPLEMENT(CellResourceGrowth)
 
 template <class Archive>
 void CellResourceGrowth::serialize(Archive &ar, const unsigned int) {
-	ar & boost::serialization::base_object<CellResourceInterfaceGrowth>(*this);
+	WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<CellResourceInterfaceGrowth>(*this));
 
-	ar & fullCapacity;
+	WEAVER_SERIALIZE_FIELD(ar, fullCapacity);
 }
 
 // Specialisation

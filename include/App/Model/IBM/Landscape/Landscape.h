@@ -45,35 +45,29 @@
 #include <algorithm>
 #include <future>
 
-#include "rapidcsv.h"
-
 
 #include "App/Model/IBM/Maths/GaussianDistribution.h"
 #include "App/Model/IBM/Maths/Random.h"
 #include "Misc/Types.h"
 #include "App/Model/IBM/Landscape/Map/TerrainCells/TerrainCell.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Edible.h"
+#include "App/Model/IBM/Landscape/Map/MapWorld.h"
 #include "Exceptions/LineInfoException.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Resources/Species/ResourceSpecies.h"
 #include "App/Model/IBM/Landscape/Map/TerrainCells/PatchApplicator/Resources/CellResource.h"
 #include "Misc/Utilities.h"
-#include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/AnimalSpecies.h"
 #include "Misc/Coordinate3D.h"
 #include "App/Model/IBM/Landscape/Map/Map.h"
 #include "Misc/CustomIndexedVector.h"
 #include "Misc/SerializablePath.h"
-#include "App/Model/IBM/Landscape/Map/SpatialTree.h"
 #include "App/Model/IBM/Landscape/Map/Patches/Source/MoistureSource.h"
 #include "App/Model/IBM/Landscape/Map/Patches/Source/ResourceSource.h"
-#include "App/Model/IBM/Landscape/Map/Patches/Source/ObstacleSource.h"
-#include "App/Model/IBM/Landscape/Map/Patches/Source/HabitatDomainSource.h"
 #include "Misc/EnumClass.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/AnimalNonStatistical.h"
-#include "App/Model/IBM/Landscape/LivingBeings/TimeUnits.h"
+#include "Misc/Units/TimeUnits.h"
 #include "App/Model/IBM/Maths/Dynamics/NonMassBased/NonDynamics.h"
 #include "Misc/Maths/PreciseDouble.h"
 #include "Misc/ProgressBar.h"
-#include "App/Model/IBM/Landscape/Map/Patches/Shape/CubicPatch.h"
 
 
 
@@ -90,7 +84,8 @@
 * reproduction. Concrete subclasses implement taxon-specific behaviour
 * (for example dinosaurs vs arthropods).
 */
-class Landscape
+class AnimalSpecies;
+class Landscape : public MapWorld
 {
 public:
 	/**
@@ -126,14 +121,14 @@ public:
 	*
 	* @return Pointer to the Map that can be modified by the caller.
 	*/
-	Map* getMutableMap();
+	Map* getMutableMap() override;
 
 	/**
 	* @brief Obtain a const pointer to the internal Map object.
 	*
 	* @return Const pointer to the Map for read-only access.
 	*/
-	const Map* getMap() const;
+	const Map* getMap() const override;
 
 	/**
 	* @brief Initialize the landscape from configuration files and options.
@@ -175,7 +170,7 @@ public:
 	*
 	* @return A newly generated EdibleID (project-specific type alias).
 	*/
-	id_type generateEdibleId();
+	id_type generateEdibleId() override;
 
 	/** @brief Reset the internal edible identifier counter to its initial state. */
 	void resetEdibleIdCounter();
@@ -185,14 +180,14 @@ public:
 	*
 	* @return Generated id_type for resources.
 	*/
-	id_type generateResourceId();
+	id_type generateResourceId() override;
 
 	/**
 	* @brief Generate a new unique identifier for an animal.
 	*
 	* @return Generated id_type for animals.
 	*/
-	id_type generateAnimalId();
+	id_type generateAnimalId() override;
 
 	/**
 	* @brief Query whether this landscape implementation models dinosaurs.
@@ -201,7 +196,7 @@ public:
 	*
 	* @return True if landscape represents dinosaurs; false otherwise.
 	*/
-	virtual bool isDinosaurs() const;
+	virtual bool isDinosaurs() const override;
 
 	/**
 	* @brief Calculate the maximum voracity (dry mass) an animal can have per time-step.
@@ -217,7 +212,7 @@ public:
 	* @param YodzisB Allometric parameter B used in metabolic scaling.
 	* @return Maximum dry mass the animal may eat during a single time-step.
 	*/
-	virtual DryMass calculateMaxVoracityTimeStep(const WetMass& wetMass, const PreciseDouble& conversionToWetMass, const bool hasCapitalBreeding, const DryMass& basalMetabolicDryMassLoss, const PreciseDouble& YodzisA, const PreciseDouble& YodzisB) const=0;
+	virtual DryMass calculateMaxVoracityTimeStep(const WetMass& wetMass, const PreciseDouble& conversionToWetMass, const bool hasCapitalBreeding, const DryMass& basalMetabolicDryMassLoss, const PreciseDouble& YodzisA, const PreciseDouble& YodzisB) const override=0;
 
 	/**
 	* @brief Calculate a post-time-step adjusted speed based on allometry and mass.
@@ -226,7 +221,7 @@ public:
 	* @param wetMass Animal wet mass.
 	* @return Adjusted speed after applying post-allometric effects.
 	*/
-	virtual PreciseDouble calculatePostTSpeed(const PreciseDouble& speedAfterAllometric, const WetMass& wetMass) const=0;
+	virtual PreciseDouble calculatePostTSpeed(const PreciseDouble& speedAfterAllometric, const WetMass& wetMass) const override=0;
 
 	/**
 	* @brief Whether the simulation should save per-animal constitutive trait files.
@@ -258,9 +253,9 @@ public:
 	*
 	* @return True if competition among resource species is enabled.
 	*/
-	bool getCompetitionAmongResourceSpecies() const;
+	bool getCompetitionAmongResourceSpecies() const override;
 
-	PreciseDouble getMinExploitableResource() const;
+	PreciseDouble getMinExploitableResource() const override;
 
 	/**
 	* @brief Register a non-statistical animal instance with the landscape.
@@ -270,7 +265,7 @@ public:
 	*
 	* @param animal Pointer to AnimalNonStatistical to register.
 	*/
-	void registerAnimal(AnimalNonStatistical* animal);
+	void registerAnimal(AnimalNonStatistical* animal) override;
 
 	/**
 	* @brief Unregister a non-statistical animal instance from the landscape.
@@ -292,7 +287,7 @@ public:
 	* @param conversionToWetMass Conversion factor between dry and wet mass.
 	* @return Dry mass lost to basal metabolism during one time-step.
 	*/
-	DryMass getBasalMetabolicDryMassLossPerTimeStep(WetMass wetMass, const PreciseDouble& actE_metValue, const bool actE_metThermallyDependent, const PreciseDouble& met_rateValue, const bool met_rateThermallyDependent, const Temperature& tempFromLab, const Temperature& terrainCellTemperature, const PreciseDouble& conversionToWetMass) const;
+	DryMass getBasalMetabolicDryMassLossPerTimeStep(WetMass wetMass, const PreciseDouble& actE_metValue, const bool actE_metThermallyDependent, const PreciseDouble& met_rateValue, const bool met_rateThermallyDependent, const Temperature& tempFromLab, const Temperature& terrainCellTemperature, const PreciseDouble& conversionToWetMass) const override;
 	
 	/**
 	* @brief Compute total metabolic dry mass loss per time-step including activity.
@@ -309,7 +304,7 @@ public:
 	* @param conversionToWetMass Conversion factor between dry and wet mass.
 	* @return Dry mass lost due to metabolism and activity during one time-step.
 	*/
-	DryMass getMetabolicDryMassLossPerTimeStep(WetMass wetMass, const PreciseDouble& proportionOfTimeTheAnimalWasMoving, const PreciseDouble& actE_metValue, const bool actE_metThermallyDependent, const PreciseDouble& met_rateValue, const bool met_rateThermallyDependent, const PreciseDouble& search_areaValue, const Temperature& tempFromLab, const Temperature& terrainCellTemperature, const PreciseDouble& conversionToWetMass) const;
+	DryMass getMetabolicDryMassLossPerTimeStep(WetMass wetMass, const PreciseDouble& proportionOfTimeTheAnimalWasMoving, const PreciseDouble& actE_metValue, const bool actE_metThermallyDependent, const PreciseDouble& met_rateValue, const bool met_rateThermallyDependent, const PreciseDouble& search_areaValue, const Temperature& tempFromLab, const Temperature& terrainCellTemperature, const PreciseDouble& conversionToWetMass) const override;
 
 	/** @brief Query whether the landscape is running in growth & reproduction test mode. */
 	bool isGrowthAndReproTest() const;
@@ -326,7 +321,7 @@ public:
 	*
 	* @return Reference to the steps-per-day value stored in the Landscape.
 	*/
-	const PreciseDouble& getTimeStepsPerDay() const;
+	const PreciseDouble& getTimeStepsPerDay() const override;
 
 	/**
 	* @brief Get the top-level result folder path where outputs were written.
@@ -405,14 +400,14 @@ public:
 	PreciseDouble calculateNewVoracity(const PreciseDouble&wetMass, const PreciseDouble&conversionToWetMass) const;
 
 	/** @brief Get a const reference to the vector of all species. */
-	const std::vector<Species*>& getExistingSpecies() const;
+	const std::vector<Species*>& getExistingSpecies() const override;
 
 	/**
 	* @brief Get a const reference to the list of resource species currently loaded.
 	*
 	* @return Vector of pointers to ResourceSpecies objects.
 	*/
-	const std::vector<ResourceSpecies*>& getExistingResourceSpecies() const;
+	const std::vector<ResourceSpecies*>& getExistingResourceSpecies() const override;
 
 	/**
 	* @brief Get the landscape type enum of this instance.
@@ -628,6 +623,9 @@ protected:
 	*/
 	bool readAnimalSpeciesFromJSONFiles(const std::filesystem::path& configPath, CustomIndexedVector<AnimalSpeciesID, CustomIndexedVector<Instar, unsigned int>>& initialPopulation);
 
+	/** @brief Add individuals to loaded animal species using checkpoint configuration files. */
+	void readAnimalPopulationAdditionsFromJSONFiles(const std::filesystem::path& configPath, CustomIndexedVector<AnimalSpeciesID, CustomIndexedVector<Instar, unsigned int>>& initialPopulation);
+
 	/** @brief Read resource species definitions from JSON files. */
 	bool readResourceSpeciesFromJSONFiles(const std::filesystem::path& configPath);
 	
@@ -737,8 +735,11 @@ protected:
 	std::vector<Species*>& getMutableExistingSpecies();
 
 private:
+	std::vector<ResourceSpecies*> getResourceSpeciesInAlphabeticalOrder() const;
+	std::vector<AnimalSpecies*> getAnimalSpeciesInAlphabeticalOrder() const;
+
 	const std::filesystem::path RESOURCE_FOLDER_NAME = "resources"; /**< Name of the resource folder. */
-	const std::filesystem::path SPECIES_FOLDER_NAME = "species"; /**< Name of the species folder. */
+	const std::filesystem::path ANIMALS_FOLDER_NAME = "animals"; /**< Name of the animal configuration folder. */
 	const std::filesystem::path OBSTACLE_FOLDER_NAME = std::filesystem::path("patches") / "obstacle"; /**< Name of the obstacle folder. */
 	const std::filesystem::path HABITAT_DOMAIN_FOLDER_NAME = std::filesystem::path("patches") / "habitat_domain"; /**< Habitat domain folder name. */
 	const std::filesystem::path MOISTURE_FOLDER_NAME = std::filesystem::path("patches") / "moisture"; /**< Moisture folder name. */
@@ -751,6 +752,7 @@ private:
 
 	bool checkpointsEnabled; /**< Whether checkpointing is enabled. */
 	bool binaryCheckpointEnabled; /**< Whether binary checkpoints are used. */
+	bool serializationDebugEnabled; /**< Whether checkpoint serialization traces are written. */
 	unsigned int checkpointsRecordEach; /**< Frequency for writing checkpoints. */
 
 	PreciseDouble pdfThreshold; /**< Threshold used for PDF-based filtering. */
@@ -798,8 +800,9 @@ private:
 	* @brief Saves a checkpoint of the entire landscape state.
 	*
 	* @param numberOfTimeSteps Current simulation timestep.
+	* @param isInitial Whether this is the checkpoint written before the first simulation step.
 	*/
-	void saveCheckpoint(const TimeStep& numberOfTimeSteps);
+	void saveCheckpoint(const TimeStep& numberOfTimeSteps, bool isInitial = false);
 
 	/**
 	* @brief Executes all actions of animals in the landscape for the current timestep.

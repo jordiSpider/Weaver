@@ -6,8 +6,53 @@
 
 #include "App/Model/IBM/Maths/Random.h"
 
+#include <cstdint>
+
 using namespace std;
 
+namespace
+{
+constexpr double DoubleUnitScale = 1.0 / 9007199254740992.0;
+
+std::uint64_t nextRandom64(std::mt19937& engine)
+{
+	return (static_cast<std::uint64_t>(engine()) << 32) | static_cast<std::uint32_t>(engine());
+}
+
+std::uint64_t randomBelow(std::mt19937& engine, std::uint64_t upperBound)
+{
+	if(upperBound == 0)
+	{
+		return nextRandom64(engine);
+	}
+
+	const std::uint64_t threshold = (std::uint64_t{0} - upperBound) % upperBound;
+	while(true)
+	{
+		const std::uint64_t value = nextRandom64(engine);
+		if(value >= threshold)
+		{
+			return value % upperBound;
+		}
+	}
+}
+
+double randomUnit(std::mt19937_64& engine)
+{
+	return static_cast<double>(engine() >> 11) * DoubleUnitScale;
+}
+
+double randomUnit(std::mt19937& engine)
+{
+	return static_cast<double>(nextRandom64(engine) >> 11) * DoubleUnitScale;
+}
+
+double randomRealInRange(std::mt19937_64& engine, double lowerBound, double upperBound)
+{
+	const double value = std::fma(randomUnit(engine), upperBound - lowerBound, lowerBound);
+	return value < upperBound ? value : std::nextafter(upperBound, lowerBound);
+}
+}
 
 bool Random::hasBeenInitialized = false;
 unsigned int Random::masterSeed = 0;
@@ -53,30 +98,29 @@ std::mt19937_64& Random::getEngine64() {
 
 PreciseDouble Random::randomDoubleInRange(const PreciseDouble& min, const PreciseDouble& max)
 {
-	std::uniform_real_distribution<double> dist(min.getValue(), max.getValue());
-	return dist(getEngine64());
+	return PreciseDouble(randomRealInRange(getEngine64(), min.getValue(), max.getValue()));
 }
 
 int Random::randomIntegerInRange(int min, int max)
 {
-	std::uniform_int_distribution<int> dist(min, max);
-	return dist(getEngine());
+	const std::int64_t lowerBound = min;
+	const std::uint64_t range = static_cast<std::uint64_t>(static_cast<std::int64_t>(max) - lowerBound) + 1;
+	return static_cast<int>(lowerBound + static_cast<std::int64_t>(randomBelow(getEngine(), range)));
 }
 
 TimeStep Random::randomTimeStepInRange(TimeStep min, TimeStep max)
 {
-	std::uniform_int_distribution<unsigned int> dist(min.getValue(), max.getValue());
-	return TimeStep(dist(getEngine()));
+	const std::uint64_t lowerBound = min.getValue();
+	const std::uint64_t range = static_cast<std::uint64_t>(max.getValue()) - lowerBound + 1;
+	return TimeStep(static_cast<unsigned int>(lowerBound + randomBelow(getEngine(), range)));
 }
 
 PreciseDouble Random::randomUniform(const PreciseDouble& min, const PreciseDouble& max) {
-	std::uniform_real_distribution<double> dist(min.getValue(), (max - PreciseDouble::EPS).getValue());
-	return dist(getEngine64());
+	return PreciseDouble(randomRealInRange(getEngine64(), min.getValue(), (max - PreciseDouble::EPS).getValue()));
 }
 
 PreciseDouble Random::randomUniform() {
-	std::uniform_real_distribution<double> dist(0.0, 1.0 - PreciseDouble::EPS);
-	return dist(getEngine64());
+	return PreciseDouble(randomRealInRange(getEngine64(), 0.0, 1.0 - PreciseDouble::EPS));
 }
 
 size_t Random::randomIndex(const size_t &size) {
@@ -84,8 +128,7 @@ size_t Random::randomIndex(const size_t &size) {
 		throwLineInfoException("'size' must be greater than 0");
 	}
 
-	std::uniform_int_distribution<size_t> dist(0, size - 1);
-	return dist(getEngine());
+	return static_cast<size_t>(randomBelow(getEngine(), static_cast<uint64_t>(size)));
 }
 
 void Random::createIndicesVector(vector<size_t>& indicesVector, size_t size)
@@ -95,7 +138,7 @@ void Random::createIndicesVector(vector<size_t>& indicesVector, size_t size)
 
 	iota(indicesVector.begin(), indicesVector.end(), 0u);
 
-	shuffle(indicesVector.begin(), indicesVector.end(), getEngine());
+	Random::shuffle(indicesVector.begin(), indicesVector.end());
 }
 
 void Random::createUniqueIndicesVector(vector<size_t>& uniqueIndices, size_t initialIndex, size_t finalIndex, size_t numberOfIndices)
@@ -109,7 +152,7 @@ void Random::createUniqueIndicesVector(vector<size_t>& uniqueIndices, size_t ini
     // Inicializar con valores consecutivos
     iota(indices.begin(), indices.end(), initialIndex);
 
-	shuffle(indices.begin(), indices.end(), getEngine());
+	Random::shuffle(indices.begin(), indices.end());
 
 	uniqueIndices.clear();
 	uniqueIndices.insert(uniqueIndices.end(), indices.begin(), indices.begin() + static_cast<std::ptrdiff_t>(numberOfIndices));
@@ -117,13 +160,48 @@ void Random::createUniqueIndicesVector(vector<size_t>& uniqueIndices, size_t ini
 
 void Random::rouletteSelection(vector<size_t>& selection, const vector<double>& probabilities, const size_t numberOfElements)
 {
-	discrete_distribution<size_t> distribution(probabilities.begin(), probabilities.end());
-
 	selection.clear();
 	selection.reserve(numberOfElements);
-
-	for(size_t i = 0; i < numberOfElements; i++)
+	if(probabilities.empty())
 	{
-		selection.push_back(distribution(getEngine()));
+		selection.assign(numberOfElements, 0);
+		return;
+	}
+
+	vector<double> cumulativeProbabilities(probabilities.size());
+	double totalProbability = 0.0;
+	for(size_t i = 0; i < probabilities.size(); ++i)
+	{
+		if(!std::isfinite(probabilities[i]) || probabilities[i] < 0.0)
+		{
+			throwLineInfoException("Roulette-selection weights must be finite and non-negative.");
+		}
+
+		totalProbability += probabilities[i];
+		if(!std::isfinite(totalProbability))
+		{
+			throwLineInfoException("The total roulette-selection weight must be finite.");
+		}
+
+		cumulativeProbabilities[i] = totalProbability;
+	}
+
+	for(size_t i = 0; i < numberOfElements; ++i)
+	{
+		if(totalProbability <= 0.0)
+		{
+			selection.push_back(randomBelow(getEngine(), probabilities.size()));
+			continue;
+		}
+
+		double value = randomUnit(getEngine()) * totalProbability;
+		if(value >= totalProbability)
+		{
+			value = std::nextafter(totalProbability, 0.0);
+		}
+		const auto selected = upper_bound(cumulativeProbabilities.begin(), cumulativeProbabilities.end(), value);
+		selection.push_back(selected == cumulativeProbabilities.end()
+			? probabilities.size() - 1
+			: static_cast<size_t>(distance(cumulativeProbabilities.begin(), selected)));
 	}
 }

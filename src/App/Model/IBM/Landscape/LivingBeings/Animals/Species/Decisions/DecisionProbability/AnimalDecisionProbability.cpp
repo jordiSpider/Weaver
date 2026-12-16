@@ -1,8 +1,9 @@
 
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Decisions/DecisionProbability/AnimalDecisionProbability.h"
+#include "Misc/SerializationTrace.h"
 
 
-#include "App/Model/IBM/Landscape/LivingBeings/Animals/AnimalNonStatistical.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Animals/DecisionAgent.h"
 
 
 using namespace std;
@@ -18,8 +19,8 @@ AnimalDecisionProbability::AnimalDecisionProbability()
 AnimalDecisionProbability::AnimalDecisionProbability(const json& config, const vector<Trait*> &probabilityWeightTraits)
     : DecisionProbability(config, probabilityWeightTraits)
 {
-    probabilityFunctions.resize(probabilityWeightTraits.size(), [this](const AnimalNonStatistical&, const AnimalNonStatistical&, const DryMass&) { return defaultProbabilityFunction(); });
-    remainingProbabilityFunction = [this](const AnimalNonStatistical&, const AnimalNonStatistical&, const DryMass&) { return defaultProbabilityFunction(); };
+    probabilityFunctions.resize(probabilityWeightTraits.size(), [this](const DecisionAgent&, const DecisionAgent&, const DryMass&) { return defaultProbabilityFunction(); });
+    remainingProbabilityFunction = [this](const DecisionAgent&, const DecisionAgent&, const DryMass&) { return defaultProbabilityFunction(); };
 }
 
 AnimalDecisionProbability::~AnimalDecisionProbability()
@@ -28,27 +29,31 @@ AnimalDecisionProbability::~AnimalDecisionProbability()
 }
 
 
-void AnimalDecisionProbability::setProbabilityFunction(const size_t index, const std::function<PreciseDouble(const AnimalNonStatistical&, const AnimalNonStatistical&, const DryMass&)>& newProbabilityFunction)
+void AnimalDecisionProbability::setProbabilityFunction(const size_t index, const std::function<PreciseDouble(const DecisionAgent&, const DecisionAgent&, const DryMass&)>& newProbabilityFunction)
 {
+    if (index >= probabilityFunctions.size()) {
+        probabilityFunctions.resize(index + 1, [this](const DecisionAgent&, const DecisionAgent&, const DryMass&) { return defaultProbabilityFunction(); });
+    }
+
     probabilityFunctions[index] = newProbabilityFunction;
 }
 
 
-void AnimalDecisionProbability::setRemainingProbabilityFunction(const std::function<PreciseDouble(const AnimalNonStatistical&, const AnimalNonStatistical&, const DryMass&)>& newProbabilityFunction)
+void AnimalDecisionProbability::setRemainingProbabilityFunction(const std::function<PreciseDouble(const DecisionAgent&, const DecisionAgent&, const DryMass&)>& newProbabilityFunction)
 {
     remainingProbabilityFunction = newProbabilityFunction;
 }
 
 
-PreciseDouble AnimalDecisionProbability::applyProbabilityFunctions(const size_t index, const AnimalNonStatistical& predator, const Edible& prey, const DryMass& preyDryMass) const
+PreciseDouble AnimalDecisionProbability::applyProbabilityFunctions(const size_t index, const DecisionAgent& predator, const Edible& prey, const DryMass& preyDryMass) const
 {
-    return probabilityFunctions[index](predator, static_cast<const AnimalNonStatistical&>(prey), preyDryMass);
+    return probabilityFunctions[index](predator, static_cast<const DecisionAgent&>(prey), preyDryMass);
 }
 
 
-PreciseDouble AnimalDecisionProbability::applyRemainingProbabilityFunctions(const AnimalNonStatistical& predator, const Edible& prey, const DryMass& preyDryMass) const
+PreciseDouble AnimalDecisionProbability::applyRemainingProbabilityFunctions(const DecisionAgent& predator, const Edible& prey, const DryMass& preyDryMass) const
 {
-    return remainingProbabilityFunction(predator, static_cast<const AnimalNonStatistical&>(prey), preyDryMass);
+    return remainingProbabilityFunction(predator, static_cast<const DecisionAgent&>(prey), preyDryMass);
 }
 
 
@@ -62,7 +67,7 @@ BOOST_SERIALIZATION_ASSUME_ABSTRACT(AnimalDecisionProbability)
 
 template <class Archive>
 void AnimalDecisionProbability::serialize(Archive &ar, const unsigned int) {
-    ar & boost::serialization::base_object<DecisionProbability>(*this);
+    WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<DecisionProbability>(*this));
 }
 
 // Specialisation

@@ -96,4 +96,6 @@ public:
     void serialize(Archive &ar, const unsigned int version);
 };
 
+BOOST_CLASS_EXPORT_KEY(PointSpatialTree)
+
 #endif /* POINT_SPATIAL_TREE_H_ */

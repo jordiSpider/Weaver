@@ -10,7 +10,7 @@ Integer::Integer(const json& info)
 {
 	try
 	{
-		minimum = info.value("minimum", numeric_limits<int>::min());
+		minimum = info.value("minimum", numeric_limits<int64_t>::min());
 
 		if(info.contains("minimum") && !info.at("minimum").is_number_integer()) {
 			throwValidatorSchemaJSONException("': Not an element of type 'integer'");
@@ -40,7 +40,7 @@ Integer::Integer(const json& info)
 
 	try
 	{
-		maximum = info.value("maximum", numeric_limits<int>::max());
+		maximum = info.value("maximum", numeric_limits<int64_t>::max());
 
 		if(info.contains("maximum") && !info.at("maximum").is_number_integer()) {
 			throwValidatorSchemaJSONException("': Not an element of type 'integer'");
@@ -70,7 +70,7 @@ Integer::Integer(const json& info)
 
 	try
 	{
-		multipleOf = info.value("multipleOf", make_pair<>(false, 0));
+		multipleOf = info.value("multipleOf", make_pair<>(false, int64_t(0)));
 
 		if(info.contains("multipleOf") && !info.at("multipleOf").is_number_integer()) {
 			throwValidatorSchemaJSONException("': Not an element of type 'integer'");
@@ -101,18 +101,24 @@ void Integer::validateElement(const json& config) const
         throwValidatorConfigJSONException("': Not an element of type 'integer'");
     }
 
+	if (config.is_number_unsigned() && config.get<uint64_t>() > static_cast<uint64_t>(numeric_limits<int64_t>::max()))
+	{
+		throwValidatorConfigJSONException("': Value greater than maximum");
+	}
+
+	const int64_t value = config.get<int64_t>();
 
 	
 	if(exclusiveMinimum)
 	{
-		if(static_cast<const int&>(config) <= minimum)
+		if(value <= minimum)
 		{
 			throwValidatorConfigJSONException("': Value less than or equal minimum");
 		}
 	}
 	else
 	{
-		if(static_cast<const int&>(config) < minimum)
+		if(value < minimum)
 		{
 			throwValidatorConfigJSONException("': Value less than minimum");
 		}
@@ -121,14 +127,14 @@ void Integer::validateElement(const json& config) const
 
 	if(exclusiveMaximum)
 	{
-		if(static_cast<const int&>(config) >= maximum)
+		if(value >= maximum)
 		{
 			throwValidatorConfigJSONException("': Value greater than or equal maximum");
 		}
 	}
 	else
 	{
-		if(static_cast<const int&>(config) > maximum)
+		if(value > maximum)
 		{
 			throwValidatorConfigJSONException("': Value greater than maximum");
 		}
@@ -137,7 +143,7 @@ void Integer::validateElement(const json& config) const
 
 	if(multipleOf.first)
 	{
-		if(static_cast<const int&>(config) % multipleOf.second != 0) {
+		if(value % multipleOf.second != 0) {
 			throwValidatorConfigJSONException("': Value is not a multiple of " + to_string(multipleOf.second));
 		}
 	}
@@ -148,7 +154,7 @@ Element::Type Integer::getType() const
 	return Type::integer;
 }
 
-int Integer::getMinimum() const
+int64_t Integer::getMinimum() const
 {
 	return minimum;
 }
@@ -158,7 +164,7 @@ bool Integer::getExclusiveMinimum() const
 	return exclusiveMinimum;
 }
 
-int Integer::getMaximum() const
+int64_t Integer::getMaximum() const
 {
 	return maximum;
 }
@@ -168,7 +174,7 @@ bool Integer::getExclusiveMaximum() const
 	return exclusiveMaximum;
 }
 
-const pair<bool, int>& Integer::getMultipleOf() const
+const pair<bool, int64_t>& Integer::getMultipleOf() const
 {
 	return multipleOf;
 }

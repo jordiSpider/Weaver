@@ -107,7 +107,7 @@ public:
      * @param resourceSpecies Resource species to add.
      * @param resourceBaseSource Base resource source.
      */
-    void addResourceSpecies(Landscape* const landscape, std::vector<std::vector<std::vector<CellResource*>>>& landscapeResources, ResourceSpecies& resourceSpecies, ResourceSource* const resourceBaseSource);
+    void addResourceSpecies(MapWorld* const landscape, std::vector<std::vector<std::vector<CellResource*>>>& landscapeResources, ResourceSpecies& resourceSpecies, ResourceSource* const resourceBaseSource);
 
     /**
      * @brief Applies a patch to the leaf terrain cell.
@@ -115,40 +115,7 @@ public:
      * @param patch Patch to apply.
      * @return Pair of booleans indicating whether the patch was applied and whether full coverage was achieved.
      */
-    std::pair<bool, bool> applyPatch(Landscape* const landscape, const Patch &patch);
-
-    /**
-     * @brief Adds resource biomass to the cell.
-     * @param biomassToAdd Biomass amount to add.
-     */
-    void addResourceBiomass(const WetMass& biomassToAdd);
-    
-    /**
-     * @brief Removes a specified amount of resource biomass from the cell.
-     *
-     * Decreases the internal resource biomass of the cell by the given amount.
-     *
-     * @param biomassToRemove Amount of biomass to remove.
-     */
-    void removeResourceBiomass(const WetMass& biomassToRemove);
-
-    /**
-     * @brief Sets whether the total resource capacity is fully reached.
-     * @param newTotalFullCapacityValue True if full capacity, false otherwise.
-     */
-    void setTotalFullCapacity(const bool newTotalFullCapacityValue);
-
-    /**
-     * @brief Returns the total resource biomass in the cell.
-     * @return Reference to total biomass.
-     */
-    const WetMass& getTotalResourceBiomass() const;
-
-    /**
-     * @brief Checks if the cell has reached total full capacity.
-     * @return True if total capacity is full.
-     */
-    bool isTotalFullCapacity() const;
+    std::pair<bool, bool> applyPatch(MapWorld* const landscape, const Patch &patch);
 
     /**
      * @brief Registers resources in the landscape vector.
@@ -166,16 +133,13 @@ public:
     void serialize(Archive &ar, const unsigned int version);
 
 protected:
-    WetMass totalResourceBiomass; ///< Total biomass of resources in the leaf cell.
-    bool totalFullCapacity;        ///< Flag indicating if the cell reached total resource capacity.
-
     /**
      * @brief Applies a patch partially covering the leaf cell.
      * @param landscape Pointer to the landscape.
      * @param patch Patch to apply.
      * @return Pair of booleans indicating partial coverage success.
      */
-    std::pair<bool, bool> applyPartialCoveragePatch(Landscape* const landscape, const Patch &patch);
+    std::pair<bool, bool> applyPartialCoveragePatch(MapWorld* const landscape, const Patch &patch);
 
     /**
      * @brief Applies a path source to the leaf cell.
@@ -183,7 +147,7 @@ protected:
      * @param source Source to apply.
      * @param newPatchPriority Priority of the patch.
      */
-    void applySource(Landscape* const landscape, const PathSource &source, const size_t newPatchPriority);
+    void applySource(MapWorld* const landscape, const PathSource &source, const size_t newPatchPriority);
 
     /**
      * @brief Applies the downward effect of a patch on the leaf cell.
@@ -191,7 +155,7 @@ protected:
      * @param source Source to apply.
      * @param newPatchPriority Patch priority.
      */
-    void applyDown(Landscape* const landscape, const PathSource &source, const size_t newPatchPriority);
+    void applyDown(MapWorld* const landscape, const PathSource &source, const size_t newPatchPriority);
 
     /**
      * @brief Updates the cell moisture from a source.
@@ -199,7 +163,7 @@ protected:
      * @param source Moisture source.
      * @param newMoisturePatchPriority Patch priority.
      */
-    void setCellMoisture(Landscape* const landscape, const MoistureSource &source, const size_t newMoisturePatchPriority);
+    void setCellMoisture(MapWorld* const landscape, const MoistureSource &source, const size_t newMoisturePatchPriority);
 
     /**
      * @brief Updates the cell resource from a source.
@@ -207,7 +171,7 @@ protected:
      * @param source Resource source.
      * @param newResourcePatchPriority Patch priority.
      */
-    void setCellResource(Landscape* const landscape, const ResourceSource &source, const size_t newResourcePatchPriority);
+    void setCellResource(MapWorld* const landscape, const ResourceSource &source, const size_t newResourcePatchPriority);
 
     /**
      * @brief Updates the cell obstacle from a source.
@@ -215,7 +179,7 @@ protected:
      * @param source Obstacle source.
      * @param newObstaclePatchPriority Patch priority.
      */
-    void setCellObstacle(Landscape* const landscape, const ObstacleSource &source, const size_t newObstaclePatchPriority);
+    void setCellObstacle(MapWorld* const landscape, const ObstacleSource &source, const size_t newObstaclePatchPriority);
 
     /**
      * @brief Updates the cell habitat domain from a source.
@@ -223,7 +187,9 @@ protected:
      * @param source Habitat domain source.
      * @param newHabitatDomainPatchPriority Patch priority.
      */
-    void setCellHabitatDomain(Landscape* const landscape, const HabitatDomainSource &source, const size_t newHabitatDomainPatchPriority);
+    void setCellHabitatDomain(MapWorld* const landscape, const HabitatDomainSource &source, const size_t newHabitatDomainPatchPriority);
 };
+
+BOOST_CLASS_EXPORT_KEY(LeafPatchApplicator)
 
 #endif /* LEAF_PATCH_APPLICATOR_H_ */

@@ -1,4 +1,5 @@
 #include "App/Model/IBM/Maths/Dynamics/NonMassBased/NonDynamics.h"
+#include "Misc/SerializationTrace.h"
 
 
 using namespace std;
@@ -50,7 +51,7 @@ BOOST_CLASS_EXPORT(NonDynamics)
 
 template<class Archive>
 void NonDynamics::serialize(Archive & ar, const unsigned int) {
-    ar & boost::serialization::base_object<NonMassBasedDynamics>(*this);
+    WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<NonMassBasedDynamics>(*this));
 }
 
 // Specialisation

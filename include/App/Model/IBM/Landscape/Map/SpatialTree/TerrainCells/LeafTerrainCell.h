@@ -130,4 +130,6 @@ public:
     void serialize(Archive &ar, const unsigned int version);
 };
 
+BOOST_CLASS_EXPORT_KEY(LeafTerrainCell)
+
 #endif /* LEAF_TERRAINCELL_H_ */

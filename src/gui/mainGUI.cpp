@@ -8,7 +8,6 @@
 
 
 
-#include <cxxopts.hpp>
 #include <nana/gui.hpp>
 
 #include <iostream>
@@ -16,6 +15,7 @@
 #include <limits>
 #include <string>
 
+#include "App/Manager/TbbManager.h"
 #include "App/Model/Model.h"
 #include "App/View/GUI/GUI.h"
 
@@ -27,6 +27,8 @@ using namespace std;
 
 int main()
 {
+	TbbManager::ShutdownGuard tbbShutdownGuard;
+
 	cout << setprecision(numeric_limits<double>::max_digits10) << fixed;
 	cerr << setprecision(numeric_limits<double>::max_digits10) << fixed;
 

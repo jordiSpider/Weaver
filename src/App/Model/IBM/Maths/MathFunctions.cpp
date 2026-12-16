@@ -1,6 +1,8 @@
 
 #include "App/Model/IBM/Maths/MathFunctions.h"
 
+#include "Exceptions/LineInfoException.h"
+
 
 using namespace std;
 

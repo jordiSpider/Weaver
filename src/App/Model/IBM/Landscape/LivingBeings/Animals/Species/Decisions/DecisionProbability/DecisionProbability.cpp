@@ -1,5 +1,6 @@
 
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Decisions/DecisionProbability/DecisionProbability.h"
+#include "Misc/SerializationTrace.h"
 
 
 
@@ -29,7 +30,7 @@ DecisionProbability::~DecisionProbability()
 
 
 
-PreciseDouble DecisionProbability::calculateValue(const AnimalNonStatistical& predator, const Edible& prey, const DryMass& preyDryMass) const
+PreciseDouble DecisionProbability::calculateValue(const DecisionAgent& predator, const Edible& prey, const DryMass& preyDryMass) const
 {
     PreciseDouble remainingWeight = 1.0;
 
@@ -95,9 +96,9 @@ BOOST_SERIALIZATION_ASSUME_ABSTRACT(DecisionProbability)
 
 template <class Archive>
 void DecisionProbability::serialize(Archive &ar, const unsigned int) {
-    ar & additiveMechanism;
-    ar & computedWeights;
-    ar & computedRemainingWeight;
+    WEAVER_SERIALIZE_FIELD(ar, additiveMechanism);
+    WEAVER_SERIALIZE_FIELD(ar, computedWeights);
+    WEAVER_SERIALIZE_FIELD(ar, computedRemainingWeight);
 }
 
 // Specialisation

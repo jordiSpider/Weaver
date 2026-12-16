@@ -1,5 +1,6 @@
 
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Decisions/SensoryModel.h"
+#include "Misc/SerializationTrace.h"
 
 
 using namespace std;
@@ -48,7 +49,7 @@ PreciseDouble SensoryModel::calculateProbability(const PreciseDouble& distance, 
 
 template <class Archive>
 void SensoryModel::serialize(Archive &ar, const unsigned int) {
-    ar & beta;
+    WEAVER_SERIALIZE_FIELD(ar, beta);
 }
 
 // Specialisation

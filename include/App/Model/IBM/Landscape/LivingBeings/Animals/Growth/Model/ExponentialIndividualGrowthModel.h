@@ -92,4 +92,6 @@ private:
     PreciseDouble Exponential(const PreciseDouble& k, const Day& t) const;
 };
 
+BOOST_CLASS_EXPORT_KEY(ExponentialIndividualGrowthModel)
+
 #endif /* EXPONENTIAL_INDIVIDUAL_GROWTH_MODEL_H_ */

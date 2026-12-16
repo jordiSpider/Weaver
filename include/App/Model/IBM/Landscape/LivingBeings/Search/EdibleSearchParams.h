@@ -10,12 +10,12 @@
 #include <fstream>
 #include <ostream>
 
-#include "App/Model/IBM/Landscape/Map/TerrainCells/AnimalSearchParams.h"
-#include "App/Model/IBM/Landscape/Map/TerrainCells/ResourceSearchParams.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Search/AnimalSearchParams.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Search/ResourceSearchParams.h"
 #include "Misc/EnumClass.h"
-#include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Gender.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Core/Gender.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/AnimalSpeciesID.h"
-#include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/LifeStage.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Core/LifeStage.h"
 #include "Misc/CustomIndexedVector.h"
 
 

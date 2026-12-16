@@ -1,8 +1,8 @@
 
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Growth/AnimalNonStatisticalGrowth.h"
+#include "Misc/SerializationTrace.h"
 
-#include "App/Model/IBM/Landscape/Landscape.h"
-#include "App/Model/IBM/Landscape/LivingBeings/Animals/AnimalNonStatistical.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Animals/Growth/InstarTransitionObserver.h"
 
 using namespace std;
 using json = nlohmann::json;
@@ -125,13 +125,16 @@ bool AnimalNonStatisticalGrowth::isInHabitatShift() const
 	return inHabitatShift;
 }
 
-void AnimalNonStatisticalGrowth::moveOnNextInstar(Landscape* const landscape, AnimalNonStatistical* animal, const PreciseDouble& timeStepsPerDay)
+void AnimalNonStatisticalGrowth::moveOnNextInstar(InstarTransitionObserver& transitionObserver)
 {
 	Instar actualInstar = getInstar();
 	actualInstar.moveOnNextInstar();
-	setInstar(landscape, actualInstar, animal, timeStepsPerDay);
 
-	animal->updateSignature();
+	transitionObserver.beforeInstarChange();
+	EdibleGrowth::setInstar(actualInstar);
+	transitionObserver.onInstarChanged(actualInstar);
+	setInHabitatShift(getSpeciesGrowth()->habitatShiftOccurs(getInstar()));
+	transitionObserver.afterInstarChange();
 }
 
 void AnimalNonStatisticalGrowth::setAgeForNextReproduction(const TimeStep& newAgeForNextReproduction)
@@ -389,12 +392,12 @@ void AnimalNonStatisticalGrowth::applyMoulting(const TimeStep actualTimeStep, co
 }
 
 //TODO parametro para que se ejecuten cada X timesteps
-pair<pair<bool, TimeStep>, pair<bool, LifeStage>> AnimalNonStatisticalGrowth::grow(Landscape* const landscape, AnimalNonStatistical* animal, Gender gender, const TimeStep& pupaPeriodTime, const unsigned int reproCounter, const unsigned int femaleMaxReproductionEvents, const PreciseDouble& growthValue, const PreciseDouble& totFec, const SexualType sexualType, const bool isMated, const TimeStep actualTimeStep, const PreciseDouble& energyTankFinalTraitValue, const PreciseDouble& timeStepsPerDay)
+pair<pair<bool, TimeStep>, pair<bool, LifeStage>> AnimalNonStatisticalGrowth::grow(bool dinosaurGrowth, InstarTransitionObserver& transitionObserver, Gender gender, const TimeStep& pupaPeriodTime, const unsigned int reproCounter, const unsigned int femaleMaxReproductionEvents, const PreciseDouble& growthValue, const PreciseDouble& totFec, const SexualType sexualType, const bool isMated, const TimeStep actualTimeStep, const PreciseDouble& energyTankFinalTraitValue, const PreciseDouble& timeStepsPerDay)
 {
 	pair<pair<bool, TimeStep>, pair<bool, LifeStage>> result = make_pair<>(make_pair<>(false, TimeStep(0)), make_pair<>(false, LifeStage::ACTIVE));
 
 
-	if(landscape->isDinosaurs() && getInstar() < getSpeciesGrowth()->getNumberOfInstars()){
+	if(dinosaurGrowth && getInstar() < getSpeciesGrowth()->getNumberOfInstars()){
 		const Length lengthPredicted = getIndividualGrowthModel()->calculateLength(Day(getCurrentAge(), timeStepsPerDay), growthValue);
 
 		const DryMass massPredicted = getSpeciesGrowth()->calculateDryMass(lengthPredicted, isMature());
@@ -415,7 +418,7 @@ pair<pair<bool, TimeStep>, pair<bool, LifeStage>> AnimalNonStatisticalGrowth::gr
 			{
 				applyMoulting(actualTimeStep, energyTankFinalTraitValue, gender);
 
-				moveOnNextInstar(landscape, animal, timeStepsPerDay);
+				moveOnNextInstar(transitionObserver);
 				actualMoltingTimeVector.push_back(getCurrentAge() + TimeStep(1));
 				result.first = make_pair<>(true, getCurrentAge());
 
@@ -444,8 +447,8 @@ pair<pair<bool, TimeStep>, pair<bool, LifeStage>> AnimalNonStatisticalGrowth::gr
 			setLastMassBeforeMaturationOrOviposition(getCurrentTotalDryMass());
 		
 			tankAtGrowth = getCurrentEnergyTank();
-			
-			moveOnNextInstar(landscape, animal, timeStepsPerDay);
+
+			moveOnNextInstar(transitionObserver);
 			actualMoltingTimeVector.push_back(getCurrentAge() + TimeStep(1));
 			result.first = make_pair<>(true, getCurrentAge());
 
@@ -521,21 +524,6 @@ void AnimalNonStatisticalGrowth::calculateGrowthCurves(const std::vector<Individ
 	calculateLongevity(baseIndividualTraits[static_cast<size_t>(BaseTraitType::longevitySinceMaturation)].getPhenotypicValue(), pupaPeriodTime);
 
 	calculateTotalReproMass();
-}
-
-void AnimalNonStatisticalGrowth::setInstar(Landscape* const landscape, const Instar& newInstar, AnimalNonStatistical* animal, const PreciseDouble& timeStepsPerDay)
-{
-	animal->getMutableTerrainCell()->eraseAnimal(animal);
-
-	EdibleGrowth::setInstar(newInstar);
-
-	animal->setInstarToEvaluateCells(newInstar);
-
-	animal->updateVariablesAssociatedWithInstar();
-
-	setInHabitatShift(getSpeciesGrowth()->habitatShiftOccurs(getInstar()));
-
-	animal->getMutableTerrainCell()->insertAnimal(landscape, animal);
 }
 
 pair<pair<bool, TimeStep>, pair<bool, LifeStage>> AnimalNonStatisticalGrowth::checkReproductionTargets(Gender gender, const SexualType sexualType, const bool isMated)
@@ -1243,52 +1231,52 @@ const DryMass& AnimalNonStatisticalGrowth::getTotalReproMass() const
 
 
 
-BOOST_CLASS_EXPORT(AnimalNonStatisticalGrowth)
+BOOST_CLASS_EXPORT_IMPLEMENT(AnimalNonStatisticalGrowth)
 
 template <class Archive>
 void AnimalNonStatisticalGrowth::serialize(Archive &ar, const unsigned int) 
 {
-	ar & boost::serialization::base_object<AnimalGrowth>(*this);
+	WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<AnimalGrowth>(*this));
 
-	ar & longevity;
+	WEAVER_SERIALIZE_FIELD(ar, longevity);
 
-    ar & pupaTimer;
+    WEAVER_SERIALIZE_FIELD(ar, pupaTimer);
 
-    ar & diapauseTimeSteps;
+    WEAVER_SERIALIZE_FIELD(ar, diapauseTimeSteps);
 
-    ar & massForNextReproduction;
+    WEAVER_SERIALIZE_FIELD(ar, massForNextReproduction);
 
-    ar & lastMassBeforeMaturationOrOviposition;
+    WEAVER_SERIALIZE_FIELD(ar, lastMassBeforeMaturationOrOviposition);
 
-    ar & clutchDryMass;
+    WEAVER_SERIALIZE_FIELD(ar, clutchDryMass);
 
-    ar & tankAtGrowth;
+    WEAVER_SERIALIZE_FIELD(ar, tankAtGrowth);
 
-	ar & nextMassPredicted;
+	WEAVER_SERIALIZE_FIELD(ar, nextMassPredicted);
 
-	ar & previousNextMassPredicted;
+	WEAVER_SERIALIZE_FIELD(ar, previousNextMassPredicted);
 
-	ar & calculatedFirstReproductionTargets;
+	WEAVER_SERIALIZE_FIELD(ar, calculatedFirstReproductionTargets);
 
-	ar & calculatedMassAtMaturation;
-	ar & massAtMaturation;
+	WEAVER_SERIALIZE_FIELD(ar, calculatedMassAtMaturation);
+	WEAVER_SERIALIZE_FIELD(ar, massAtMaturation);
 
-    ar & actualMoltingTimeVector;
-	ar & actualMoltingMassVector;
+    WEAVER_SERIALIZE_FIELD(ar, actualMoltingTimeVector);
+	WEAVER_SERIALIZE_FIELD(ar, actualMoltingMassVector);
 
-    ar & dateEgg;
+    WEAVER_SERIALIZE_FIELD(ar, dateEgg);
 
-    ar & totalReproMass;
+    WEAVER_SERIALIZE_FIELD(ar, totalReproMass);
 
-	ar & capitalBreeding;
+	WEAVER_SERIALIZE_FIELD(ar, capitalBreeding);
 
-	ar & ageForNextReproduction;
+	WEAVER_SERIALIZE_FIELD(ar, ageForNextReproduction);
 
-	ar & inHabitatShift;
+	WEAVER_SERIALIZE_FIELD(ar, inHabitatShift);
 
-	ar & previousReproMassTarget;
+	WEAVER_SERIALIZE_FIELD(ar, previousReproMassTarget);
 
-	ar & previousMoultingMassTarget;
+	WEAVER_SERIALIZE_FIELD(ar, previousMoultingMassTarget);
 }
 
 // Specialisation

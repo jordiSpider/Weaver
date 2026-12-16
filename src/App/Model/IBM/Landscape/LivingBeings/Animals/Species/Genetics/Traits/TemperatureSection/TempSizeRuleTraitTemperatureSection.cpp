@@ -1,4 +1,5 @@
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Genetics/Traits/TemperatureSection/TempSizeRuleTraitTemperatureSection.h"
+#include "Misc/SerializationTrace.h"
 
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Genetics/Traits/TempSizeRuleIndividualTraitTemperatureSection.h"
 
@@ -47,13 +48,13 @@ void TempSizeRuleTraitTemperatureSection::deserializeIndividualLevelTraits(std::
 
 
 
-BOOST_CLASS_EXPORT(TempSizeRuleTraitTemperatureSection)
+BOOST_CLASS_EXPORT_IMPLEMENT(TempSizeRuleTraitTemperatureSection)
 
 template <class Archive>
 void TempSizeRuleTraitTemperatureSection::serialize(Archive &ar, const unsigned int) {
-	ar & boost::serialization::base_object<TraitTemperatureSection>(*this);
+	WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<TraitTemperatureSection>(*this));
 	
-	ar & tempSizeRuleVector;
+	WEAVER_SERIALIZE_FIELD(ar, tempSizeRuleVector);
 }
 
 // Specialisation

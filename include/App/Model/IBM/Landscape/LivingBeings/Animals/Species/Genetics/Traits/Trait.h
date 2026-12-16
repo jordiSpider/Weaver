@@ -143,9 +143,9 @@ public:
     void serialize(Archive &ar, const unsigned int version);
 
 protected:
-    TraitDefinitionSection* value; /**< Definition values of the trait */
-    bool thermallyDependent; /**< Flag indicating if trait is temperature-dependent */
-    TraitTemperatureSection* temperatureSection; /**< Temperature section of the trait, if any */
+    TraitDefinitionSection* value = nullptr; /**< Definition values of the trait */
+    bool thermallyDependent = false; /**< Flag indicating if trait is temperature-dependent */
+    TraitTemperatureSection* temperatureSection = nullptr; /**< Temperature section of the trait, if any */
 
     /** @brief Get the file name associated with the trait. */
     virtual std::string getFileName() const=0;

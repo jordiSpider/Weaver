@@ -90,4 +90,6 @@ public:
     void serialize(Archive &ar, const unsigned int version);
 };
 
+BOOST_CLASS_EXPORT_KEY(CellHabitatDomain)
+
 #endif /* CELL_HABITAT_DOMAIN_H_ */

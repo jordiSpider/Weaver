@@ -18,12 +18,11 @@
 #include <boost/archive/binary_oarchive.hpp>
 
 
-#include "App/Model/IBM/Landscape/LivingBeings/Animals/Genetics/Genome.h"
-#include "Misc/EnumClass.h"
-#include "Exceptions/LineInfoException.h"
+#include "Misc/Maths/PreciseDouble.h"
 
 
 
+class Genome;
 class IndividualLevelTrait;
 
 

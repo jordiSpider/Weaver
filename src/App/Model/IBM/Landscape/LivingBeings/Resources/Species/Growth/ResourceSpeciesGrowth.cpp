@@ -1,5 +1,6 @@
 
 #include "App/Model/IBM/Landscape/LivingBeings/Resources/Species/Growth/ResourceSpeciesGrowth.h"
+#include "Misc/SerializationTrace.h"
 
 
 using namespace std;
@@ -41,16 +42,16 @@ PreciseDouble ResourceSpeciesGrowth::getMaxRH() const
 
 
 
-BOOST_CLASS_EXPORT(ResourceSpeciesGrowth)
+BOOST_CLASS_EXPORT_IMPLEMENT(ResourceSpeciesGrowth)
 
 template <class Archive>
 void ResourceSpeciesGrowth::serialize(Archive &ar, const unsigned int) {
-    ar & boost::serialization::base_object<SpeciesGrowth>(*this);
+    WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<SpeciesGrowth>(*this));
 
-    ar & cellMass;
+    WEAVER_SERIALIZE_FIELD(ar, cellMass);
 
-    ar & minRH;
-	ar & maxRH;
+    WEAVER_SERIALIZE_FIELD(ar, minRH);
+	WEAVER_SERIALIZE_FIELD(ar, maxRH);
 }
 
 // Specialisation

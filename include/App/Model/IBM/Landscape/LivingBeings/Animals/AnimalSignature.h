@@ -8,10 +8,10 @@
 #include <boost/archive/binary_iarchive.hpp>
 #include <boost/archive/binary_oarchive.hpp>
 
-#include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Gender.h"
-#include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/LifeStage.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Core/Gender.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Core/LifeStage.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/AnimalSpeciesID.h"
-#include "App/Model/IBM/Landscape/LivingBeings/Species/Growth/Instar.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Core/Instar.h"
 
 
 class AnimalSignature

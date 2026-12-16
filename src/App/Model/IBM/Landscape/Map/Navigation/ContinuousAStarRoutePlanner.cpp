@@ -8,17 +8,19 @@
 #include <utility>
 #include <vector>
 
-#include "App/Model/IBM/Landscape/Map/Map.h"
+#include "App/Model/IBM/Landscape/Map/Navigation/NavigationEnvironment.h"
 #include "App/Model/IBM/Landscape/Map/Navigation/RouteCandidateGenerator.h"
 #include "App/Model/IBM/Landscape/Map/Navigation/RouteCollisionValidator.h"
 #include "App/Model/IBM/Landscape/Map/Navigation/RouteCostPolicy.h"
 #include "App/Model/IBM/Landscape/Map/Navigation/DestinationSelectionPolicy.h"
-#include "App/Model/IBM/Landscape/Map/TerrainCells/TerrainCell.h"
+#include "App/Model/IBM/Landscape/Map/Navigation/NavigationCell.h"
 
 using namespace std;
 
 namespace
 {
+	// Queue entries retain a cost snapshot so obsolete entries can be skipped
+	// when a cheaper path to the same node has already been discovered.
 	struct SearchNode
 	{
 		size_t nodeIndex;
@@ -31,6 +33,7 @@ namespace
 	{
 		bool operator()(const SearchNode& left, const SearchNode& right) const
 		{
+			// Keep equal priorities stable with respect to insertion order.
 			if (left.estimatedTotalCost == right.estimatedTotalCost)
 			{
 				return left.order > right.order;
@@ -41,7 +44,16 @@ namespace
 
 }
 
-NavigationRoute AStarRoutePlanner::planRoute(const Map& map, const TerrainCell& start, const TerrainCell& goal, const PointContinuous& startPosition, const PointContinuous& goalPosition, const AnimalNonStatistical& animal, const PreciseDouble& animalBodySection, const RouteCostPolicy& costPolicy) const
+/**
+ * @brief Searches a visibility graph of traversable continuous positions.
+ *
+ * The start, goal, and map-provided candidate positions form graph nodes.
+ * Edges connect pairs whose segment is traversable for the animal's body
+ * section. Costs and the A* estimate come from the supplied policy. Invalid
+ * endpoints or an exhausted search return an empty route; identical start and
+ * goal positions produce a single-waypoint route.
+ */
+NavigationRoute AStarRoutePlanner::planRoute(const NavigationEnvironment& map, const NavigationCell& start, const NavigationCell& goal, const PointContinuous& startPosition, const PointContinuous& goalPosition, const AnimalNonStatistical& animal, const PreciseDouble& animalBodySection, const RouteCostPolicy& costPolicy) const
 {
 	NavigationRoute route;
 	const RouteCollisionValidator collisionValidator(map);
@@ -61,7 +73,7 @@ NavigationRoute AStarRoutePlanner::planRoute(const Map& map, const TerrainCell& 
 	struct Node
 	{
 		PointContinuous position;
-		const TerrainCell* cell;
+		const NavigationCell* cell;
 	};
 	vector<Node> nodes;
 	const auto addNode = [&](const PointContinuous& position)
@@ -70,7 +82,7 @@ NavigationRoute AStarRoutePlanner::planRoute(const Map& map, const TerrainCell& 
 		{
 			return;
 		}
-		const TerrainCell* const cell = map.getCell(position);
+		const NavigationCell* const cell = map.getCell(position);
 		if (cell != nullptr)
 		{
 			nodes.push_back({position, cell});
@@ -101,6 +113,7 @@ NavigationRoute AStarRoutePlanner::planRoute(const Map& map, const TerrainCell& 
 	{
 		const SearchNode current = frontier.top();
 		frontier.pop();
+		// A cheaper path may have been queued after this entry was inserted.
 		if (current.cost != costSoFar[current.nodeIndex])
 		{
 			continue;
@@ -160,7 +173,15 @@ NavigationRoute AStarRoutePlanner::planRoute(const Map& map, const TerrainCell& 
 	return route;
 }
 
-RoutePlanResult AStarRoutePlanner::planRouteToBestGoal(const Map& map, const TerrainCell& start, const PointContinuous& startPosition, const vector<RouteGoal>& goals, const AnimalNonStatistical& animal, const PreciseDouble& animalBodySection, const RouteCostPolicy& costPolicy, const RouteDestinationSelectionPolicy& selectionPolicy) const
+/**
+ * @brief Uses Dijkstra search to evaluate all valid candidate goals.
+ *
+ * Each reachable goal is settled at its least route cost. Goals with the same
+ * continuous position share a graph node but keep separate indices and
+ * priorities. Search ends when all valid goals are settled or no more nodes
+ * are reachable; the selection policy then chooses among the settled goals.
+ */
+RoutePlanResult AStarRoutePlanner::planRouteToBestGoal(const NavigationEnvironment& map, const NavigationCell& start, const PointContinuous& startPosition, const vector<RouteGoal>& goals, const AnimalNonStatistical& animal, const PreciseDouble& animalBodySection, const RouteCostPolicy& costPolicy, const RouteDestinationSelectionPolicy& selectionPolicy) const
 {
 	RoutePlanResult result{NavigationRoute{}, numeric_limits<size_t>::max()};
 	const RouteCollisionValidator collisionValidator(map);
@@ -172,11 +193,11 @@ RoutePlanResult AStarRoutePlanner::planRouteToBestGoal(const Map& map, const Ter
 	struct Node
 	{
 		PointContinuous position;
-		const TerrainCell* cell;
+		const NavigationCell* cell;
 	};
 	vector<Node> nodes;
 	vector<vector<size_t>> nodeGoalIndices;
-	const TerrainCell* const startCell = map.getCell(startPosition);
+	const NavigationCell* const startCell = map.getCell(startPosition);
 	if (startCell == nullptr)
 	{
 		return result;
@@ -228,7 +249,7 @@ RoutePlanResult AStarRoutePlanner::planRouteToBestGoal(const Map& map, const Ter
 		{
 			continue;
 		}
-		const TerrainCell* const cell = map.getCell(point);
+		const NavigationCell* const cell = map.getCell(point);
 		if (cell != nullptr)
 		{
 			nodes.push_back({point, cell});
@@ -249,6 +270,7 @@ RoutePlanResult AStarRoutePlanner::planRouteToBestGoal(const Map& map, const Ter
 	{
 		const SearchNode current = frontier.top();
 		frontier.pop();
+		// Ignore obsolete queue entries and nodes whose shortest cost is final.
 		if (current.cost != costSoFar[current.nodeIndex] || settled[current.nodeIndex])
 		{
 			continue;

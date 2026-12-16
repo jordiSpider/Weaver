@@ -4,13 +4,10 @@
 #include <fstream>
 #include <unordered_map>
 #include <map>
-#include <oneapi/tbb/parallel_for.h>
-#include <oneapi/tbb/parallel_for_each.h>
 
 #include <fmt/format.h>
 
-#include "App/Manager/LogManager.h"
-#include "Misc/EnumClass.h"
+#include "Misc/LogManager.h"
 
 
 // Macro portable y segura para escrituras sin bloqueos internos

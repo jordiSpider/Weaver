@@ -1,5 +1,5 @@
 
-#include "App/Model/IBM/Landscape/Map/TerrainCells/AnimalSearchParams.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Search/AnimalSearchParams.h"
 
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Animal.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/AnimalSignature.h"
@@ -74,7 +74,7 @@ void AnimalSearchParams::addSearchParams(
     }
 }
 
-bool AnimalSearchParams::matches(const Animal& animal) const noexcept
+bool AnimalSearchParams::matches(const AnimalSignature& signature) const noexcept
 {
-    return validSignaturesBitmask[animal.getSignature().getValue()];
+    return validSignaturesBitmask[signature.getValue()];
 }

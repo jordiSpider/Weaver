@@ -12,6 +12,7 @@
 
 
 #include <vector>
+#include "Misc/SerializationTrace.h"
 #include <boost/serialization/vector.hpp>
 
 
@@ -312,7 +313,7 @@ public:
      */
     template <class Archive>
     void serialize(Archive &ar, const unsigned int) {
-        ar & data;
+        WEAVER_SERIALIZE_FIELD(ar, data);
     }
 
 private:
@@ -589,7 +590,7 @@ public:
     void serialize(Archive &ar, const unsigned int version) {
         (void) version;
         
-        ar & data;
+        WEAVER_SERIALIZE_FIELD(ar, data);
     }
 
 private:

@@ -1,4 +1,5 @@
 #include "App/Model/IBM/Landscape/LivingBeings/Edible.h"
+#include "Misc/SerializationTrace.h"
 
 
 using namespace std;
@@ -72,7 +73,7 @@ BOOST_SERIALIZATION_ASSUME_ABSTRACT(Edible)
 
 template <class Archive>
 void Edible::serialize(Archive &ar, const unsigned int) {
-	ar & id;
+	WEAVER_SERIALIZE_FIELD(ar, id);
 }
 
 // // Specialisation

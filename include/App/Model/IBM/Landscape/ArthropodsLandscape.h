@@ -132,4 +132,6 @@ public:
     void serialize(Archive &ar, const unsigned int version);
 };
 
+BOOST_CLASS_EXPORT_KEY(ArthropodsLandscape)
+
 #endif /* ARTHROPODS_LANDSCAPE_H_ */

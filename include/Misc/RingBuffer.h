@@ -12,6 +12,7 @@
 
 
 #include <vector>
+#include "Misc/SerializationTrace.h"
 #include <numeric>
 #include <type_traits>
 
@@ -91,10 +92,10 @@ public:
      */
     template <class Archive>
     void serialize(Archive &ar, const unsigned int) {
-        ar & maxSize;
-        ar & buffer;
-        ar & head;
-        ar & initialValue;
+        WEAVER_SERIALIZE_FIELD(ar, maxSize);
+        WEAVER_SERIALIZE_FIELD(ar, buffer);
+        WEAVER_SERIALIZE_FIELD(ar, head);
+        WEAVER_SERIALIZE_FIELD(ar, initialValue);
     }
 
 private:

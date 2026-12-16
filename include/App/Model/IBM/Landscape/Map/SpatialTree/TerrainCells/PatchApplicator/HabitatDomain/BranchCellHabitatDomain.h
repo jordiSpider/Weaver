@@ -79,4 +79,6 @@ private:
     static size_t calculateHabitatDomainPatchPriority(BranchTerrainCell* const summaryTerrainCell);
 };
 
+BOOST_CLASS_EXPORT_KEY(BranchCellHabitatDomain)
+
 #endif /* BRANCH_CELL_HABITAT_DOMAIN_H_ */

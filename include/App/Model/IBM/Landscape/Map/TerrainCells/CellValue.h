@@ -6,16 +6,12 @@
 #ifndef CELL_VALUE_H_
 #define CELL_VALUE_H_
 
-#include <utility>
-#include <memory>
-#include <fstream>
-#include <ostream>
+#include "App/Model/IBM/Landscape/Map/Geometry/GeometryTypes.h"
+#include "Misc/Maths/PreciseDouble.h"
 
-#include "App/Model/IBM/Landscape/LivingBeings/Animals/AnimalNonStatistical.h"
-#include "App/Model/IBM/Landscape/Map/SpatialTree/Points/PointSpatialTree.h"
-#include "App/Model/IBM/Landscape/LivingBeings/Edible.h"
-#include "App/Model/IBM/Landscape/Map/Geometry/Geometry.h"
-#include "App/Model/IBM/Landscape/Map/Geometry/Coverage.h"
+class AnimalNonStatistical;
+class Edible;
+class PointMap;
 
 
 /**

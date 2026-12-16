@@ -1,5 +1,6 @@
 
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Growth/Model/ExponentialIndividualGrowthModel.h"
+#include "Misc/SerializationTrace.h"
 
 using namespace std;
 
@@ -50,15 +51,15 @@ PreciseDouble ExponentialIndividualGrowthModel::Exponential(const PreciseDouble&
 
 
 
-BOOST_CLASS_EXPORT(ExponentialIndividualGrowthModel)
+BOOST_CLASS_EXPORT_IMPLEMENT(ExponentialIndividualGrowthModel)
 
 template <class Archive>
 void ExponentialIndividualGrowthModel::serialize(Archive &ar, const unsigned int) 
 {
-    ar & boost::serialization::base_object<IndividualGrowthModel>(*this);
+    WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<IndividualGrowthModel>(*this));
 
-    ar & a;
-    ar & b;
+    WEAVER_SERIALIZE_FIELD(ar, a);
+    WEAVER_SERIALIZE_FIELD(ar, b);
 }
 
 // Specialisation

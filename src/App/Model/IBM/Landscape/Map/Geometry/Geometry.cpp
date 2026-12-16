@@ -1,6 +1,9 @@
 
 #include "App/Model/IBM/Landscape/Map/Geometry/Geometry.h"
 
+#include "App/Model/IBM/Landscape/Map/Points/PointMap.h"
+#include "App/Model/IBM/Maths/Random.h"
+
 using namespace std;
 
 

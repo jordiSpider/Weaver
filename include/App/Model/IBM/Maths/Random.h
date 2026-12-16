@@ -19,12 +19,13 @@
 #include <random>
 #include <atomic>
 #include <algorithm>
+#include <iterator>
 #include <numeric>
 #include <memory>
 
 #include "Exceptions/LineInfoException.h"
 #include "Misc/Maths/Constants.h"
-#include "App/Model/IBM/Landscape/LivingBeings/TimeUnits.h"
+#include "Misc/Units/TimeUnits.h"
 #include "Misc/Types.h"
 
 
@@ -122,7 +123,24 @@ public:
     static void createIndicesArray(std::array<size_t, N>& indicesArray)
     {
         std::iota(indicesArray.begin(), indicesArray.end(), 0u);
-        std::shuffle(indicesArray.begin(), indicesArray.end(), getEngine());
+        shuffle(indicesArray.begin(), indicesArray.end());
+    }
+
+    template<typename RandomAccessIterator>
+    static void shuffle(RandomAccessIterator first, RandomAccessIterator last)
+    {
+        using Difference = typename std::iterator_traits<RandomAccessIterator>::difference_type;
+        const size_t count = static_cast<size_t>(last - first);
+
+        // Use the same Fisher-Yates steps on every standard-library implementation.
+        for(size_t remaining = count; remaining > 1; --remaining)
+        {
+            const size_t selected = randomIndex(remaining);
+            std::iter_swap(
+                first + static_cast<Difference>(remaining - 1),
+                first + static_cast<Difference>(selected)
+            );
+        }
     }
 
 	/**
@@ -132,7 +150,10 @@ public:
      * @param vectorToShuffle The vector to shuffle.
      */
 	template<typename T>
-	static void shuffleVector(std::vector<T>& vectorToShuffle);
+    static void shuffleVector(std::vector<T>& vectorToShuffle)
+    {
+        shuffle(vectorToShuffle.begin(), vectorToShuffle.end());
+    }
 	
 	/**
      * @brief Creates a vector of unique random indices within a given range [initialIndex, finalIndex).

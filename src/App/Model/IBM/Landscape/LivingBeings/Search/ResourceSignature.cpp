@@ -1,4 +1,5 @@
-#include "App/Model/IBM/Landscape/Map/TerrainCells/PatchApplicator/Resources/ResourceSignature.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Search/ResourceSignature.h"
+#include "Misc/SerializationTrace.h"
 
 #include <climits>
 
@@ -44,7 +45,7 @@ void ResourceSignature::configureBits(size_t numberOfResourceSpecies)
 
 template <class Archive>
 void ResourceSignature::serialize(Archive &ar, const unsigned int) {
-	ar & value;
+	WEAVER_SERIALIZE_FIELD(ar, value);
 }
 
 // Specialisation

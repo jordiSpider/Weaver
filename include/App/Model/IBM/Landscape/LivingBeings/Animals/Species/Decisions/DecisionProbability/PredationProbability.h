@@ -13,10 +13,11 @@
 
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Decisions/DecisionProbability/EdibleDecisionProbability.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Decisions/DecisionProbability/EscapeProbability.h"
-#include "App/Model/IBM/Landscape/LivingBeings/Species/Growth/Instar.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Core/Instar.h"
 
 
 class Animal;
+class AnimalSpeciesGenetics;
 
 
 /**
@@ -30,16 +31,6 @@ class Animal;
  */
 class PredationProbability : public EdibleDecisionProbability {
 public:
-    /**
-     * @brief Calculates a probability density function for a predator-prey pair.
-     *
-     * @param predator Predator individual.
-     * @param prey Prey individual.
-     * @return Probability density function value as PreciseDouble.
-     */
-    static PreciseDouble calculateProbabilityDensityFunction(const Animal& predator, const Animal& prey);
-
-
     /**
      * @brief Default constructor.
      */
@@ -75,7 +66,7 @@ public:
      * @param preyDryMass Dry mass of the prey.
      * @return Predation probability as PreciseDouble.
      */
-    PreciseDouble calculateValue(const AnimalNonStatistical& predator, const Edible& prey, const DryMass& preyDryMass) const override;
+    PreciseDouble calculateValue(const DecisionAgent& predator, const Edible& prey, const DryMass& preyDryMass) const override;
 
     /**
      * @brief Updates the maximum PDF value for a given instar.
@@ -97,6 +88,8 @@ public:
      * @brief Deserializes the probability functions from saved state.
      */
     void deserializeProbabilityFunctions() override;
+
+    void setSensoryModel(const SensoryModel* sensoryModel);
 
 	/**
       * @brief Serializes the object for persistence.
@@ -120,7 +113,7 @@ protected:
      * @param predator Predator individual.
      * @return Vector of IndividualTrait references.
      */
-    const std::vector<IndividualTrait>& getWeightIndividualTraits(const AnimalNonStatistical& predator) const;
+    const std::vector<IndividualTrait>& getWeightIndividualTraits(const DecisionAgent& predator) const;
 
 private:
     /// Escape probability component for predation calculations.
@@ -150,7 +143,7 @@ private:
      * @param preyDryMass Dry mass of the prey.
      * @return Reach probability as PreciseDouble.
      */
-    PreciseDouble calculateReachProbability(const AnimalNonStatistical& predator, const AnimalNonStatistical& prey, const DryMass& preyDryMass);
+    PreciseDouble calculateReachProbability(const DecisionAgent& predator, const DecisionAgent& prey, const DryMass& preyDryMass);
     
     /**
      * @brief Calculates the interpolated probability density function value for a predator-prey pair.
@@ -160,17 +153,17 @@ private:
      * @param preyDryMass Dry mass of the prey.
      * @return Interpolated PDF value as PreciseDouble.
      */
-    PreciseDouble calculateInterpolatedProbabilityDensityFunction(const AnimalNonStatistical& predator, const AnimalNonStatistical& prey, const DryMass& preyDryMass);
+    PreciseDouble calculateInterpolatedProbabilityDensityFunction(const DecisionAgent& predator, const DecisionAgent& prey, const DryMass& preyDryMass);
     
     /**
      * @brief Calculates the predator voracity component of predation probability.
      */
-    PreciseDouble calculateVoracityPredatorProbability(const AnimalNonStatistical& predator, const AnimalNonStatistical& prey, const DryMass& preyDryMass);
+    PreciseDouble calculateVoracityPredatorProbability(const DecisionAgent& predator, const DecisionAgent& prey, const DryMass& preyDryMass);
     
     /**
      * @brief Calculates the prey voracity component of predation probability.
      */
-    PreciseDouble calculateVoracityPreyProbability(const AnimalNonStatistical& predator, const AnimalNonStatistical& prey, const DryMass& preyDryMass);
+    PreciseDouble calculateVoracityPreyProbability(const DecisionAgent& predator, const DecisionAgent& prey, const DryMass& preyDryMass);
 };
 
 #endif /* PREDATION_PROBABILITY_H_ */

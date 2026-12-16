@@ -17,13 +17,13 @@
 #include "Misc/Types.h"
 #include "Misc/CustomIndexedVector.h"
 #include "Misc/EnumClass.h"
-#include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Gender.h"
-#include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/LifeStage.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Core/Gender.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Core/LifeStage.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/AnimalSpeciesID.h"
-#include "App/Model/IBM/Landscape/LivingBeings/Species/Growth/Instar.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Core/Instar.h"
 
 
-class Animal;
+#include "App/Model/IBM/Landscape/LivingBeings/Animals/AnimalSignature.h"
 
 
 /**
@@ -98,7 +98,7 @@ public:
 
     void init();
 
-    bool matches(const Animal& animal) const noexcept;
+    bool matches(const AnimalSignature& signature) const noexcept;
 };
 
 #endif /* ANIMAL_SEARCH_PARAMS_H_ */

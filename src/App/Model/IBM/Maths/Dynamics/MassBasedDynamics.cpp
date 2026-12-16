@@ -1,4 +1,5 @@
 #include "App/Model/IBM/Maths/Dynamics/MassBasedDynamics.h"
+#include "Misc/SerializationTrace.h"
 
 
 using namespace std;
@@ -24,7 +25,7 @@ BOOST_SERIALIZATION_ASSUME_ABSTRACT(MassBasedDynamics)
 template <class Archive>
 void MassBasedDynamics::serialize(Archive &ar, const unsigned int) 
 {
-	ar & boost::serialization::base_object<Dynamics>(*this);
+	WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<Dynamics>(*this));
 }
 
 // Specialisation

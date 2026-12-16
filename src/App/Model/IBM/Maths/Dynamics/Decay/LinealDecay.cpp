@@ -1,4 +1,5 @@
 #include "App/Model/IBM/Maths/Dynamics/Decay/LinealDecay.h"
+#include "Misc/SerializationTrace.h"
 
 
 using namespace std;
@@ -47,14 +48,14 @@ std::string LinealDecay::showInfo(const std::string& indentation) const
 }
 
 
-BOOST_CLASS_EXPORT(LinealDecay)
+BOOST_CLASS_EXPORT_IMPLEMENT(LinealDecay)
 
 template <class Archive>
 void LinealDecay::serialize(Archive &ar, const unsigned int) 
 {
-	ar & boost::serialization::base_object<Decay>(*this);
+	WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<Decay>(*this));
 
-    ar & decayOverTime;
+    WEAVER_SERIALIZE_FIELD(ar, decayOverTime);
 }
 
 // Specialisation

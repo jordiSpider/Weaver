@@ -21,8 +21,8 @@
 
 #include "App/Model/IBM/Landscape/Map/Patches/Source/PathSource.h"
 
-#include "App/Model/IBM/Landscape/LivingBeings/StructuralUnits.h"
-#include "App/Model/IBM/Landscape/LivingBeings/TimeUnits.h"
+#include "Misc/Units/StructuralUnits.h"
+#include "Misc/Units/TimeUnits.h"
 #include "App/Model/IBM/Physics/Temperature.h"
 
 #include "App/Model/IBM/Maths/Dynamics/NonMassBasedDynamics.h"

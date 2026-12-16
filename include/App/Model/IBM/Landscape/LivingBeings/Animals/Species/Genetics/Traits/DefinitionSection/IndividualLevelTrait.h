@@ -7,17 +7,16 @@
 #define INDIVIDUAL_LEVEL_TRAIT_H_
 
 
+#include <filesystem>
+#include <fstream>
 #include <string>
-#include <algorithm>
-#include <limits>
 
 
 #include <boost/serialization/export.hpp>
+#include <fmt/format.h>
 
 
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Genetics/Traits/DefinitionSection/TraitDefinitionSection.h"
-#include "App/Model/IBM/Maths/MathFunctions.h"
-#include "Misc/Utilities.h"
 
 
 /**
@@ -89,6 +88,7 @@ public:
     const PreciseDouble& getMaxTraitRestrictedRange() const;
 
     const PreciseDouble& getMinTraitLimit() const;
+    const PreciseDouble& getMaxTraitLimit() const;
 
     /**
      * @brief Initializes a genetics file for storing individual trait values.
@@ -244,7 +244,8 @@ protected:
     /// Returns maximum pseudo-value range.
     const PreciseDouble& getMaxPseudoValueRange() const;
 
-    const PreciseDouble& getMaxTraitLimit() const;
 };
+
+BOOST_CLASS_EXPORT_KEY(IndividualLevelTrait)
 
 #endif // INDIVIDUAL_LEVEL_TRAIT_H_

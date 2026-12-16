@@ -1,5 +1,6 @@
 #include "Misc/JsonValidator/Elements/Array.h"
 
+#include "Misc/EnumClass.h"
 #include "Misc/JsonValidator/Elements/ElementFactory.h"
 
 

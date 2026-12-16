@@ -1,5 +1,6 @@
 
 #include "App/Model/IBM/Landscape/Map/TerrainCells/PatchApplicator/Moisture/CellMoisture.h"
+#include "Misc/SerializationTrace.h"
 
 
 using namespace std;
@@ -98,14 +99,11 @@ void CellMoisture::deserializeCellMoisture(vector<pair<size_t, MoistureSource*>>
         }
     }
 }
-
-
-
-BOOST_CLASS_EXPORT(CellMoisture)
+BOOST_CLASS_EXPORT_IMPLEMENT(CellMoisture)
 
 template <class Archive>
 void CellMoisture::serialize(Archive &ar, const unsigned int) {
-    ar & boost::serialization::base_object<CellMoistureInterface>(*this);
+    WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<CellMoistureInterface>(*this));
 }
 
 // Specialisation

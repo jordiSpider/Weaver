@@ -1,13 +1,14 @@
 #include "App/Model/IBM/Landscape/Map/Navigation/RouteFollowingPolicy.h"
 
 #include "App/Model/IBM/Landscape/Map/Geometry/Geometry.h"
-#include "App/Model/IBM/Landscape/Map/Map.h"
+#include "App/Model/IBM/Landscape/Map/Navigation/NavigationCell.h"
+#include "App/Model/IBM/Landscape/Map/Navigation/NavigationEnvironment.h"
+#include "App/Model/IBM/Landscape/Map/Navigation/NavigationRoute.h"
 #include "App/Model/IBM/Landscape/Map/Navigation/RouteCollisionValidator.h"
-#include "App/Model/IBM/Landscape/Map/TerrainCells/TerrainCell.h"
 
 using namespace std;
 
-RouteFollowingResult WaypointRouteFollowingPolicy::advance(const NavigationRoute& route, const size_t nextCellIndex, const Map& map, const PointContinuous& currentPosition, const PointContinuous& destination, const PreciseDouble& remainingDistance, const PreciseDouble& animalBodySection) const
+RouteFollowingResult WaypointRouteFollowingPolicy::advance(const NavigationRoute& route, const size_t nextCellIndex, const NavigationEnvironment& map, const PointContinuous& currentPosition, const PointContinuous& destination, const PreciseDouble& remainingDistance, const PreciseDouble& animalBodySection) const
 {
 	RouteFollowingResult result{currentPosition, map.getCell(currentPosition), nextCellIndex, false, false};
 	const RouteCollisionValidator collisionValidator(map);
@@ -21,7 +22,7 @@ RouteFollowingResult WaypointRouteFollowingPolicy::advance(const NavigationRoute
 	size_t routeIndex = nextCellIndex;
 
 	PointContinuous waypoint;
-	TerrainCell* waypointCell = nullptr;
+	NavigationCell* waypointCell = nullptr;
 	const bool destinationWaypoint = routeIndex >= route.waypoints.size();
 
 	if (destinationWaypoint)
@@ -31,6 +32,8 @@ RouteFollowingResult WaypointRouteFollowingPolicy::advance(const NavigationRoute
 	}
 	else
 	{
+		// Resolve the stored cell against the current map; a missing cell means
+		// that the route's next waypoint can no longer be followed.
 		waypointCell = map.getCell(route.waypoints[routeIndex].cell);
 		if (waypointCell != nullptr)
 		{
@@ -47,6 +50,8 @@ RouteFollowingResult WaypointRouteFollowingPolicy::advance(const NavigationRoute
 	const PreciseDouble distanceToWaypoint = Geometry::calculateDistanceBetweenPoints(position, waypoint);
 	if (distanceToWaypoint <= remainingDistance)
 	{
+		// Consume one waypoint at most per movement attempt. The updated index
+		// lets the next attempt continue from the following waypoint.
 		if (!collisionValidator.isSegmentTraversable(position, waypoint, animalBodySection))
 		{
 			result.routeBlocked = true;
@@ -73,6 +78,8 @@ RouteFollowingResult WaypointRouteFollowingPolicy::advance(const NavigationRoute
 	}
 
 	PointContinuous partialPosition = position;
+	// Interpolate along the segment to use the available distance without
+	// overshooting the waypoint.
 	const PreciseDouble fraction = remainingDistance / distanceToWaypoint;
 	for (unsigned char axis = 0; axis < DIMENSIONS; ++axis)
 	{
@@ -81,7 +88,7 @@ RouteFollowingResult WaypointRouteFollowingPolicy::advance(const NavigationRoute
 		setPositionAxisValue(partialPosition, axis, currentAxisValue + (waypointAxisValue - currentAxisValue) * fraction);
 	}
 
-	TerrainCell* partialCell = map.getCell(partialPosition);
+	NavigationCell* partialCell = map.getCell(partialPosition);
 	if (partialCell == nullptr || !collisionValidator.isSegmentTraversable(position, partialPosition, animalBodySection))
 	{
 		result.routeBlocked = true;

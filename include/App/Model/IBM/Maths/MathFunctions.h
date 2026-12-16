@@ -18,8 +18,7 @@
 #include <iostream>
 
 #include "App/Model/IBM/Physics/Temperature.h"
-#include "App/Model/IBM/Landscape/LivingBeings/StructuralUnits.h"
-#include "App/View/View.h"
+#include "Misc/Units/StructuralUnits.h"
 #include "Misc/Maths/Constants.h"
 
 

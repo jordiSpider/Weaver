@@ -2,6 +2,8 @@
 
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Genetics/Traits/DefinitionSection/IndividualLevelTrait.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Genetics/Traits/DefinitionSection/SpeciesLevelTrait.h"
+#include "Exceptions/LineInfoException.h"
+#include "Misc/EnumClass.h"
 
 
 using namespace std;

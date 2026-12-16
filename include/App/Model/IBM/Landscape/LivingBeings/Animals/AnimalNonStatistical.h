@@ -24,7 +24,7 @@
 #include <boost/serialization/list.hpp>
 
 
-#include "App/Model/IBM/Landscape/LivingBeings/Animals/Animal.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Animals/DecisionAgent.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Genetics/Gamete.h"
 #include "App/Model/IBM/Maths/MathFunctions.h"
 #include "App/Model/IBM/Maths/Random.h"
@@ -34,15 +34,15 @@
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/ActivityType.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Generation.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/HuntingMode.h"
-#include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/SexualType.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Core/SexualType.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Decisions/Decisions.h"
-#include "App/Model/IBM/Landscape/LivingBeings/Animals/Prey.h"
-#include "App/IO/StorageBridge.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Animals/Feeding/AnimalFeeding.h"
 
 #include <fmt/format.h>
 
 
 class TerrainCell;
+class AvailableResource;
 
 
 
@@ -59,7 +59,7 @@ class TerrainCell;
  * energy assimilation, tracking detailed attributes such as voracity, speed,
  * predation encounters, and reproductive status.
  */
-class AnimalNonStatistical : public Animal
+class AnimalNonStatistical : public DecisionAgent
 {
 public:
 	enum class Action : unsigned char
@@ -179,7 +179,7 @@ public:
      * @brief Calculate total mass load of the animal.
      * @return DryMass representing the mass load.
      */
-	DryMass calculateMassLoad() const;
+	DryMass calculateMassLoad() const override;
 
 	/**
      * @brief Get the preference for a given prey species and instar.
@@ -187,7 +187,7 @@ public:
      * @param preyInstar Instar of the prey.
      * @return Const reference to the preference value.
      */
-	const PreciseDouble& getPreference(const Species::ID &preySpeciesId, const Instar &preyInstar) const;
+	const PreciseDouble& getPreference(const Species::ID &preySpeciesId, const Instar &preyInstar) const override;
 
 	/**
      * @brief Update internal variables associated with the animal's instar.
@@ -253,7 +253,7 @@ public:
      * @param preyDryMass Dry mass of the resource.
      * @return Cell quality as PreciseDouble.
      */
-	PreciseDouble calculateCellQuality(const CellResourceInterface& prey, const DryMass& preyDryMass);
+	PreciseDouble calculateCellQuality(const AvailableResource& prey, const DryMass& preyDryMass);
 
 	/**
      * @brief Calculate edibility value for a prey considering other animals.
@@ -268,12 +268,12 @@ public:
      * @param preyDryMass Dry mass of the resource.
      * @return Edibility value as PreciseDouble.
      */
-	PreciseDouble calculateEdibilityValue(const CellResourceInterface& prey, const DryMass& preyDryMass);
+	PreciseDouble calculateEdibilityValue(const AvailableResource& prey, const DryMass& preyDryMass);
 
 	/**
      * @brief Assimilate food mass from prey.
      */
-	DryMass calculateAssimilatedMass(const DryMass& nonAssimilatedMass, const Species::ID& preySpeciesId, const Instar& preyInstar) const;
+	DryMass calculateAssimilatedMass(const DryMass& nonAssimilatedMass, const Species::ID& preySpeciesId, const Instar& preyInstar) const override;
 	
 	void initControlVariables(const std::vector<Species*>& existingSpecies);
 
@@ -308,7 +308,7 @@ public:
 	 * @param landscape Pointer to the landscape where the animal exists.
 	 * @param saveGenetics If true, the animal's genetic information is saved.
 	 */
-	void doDefinitive(Landscape* const landscape, const bool saveGenetics, std::vector<fmt::memory_buffer>& geneticsText);
+	void doDefinitive(AnimalWorld* const landscape, const bool saveGenetics, std::vector<fmt::memory_buffer>& geneticsText);
 
 	/**
 	 * @brief Get the age at last moult or reproduction.
@@ -375,7 +375,7 @@ public:
 	 * @param landscape Pointer to the landscape.
 	 * @param newLifeStage Life stage to set.
 	 */
-	virtual void setNewLifeStage(Landscape* const landscape, const LifeStage newLifeStage);
+	virtual void setNewLifeStage(AnimalWorld* const landscape, const LifeStage newLifeStage);
 
 	/**
 	 * @brief Set the animal to a new life stage, considering time steps.
@@ -384,7 +384,7 @@ public:
 	 * @param numberOfTimeSteps Number of time steps to consider.
 	 * @param timeStepsPerDay Time steps per day for conversion.
 	 */
-	virtual void setNewLifeStage(Landscape* const landscape, const LifeStage newLifeStage, const TimeStep numberOfTimeSteps, const PreciseDouble& timeStepsPerDay);
+	virtual void setNewLifeStage(AnimalWorld* const landscape, const LifeStage newLifeStage, const TimeStep numberOfTimeSteps, const PreciseDouble& timeStepsPerDay);
 	
 	/**
 	 * @brief Set the animal to a new life stage, considering time steps and predator.
@@ -394,7 +394,7 @@ public:
 	 * @param predatorId ID of the predator causing the life stage change.
 	 * @param timeStepsPerDay Time steps per day for conversion.
 	 */
-	virtual void setNewLifeStage(Landscape* const landscape, const LifeStage newLifeStage, const TimeStep numberOfTimeSteps, id_type predatorId, const PreciseDouble& timeStepsPerDay);
+	virtual void setNewLifeStage(AnimalWorld* const landscape, const LifeStage newLifeStage, const TimeStep numberOfTimeSteps, id_type predatorId, const PreciseDouble& timeStepsPerDay);
 	
 	/**
 	 * @brief Get the date of death.
@@ -419,7 +419,7 @@ public:
 	 * @param landscape Pointer to the landscape.
 	 * @param timeStepsPerDay Number of time steps per day.
 	 */
-	virtual void isReadyToBeBorn(Landscape* const landscape, const PreciseDouble& timeStepsPerDay);
+	virtual void isReadyToBeBorn(AnimalWorld* const landscape, const PreciseDouble& timeStepsPerDay);
 
 	/**
 	 * @brief Tune animal state for simulation (growth, mass, etc.).
@@ -428,27 +428,27 @@ public:
 	 * @param numberOfTimeSteps Number of time steps for tuning.
 	 * @param timeStepsPerDay Time steps per day.
 	 */
-	virtual void tune(Landscape* const landscape, const bool saveMassInfo, fmt::memory_buffer& infoMassText, const TimeStep numberOfTimeSteps, const PreciseDouble& timeStepsPerDay, CustomIndexedVector<Instar, PreciseDouble>& maximumInteractionArea, CustomIndexedVector<Instar, PreciseDouble>& maximumVoracity);
+	virtual void tune(AnimalWorld* const landscape, const bool saveMassInfo, fmt::memory_buffer& infoMassText, const TimeStep numberOfTimeSteps, const PreciseDouble& timeStepsPerDay, CustomIndexedVector<Instar, PreciseDouble>& maximumInteractionArea, CustomIndexedVector<Instar, PreciseDouble>& maximumVoracity);
 	
 	Action getNextAction() const;
 
-	void actionPlanning(Landscape* const landscape, const TimeStep numberOfTimeSteps, const PreciseDouble& timeStepsPerDay,
+	void actionPlanning(AnimalWorld* const landscape, const TimeStep numberOfTimeSteps, const PreciseDouble& timeStepsPerDay,
 		bool saveEdibilitiesFile, fmt::memory_buffer& edibilitiesText, CustomIndexedVector<Instar, PreciseDouble>& maximumPatchEdibilityValueGlobal,
 		CustomIndexedVector<Instar, PreciseDouble>& maximumPatchPredationRiskGlobal, 
 		CustomIndexedVector<Instar, PreciseDouble>& maximumPatchConspecificBiomassGlobal);
 
-	void actionExecution(Landscape* const landscape, const bool saveActivity, fmt::memory_buffer& activitiesText,
+	void actionExecution(AnimalWorld* const landscape, const bool saveActivity, fmt::memory_buffer& activitiesText,
 		const TimeStep numberOfTimeSteps, const PreciseDouble& timeStepsPerDay,
 		const bool saveMovements, fmt::memory_buffer& movementsText);
 
 	bool predate(const bool retaliation, const bool saveAnimalsEachDayPredationProbabilities,
-		fmt::memory_buffer& predationProbabilitiesText, Landscape* const landscape, const TimeStep numberOfTimeSteps,
+		fmt::memory_buffer& predationProbabilitiesText, AnimalWorld* const landscape, const TimeStep numberOfTimeSteps,
 		const PreciseDouble& timeStepsPerDay, const bool competitionAmongResourceSpecies,
 		CustomIndexedVector<Species::ID, unsigned int>& predationEventsOnOtherSpecies,
 		CustomIndexedVector<AnimalSpeciesID, uint64_t>& animalSpeciesMaximumPredationEncountersPerDay);
 
 	void activateRetaliation(Edible* prey, const DryMass& targetDryMass, const bool saveAnimalsEachDayPredationProbabilities,
-		fmt::memory_buffer& predationProbabilitiesText, Landscape* const landscape, const TimeStep numberOfTimeSteps,
+		fmt::memory_buffer& predationProbabilitiesText, AnimalWorld* const landscape, const TimeStep numberOfTimeSteps,
 		const PreciseDouble& timeStepsPerDay, const bool competitionAmongResourceSpecies, 
 		CustomIndexedVector<Species::ID, unsigned int>& predationEventsOnOtherSpecies,
 		CustomIndexedVector<AnimalSpeciesID, uint64_t>& animalSpeciesMaximumPredationEncountersPerDay);
@@ -461,7 +461,7 @@ public:
 	 * @param voracitiesContent Stream to print voracity.
 	 * @param timeStepsPerDay Time steps per day.
 	 */
-	virtual void printVoracities(const Landscape* const landscape, fmt::memory_buffer& voracitiesText, const PreciseDouble& timeStepsPerDay);
+	virtual void printVoracities(const AnimalWorld* const landscape, fmt::memory_buffer& voracitiesText, const PreciseDouble& timeStepsPerDay);
 	
 	/**
 	 * @brief Handle death from background mortality.
@@ -470,7 +470,7 @@ public:
 	 * @param timeStepsPerDay Time steps per day.
 	 * @param growthAndReproTest Whether to include growth/reproduction tests.
 	 */
-	virtual void dieFromBackground(Landscape* const landscape, const TimeStep numberOfTimeSteps, const PreciseDouble& timeStepsPerDay, const bool growthAndReproTest);
+	virtual void dieFromBackground(AnimalWorld* const landscape, const TimeStep numberOfTimeSteps, const PreciseDouble& timeStepsPerDay, const bool growthAndReproTest);
 	
 	/**
 	 * @brief Assimilate a given food mass.
@@ -489,7 +489,7 @@ public:
 	 * @param landscape Pointer to landscape.
 	 * @param actualTimeStep Current time step.
 	 */
-	virtual void metabolize(const Landscape* const landscape, const TimeStep& actualTimeStep);
+	virtual void metabolize(const AnimalWorld* const landscape, const TimeStep& actualTimeStep);
 	
 	/**
 	 * @brief Breed animals and add offspring to list.
@@ -498,7 +498,7 @@ public:
 	 * @param saveGenetics Whether to save genetics.
 	 * @param timeStepsPerDay Time steps per day.
 	 */
-	unsigned int breed(Landscape* const landscape, const TimeStep numberOfTimeSteps, const bool saveGenetics, std::vector<fmt::memory_buffer>& geneticsText, const PreciseDouble& timeStepsPerDay, bool saveAnimalConstitutiveTraits, fmt::memory_buffer& traitsText);
+	unsigned int breed(AnimalWorld* const landscape, const TimeStep numberOfTimeSteps, const bool saveGenetics, std::vector<fmt::memory_buffer>& geneticsText, const PreciseDouble& timeStepsPerDay, bool saveAnimalConstitutiveTraits, fmt::memory_buffer& traitsText);
 	
 	/**
 	 * @brief Actions after breeding.
@@ -525,7 +525,7 @@ public:
 	 * @param numberOfTimeSteps Number of time steps.
 	 * @param timeStepsPerDay Time steps per day.
 	 */
-	void increaseAge(Landscape* const landscape, const TimeStep numberOfTimeSteps, const PreciseDouble& timeStepsPerDay);
+	void increaseAge(AnimalWorld* const landscape, const TimeStep numberOfTimeSteps, const PreciseDouble& timeStepsPerDay);
 	
 	/**
 	 * @brief Check animal's energy tank and update if necessary.
@@ -533,7 +533,7 @@ public:
 	 * @param numberOfTimeSteps Number of time steps.
 	 * @param timeStepsPerDay Time steps per day.
 	 */
-	void checkEnergyTank(Landscape* const landscape, const TimeStep numberOfTimeSteps, const PreciseDouble& timeStepsPerDay);
+	void checkEnergyTank(AnimalWorld* const landscape, const TimeStep numberOfTimeSteps, const PreciseDouble& timeStepsPerDay);
 
 	/**
 	 * @brief Check if the animal is active.
@@ -553,7 +553,7 @@ public:
 	 * @param timeStepsPerDay Conversion factor of time steps to days.
 	 * @param population Reference to the population counter to update.
 	 */
-	unsigned int breedAsexually(Landscape* const landscape, unsigned int objectiveEggsNumber, const TimeStep numberOfTimeSteps, const bool saveGenetics, std::vector<fmt::memory_buffer>& geneticsText, const PreciseDouble& timeStepsPerDay, bool saveAnimalConstitutiveTraits, fmt::memory_buffer& traitsText);
+	unsigned int breedAsexually(AnimalWorld* const landscape, unsigned int objectiveEggsNumber, const TimeStep numberOfTimeSteps, const bool saveGenetics, std::vector<fmt::memory_buffer>& geneticsText, const PreciseDouble& timeStepsPerDay, bool saveAnimalConstitutiveTraits, fmt::memory_buffer& traitsText);
 	
 	/**
 	 * @brief Breed sexually to produce offspring.
@@ -567,7 +567,7 @@ public:
 	 * @param timeStepsPerDay Conversion factor of time steps to days.
 	 * @param population Reference to the population counter to update.
 	 */
-	unsigned int breedSexually(Landscape* const landscape, unsigned int objectiveEggsNumber, const TimeStep numberOfTimeSteps, const bool saveGenetics, std::vector<fmt::memory_buffer>& geneticsText, const PreciseDouble& timeStepsPerDay, bool saveAnimalConstitutiveTraits, fmt::memory_buffer& traitsText);
+	unsigned int breedSexually(AnimalWorld* const landscape, unsigned int objectiveEggsNumber, const TimeStep numberOfTimeSteps, const bool saveGenetics, std::vector<fmt::memory_buffer>& geneticsText, const PreciseDouble& timeStepsPerDay, bool saveAnimalConstitutiveTraits, fmt::memory_buffer& traitsText);
 
 	/**
 	 * @brief Convert a portion of mass to dry mass considering predator voracity.
@@ -585,7 +585,7 @@ public:
 	 * @param numberOfTimeSteps Number of simulation time steps for the search.
 	 * @param timeStepsPerDay Conversion factor of time steps to days.
 	 */
-	void searchAnimalToBreed(Landscape* const landscape, const TimeStep numberOfTimeSteps, const PreciseDouble& timeStepsPerDay);
+	void searchAnimalToBreed(AnimalWorld* const landscape, const TimeStep numberOfTimeSteps, const PreciseDouble& timeStepsPerDay);
 
 	/**
 	 * @brief Search for edible animals or resources to consume.
@@ -594,7 +594,7 @@ public:
 	 * @param numberOfTimeSteps Number of simulation time steps for the search.
 	 * @param edibilities 
 	 */
-	void searchAnimalsAndResourceToEat(Landscape* const landscape, std::vector<std::pair<PreciseDouble, std::vector<std::tuple<Edible*, DryMass, bool>>>>& ediblesByEdibility, const TimeStep numberOfTimeSteps, bool saveEdibilitiesFile, fmt::memory_buffer& edibilitiesText);
+	void searchAnimalsAndResourceToEat(AnimalWorld* const landscape, std::vector<std::pair<PreciseDouble, std::vector<std::tuple<Edible*, DryMass, bool>>>>& ediblesByEdibility, const TimeStep numberOfTimeSteps, bool saveEdibilitiesFile, fmt::memory_buffer& edibilitiesText);
 
 	/**
 	 * @brief Apply plasticity to a trait value based on the animal's condition.
@@ -672,42 +672,42 @@ public:
 	 * @param actualTimeStep Current time step of the simulation.
 	 * @param timeStepsPerDay Conversion factor of time steps to days.
 	 */
-	void grow(Landscape* const landscape, const TimeStep actualTimeStep, const PreciseDouble& timeStepsPerDay);
+	void grow(AnimalWorld* const landscape, const TimeStep actualTimeStep, const PreciseDouble& timeStepsPerDay);
 
 	/**
 	 * @brief Prepare the animal to resume activity after pupation or decrease pupation timer.
 	 *
 	 * @param landscape Pointer to the landscape.
 	 */
-	void isReadyToResumeFromPupaOrDecreasePupaTimer(Landscape* const landscape);
+	void isReadyToResumeFromPupaOrDecreasePupaTimer(AnimalWorld* const landscape);
 	
 	/**
 	 * @brief Prepare the animal to resume activity after diapause or increase diapause time steps.
 	 *
 	 * @param landscape Pointer to the landscape.
 	 */
-	void isReadyToResumeFromDiapauseOrIncreaseDiapauseTimeSteps(Landscape* const landscape);
+	void isReadyToResumeFromDiapauseOrIncreaseDiapauseTimeSteps(AnimalWorld* const landscape);
 
 	/**
 	 * @brief Get the current voracity (feeding capacity) of the animal.
 	 *
 	 * @return Current voracity.
 	 */
-	const PreciseDouble& getVoracity() const;
+	const PreciseDouble& getVoracity() const override;
 
 	/**
 	 * @brief Get the current speed of the animal.
 	 *
 	 * @return Current speed.
 	 */
-	const PreciseDouble& getSpeed() const;
+	const PreciseDouble& getSpeed() const override;
 
 	/**
 	 * @brief Get the radius of the animal's scope area.
 	 *
 	 * @return Scope area radius.
 	 */
-	const PreciseDouble& getScopeAreaRadius() const;
+	const PreciseDouble& getScopeAreaRadius() const override;
 
 	/**
 	 * @brief Get the radius of the animal's search area.
@@ -721,7 +721,7 @@ public:
 	 *
 	 * @return Interaction area radius.
 	 */
-	const PreciseDouble& getInteractionAreaRadius() const;
+	const PreciseDouble& getInteractionAreaRadius() const override;
 
 	/**
 	 * @brief Calculate the animal's growth model for the current time step.
@@ -744,7 +744,7 @@ public:
 	 * @param actualTimeStep Current simulation time step.
 	 * @param timeStepsPerDay Conversion factor of time steps to days.
 	 */
-	void forceMolting(Landscape* const landscape, const TimeStep actualTimeStep, const PreciseDouble& timeStepsPerDay);
+	void forceMolting(AnimalWorld* const landscape, const TimeStep actualTimeStep, const PreciseDouble& timeStepsPerDay);
 
 	/**
 	 * @brief Assign a new species to the animal.
@@ -756,7 +756,7 @@ public:
 	/**
 	 * @brief Perform initial evaluation of the terrain cell for this animal.
 	 */
-	void doInitialCellEvaluation(Landscape* const landscape, CustomIndexedVector<Instar, PreciseDouble>& maximumPatchEdibilityValueGlobal, CustomIndexedVector<Instar, PreciseDouble>& maximumPatchPredationRiskGlobal, CustomIndexedVector<Instar, PreciseDouble>& maximumPatchConspecificBiomassGlobal);
+	void doInitialCellEvaluation(AnimalWorld* const landscape, CustomIndexedVector<Instar, PreciseDouble>& maximumPatchEdibilityValueGlobal, CustomIndexedVector<Instar, PreciseDouble>& maximumPatchPredationRiskGlobal, CustomIndexedVector<Instar, PreciseDouble>& maximumPatchConspecificBiomassGlobal);
 
 	void formatToBufferDirect(std::string& out) const noexcept;
 	void formatToBufferDirect(fmt::memory_buffer& out) const noexcept;
@@ -886,14 +886,11 @@ protected:
 	/** @brief Net growth of the animal from the previous time step. */
 	DryMass previousNetGrowth;
 
-	/** @brief Current prey being consumed or targeted. */
-	Prey currentPrey;
+	AnimalFeeding feeding;
 
 	Action nextAction; /**< Pointer to the next action the animal will perform */
 
 	unsigned int actionsCurrentTimeStep; /**< Number of actions performed in the current time step */
-
-	std::vector<std::tuple<Edible*, DryMass, bool>> potencialPrey; /**< Potential prey for the animal */
 
 
 	const std::vector<std::tuple<Edible*, DryMass, bool>>& getPotencialPrey() const;
@@ -915,7 +912,7 @@ protected:
 	 * @param timeStepsPerDay Number of time steps per day for scaling purposes.
 	 * @param competitionAmongResourceSpecies Flag indicating if competition among resource species should be considered.
 	 */
-	void setCurrentPrey(const std::vector<std::tuple<Edible*, DryMass, bool>>& prey, Landscape* const landscape, const TimeStep numberOfTimeSteps, const PreciseDouble& timeStepsPerDay, const bool competitionAmongResourceSpecies, CustomIndexedVector<Species::ID, unsigned int>& predationEventsOnOtherSpecies);
+	void setCurrentPrey(const std::vector<std::tuple<Edible*, DryMass, bool>>& prey, AnimalWorld* const landscape, const TimeStep numberOfTimeSteps, const PreciseDouble& timeStepsPerDay, const bool competitionAmongResourceSpecies, CustomIndexedVector<Species::ID, unsigned int>& predationEventsOnOtherSpecies);
 
 	/**
 	 * @brief Set the Scope Area Radius object
@@ -1031,7 +1028,7 @@ protected:
 	 * @param otherAnimal Reference to the other animal.
 	 * @param timeStepsPerDay Number of time steps per day.
 	 */
-	void checkBreed(Landscape* const landscape, const TimeStep numberOfTimeSteps, AnimalNonStatistical &otherAnimal, const PreciseDouble& timeStepsPerDay);
+	void checkBreed(AnimalWorld* const landscape, const TimeStep numberOfTimeSteps, AnimalNonStatistical &otherAnimal, const PreciseDouble& timeStepsPerDay);
 
 	/**
 	 * @brief Searches for a target to travel to within the given scope area and indicates if no destinations were found.
@@ -1041,13 +1038,13 @@ protected:
 	 * @param maximumPatchConspecificBiomassGlobal Global maximum patch conspecific biomass values.
 	 * @return True if a target was found, false otherwise.
 	 */
-	virtual bool searchTargetToTravelTo(Landscape* const landscape, const PreciseDouble &scopeArea, CustomIndexedVector<Instar, PreciseDouble>& maximumPatchEdibilityValueGlobal, CustomIndexedVector<Instar, PreciseDouble>& maximumPatchPredationRiskGlobal, CustomIndexedVector<Instar, PreciseDouble>& maximumPatchConspecificBiomassGlobal)=0;
+	virtual bool searchTargetToTravelTo(AnimalWorld* const landscape, const PreciseDouble &scopeArea, CustomIndexedVector<Instar, PreciseDouble>& maximumPatchEdibilityValueGlobal, CustomIndexedVector<Instar, PreciseDouble>& maximumPatchPredationRiskGlobal, CustomIndexedVector<Instar, PreciseDouble>& maximumPatchConspecificBiomassGlobal)=0;
 	
-	void habitatShift(Landscape* const landscape);
+	void habitatShift(AnimalWorld* const landscape);
 
 	void feed(const bool saveActivity, fmt::memory_buffer& activitiesText, const TimeStep numberOfTimeSteps, const PreciseDouble& timeStepsPerDay);
 
-	virtual void move(Landscape* const landscape, const TimeStep numberOfTimeSteps, const PreciseDouble& timeStepsPerDay, 
+	virtual void move(AnimalWorld* const landscape, const TimeStep numberOfTimeSteps, const PreciseDouble& timeStepsPerDay, 
         const bool saveMovements, fmt::memory_buffer& movementsText, const bool saveActivity, 
         fmt::memory_buffer& activitiesText)=0;
 
@@ -1056,10 +1053,10 @@ protected:
 
 	PreciseDouble getDistanceTravelled() const { return distanceTravelled; }
 
-	Prey& getCurrentPrey() { return currentPrey; }
-	const Prey& getCurrentPrey() const { return currentPrey; }
+	Prey& getCurrentPrey() { return feeding.getCurrentPrey(); }
+	const Prey& getCurrentPrey() const { return feeding.getCurrentPrey(); }
 
-	void removeCurrentPrey() { currentPrey = Prey(); }
+	void removeCurrentPrey() { feeding.clearCurrentPrey(); }
 
 	/**
 	 * @brief Creates an offspring animal from given parental gametes.

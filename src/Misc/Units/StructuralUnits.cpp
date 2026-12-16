@@ -1,4 +1,5 @@
-#include "App/Model/IBM/Landscape/LivingBeings/StructuralUnits.h"
+#include "Misc/Units/StructuralUnits.h"
+#include "Misc/SerializationTrace.h"
 
 using namespace std;
 
@@ -189,7 +190,7 @@ ostream& operator<<(ostream& os, const DryMass& dryMass)
 
 template <class Archive>
 void DryMass::serialize(Archive &ar, const unsigned int) {
-    ar & value;
+    WEAVER_SERIALIZE_FIELD(ar, value);
 }
 
 // // Specialisation
@@ -373,7 +374,7 @@ ostream& operator<<(ostream& os, const WetMass& wetMass)
 
 template <class Archive>
 void WetMass::serialize(Archive &ar, const unsigned int) {
-    ar & value;
+    WEAVER_SERIALIZE_FIELD(ar, value);
 }
 
 // // Specialisation
@@ -557,7 +558,7 @@ ostream& operator<<(ostream& os, const Length& length)
 
 template <class Archive>
 void Length::serialize(Archive &ar, const unsigned int) {
-    ar & value;
+    WEAVER_SERIALIZE_FIELD(ar, value);
 }
 
 // // Specialisation

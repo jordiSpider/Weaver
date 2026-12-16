@@ -1,4 +1,5 @@
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Genetics/AnimalSpeciesGenetics.h"
+#include "Misc/SerializationTrace.h"
 
 
 using namespace std;
@@ -173,8 +174,7 @@ void AnimalSpeciesGenetics::setTraits(const json& traitsConfig, const json& modi
 		randomlyCreatedPositionsForChromosomes.emplace_back(i);
 	}
 
-	auto& localRng = Random::getEngine();
-	shuffle(randomlyCreatedPositionsForChromosomes.begin(), randomlyCreatedPositionsForChromosomes.end(), localRng);
+	Random::shuffle(randomlyCreatedPositionsForChromosomes.begin(), randomlyCreatedPositionsForChromosomes.end());
 
 
 	//TODO Hay alguna restricción más para el parametrizador? Cual es el máximo de numberOfChromosomes??
@@ -334,26 +334,26 @@ size_t AnimalSpeciesGenetics::getNumberOfIndividualLevelTraits() const
 template<class Archive>
 void AnimalSpeciesGenetics::serialize(Archive & ar, const unsigned int)
 {
-	ar & numberOfLociPerTrait;
-	ar & numberOfAllelesPerLocus;
-	ar & traitsPerModule;
+	WEAVER_SERIALIZE_FIELD(ar, numberOfLociPerTrait);
+	WEAVER_SERIALIZE_FIELD(ar, numberOfAllelesPerLocus);
+	WEAVER_SERIALIZE_FIELD(ar, traitsPerModule);
 
-	ar & numberOfChromosomes;
-	ar & numberOfChiasmasPerChromosome;
-	ar & numberOfLociPerChromosome;
+	WEAVER_SERIALIZE_FIELD(ar, numberOfChromosomes);
+	WEAVER_SERIALIZE_FIELD(ar, numberOfChiasmasPerChromosome);
+	WEAVER_SERIALIZE_FIELD(ar, numberOfLociPerChromosome);
 
-	ar & rhoPerModule;
-	ar & rhoRangePerModule;
+	WEAVER_SERIALIZE_FIELD(ar, rhoPerModule);
+	WEAVER_SERIALIZE_FIELD(ar, rhoRangePerModule);
 
-	ar & allTraits;
+	WEAVER_SERIALIZE_FIELD(ar, allTraits);
 
 	if (Archive::is_loading::value)
 	{
         AnimalSpeciesGenetics::deserializeIndividualLevelTraits(allTraits, individualLevelTraits);
     }
 
-	ar & lociPerTrait;
-	ar & randomlyCreatedPositionsForChromosomes;
+	WEAVER_SERIALIZE_FIELD(ar, lociPerTrait);
+	WEAVER_SERIALIZE_FIELD(ar, randomlyCreatedPositionsForChromosomes);
 }
 
 // // Specialisation

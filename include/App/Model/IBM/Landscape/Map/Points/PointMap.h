@@ -21,13 +21,11 @@
 #include <boost/archive/text_oarchive.hpp>
 #include <boost/archive/binary_iarchive.hpp>
 #include <boost/archive/binary_oarchive.hpp>
+#include <boost/serialization/vector.hpp>
 
 
 #include "App/Model/IBM/Landscape/Map/Points/Axis.h"
 #include "Exceptions/LineInfoException.h"
-
-
-class Map;
 
 
 /**
@@ -46,14 +44,7 @@ protected:
 
 public:
 	/**
-     * @brief Creates a new PointMap instance based on a Map.
-     * @param map The Map instance used to determine point properties.
-     * @return Pointer to a new PointMap instance.
-     */
-	static PointMap* createInstance(const Map& map);
-
-	/**
-     * @brief Default constructor, initializes an empty PointMap.
+	 * @brief Default constructor, initializes an empty PointMap.
      */
 	PointMap();
 

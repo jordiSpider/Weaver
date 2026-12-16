@@ -110,7 +110,7 @@ public:
      * @param resourceSpecies Resource species to add.
      * @param resourceBaseSource Base resource source.
      */
-    void addResourceSpecies(Landscape* const landscape, std::vector<std::vector<std::vector<CellResource*>>>& landscapeResources, ResourceSpecies& resourceSpecies, ResourceSource* const resourceBaseSource);
+    void addResourceSpecies(MapWorld* const landscape, std::vector<std::vector<std::vector<CellResource*>>>& landscapeResources, ResourceSpecies& resourceSpecies, ResourceSource* const resourceBaseSource);
 
     /**
      * @brief Applies a patch to the branch cell and propagates it downwards to children.
@@ -118,7 +118,7 @@ public:
      * @param patch Patch to apply.
      * @return Pair of booleans indicating whether the patch was applied and whether full coverage was achieved.
      */
-    std::pair<bool, bool> applyPatch(Landscape* const landscape, const Patch &patch);
+    std::pair<bool, bool> applyPatch(MapWorld* const landscape, const Patch &patch);
 
     /**
      * @brief Applies a patch upwards from children to this branch cell.
@@ -142,7 +142,7 @@ protected:
      * @param patch Patch to apply.
      * @return Pair of booleans indicating partial coverage success.
      */
-    std::pair<bool, bool> applyPartialCoveragePatch(Landscape* const landscape, const Patch &patch);
+    std::pair<bool, bool> applyPartialCoveragePatch(MapWorld* const landscape, const Patch &patch);
 
     /**
      * @brief Applies a path source downwards to this branch cell and its children.
@@ -150,7 +150,7 @@ protected:
      * @param source Path source to apply.
      * @param newPatchPriority Patch priority.
      */
-    void applySource(Landscape* const landscape, const PathSource &source, const size_t newPatchPriority);
+    void applySource(MapWorld* const landscape, const PathSource &source, const size_t newPatchPriority);
 
     /**
      * @brief Applies the downward effect of a patch on the branch cell.
@@ -158,7 +158,7 @@ protected:
      * @param source Path source to apply.
      * @param newPatchPriority Patch priority.
      */
-    void applyDown(Landscape* const landscape, const PathSource &source, const size_t newPatchPriority);
+    void applyDown(MapWorld* const landscape, const PathSource &source, const size_t newPatchPriority);
 
     /// @brief Sets the cell's path element using a PathSource.
     /// @param source Source defining the path properties.
@@ -172,7 +172,7 @@ protected:
     /// @param landscape Pointer to the landscape to modify.
     /// @param source Source defining the moisture properties.
     /// @param newMoisturePatchPriority Priority of the new moisture patch.
-    void setCellMoisture(Landscape* const landscape, const MoistureSource &source, const size_t newMoisturePatchPriority);
+    void setCellMoisture(MapWorld* const landscape, const MoistureSource &source, const size_t newMoisturePatchPriority);
 
     /// @brief Sets the cell's resource value from a ResourceSource.
     /// @param source Source defining the resource properties.
@@ -182,7 +182,7 @@ protected:
     /// @param landscape Pointer to the landscape to modify.
     /// @param source Source defining the resource properties.
     /// @param newResourcePatchPriority Priority of the new resource patch.
-    void setCellResource(Landscape* const landscape, const ResourceSource &source, const size_t newResourcePatchPriority);
+    void setCellResource(MapWorld* const landscape, const ResourceSource &source, const size_t newResourcePatchPriority);
 
     /// @brief Sets the cell's obstacle from an ObstacleSource.
     /// @param source Source defining the obstacle properties.
@@ -192,7 +192,7 @@ protected:
     /// @param landscape Pointer to the landscape to modify.
     /// @param source Source defining the obstacle properties.
     /// @param newObstaclePatchPriority Priority of the new obstacle patch.
-    void setCellObstacle(Landscape* const landscape, const ObstacleSource &source, const size_t newObstaclePatchPriority);
+    void setCellObstacle(MapWorld* const landscape, const ObstacleSource &source, const size_t newObstaclePatchPriority);
 
     /// @brief Sets the cell's habitat domain from a HabitatDomainSource.
     /// @param source Source defining the habitat domain properties.
@@ -202,8 +202,10 @@ protected:
     /// @param landscape Pointer to the landscape to modify.
     /// @param source Source defining the habitat domain properties.
     /// @param newHabitatDomainPatchPriority Priority of the new habitat domain patch.
-    void setCellHabitatDomain(Landscape* const landscape, const HabitatDomainSource &source, const size_t newHabitatDomainPatchPriority);
+    void setCellHabitatDomain(MapWorld* const landscape, const HabitatDomainSource &source, const size_t newHabitatDomainPatchPriority);
 };
+
+BOOST_CLASS_EXPORT_KEY(BranchPatchApplicator)
 
 
 #endif /* BRANCH_PATCH_APPLICATOR_H_ */

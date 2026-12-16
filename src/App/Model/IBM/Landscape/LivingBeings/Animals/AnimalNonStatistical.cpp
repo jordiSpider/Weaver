@@ -1,8 +1,14 @@
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/AnimalNonStatistical.h"
+#include "Misc/SerializationTrace.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/AnimalSpecies.h"
 
-#include "App/Model/IBM/Landscape/Landscape.h"
-#include "App/Model/IBM/Landscape/Map/SpatialTree/TerrainCells/SpatialTreeTerrainCell.h"
-#include "App/Manager/LogManager.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Animals/Feeding/PredationContext.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Animals/Growth/GrowthValidation.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Animals/Growth/InstarTransitionObserver.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Animals/AnimalWorld.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Animals/AnimalHabitat.h"
+#include "App/Model/IBM/Landscape/LivingBeings/AvailableResource.h"
+#include "Misc/LogManager.h"
 
 #include <fmt/compile.h>
 #include <fmt/format.h>
@@ -28,18 +34,18 @@ bool compareByPredationProbability(const pair<PreciseDouble, AnimalNonStatistica
 
 
 AnimalNonStatistical::AnimalNonStatistical()
-	: Animal()
+	: DecisionAgent()
 {
 
 }
 
 AnimalNonStatistical::AnimalNonStatistical(const Instar &instar, AnimalSpecies* const mySpecies, TerrainCell* terrainCell, const Genome* const genome, const TimeStep actualTimeStep, const PreciseDouble& timeStepsPerDay)
-	: Animal(id_type(0), mySpecies, terrainCell, genome, LifeStage::ACTIVE),
+	: DecisionAgent(id_type(0), mySpecies, terrainCell, genome, LifeStage::ACTIVE),
 	  growthBuildingBlock( 
 		&getMutableSpecies()->getMutableGrowthBuildingBlock(), instar, 
 		getSpecies()->getGenetics().isGrowthTraitsThermallyDependent(), 
 		actualTimeStep, getGender(), getGenetics().getBaseIndividualTraits(), getGenetics().getBaseIndividualTraits(BaseTraitType::factorEggMass).getPhenotypicValue(),
-		getSpecies()->getFemaleMaxReproductionEvents(), terrainCell->getPatchApplicator().getCellMoisture().getTemperature(), 
+		getSpecies()->getFemaleMaxReproductionEvents(), getCellEnvironment().getTemperature(), 
 		mySpecies->getTempFromLab(), timeStepsPerDay
 	  ),
 	  decisions(this, getMutableSpecies()->getMutableDecisionsBuildingBlock(), timeStepsPerDay),
@@ -50,7 +56,7 @@ AnimalNonStatistical::AnimalNonStatistical(const Instar &instar, AnimalSpecies* 
 	setOtherAttributes(Generation(0), Generation(0), id_type(), id_type());
 
 	// Check that the value of growth is in the valid value range
-	checkGrowthMinimumValue();
+	GrowthValidation::checkMinimumValue(getGrowthBuildingBlock(), getGenetics());
 
 	updateSignature();
 }
@@ -58,12 +64,12 @@ AnimalNonStatistical::AnimalNonStatistical(const Instar &instar, AnimalSpecies* 
 
 AnimalNonStatistical::AnimalNonStatistical(Gamete* const firstParentGamete, Gamete* const secondParentGamete, TerrainCell* parentTerrainCell, const PreciseDouble& newFactorEggMassFromMom, const Generation& g_numb_prt_female,
 		const Generation& g_numb_prt_male, id_type ID_prt_female, id_type ID_prt_male, AnimalSpecies* const mySpecies, Gender gender, const TimeStep actualTimeStep, const PreciseDouble& timeStepsPerDay)
-	: Animal(id_type(0), mySpecies, parentTerrainCell, LifeStage::UNBORN, firstParentGamete, secondParentGamete, gender), 
+	: DecisionAgent(id_type(0), mySpecies, parentTerrainCell, LifeStage::UNBORN, firstParentGamete, secondParentGamete, gender), 
 	  growthBuildingBlock(
 		&getMutableSpecies()->getMutableGrowthBuildingBlock(), Instar(), 
 		getSpecies()->getGenetics().isGrowthTraitsThermallyDependent(), 
 		actualTimeStep, getGender(), getGenetics().getBaseIndividualTraits(), newFactorEggMassFromMom,
-		getSpecies()->getFemaleMaxReproductionEvents(), terrainCell->getPatchApplicator().getCellMoisture().getTemperature(), 
+		getSpecies()->getFemaleMaxReproductionEvents(), getCellEnvironment().getTemperature(), 
 		mySpecies->getTempFromLab(), timeStepsPerDay
 	  ),
 	  decisions(this, getMutableSpecies()->getMutableDecisionsBuildingBlock(), timeStepsPerDay),
@@ -73,7 +79,7 @@ AnimalNonStatistical::AnimalNonStatistical(Gamete* const firstParentGamete, Game
 	setOtherAttributes(g_numb_prt_female, g_numb_prt_male, ID_prt_female, ID_prt_male);
 
 	// Check that the value of growth is in the valid value range
-	checkGrowthMinimumValue();
+	GrowthValidation::checkMinimumValue(getGrowthBuildingBlock(), getGenetics());
 
 	updateSignature();
 }
@@ -120,7 +126,7 @@ AnimalNonStatistical::~AnimalNonStatistical()
 	if(genomeFromMatedMale != nullptr) delete genomeFromMatedMale;
 }
 
-void AnimalNonStatistical::increaseAge(Landscape* const landscape, const TimeStep numberOfTimeSteps, const PreciseDouble& timeStepsPerDay)
+void AnimalNonStatistical::increaseAge(AnimalWorld* const landscape, const TimeStep numberOfTimeSteps, const PreciseDouble& timeStepsPerDay)
 {
 	getMutableGrowthBuildingBlock().setCurrentAge(getGrowthBuildingBlock().getCurrentAge() + TimeStep(1));
 
@@ -132,7 +138,7 @@ void AnimalNonStatistical::increaseAge(Landscape* const landscape, const TimeSte
 	}
 }
 
-void AnimalNonStatistical::checkEnergyTank(Landscape* const landscape, const TimeStep numberOfTimeSteps, const PreciseDouble& timeStepsPerDay)
+void AnimalNonStatistical::checkEnergyTank(AnimalWorld* const landscape, const TimeStep numberOfTimeSteps, const PreciseDouble& timeStepsPerDay)
 {
 	if(getGrowthBuildingBlock().getCurrentEnergyTank() <= 0.0)
 	{
@@ -145,10 +151,10 @@ void AnimalNonStatistical::checkEnergyTank(Landscape* const landscape, const Tim
 	}
 }
 
-void AnimalNonStatistical::tune(Landscape* const landscape, const bool saveMassInfo, fmt::memory_buffer& infoMassText, const TimeStep numberOfTimeSteps, const PreciseDouble& timeStepsPerDay, CustomIndexedVector<Instar, PreciseDouble>& maximumInteractionArea, CustomIndexedVector<Instar, PreciseDouble>& maximumVoracity)
+void AnimalNonStatistical::tune(AnimalWorld* const landscape, const bool saveMassInfo, fmt::memory_buffer& infoMassText, const TimeStep numberOfTimeSteps, const PreciseDouble& timeStepsPerDay, CustomIndexedVector<Instar, PreciseDouble>& maximumInteractionArea, CustomIndexedVector<Instar, PreciseDouble>& maximumVoracity)
 {
-	const Temperature temperature = getTerrainCell()->getPatchApplicator().getCellMoisture().getTemperature();
-	const PreciseDouble relativeHumidity = getTerrainCell()->getPatchApplicator().getCellMoisture().getMoisture();
+	const Temperature temperature = getCellEnvironment().getTemperature();
+	const PreciseDouble relativeHumidity = getCellEnvironment().getMoisture();
 
 
 	getMutableGenetics().tune(temperature, numberOfTimeSteps, 
@@ -158,7 +164,7 @@ void AnimalNonStatistical::tune(Landscape* const landscape, const bool saveMassI
 	);
 
 	// Check that the value of growth is in the valid value range
-	checkGrowthMinimumValue();
+	GrowthValidation::checkMinimumValue(getGrowthBuildingBlock(), getGenetics());
 
 
 	DryMass basalMetabolicDryMassLoss = landscape->getBasalMetabolicDryMassLossPerTimeStep(
@@ -449,7 +455,7 @@ PreciseDouble AnimalNonStatistical::calculateProportionOfTimeWasMoving() const
 	return (getSearchAreaRadius() > 0.0) ? distanceTravelled/getSearchAreaRadius() : 0.0;
 }
 
-void AnimalNonStatistical::metabolize(const Landscape* const landscape, const TimeStep& actualTimeStep)
+void AnimalNonStatistical::metabolize(const AnimalWorld* const landscape, const TimeStep& actualTimeStep)
 {
 	DryMass lastEnergyTank = getGrowthBuildingBlock().getCurrentEnergyTank();
 
@@ -499,7 +505,7 @@ bool AnimalNonStatistical::isActive()
  * @param day the current day in the simulation
  */
 
-void AnimalNonStatistical::isReadyToBeBorn(Landscape* const landscape, const PreciseDouble& timeStepsPerDay)
+void AnimalNonStatistical::isReadyToBeBorn(AnimalWorld* const landscape, const PreciseDouble& timeStepsPerDay)
 {
 	unbornTimeSteps = unbornTimeSteps + TimeStep(1);
 
@@ -668,7 +674,7 @@ void AnimalNonStatistical::setSpecies(Species* newSpecies)
 	decisions.setAnimalSpeciesDecisions(getMutableSpecies()->getMutableDecisionsBuildingBlock());
 }
 
-void AnimalNonStatistical::printVoracities(const Landscape* const landscape, fmt::memory_buffer& voracitiesText, const PreciseDouble& timeStepsPerDay)
+void AnimalNonStatistical::printVoracities(const AnimalWorld* const landscape, fmt::memory_buffer& voracitiesText, const PreciseDouble& timeStepsPerDay)
 {
 	DryMass totalMetabolicDryMassLossAfterAssim = landscape->getMetabolicDryMassLossPerTimeStep(
 		getGrowthBuildingBlock().getCurrentTotalWetMass(), calculateProportionOfTimeWasMoving(), 
@@ -757,7 +763,7 @@ void AnimalNonStatistical::printTraits(fmt::memory_buffer& traitsText)
 	traitsText.push_back('\n');
 }
 
-void AnimalNonStatistical::setNewLifeStage(Landscape* const landscape, const LifeStage newLifeStage)
+void AnimalNonStatistical::setNewLifeStage(AnimalWorld* const landscape, const LifeStage newLifeStage)
 {
 	switch (newLifeStage)
 	{
@@ -794,17 +800,17 @@ void AnimalNonStatistical::setNewLifeStage(Landscape* const landscape, const Lif
 	}
 
 
-	getMutableTerrainCell()->eraseAnimal(this);
+	getHabitat().eraseAnimal(this);
 
 	lifeStage = newLifeStage;
 
 	updateSignature();
 
-	getMutableTerrainCell()->insertAnimal(landscape, this);
+	getHabitat().insertAnimal(landscape, this);
 }
 
 
-void AnimalNonStatistical::setNewLifeStage(Landscape* const landscape, const LifeStage newLifeStage, const TimeStep numberOfTimeSteps, const PreciseDouble& timeStepsPerDay)
+void AnimalNonStatistical::setNewLifeStage(AnimalWorld* const landscape, const LifeStage newLifeStage, const TimeStep numberOfTimeSteps, const PreciseDouble& timeStepsPerDay)
 {
 	setNewLifeStage(landscape, newLifeStage);
 
@@ -849,7 +855,7 @@ void AnimalNonStatistical::setNewLifeStage(Landscape* const landscape, const Lif
 }
 
 
-void AnimalNonStatistical::setNewLifeStage(Landscape* const landscape, const LifeStage newLifeStage, const TimeStep numberOfTimeSteps, id_type predatorId, const PreciseDouble& timeStepsPerDay)
+void AnimalNonStatistical::setNewLifeStage(AnimalWorld* const landscape, const LifeStage newLifeStage, const TimeStep numberOfTimeSteps, id_type predatorId, const PreciseDouble& timeStepsPerDay)
 {
 	setNewLifeStage(landscape, newLifeStage, numberOfTimeSteps, timeStepsPerDay);
 
@@ -962,7 +968,7 @@ bool AnimalNonStatistical::checkStepCellLeaving() const
 	return false;
 }
 
-void AnimalNonStatistical::doInitialCellEvaluation(Landscape* const landscape, CustomIndexedVector<Instar, PreciseDouble>& maximumPatchEdibilityValueGlobal, CustomIndexedVector<Instar, PreciseDouble>& maximumPatchPredationRiskGlobal, CustomIndexedVector<Instar, PreciseDouble>& maximumPatchConspecificBiomassGlobal)
+void AnimalNonStatistical::doInitialCellEvaluation(AnimalWorld* const landscape, CustomIndexedVector<Instar, PreciseDouble>& maximumPatchEdibilityValueGlobal, CustomIndexedVector<Instar, PreciseDouble>& maximumPatchPredationRiskGlobal, CustomIndexedVector<Instar, PreciseDouble>& maximumPatchConspecificBiomassGlobal)
 {
 	searchTargetToTravelTo(landscape, getScopeAreaRadius(), maximumPatchEdibilityValueGlobal, maximumPatchPredationRiskGlobal, maximumPatchConspecificBiomassGlobal);
 	setAtDestination(true);
@@ -981,7 +987,7 @@ AnimalNonStatistical::Action AnimalNonStatistical::getNextAction() const
 }
 
 
-void AnimalNonStatistical::actionPlanning(Landscape* const landscape, const TimeStep numberOfTimeSteps, const PreciseDouble& timeStepsPerDay,
+void AnimalNonStatistical::actionPlanning(AnimalWorld* const landscape, const TimeStep numberOfTimeSteps, const PreciseDouble& timeStepsPerDay,
 		bool saveEdibilitiesFile, fmt::memory_buffer& edibilitiesText, CustomIndexedVector<Instar, PreciseDouble>& maximumPatchEdibilityValueGlobal,
 		CustomIndexedVector<Instar, PreciseDouble>& maximumPatchPredationRiskGlobal, 
 		CustomIndexedVector<Instar, PreciseDouble>& maximumPatchConspecificBiomassGlobal)
@@ -1091,7 +1097,7 @@ void AnimalNonStatistical::actionPlanning(Landscape* const landscape, const Time
 	{
 		auto ediblesIt = ediblesByEdibility.begin();
 
-		potencialPrey = ediblesIt->second;
+		feeding.getCandidates() = ediblesIt->second;
 		nextAction = Action::PREDATE;
 		return;
 	}
@@ -1118,7 +1124,7 @@ void AnimalNonStatistical::actionPlanning(Landscape* const landscape, const Time
 }
 
 
-void AnimalNonStatistical::actionExecution(Landscape* const landscape, const bool saveActivity, fmt::memory_buffer& activitiesText,
+void AnimalNonStatistical::actionExecution(AnimalWorld* const landscape, const bool saveActivity, fmt::memory_buffer& activitiesText,
 		const TimeStep numberOfTimeSteps, const PreciseDouble& timeStepsPerDay,
 		const bool saveMovements, 
 		fmt::memory_buffer& movementsText)
@@ -1158,15 +1164,13 @@ void AnimalNonStatistical::increaseActionsCounter()
 	actionsCurrentTimeStep++;
 }
 
-void AnimalNonStatistical::habitatShift(Landscape* const landscape)
+void AnimalNonStatistical::habitatShift(AnimalWorld* const landscape)
 {
-	PointSpatialTree cellPosition(getTargetNeighborToTravelTo().first.getAxisValues(), static_cast<const PointSpatialTree &>(getTerrainCell()->getPosition()).getDepth());
+	AnimalHabitat* targetCell = getHabitat().getCellAtSameResolution(getTargetNeighborToTravelTo().first);
 
-	TerrainCell * targetCell = getMutableTerrainCell()->getCell(cellPosition);
-
-	if(getMutableTerrainCell() != targetCell)
+	if(&getHabitat() != targetCell)
 	{
-		getMutableTerrainCell()->migrateAnimalTo(landscape, this, targetCell, getTargetNeighborToTravelTo().second);
+		getHabitat().migrateAnimalTo(landscape, this, targetCell, getTargetNeighborToTravelTo().second);
 	}
 	else
 	{
@@ -1238,16 +1242,16 @@ void AnimalNonStatistical::applyHandlingTime(const DryMass& foodMass, const bool
 
 const std::vector<std::tuple<Edible*, DryMass, bool>>& AnimalNonStatistical::getPotencialPrey() const
 {
-	return potencialPrey;
+	return feeding.getCandidates();
 }
 
 std::vector<std::tuple<Edible*, DryMass, bool>>& AnimalNonStatistical::getPotencialPrey()
 {
-	return potencialPrey;
+	return feeding.getCandidates();
 }
 
 bool AnimalNonStatistical::predate(const bool retaliation, const bool saveAnimalsEachDayPredationProbabilities, 
-		fmt::memory_buffer& predationProbabilitiesText, Landscape* const landscape, const TimeStep numberOfTimeSteps, 
+		fmt::memory_buffer& predationProbabilitiesText, AnimalWorld* const landscape, const TimeStep numberOfTimeSteps, 
 		const PreciseDouble& timeStepsPerDay, const bool competitionAmongResourceSpecies, 
 		CustomIndexedVector<Species::ID, unsigned int>& predationEventsOnOtherSpecies,
 		CustomIndexedVector<AnimalSpeciesID, uint64_t>& animalSpeciesMaximumPredationEncountersPerDay)
@@ -1267,7 +1271,7 @@ bool AnimalNonStatistical::predate(const bool retaliation, const bool saveAnimal
 		auto it = currentPotencialPrey.begin();
 
 		while (it != currentPotencialPrey.end()) {
-			const DryMass dryMassAvailable = static_cast<CellResourceInterface&>(*get<0>(*it)).calculateDryMassAvailable(get<2>(*it), &getPosition(), getInteractionAreaRadius());
+			const DryMass dryMassAvailable = get<0>(*it)->calculateAvailableDryMass(get<2>(*it), getPosition(), getInteractionAreaRadius());
 
 			if (dryMassAvailable >= landscape->getMinExploitableResource())
 			{
@@ -1374,14 +1378,14 @@ bool AnimalNonStatistical::predate(const bool retaliation, const bool saveAnimal
 }
 
 void AnimalNonStatistical::activateRetaliation(Edible* prey, const DryMass &targetDryMass, const bool saveAnimalsEachDayPredationProbabilities,
-		fmt::memory_buffer& predationProbabilitiesText, Landscape* const landscape, const TimeStep numberOfTimeSteps,
+		fmt::memory_buffer& predationProbabilitiesText, AnimalWorld* const landscape, const TimeStep numberOfTimeSteps,
 		const PreciseDouble& timeStepsPerDay, const bool competitionAmongResourceSpecies, 
 		CustomIndexedVector<Species::ID, unsigned int>& predationEventsOnOtherSpecies,
 		CustomIndexedVector<AnimalSpeciesID, uint64_t>& animalSpeciesMaximumPredationEncountersPerDay)
 {
 	auto currentPotencialPrey = getPotencialPrey();
 
-	potencialPrey = { make_tuple<>(prey, targetDryMass, true) };
+	feeding.getCandidates() = { make_tuple<>(prey, targetDryMass, true) };
 
 	bool success = predate(true, saveAnimalsEachDayPredationProbabilities, predationProbabilitiesText, landscape, numberOfTimeSteps,
 		timeStepsPerDay, competitionAmongResourceSpecies, predationEventsOnOtherSpecies, animalSpeciesMaximumPredationEncountersPerDay);
@@ -1390,7 +1394,7 @@ void AnimalNonStatistical::activateRetaliation(Edible* prey, const DryMass &targ
 		nextAction = Action::RETALIATION;
 	}
 	else {
-		potencialPrey = currentPotencialPrey;
+		feeding.getCandidates() = currentPotencialPrey;
 	}
 }
 
@@ -1419,7 +1423,7 @@ void AnimalNonStatistical::updateTimeStepsWithoutFood()
 	}
 }
 
-void AnimalNonStatistical::checkBreed(Landscape* const landscape, const TimeStep numberOfTimeSteps, AnimalNonStatistical &otherAnimal, const PreciseDouble& timeStepsPerDay)
+void AnimalNonStatistical::checkBreed(AnimalWorld* const landscape, const TimeStep numberOfTimeSteps, AnimalNonStatistical &otherAnimal, const PreciseDouble& timeStepsPerDay)
 {
 	// Variables to identify the male and female at mating
 	AnimalNonStatistical *matedMale, *matedFemale;
@@ -1451,11 +1455,11 @@ void AnimalNonStatistical::checkBreed(Landscape* const landscape, const TimeStep
 	if(matedMale->postBreeding(timeStepsPerDay))
 	{
 		// Change the status of the male to senesced
-		matedMale->getMutableTerrainCell()->changeAnimalToSenesced(landscape, matedMale, numberOfTimeSteps);
+		matedMale->getHabitat().changeAnimalToSenesced(landscape, matedMale, numberOfTimeSteps);
 	}
 }
 
-void AnimalNonStatistical::searchAnimalToBreed(Landscape* const landscape, const TimeStep numberOfTimeSteps, const PreciseDouble& timeStepsPerDay)
+void AnimalNonStatistical::searchAnimalToBreed(AnimalWorld* const landscape, const TimeStep numberOfTimeSteps, const PreciseDouble& timeStepsPerDay)
 {
 	vector<pair<const AnimalSearchParams&, AnimalFunctions>> animalFunctions;
 
@@ -1483,7 +1487,7 @@ void AnimalNonStatistical::searchAnimalToBreed(Landscape* const landscape, const
 	const PreciseDouble sectionSize = getSpecies()->getPoreUsePerInstar(getInstar());
 
 	if (getInteractionAreaRadius() > 0.0) {
-		getMutableTerrainCell()->applyFunctionToEdiblesInRadius(getPosition(), getInteractionAreaRadius(), animalFunctions, resourceFunctions, sectionSize);
+		getHabitat().applyFunctionToEdiblesInRadius(getPosition(), getInteractionAreaRadius(), animalFunctions, resourceFunctions, sectionSize);
 	}
 }
 
@@ -1507,7 +1511,7 @@ void AnimalNonStatistical::setInstarToEvaluateCells(const Instar& newInstarToEva
 	instarToEvaluateCells = newInstarToEvaluateCells;
 }
 
-void AnimalNonStatistical::searchAnimalsAndResourceToEat(Landscape* const landscape, vector<pair<PreciseDouble, vector<tuple<Edible*, DryMass, bool>>>>& ediblesByEdibility, const TimeStep numberOfTimeSteps, bool saveEdibilitiesFile, fmt::memory_buffer& edibilitiesText)
+void AnimalNonStatistical::searchAnimalsAndResourceToEat(AnimalWorld* const landscape, vector<pair<PreciseDouble, vector<tuple<Edible*, DryMass, bool>>>>& ediblesByEdibility, const TimeStep numberOfTimeSteps, bool saveEdibilitiesFile, fmt::memory_buffer& edibilitiesText)
 {
 	vector<pair<const AnimalSearchParams&, AnimalFunctions>> animalFunctions;
 
@@ -1541,7 +1545,7 @@ void AnimalNonStatistical::searchAnimalsAndResourceToEat(Landscape* const landsc
 	resourceFunctions.emplace_back(
 		getSpecies()->getPreySearchParams(getGrowthBuildingBlock().getInstar()).getResourceSearchParams(),
 		ResourceFunctions{
-			[this, &landscape, &resourcesSearched](CellResourceInterface& resource, bool fullCoverage, const PointContinuous* const sourcePosition, const PreciseDouble &radius) {
+			[this, &landscape, &resourcesSearched](AvailableResource& resource, bool fullCoverage, const PointContinuous* const sourcePosition, const PreciseDouble &radius) {
 				const DryMass dryMassAvailable = resource.calculateDryMassAvailable(fullCoverage, sourcePosition, radius);
 
 				if (dryMassAvailable >= landscape->getMinExploitableResource())
@@ -1550,7 +1554,7 @@ void AnimalNonStatistical::searchAnimalsAndResourceToEat(Landscape* const landsc
 
 					if (edibilityValue > 0.0)
 					{
-						resourcesSearched[resource.getSpecies()->getResourceSpeciesId()].push_back({
+						resourcesSearched[resource.getResourceSpeciesIndex()].push_back({
 							edibilityValue,
 							{ &resource, dryMassAvailable, fullCoverage }
 						});
@@ -1564,7 +1568,7 @@ void AnimalNonStatistical::searchAnimalsAndResourceToEat(Landscape* const landsc
 	if (getInteractionAreaRadius() > 0.0) {
 		const PreciseDouble sectionSize = getSpecies()->getPoreUsePerInstar(getInstar());
 
-		getMutableTerrainCell()->applyFunctionToEdiblesInRadius(getPosition(), getInteractionAreaRadius(), animalFunctions, resourceFunctions, sectionSize);
+		getHabitat().applyFunctionToEdiblesInRadius(getPosition(), getInteractionAreaRadius(), animalFunctions, resourceFunctions, sectionSize);
 	
 		if (!resourcesSearched.empty()) {
 			for (auto& resource : resourcesSearched) {
@@ -1617,7 +1621,7 @@ void AnimalNonStatistical::setGenomeFromMatedMale(const AnimalNonStatistical* ma
 	generationNumberFromMatedMale = matedMale->getGenerationNumberFromMaleParent();
 }
 
-void AnimalNonStatistical::doDefinitive(Landscape* const landscape, const bool saveGenetics, std::vector<fmt::memory_buffer>& geneticsText) {
+void AnimalNonStatistical::doDefinitive(AnimalWorld* const landscape, const bool saveGenetics, std::vector<fmt::memory_buffer>& geneticsText) {
 	id = landscape->generateEdibleId();
 
 	landscape->generateAnimalId();
@@ -1678,7 +1682,7 @@ void AnimalNonStatistical::setAgeOfLastMoultOrReproduction(const TimeStep newAge
 	ageOfLastMoultOrReproduction = newAgeOfLastMoultOrReproduction;
 }
 
-unsigned int AnimalNonStatistical::breedAsexually(Landscape* const landscape, unsigned int objectiveEggsNumber, const TimeStep numberOfTimeSteps, const bool saveGenetics, std::vector<fmt::memory_buffer>& geneticsText, const PreciseDouble& timeStepsPerDay, bool saveAnimalConstitutiveTraits, fmt::memory_buffer& traitsText)
+unsigned int AnimalNonStatistical::breedAsexually(AnimalWorld* const landscape, unsigned int objectiveEggsNumber, const TimeStep numberOfTimeSteps, const bool saveGenetics, std::vector<fmt::memory_buffer>& geneticsText, const PreciseDouble& timeStepsPerDay, bool saveAnimalConstitutiveTraits, fmt::memory_buffer& traitsText)
 {
 	DryMass offspringDryMass = getSpecies()->getGrowthBuildingBlock().getEggDryMass() + getSpecies()->getGrowthBuildingBlock().getEggDryMass().getValue()*getGenetics().getBaseIndividualTraits(BaseTraitType::factorEggMass).getPhenotypicValue();
 
@@ -1715,7 +1719,7 @@ unsigned int AnimalNonStatistical::breedAsexually(Landscape* const landscape, un
 			totalOffspringDryMass = totalOffspringDryMass + newOffspring->getGrowthBuildingBlock().getEggDryMassAtBirth();
 
 			newOffspring->setPosition(getPosition());
-			getMutableTerrainCell()->insertAnimal(landscape, newOffspring);
+			getHabitat().insertAnimal(landscape, newOffspring);
 
 			if (saveAnimalConstitutiveTraits)
 			{
@@ -1746,7 +1750,7 @@ unsigned int AnimalNonStatistical::breedAsexually(Landscape* const landscape, un
 
 	if(postBreeding(timeStepsPerDay))
 	{
-		getMutableTerrainCell()->changeAnimalToSenesced(landscape, this, numberOfTimeSteps);
+		getHabitat().changeAnimalToSenesced(landscape, this, numberOfTimeSteps);
 	}
 	else
 	{
@@ -1758,7 +1762,7 @@ unsigned int AnimalNonStatistical::breedAsexually(Landscape* const landscape, un
 }
 
 
-unsigned int AnimalNonStatistical::breedSexually(Landscape* const landscape, unsigned int objectiveEggsNumber, const TimeStep numberOfTimeSteps, const bool saveGenetics, std::vector<fmt::memory_buffer>& geneticsText, const PreciseDouble& timeStepsPerDay, bool saveAnimalConstitutiveTraits, fmt::memory_buffer& traitsText)
+unsigned int AnimalNonStatistical::breedSexually(AnimalWorld* const landscape, unsigned int objectiveEggsNumber, const TimeStep numberOfTimeSteps, const bool saveGenetics, std::vector<fmt::memory_buffer>& geneticsText, const PreciseDouble& timeStepsPerDay, bool saveAnimalConstitutiveTraits, fmt::memory_buffer& traitsText)
 {
 	DryMass offspringDryMass = getSpecies()->getGrowthBuildingBlock().getEggDryMass() + getSpecies()->getGrowthBuildingBlock().getEggDryMass().getValue()*getGenetics().getBaseIndividualTraits(BaseTraitType::factorEggMass).getPhenotypicValue();
 
@@ -1855,7 +1859,7 @@ unsigned int AnimalNonStatistical::breedSexually(Landscape* const landscape, uns
 			totalOffspringDryMass = totalOffspringDryMass + newOffspring->getGrowthBuildingBlock().getEggDryMassAtBirth();
 
 			newOffspring->setPosition(getPosition());
-			getMutableTerrainCell()->insertAnimal(landscape, newOffspring);
+			getHabitat().insertAnimal(landscape, newOffspring);
 
 			if (saveAnimalConstitutiveTraits)
 			{
@@ -1886,7 +1890,7 @@ unsigned int AnimalNonStatistical::breedSexually(Landscape* const landscape, uns
 
 	if(postBreeding(timeStepsPerDay))
 	{
-		getMutableTerrainCell()->changeAnimalToSenesced(landscape, this, numberOfTimeSteps);
+		getHabitat().changeAnimalToSenesced(landscape, this, numberOfTimeSteps);
 	}
 	else
 	{
@@ -1902,7 +1906,7 @@ void AnimalNonStatistical::setSpeciesGrowth(SpeciesGrowth* newSpeciesGrowth)
 	growthBuildingBlock.setSpeciesGrowth(newSpeciesGrowth);
 }
 
-void AnimalNonStatistical::isReadyToResumeFromPupaOrDecreasePupaTimer(Landscape* const landscape)
+void AnimalNonStatistical::isReadyToResumeFromPupaOrDecreasePupaTimer(AnimalWorld* const landscape)
 {
 	if(getMutableGrowthBuildingBlock().isReadyToResumeFromPupaOrDecreasePupaTimer())
 	{
@@ -1910,10 +1914,10 @@ void AnimalNonStatistical::isReadyToResumeFromPupaOrDecreasePupaTimer(Landscape*
 	}
 }
 
-void AnimalNonStatistical::isReadyToResumeFromDiapauseOrIncreaseDiapauseTimeSteps(Landscape* const landscape)
+void AnimalNonStatistical::isReadyToResumeFromDiapauseOrIncreaseDiapauseTimeSteps(AnimalWorld* const landscape)
 {
 	auto result = getMutableGrowthBuildingBlock().isReadyToResumeFromDiapauseOrIncreaseDiapauseTimeSteps(
-		getTerrainCell()->getPatchApplicator().getCellMoisture().getMoisture(), 
+		getCellEnvironment().getMoisture(), 
 		getSpecies()->getMinRelativeHumidityThreshold(getGrowthBuildingBlock().getInstar())
 	);
 
@@ -1933,7 +1937,7 @@ void AnimalNonStatistical::isReadyToResumeFromDiapauseOrIncreaseDiapauseTimeStep
 void AnimalNonStatistical::calculateGrowthModel(const PreciseDouble& timeStepsPerDay)
 {
 	getMutableGrowthBuildingBlock().calculateGrowthModel(
-		getGenetics().getBaseIndividualTraits(), getTerrainCell()->getPatchApplicator().getCellMoisture().getTemperature(), 
+		getGenetics().getBaseIndividualTraits(), getCellEnvironment().getTemperature(), 
 		getSpecies()->getTempFromLab(), timeStepsPerDay
 	);
 }
@@ -1943,7 +1947,7 @@ void AnimalNonStatistical::calculateGrowthCurves(const PreciseDouble& timeStepsP
 	getMutableGrowthBuildingBlock().calculateGrowthCurves(getGenetics().getBaseIndividualTraits(), getSpecies()->getFemaleMaxReproductionEvents(), timeStepsPerDay);
 }
 
-void AnimalNonStatistical::forceMolting(Landscape* const landscape, const TimeStep actualTimeStep, const PreciseDouble& timeStepsPerDay)
+void AnimalNonStatistical::forceMolting(AnimalWorld* const landscape, const TimeStep actualTimeStep, const PreciseDouble& timeStepsPerDay)
 {
 	auto result = getMutableGrowthBuildingBlock().forceMolting(getGenetics().getBaseIndividualTraits(), actualTimeStep, getGender(), timeStepsPerDay);
 	
@@ -2049,11 +2053,34 @@ void AnimalNonStatistical::forceReproduction(const TimeStep actualTimeStep, cons
 	getMutableGrowthBuildingBlock().forceReproduction(getReproCounter(), getSpecies()->getFemaleMaxReproductionEvents(), timeOfReproEvent, getAgeOfLastMoultOrReproduction(), pupaPeriodTime, getGenetics().getBaseIndividualTraits(BaseTraitType::factorEggMass).getPhenotypicValue(), actualTimeStep, getGenetics().getBaseIndividualTraits(BaseTraitType::growth).getPhenotypicValue(), getSpecies()->getTotFec(), lastEventIsMoult, timeStepsPerDay);
 }
 
-void AnimalNonStatistical::grow(Landscape* const landscape, const TimeStep actualTimeStep, const PreciseDouble& timeStepsPerDay)
+void AnimalNonStatistical::grow(AnimalWorld* const landscape, const TimeStep actualTimeStep, const PreciseDouble& timeStepsPerDay)
 {
+	class TransitionObserver final : public InstarTransitionObserver
+	{
+	public:
+		TransitionObserver(AnimalNonStatistical& animal, AnimalWorld* landscape) : animal(animal), landscape(landscape) {}
+
+		void beforeInstarChange() override { animal.getHabitat().eraseAnimal(&animal); }
+		void onInstarChanged(const Instar& newInstar) override
+		{
+			animal.setInstarToEvaluateCells(newInstar);
+			animal.updateVariablesAssociatedWithInstar();
+		}
+		void afterInstarChange() override
+		{
+			animal.getHabitat().insertAnimal(landscape, &animal);
+			animal.updateSignature();
+		}
+
+	private:
+		AnimalNonStatistical& animal;
+		AnimalWorld* landscape;
+	};
+
+	TransitionObserver transitionObserver(*this, landscape);
 	TimeStep pupaPeriodTime(Day(getGenetics().getBaseIndividualTraits(BaseTraitType::pupaPeriodTime).getPhenotypicValue()), timeStepsPerDay);
 
-	auto result = getMutableGrowthBuildingBlock().grow(landscape, this, getGender(), pupaPeriodTime, getReproCounter(), getSpecies()->getFemaleMaxReproductionEvents(), getGenetics().getBaseIndividualTraits(BaseTraitType::growth).getPhenotypicValue(), getSpecies()->getTotFec(), getSpecies()->getSexualType(), isMated(), actualTimeStep, getGenetics().getBaseIndividualTraits(BaseTraitType::energy_tank).getPhenotypicValue(), timeStepsPerDay);
+	auto result = getMutableGrowthBuildingBlock().grow(landscape->isDinosaurs(), transitionObserver, getGender(), pupaPeriodTime, getReproCounter(), getSpecies()->getFemaleMaxReproductionEvents(), getGenetics().getBaseIndividualTraits(BaseTraitType::growth).getPhenotypicValue(), getSpecies()->getTotFec(), getSpecies()->getSexualType(), isMated(), actualTimeStep, getGenetics().getBaseIndividualTraits(BaseTraitType::energy_tank).getPhenotypicValue(), timeStepsPerDay);
 
 	if(result.first.first)
 	{
@@ -2066,7 +2093,7 @@ void AnimalNonStatistical::grow(Landscape* const landscape, const TimeStep actua
 	}
 }
 
-unsigned int AnimalNonStatistical::breed(Landscape* const landscape, const TimeStep numberOfTimeSteps, const bool saveGenetics, std::vector<fmt::memory_buffer>& geneticsText, const PreciseDouble& timeStepsPerDay, bool saveAnimalConstitutiveTraits, fmt::memory_buffer& traitsText)
+unsigned int AnimalNonStatistical::breed(AnimalWorld* const landscape, const TimeStep numberOfTimeSteps, const bool saveGenetics, std::vector<fmt::memory_buffer>& geneticsText, const PreciseDouble& timeStepsPerDay, bool saveAnimalConstitutiveTraits, fmt::memory_buffer& traitsText)
 {
 	unsigned int currentEggBatchNumber = getGrowthBuildingBlock().computeEggBatchNumber(getGenetics().getBaseIndividualTraits(BaseTraitType::factorEggMass).getPhenotypicValue());
 
@@ -2097,7 +2124,7 @@ unsigned int AnimalNonStatistical::breed(Landscape* const landscape, const TimeS
 }
 
 
-void AnimalNonStatistical::dieFromBackground(Landscape* const landscape, const TimeStep numberOfTimeSteps, const PreciseDouble& timeStepsPerDay, const bool growthAndReproTest)
+void AnimalNonStatistical::dieFromBackground(AnimalWorld* const landscape, const TimeStep numberOfTimeSteps, const PreciseDouble& timeStepsPerDay, const bool growthAndReproTest)
 {
 	if(!growthAndReproTest) {
 		if(getSpecies()->getProbabilityDeathFromBackground(getGrowthBuildingBlock().getInstar()) > Random::randomUniform())
@@ -2152,27 +2179,12 @@ DryMass AnimalNonStatistical::turnIntoDryMass(const DryMass &targetDryMass, cons
 	return targetDryMass;
 }
 
-void AnimalNonStatistical::setCurrentPrey(const std::vector<std::tuple<Edible*, DryMass, bool>>& prey, Landscape* const landscape, const TimeStep numberOfTimeSteps, const PreciseDouble& timeStepsPerDay, const bool competitionAmongResourceSpecies, CustomIndexedVector<Species::ID, unsigned int>& predationEventsOnOtherSpecies)
+void AnimalNonStatistical::setCurrentPrey(const std::vector<std::tuple<Edible*, DryMass, bool>>& prey, AnimalWorld* const landscape, const TimeStep numberOfTimeSteps, const PreciseDouble& timeStepsPerDay, const bool competitionAmongResourceSpecies, CustomIndexedVector<Species::ID, unsigned int>& predationEventsOnOtherSpecies)
 {	
-	DryMass totalPreyDryMass(0.0);
+	const PredationContext context{landscape, numberOfTimeSteps, timeStepsPerDay, getId(), competitionAmongResourceSpecies};
+	const DryMass totalPreyDryMass = feeding.capture(prey, getRemainingVoracity(), getPosition(), getInteractionAreaRadius(), context);
 
-	for (auto& elem : prey) {
-		DryMass preyDryMass = get<0>(elem)->turnIntoDryMass(get<1>(elem), getRemainingVoracity());
-
-		if (get<0>(elem)->getSpecies()->isMobile())
-		{
-			static_cast<Animal&>(*get<0>(elem)).setNewLifeStage(landscape, LifeStage::PREDATED, numberOfTimeSteps, getId(), timeStepsPerDay);
-		}
-		else
-		{
-			static_cast<CellResourceInterface&>(*get<0>(elem)).substractBiomass(preyDryMass, get<2>(elem), getPosition(), getInteractionAreaRadius(), competitionAmongResourceSpecies);
-		}
-
-		totalPreyDryMass += preyDryMass;
-	}
-
-
-	currentPrey = Prey(get<0>(prey[0])->getSpecies()->getId(), get<0>(prey[0])->getGrowthBuildingBlock().getInstar(), totalPreyDryMass, computeHandlingTime(totalPreyDryMass, timeStepsPerDay), timeStepsPerDay);
+	feeding.setCurrentPrey(Prey(get<0>(prey[0])->getSpecies()->getId(), get<0>(prey[0])->getGrowthBuildingBlock().getInstar(), totalPreyDryMass, computeHandlingTime(totalPreyDryMass, timeStepsPerDay), timeStepsPerDay));
 
 
 	++predationEventsOnOtherSpecies[get<0>(prey[0])->getSpecies()->getId()];
@@ -2254,7 +2266,7 @@ Day AnimalNonStatistical::computeHandlingTime(const DryMass& preyDryMass, const 
 {
 	if(getSpecies()->getActivatedHandling())
 	{
-		PreciseDouble kelvinTemperature = getTerrainCell()->getPatchApplicator().getCellMoisture().getTemperature().getTemperatureKelvin();
+		PreciseDouble kelvinTemperature = getCellEnvironment().getTemperature().getTemperatureKelvin();
 
 		PreciseDouble log_ratio = calculateLogMassRatio(preyDryMass);
 		PreciseDouble lnHandlingTime = -1814 + 0.7261*log_ratio + 12.04*kelvinTemperature + (-0.02006)*pow(kelvinTemperature, 2);
@@ -2367,7 +2379,7 @@ PreciseDouble AnimalNonStatistical::calculateCellQuality(const AnimalNonStatisti
 	}
 }
 
-PreciseDouble AnimalNonStatistical::calculateCellQuality(const CellResourceInterface& prey, const DryMass& preyDryMass)
+PreciseDouble AnimalNonStatistical::calculateCellQuality(const AvailableResource& prey, const DryMass& preyDryMass)
 {
 	if(canEatResource(preyDryMass))
 	{
@@ -2391,7 +2403,7 @@ PreciseDouble AnimalNonStatistical::calculateEdibilityValue(const AnimalNonStati
 	}
 }
 
-PreciseDouble AnimalNonStatistical::calculateEdibilityValue(const CellResourceInterface& prey, const DryMass& preyDryMass)
+PreciseDouble AnimalNonStatistical::calculateEdibilityValue(const AvailableResource& prey, const DryMass& preyDryMass)
 {
 	if(canEatResource(preyDryMass))
 	{
@@ -2414,76 +2426,76 @@ BOOST_SERIALIZATION_ASSUME_ABSTRACT(AnimalNonStatistical)
 
 template <class Archive>
 void AnimalNonStatistical::serialize(Archive &ar, const unsigned int) {
-	ar & boost::serialization::base_object<Animal>(*this);
+	WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<Animal>(*this));
 
-	ar & previousNetGrowth;
+	WEAVER_SERIALIZE_FIELD(ar, previousNetGrowth);
 
-	ar & currentPrey;
+	WEAVER_SERIALIZE_FIELD(ar, feeding.getCurrentPrey());
 
-	ar & unbornTimeSteps;
+	WEAVER_SERIALIZE_FIELD(ar, unbornTimeSteps);
 	
-	ar & eatenToday;
+	WEAVER_SERIALIZE_FIELD(ar, eatenToday);
 
-	ar & growthBuildingBlock;
+	WEAVER_SERIALIZE_FIELD(ar, growthBuildingBlock);
 
-	ar & decisions;
+	WEAVER_SERIALIZE_FIELD(ar, decisions);
 
 	if (Archive::is_loading::value) {
 		decisions.setOwner(this);
 	}
 
-	ar & huntingMode;
+	WEAVER_SERIALIZE_FIELD(ar, huntingMode);
 
-	ar & voracity;
+	WEAVER_SERIALIZE_FIELD(ar, voracity);
 
-	ar & speed;
+	WEAVER_SERIALIZE_FIELD(ar, speed);
 
-	ar & scopeAreaRadius;
-	ar & searchAreaRadius;
-	ar & interactionAreaRadius;
+	WEAVER_SERIALIZE_FIELD(ar, scopeAreaRadius);
+	WEAVER_SERIALIZE_FIELD(ar, searchAreaRadius);
+	WEAVER_SERIALIZE_FIELD(ar, interactionAreaRadius);
 
-	ar & inBreedingZone;
+	WEAVER_SERIALIZE_FIELD(ar, inBreedingZone);
 
-	ar & inHabitatShiftBeforeBreeding;
-	ar & inHabitatShiftAfterBreeding;
+	WEAVER_SERIALIZE_FIELD(ar, inHabitatShiftBeforeBreeding);
+	WEAVER_SERIALIZE_FIELD(ar, inHabitatShiftAfterBreeding);
 
-	ar & atDestination;
-	ar & targetNeighborToTravelTo;
+	WEAVER_SERIALIZE_FIELD(ar, atDestination);
+	WEAVER_SERIALIZE_FIELD(ar, targetNeighborToTravelTo);
 
-	ar & idFromMatedMale;
-	ar & generationNumberFromMatedMale;
-	ar & mated;
-	ar & genomeFromMatedMale;
+	WEAVER_SERIALIZE_FIELD(ar, idFromMatedMale);
+	WEAVER_SERIALIZE_FIELD(ar, generationNumberFromMatedMale);
+	WEAVER_SERIALIZE_FIELD(ar, mated);
+	WEAVER_SERIALIZE_FIELD(ar, genomeFromMatedMale);
 
-	ar & instarToEvaluateCells;
+	WEAVER_SERIALIZE_FIELD(ar, instarToEvaluateCells);
 
-	ar & exhausted;
+	WEAVER_SERIALIZE_FIELD(ar, exhausted);
 
-	ar & distanceTravelled;
+	WEAVER_SERIALIZE_FIELD(ar, distanceTravelled);
 
-	ar & stepsAttempted;
+	WEAVER_SERIALIZE_FIELD(ar, stepsAttempted);
 
-	ar & totalPredationEncounters;
-	ar & predatedByID;
+	WEAVER_SERIALIZE_FIELD(ar, totalPredationEncounters);
+	WEAVER_SERIALIZE_FIELD(ar, predatedByID);
 
-	ar & predationEncountersCurrentDay;
+	WEAVER_SERIALIZE_FIELD(ar, predationEncountersCurrentDay);
 
-	ar & nextAction;
+	WEAVER_SERIALIZE_FIELD(ar, nextAction);
 
-	ar & actionsCurrentTimeStep;
+	WEAVER_SERIALIZE_FIELD(ar, actionsCurrentTimeStep);
 
-	ar & timeStepsWithoutFood;
-	ar & sated;
-	ar & ageOfLastMoultOrReproduction;
-	ar & dateOfDeath;
+	WEAVER_SERIALIZE_FIELD(ar, timeStepsWithoutFood);
+	WEAVER_SERIALIZE_FIELD(ar, sated);
+	WEAVER_SERIALIZE_FIELD(ar, ageOfLastMoultOrReproduction);
+	WEAVER_SERIALIZE_FIELD(ar, dateOfDeath);
 
-	ar & generationNumberFromFemaleParent;
-	ar & generationNumberFromMaleParent;
-	ar & idFromFemaleParent;
-	ar & idFromMaleParent;
-	ar & reproCounter;
-	ar & fecundity;
-	ar & ageOfFirstReproduction;
+	WEAVER_SERIALIZE_FIELD(ar, generationNumberFromFemaleParent);
+	WEAVER_SERIALIZE_FIELD(ar, generationNumberFromMaleParent);
+	WEAVER_SERIALIZE_FIELD(ar, idFromFemaleParent);
+	WEAVER_SERIALIZE_FIELD(ar, idFromMaleParent);
+	WEAVER_SERIALIZE_FIELD(ar, reproCounter);
+	WEAVER_SERIALIZE_FIELD(ar, fecundity);
+	WEAVER_SERIALIZE_FIELD(ar, ageOfFirstReproduction);
 }             
 
 // // Specialisation

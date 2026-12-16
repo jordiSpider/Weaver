@@ -19,9 +19,9 @@
 
 
 #include "App/Model/IBM/Landscape/LivingBeings/Species/Species.h"
-#include "App/Model/IBM/Landscape/LivingBeings/Species/Growth/Instar.h"
-#include "App/Model/IBM/Landscape/LivingBeings/StructuralUnits.h"
-#include "App/Model/IBM/Landscape/LivingBeings/TimeUnits.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Core/Instar.h"
+#include "Misc/Units/StructuralUnits.h"
+#include "Misc/Units/TimeUnits.h"
 #include "Misc/Types.h"
 
 

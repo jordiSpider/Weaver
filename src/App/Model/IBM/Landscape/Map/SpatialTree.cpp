@@ -1,7 +1,10 @@
 
 #include "App/Model/IBM/Landscape/Map/SpatialTree.h"
-#include "App/Model/IBM/Landscape/Landscape.h"
-#include "App/Manager/LogManager.h"
+#include "Misc/SerializationTrace.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/AnimalSpecies.h"
+#include "App/Model/IBM/Landscape/Map/MapWorld.h"
+#include "Misc/ProgressBar.h"
+#include "Misc/LogManager.h"
 #include "App/Model/IBM/Landscape/Map/Patches/Patch.h"
 #include "App/Model/IBM/Landscape/Map/Patches/ObstaclePorosityMaskGenerator.h"
 #include "App/Model/IBM/Landscape/Map/SpatialTree/TerrainCells/PatchApplicator/Obstacle/BranchCellObstacle.h"
@@ -238,6 +241,10 @@ SpatialTree::~SpatialTree()
     delete rootTerrainCell;
 }
 
+PointMap* SpatialTree::createPoint() const
+{
+    return new PointSpatialTree();
+}
 
 unsigned int SpatialTree::calculateMapDepth() const
 {
@@ -310,6 +317,31 @@ TerrainCell* SpatialTree::getCell(const PointMap& position) const
     return rootTerrainCell->getCell(PointSpatialTree(position.getAxisValues(), mapDepth - 1u));
 }
 
+vector<TerrainCell*> SpatialTree::getAdjacentCellsAtSameResolution(TerrainCell& cell) const
+{
+    vector<TerrainCell*> neighbours;
+    const PointSpatialTree& position = static_cast<const SpatialTreeTerrainCell&>(cell).getPosition();
+    const unsigned int axisSize = getAxisSize(position.getDepth());
+
+    for (unsigned char i = 0; i < DIMENSIONS; ++i)
+    {
+        const Axis axis = magic_enum::enum_cast<Axis>(i).value();
+        PointSpatialTree point = position;
+        if (position.get(axis) > 0u)
+        {
+            point.set(axis, position.get(axis) - 1u);
+            neighbours.push_back(cell.getCellAtSameResolution(point));
+        }
+        if (position.get(axis) < axisSize - 1u)
+        {
+            point.set(axis, position.get(axis) + 1u);
+            neighbours.push_back(cell.getCellAtSameResolution(point));
+        }
+    }
+
+    return neighbours;
+}
+
 void SpatialTree::update(const TimeStep& numberOfTimeSteps)
 {
     rootTerrainCell->update(numberOfTimeSteps, MAX_PARALLEL_DEPTH);
@@ -321,7 +353,7 @@ void SpatialTree::addAnimalSpecies(const AnimalSpecies& animalSpecies)
     rootTerrainCell->addAnimalSpecies(animalSpecies);
 }
 
-void SpatialTree::addResourceSpecies(Landscape* const landscape, vector<vector<vector<CellResource*>>>& landscapeResources, ResourceSpecies& resourceSpecies, ResourceSource* const resourceBaseSource)
+void SpatialTree::addResourceSpecies(MapWorld* const landscape, vector<vector<vector<CellResource*>>>& landscapeResources, ResourceSpecies& resourceSpecies, ResourceSource* const resourceBaseSource)
 {
     rootTerrainCell->addResourceSpecies(landscape, landscapeResources, resourceSpecies, resourceBaseSource);
 }
@@ -752,7 +784,7 @@ bool SpatialTree::isTraversable(const PointContinuous& start, const PointContinu
     return true;
 }
 
-bool SpatialTree::applyPatch(Landscape* const landscape, const Patch& patch, unsigned int seed)
+bool SpatialTree::applyPatch(MapWorld* const landscape, const Patch& patch, unsigned int seed)
 {
     bool applied;
     if(patch.getSource().getType() == PathSource::Type::Obstacle)
@@ -888,7 +920,7 @@ void SpatialTree::obtainSpeciesInhabitableTerrainCells(vector<CustomIndexedVecto
 }
 
 
-unsigned int SpatialTree::generateStatisticsPopulation(vector<CustomIndexedVector<Instar, vector<AnimalStatistical*>>>& animalsPopulation, Landscape* const landscape, vector<AnimalSpecies*>& existingAnimalSpecies, vector<CustomIndexedVector<Instar, vector<vector<TerrainCell*>::iterator>>> &mapSpeciesInhabitableTerrainCells, const TimeStep actualTimeStep, const PreciseDouble& timeStepsPerDay)
+unsigned int SpatialTree::generateStatisticsPopulation(vector<CustomIndexedVector<Instar, vector<AnimalStatistical*>>>& animalsPopulation, MapWorld* const landscape, vector<AnimalSpecies*>& existingAnimalSpecies, vector<CustomIndexedVector<Instar, vector<vector<TerrainCell*>::iterator>>> &mapSpeciesInhabitableTerrainCells, const TimeStep actualTimeStep, const PreciseDouble& timeStepsPerDay)
 {
     unsigned int populationSize = 0;
     animalsPopulation.resize(existingAnimalSpecies.size());
@@ -1030,18 +1062,18 @@ void SpatialTree::registerCells(std::vector<TerrainCell*>& terrainCells)
 
 
 
-BOOST_CLASS_EXPORT(SpatialTree)
+BOOST_CLASS_EXPORT_IMPLEMENT(SpatialTree)
 
 template <class Archive>
 void SpatialTree::serialize(Archive &ar, const unsigned int) {
-    ar & boost::serialization::base_object<Map>(*this);
+    WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<Map>(*this));
     
-    ar & mapDepth;
-    ar & MAX_PARALLEL_DEPTH;
-    ar & cellSizes;
-    ar & axisSizes;
+    WEAVER_SERIALIZE_FIELD(ar, mapDepth);
+    WEAVER_SERIALIZE_FIELD(ar, MAX_PARALLEL_DEPTH);
+    WEAVER_SERIALIZE_FIELD(ar, cellSizes);
+    WEAVER_SERIALIZE_FIELD(ar, axisSizes);
 
-    ar & rootTerrainCell;
+    WEAVER_SERIALIZE_FIELD(ar, rootTerrainCell);
 }
 
 // Specialisation

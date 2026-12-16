@@ -2,8 +2,9 @@
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Decisions/DecisionProbability/CellQualityBiomass.h"
 
 
-#include "App/Model/IBM/Landscape/LivingBeings/Animals/AnimalNonStatistical.h"
-#include "App/Model/IBM/Landscape/Map/TerrainCells/TerrainCell.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Animals/DecisionAgent.h"
+#include "App/Model/IBM/Landscape/Map/Geometry/Geometry.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Core/CellEnvironment.h"
 
 
 using namespace std;
@@ -27,7 +28,7 @@ CellQualityBiomass::~CellQualityBiomass()
 }
 
 
-PreciseDouble CellQualityBiomass::calculateValue(const AnimalNonStatistical& predator, const Edible& prey, const DryMass& preyDryMass) const
+PreciseDouble CellQualityBiomass::calculateValue(const DecisionAgent& predator, const Edible& prey, const DryMass& preyDryMass) const
 {
     return edibilityValue->calculateValue(predator, prey, preyDryMass) * calculateProximityProbability(predator, prey);
 }
@@ -39,17 +40,17 @@ void CellQualityBiomass::setEdibilityValue(const EdibilityValue* newEdibilityVal
 }
 
 
-PreciseDouble CellQualityBiomass::calculateProximityProbability(const AnimalNonStatistical& predator, const Edible& prey) const
+PreciseDouble CellQualityBiomass::calculateProximityProbability(const DecisionAgent& predator, const Edible& prey) const
 {
     PreciseDouble predatorPreyDistance;
 
     if(prey.getSpecies()->isMobile())
     {
-        predatorPreyDistance = Geometry::calculateDistanceBetweenPoints(predator.getPosition(), static_cast<const AnimalNonStatistical&>(prey).getPosition());
+        predatorPreyDistance = Geometry::calculateDistanceBetweenPoints(predator.getPosition(), static_cast<const DecisionAgent&>(prey).getPosition());
     }
     else
     {
-        predatorPreyDistance = Geometry::calculateDistanceBetweenPointAndPolygon(predator.getPosition(), prey.getTerrainCell()->getEffectiveArea());
+        predatorPreyDistance = Geometry::calculateDistanceBetweenPointAndPolygon(predator.getPosition(), prey.getCellEnvironment().getEffectiveArea());
     }
 
     if(predatorPreyDistance >= predator.getScopeAreaRadius())

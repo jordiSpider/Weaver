@@ -13,6 +13,7 @@
 
 
 #include <boost/serialization/access.hpp>
+#include "Misc/SerializationTrace.h"
 #include <boost/archive/binary_iarchive.hpp>
 #include <boost/archive/binary_oarchive.hpp>
 #include <fstream>
@@ -94,9 +95,9 @@ public:
     template<class Archive>
     void serialize(Archive & ar, const unsigned int version) {
         (void)version; // suppress unused parameter warning
-        ar & x;
-        ar & y;
-        ar & z;
+        WEAVER_SERIALIZE_FIELD(ar, x);
+        WEAVER_SERIALIZE_FIELD(ar, y);
+        WEAVER_SERIALIZE_FIELD(ar, z);
     }
 };
 

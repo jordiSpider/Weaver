@@ -29,7 +29,7 @@
 #include "App/Model/IBM/Landscape/Map/TerrainCells/PatchApplicator/CellElement.h"
 
 #include "Misc/CustomIndexedVector.h"
-#include "App/Model/IBM/Landscape/LivingBeings/Species/Growth/Instar.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Core/Instar.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/AnimalSpeciesID.h"
 #include "App/Model/IBM/Landscape/Map/Patches/Source/HabitatDomainSource.h"
 

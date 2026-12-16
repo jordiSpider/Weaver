@@ -85,4 +85,6 @@ private:
     PreciseDouble Linear(const PreciseDouble& k, const Day& t) const;
 };
 
+BOOST_CLASS_EXPORT_KEY(LinearIndividualGrowthModel)
+
 #endif /* LINEAR_INDIVIDUAL_GROWTH_MODEL_H_ */

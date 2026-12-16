@@ -37,115 +37,35 @@
 #include <map>
 
 #include "App/Model/IBM/Landscape/Map/Points/PointMap.h"
+#include "App/Model/IBM/Landscape/Map/Navigation/NavigationCell.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Core/CellEnvironment.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Animals/AnimalHabitat.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Animal.h"
 #include "Misc/Types.h"
 #include "App/Model/IBM/Maths/MathFunctions.h"
-#include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/AnimalSpecies.h"
 
 #include "App/Model/IBM/Landscape/Map/Geometry/Geometry.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Genetics/Traits/DefinitionSection/IndividualLevelTrait.h"
 #include "Misc/Utilities.h"
-#include "App/Model/IBM/Landscape/Map/TerrainCells/AnimalSearchParams.h"
-#include "App/Model/IBM/Landscape/Map/TerrainCells/ResourceSearchParams.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Search/AnimalSearchParams.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Search/ResourceSearchParams.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/AnimalNonStatistical.h"
-#include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Gender.h"
-#include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/LifeStage.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Core/Gender.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Core/LifeStage.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/AnimalSpeciesID.h"
-#include "App/Model/IBM/Landscape/LivingBeings/StructuralUnits.h"
-#include "App/Model/IBM/Landscape/LivingBeings/TimeUnits.h"
+#include "Misc/Units/StructuralUnits.h"
+#include "Misc/Units/TimeUnits.h"
 #include "App/Model/IBM/Maths/Random.h"
 #include "App/Model/IBM/Landscape/Map/TerrainCells/PatchApplicator/PatchApplicator.h"
 #include "App/Model/IBM/Landscape/Map/TerrainCells/CellValue.h"
 #include "App/Model/IBM/Landscape/Map/TerrainCells/PatchApplicator/Resources/CellResource.h"
 #include "Misc/Maths/PreciseDouble.h"
 
+class AnimalSpecies;
 class Map;
 
 
 
-/**
- * @typedef ConstAnimalVector
- * @brief Vector of constant pointers to Animal.
- */
-typedef std::vector<const Animal*> ConstAnimalVector;
-
-/**
- * @typedef AnimalVector
- * @brief Vector of pointers to Animal.
- */
-typedef std::vector<Animal*> AnimalVector;
-
-/**
- * @typedef PartialCoverageAnimals
- * @brief Partial coverage structure for animal search.
- */
-typedef std::vector<std::unique_ptr<AnimalVector>> PartialCoverageAnimals;
-
-/**
- * @typedef FullCoverageAnimals
- * @brief Full coverage structure for animal search.
- */
-typedef std::vector<std::unique_ptr<std::vector<AnimalVector*>>> FullCoverageAnimals;
-
-/**
- * @typedef SearchableAnimals
- * @brief Pair of partial and full coverage animal vectors.
- */
-typedef std::pair<std::unique_ptr<PartialCoverageAnimals>, std::unique_ptr<FullCoverageAnimals>> SearchableAnimals;
-
-/**
- * @typedef ResourcesOnRadius
- * @brief Vector storing resource quantities within a search radius.
- */
-typedef std::vector<DryMass> ResourcesOnRadius;
-
-/**
- * @typedef SearchableResources
- * @brief Map of resources with their biomass values for searching.
- */
-typedef std::unordered_map<CellResourceInterface*, DryMass> SearchableResources;
-
-/**
- * @typedef EdiblesOnRadius
- * @brief Pair of resources and animals within a radius.
- */
-typedef std::pair<std::unique_ptr<ResourcesOnRadius>, SearchableAnimals> EdiblesOnRadius;
-
-/**
- * @typedef SearchableEdibles
- * @brief Pair of searchable resources and searchable animals.
- */
-typedef std::pair<std::unique_ptr<SearchableResources>, SearchableAnimals> SearchableEdibles;
-
-/**
- * @typedef PreviousAnimalFunctions
- * @brief Functions to apply to animals before main processing.
- */
-using PreviousAnimalFunctions = std::vector<std::function<void(AnimalVector&)>>;
-
-/**
- * @typedef IndividualFunctions
- * @brief Functions to apply to individual animals.
- */
-using IndividualFunctions = std::vector<std::function<void(Animal&)>>;
-
-/**
- * @typedef PostAnimalFunctions
- * @brief Functions to apply to animals after main processing.
- */
-using PostAnimalFunctions = std::vector<std::function<void(AnimalVector&)>>;
-
-/**
- * @typedef AnimalFunctions
- * @brief Tuple of previous, individual, and post animal functions.
- */
-using AnimalFunctions = std::tuple<PreviousAnimalFunctions, IndividualFunctions, PostAnimalFunctions>;
-
-/**
- * @typedef ResourceFunctions
- * @brief Vector of functions to apply to resources.
- */
-using ResourceFunctions = std::vector<std::function<void(CellResourceInterface&, bool, const PointContinuous* const, const PreciseDouble&)>>;
 
 
 /**
@@ -157,7 +77,7 @@ using ResourceFunctions = std::vector<std::function<void(CellResourceInterface&,
  * It provides methods to insert, remove, or update animals and resources,
  * apply functions to them, and manage patches and search operations.
  */
-class TerrainCell
+class TerrainCell : public NavigationCell, public CellEnvironment, public AnimalHabitat
 {
 protected:
     PatchApplicator* patchApplicator;  ///< Pointer to the patch applicator.
@@ -189,7 +109,7 @@ protected:
      * @param timeStepsPerDay Number of simulation steps per day.
      * @return Created animal.
      */
-    virtual AnimalNonStatistical* createAnimal(Landscape* const landscape, const Instar &instar, AnimalSpecies* animalSpecies, const Genome* const genome, const bool saveGenetics, std::vector<fmt::memory_buffer>& geneticsText, const TimeStep actualTimeStep, const PreciseDouble& timeStepsPerDay)=0;
+    virtual AnimalNonStatistical* createAnimal(AnimalWorld* const landscape, const Instar &instar, AnimalSpecies* animalSpecies, const Genome* const genome, const bool saveGenetics, std::vector<fmt::memory_buffer>& geneticsText, const TimeStep actualTimeStep, const PreciseDouble& timeStepsPerDay)=0;
 
     virtual std::optional<PointContinuous> generateAnimalPosition(const AnimalSpecies* animalSpecies, const Instar &instar, const Map& map) const;
     
@@ -235,7 +155,7 @@ public:
      * @brief Returns the position of the cell.
      * @return Reference to the cell's position
      */
-    virtual const PointMap& getPosition() const;
+    virtual const PointMap& getPosition() const override;
 
     /**
      * @brief Returns a mutable reference to the cell's position.
@@ -271,7 +191,11 @@ public:
      * @brief Returns the effective area polygon of the cell.
      * @return Reference to effective area
      */
-    const RingModel& getEffectiveArea() const;
+    const RingModel& getEffectiveArea() const override;
+
+    const Temperature& getTemperature() const override;
+
+    const PreciseDouble& getMoisture() const override;
 
     /**
      * @brief Generates the effective area polygon for the cell.
@@ -287,7 +211,7 @@ public:
      * @param targetAnimal Animal to change
      * @param numberOfTimeSteps Number of time steps for aging
      */
-    void changeAnimalToSenesced(Landscape* const landscape, Animal* targetAnimal, const TimeStep numberOfTimeSteps);
+    void changeAnimalToSenesced(AnimalWorld* const world, Animal* targetAnimal, const TimeStep numberOfTimeSteps) override;
 
     /**
      * @brief Calculates Manhattan distance from this cell to a given point.
@@ -320,7 +244,7 @@ public:
      * @param allAnimalsSearchParams Search parameters for animals (needed for interactions)
      * @param timeStepsPerDay Simulation time steps per day
      */
-    virtual void addResourceSpecies(Landscape* const landscape, std::vector<std::vector<std::vector<CellResource*>>>& landscapeResources, ResourceSpecies& resourceSpecies, ResourceSource* const resourceBaseSource);
+    virtual void addResourceSpecies(MapWorld* const landscape, std::vector<std::vector<std::vector<CellResource*>>>& landscapeResources, ResourceSpecies& resourceSpecies, ResourceSource* const resourceBaseSource);
 
     /**
      * @brief Deserializes and restores sources applied to this terrain cell.
@@ -359,14 +283,14 @@ public:
      * @param newTerrainCell Pointer to the destination terrain cell
      * @param newPosition Continuous position of the animal in the new cell
      */
-    virtual void migrateAnimalTo(Landscape* const landscape, Animal* animalToMigrate, TerrainCell* newTerrainCell, const PointContinuous &newPosition)=0;
+    virtual void migrateAnimalTo(AnimalWorld* const world, Animal* animalToMigrate, AnimalHabitat* newHabitat, const PointContinuous &newPosition) override =0;
 
     /**
      * @brief Returns the continuous center point of the terrain cell.
      * 
      * @return Reference to the center point
      */
-    const PointContinuous& getCenter() const;
+    const PointContinuous& getCenter() const override;
 
     virtual void registerCells(std::vector<TerrainCell*>& terrainCells, unsigned int numberOfCellsPerAxis);
 
@@ -488,12 +412,14 @@ public:
     )=0;
 
     /**
-     * @brief Returns a pointer to a cell at the specified map position.
-     * 
-     * @param dstPos Destination cell position
-     * @return Pointer to the TerrainCell at that position
+     * @brief Returns the cell at the given coordinates at this cell's resolution.
+     *
+     * @param dstPos Destination cell coordinates at the current resolution
+     * @return Pointer to the destination TerrainCell
      */
-    virtual TerrainCell* getCell(const PointMap &dstPos)=0;
+    virtual TerrainCell* getCellAtSameResolution(const PointMap& dstPos) override =0;
+
+    virtual void propagateResourceBiomassSubtraction(const ResourceSpecies::ResourceID& resourceSpeciesId, const DryMass& dryMass)=0;
 
     /**
      * @brief Inserts an animal into this cell.
@@ -501,7 +427,7 @@ public:
      * @param landscape Pointer to the landscape
      * @param newAnimal Pointer to the new animal
      */
-    void insertAnimal(Landscape* const landscape, Animal* const newAnimal);
+    void insertAnimal(AnimalWorld* const world, Animal* const newAnimal) override;
     
     /**
      * @brief Inserts a new animal randomly into the cell.
@@ -516,7 +442,7 @@ public:
      * @param timeStepsPerDay Simulation time steps per day
      * @return Tuple containing success, old cell, new cell, pointer to animal, and index
      */
-    std::tuple<bool, TerrainCell*, TerrainCell*, Animal*> randomInsertAnimal(Landscape* const landscape, const Instar &instar, AnimalSpecies* animalSpecies, const bool isStatistical, const Genome* const genome, const bool saveGenetics, std::vector<fmt::memory_buffer>& geneticsText, const TimeStep actualTimeStep, const PreciseDouble& timeStepsPerDay);
+    std::tuple<bool, TerrainCell*, TerrainCell*, Animal*> randomInsertAnimal(MapWorld* const landscape, const Instar &instar, AnimalSpecies* animalSpecies, const bool isStatistical, const Genome* const genome, const bool saveGenetics, std::vector<fmt::memory_buffer>& geneticsText, const TimeStep actualTimeStep, const PreciseDouble& timeStepsPerDay);
     
     /**
      * @brief Adds an animal to internal storage structures.
@@ -530,7 +456,7 @@ public:
      * 
      * @param animalToRemove Pointer to the animal to remove
      */
-    void eraseAnimal(Animal* const animalToRemove);
+    void eraseAnimal(Animal* const animalToRemove) override;
     
     /**
      * @brief Removes all animals from the cell.
@@ -552,17 +478,16 @@ public:
     virtual void update(const TimeStep& numberOfTimeSteps, unsigned int maxParallelDepth);
 
     /**
-     * @brief Gets the neighboring cells within a radius for a specific animal evaluation.
-     * 
+     * @brief Gets neighboring cells at this cell's resolution for an animal evaluation.
+     *
      * @param bestEvaluations Output vector with best evaluated cells
      * @param sourcePosition Center of search
      * @param radius Radius to consider
-     * @param searchDepth Maximum search depth
      * @param searchNeighborsWithFemales Whether to prioritize neighbors with females
      * @param animalWhoIsEvaluating Pointer to the evaluating animal
      */
-    virtual void getNeighboursCellsOnRadius(
-        std::vector<CellValue>& bestEvaluations, const PointContinuous &sourcePosition, const PreciseDouble &radius, const size_t searchDepth, bool searchNeighborsWithFemales, bool searchNeighborsWithMales, AnimalNonStatistical* animalWhoIsEvaluating, CustomIndexedVector<Instar, PreciseDouble>& maximumPatchEdibilityValueGlobal, CustomIndexedVector<Instar, PreciseDouble>& maximumPatchPredationRiskGlobal, CustomIndexedVector<Instar, PreciseDouble>& maximumPatchConspecificBiomassGlobal
+    virtual void getNeighboursAtSameResolution(
+        std::vector<CellValue>& bestEvaluations, const PointContinuous& sourcePosition, const PreciseDouble& radius, bool searchNeighborsWithFemales, bool searchNeighborsWithMales, AnimalNonStatistical* animalWhoIsEvaluating, CustomIndexedVector<Instar, PreciseDouble>& maximumPatchEdibilityValueGlobal, CustomIndexedVector<Instar, PreciseDouble>& maximumPatchPredationRiskGlobal, CustomIndexedVector<Instar, PreciseDouble>& maximumPatchConspecificBiomassGlobal
     )=0;
 
     /**

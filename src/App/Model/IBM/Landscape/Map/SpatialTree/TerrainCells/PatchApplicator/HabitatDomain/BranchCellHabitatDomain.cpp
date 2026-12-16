@@ -1,5 +1,6 @@
 
 #include "App/Model/IBM/Landscape/Map/SpatialTree/TerrainCells/PatchApplicator/HabitatDomain/BranchCellHabitatDomain.h"
+#include "Misc/SerializationTrace.h"
 
 #include "App/Model/IBM/Landscape/Map/SpatialTree/TerrainCells/BranchTerrainCell.h"
 
@@ -68,15 +69,12 @@ void BranchCellHabitatDomain::applyBranch(BranchTerrainCell* const summaryTerrai
         }
     }
 }
-
-
-
-BOOST_CLASS_EXPORT(BranchCellHabitatDomain)
+BOOST_CLASS_EXPORT_IMPLEMENT(BranchCellHabitatDomain)
 
 template <class Archive>
 void BranchCellHabitatDomain::serialize(Archive &ar, const unsigned int) 
 {
-    ar & boost::serialization::base_object<CellHabitatDomainInterface>(*this);
+    WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<CellHabitatDomainInterface>(*this));
 }
 
 // Specialisation

@@ -1,5 +1,6 @@
 
 #include "App/Model/IBM/Landscape/Map/TerrainCells/PatchApplicator/Resources/Growth/CellResourceInterfaceGrowth.h"
+#include "Misc/SerializationTrace.h"
 
 
 using namespace std;
@@ -64,7 +65,7 @@ BOOST_SERIALIZATION_ASSUME_ABSTRACT(CellResourceInterfaceGrowth)
 
 template <class Archive>
 void CellResourceInterfaceGrowth::serialize(Archive &ar, const unsigned int) {
-	ar & boost::serialization::base_object<EdibleGrowth>(*this);
+	WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<EdibleGrowth>(*this));
 }
 
 // // Specialisation

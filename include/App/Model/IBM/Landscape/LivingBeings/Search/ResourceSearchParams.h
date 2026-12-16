@@ -14,7 +14,7 @@
 #include <ostream>
 
 #include "App/Model/IBM/Landscape/LivingBeings/Resources/Species/ResourceSpecies.h"
-#include "App/Model/IBM/Landscape/Map/TerrainCells/PatchApplicator/Resources/CellResourceInterface.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Search/ResourceSignature.h"
 
 
 /**
@@ -67,7 +67,7 @@ public:
 
     void init();
 
-    bool matches(const CellResourceInterface& resource) const noexcept;
+    bool matches(const ResourceSignature& signature) const noexcept;
 };
 
 #endif /* RESOURCE_SEARCH_PARAMS_H_ */

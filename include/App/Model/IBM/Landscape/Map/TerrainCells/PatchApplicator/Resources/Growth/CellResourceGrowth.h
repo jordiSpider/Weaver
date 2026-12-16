@@ -16,7 +16,7 @@
 #include "App/Model/IBM/Landscape/Map/TerrainCells/PatchApplicator/Resources/Growth/CellResourceInterfaceGrowth.h"
 
 
-class Landscape;
+class MapWorld;
 
 
 /**
@@ -70,7 +70,7 @@ public:
      * @param temperature Current temperature in the cell.
      * @return WetMass gained during growth.
      */
-	WetMass growth(Landscape* const landscape, const PreciseDouble& moisture, const Temperature& temperature);
+	WetMass growth(MapWorld* const landscape, const PreciseDouble& moisture, const Temperature& temperature);
 
 	/**
      * @brief Add biomass to the resource.
@@ -158,5 +158,7 @@ protected:
      */
 	WetMass calculateAvailableCapacity(const bool competitionAmongResourceSpecies) const;
 };
+
+BOOST_CLASS_EXPORT_KEY(CellResourceGrowth)
 
 #endif /* CELL_RESOURCE_GROWTH_H_ */

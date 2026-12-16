@@ -21,13 +21,12 @@
 
 
 #include "App/Model/IBM/Landscape/LivingBeings/Resources/Species/ResourceSpecies.h"
-#include "App/Model/IBM/Landscape/LivingBeings/Edible.h"
-#include "App/Model/IBM/Landscape/Map/SpatialTree/Points/PointSpatialTree.h"
+#include "App/Model/IBM/Landscape/LivingBeings/AvailableResource.h"
 #include "App/Model/IBM/Landscape/Map/TerrainCells/PatchApplicator/Resources/Growth/CellResourceInterfaceGrowth.h"
 #include "App/Model/IBM/Landscape/Map/Geometry/Geometry.h"
 #include "App/Model/IBM/Landscape/Map/TerrainCells/PatchApplicator/CellElement.h"
 #include "App/Model/IBM/Landscape/Map/Patches/Source/ResourceSource.h"
-#include "App/Model/IBM/Landscape/Map/TerrainCells/PatchApplicator/Resources/ResourceSignature.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Search/ResourceSignature.h"
 
 
 
@@ -42,7 +41,7 @@
  *
  * @see Edible, CellElement
  */
-class CellResourceInterface : public Edible, public CellElement
+class CellResourceInterface : public AvailableResource, public CellElement
 {
 protected:
     ResourceSignature signature;
@@ -105,6 +104,8 @@ public:
      */
 	const ResourceSpecies* getSpecies() const;
 
+	size_t getResourceSpeciesIndex() const override;
+
 	/**
      * @brief Get a mutable pointer to the resource species.
      *
@@ -136,7 +137,10 @@ public:
      * @param radius Radius around the source position.
      * @return Amount of dry mass available.
      */
-	virtual DryMass calculateDryMassAvailable(const bool fullCoverage, const PointContinuous* const sourcePosition, const PreciseDouble &radius) const=0;
+	virtual DryMass calculateDryMassAvailable(const bool fullCoverage, const PointContinuous* const sourcePosition, const PreciseDouble &radius) const override=0;
+	DryMass calculateAvailableDryMass(bool fullCoverage, const PointContinuous& position, const PreciseDouble& radius) const override;
+	void onPredated(const DryMass& mass, bool fullCoverage, const PointContinuous& position,
+		const PreciseDouble& radius, const PredationContext& context) override;
 
 	/// Deserialize applied resource sources for this cell.
 	virtual void deserializeCellResource(std::vector<std::pair<size_t, ResourceSource*>>& appliedResource)=0;

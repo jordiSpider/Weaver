@@ -20,7 +20,7 @@
 #include "App/Model/IBM/Landscape/Map/SpatialTree/Points/PointSpatialTree.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Animal.h"
 #include "Exceptions/LineInfoException.h"
-#include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/LifeStage.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Core/LifeStage.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/AnimalSpeciesID.h"
 
 
@@ -119,5 +119,7 @@ public:
     template <class Archive>
     void serialize(Archive &ar, const unsigned int version);
 };
+
+BOOST_CLASS_EXPORT_KEY(RootTerrainCell)
 
 #endif /* ROOT_TERRAINCELL_H_ */

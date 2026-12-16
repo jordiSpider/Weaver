@@ -1,4 +1,5 @@
 #include "App/Model/IBM/Landscape/LivingBeings/Species/Growth/SpeciesGrowth.h"
+#include "Misc/SerializationTrace.h"
 
 
 using namespace std;
@@ -75,11 +76,11 @@ BOOST_SERIALIZATION_ASSUME_ABSTRACT(SpeciesGrowth)
 
 template <class Archive>
 void SpeciesGrowth::serialize(Archive &ar, const unsigned int) {
-	ar & numberOfInstars;
-	ar & instarsRange;
-	ar & lastInstar;
+	WEAVER_SERIALIZE_FIELD(ar, numberOfInstars);
+	WEAVER_SERIALIZE_FIELD(ar, instarsRange);
+	WEAVER_SERIALIZE_FIELD(ar, lastInstar);
 
-	ar & conversionToWetMass;
+	WEAVER_SERIALIZE_FIELD(ar, conversionToWetMass);
 }
 
 // // Specialisation

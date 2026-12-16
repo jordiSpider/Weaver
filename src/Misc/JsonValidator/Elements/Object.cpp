@@ -1,6 +1,7 @@
 #include "Misc/JsonValidator/Elements/Object.h"
 
 #include "Misc/JsonValidator/Elements/ElementFactory.h"
+#include "Misc/JsonValidator/Operators.h"
 
 
 using namespace std;
@@ -340,14 +341,9 @@ void Object::validateElement(const json& config) const
 
 	
 	for(const auto& [key, value] : properties) {
-        try
-        {
-            config.at(key);
-        }
-        catch(const std::out_of_range&)
-        {	
-	        throwValidatorConfigJSONException("." + key + "': Required item '" + key + "' not found");
-        }
+		if(!config.contains(key)) {
+			throwValidatorConfigJSONException("." + key + "': Required item '" + key + "' not found");
+		}
     }
 
 
@@ -485,17 +481,19 @@ void Object::validateElement(const json& config) const
 		const auto& value = item.value();
         try
         {
+			const Element* property;
 			if(modifiedProperties.contains(key)) {
-				modifiedProperties.at(key)->validate(value);
+				property = modifiedProperties.at(key);
 			}
 			else {
 				if(matchedProperties.contains(key)) {
-					matchedProperties.at(key)->validate(value);
+					property = matchedProperties.at(key);
 				}
 				else {
-					properties.at(key)->validate(value);
+					property = properties.at(key);
 				}
 			}
+			if(!property->isNullProperty()) property->validate(value);
         }
         catch(ValidatorConfigJSONException& e)
         {

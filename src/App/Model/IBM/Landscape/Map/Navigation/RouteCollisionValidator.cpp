@@ -1,10 +1,10 @@
 #include "App/Model/IBM/Landscape/Map/Navigation/RouteCollisionValidator.h"
 
-#include "App/Model/IBM/Landscape/Map/Map.h"
+#include "App/Model/IBM/Landscape/Map/Navigation/NavigationEnvironment.h"
 
 using namespace std;
 
-RouteCollisionValidator::RouteCollisionValidator(const Map& map)
+RouteCollisionValidator::RouteCollisionValidator(const NavigationEnvironment& map)
 	: map(map)
 {
 }

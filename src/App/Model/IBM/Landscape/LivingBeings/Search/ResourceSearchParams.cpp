@@ -1,5 +1,5 @@
 
-#include "App/Model/IBM/Landscape/Map/TerrainCells/ResourceSearchParams.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Search/ResourceSearchParams.h"
 
 
 using namespace std;
@@ -55,7 +55,7 @@ void ResourceSearchParams::init()
     }
 }
 
-bool ResourceSearchParams::matches(const CellResourceInterface& resource) const noexcept
+bool ResourceSearchParams::matches(const ResourceSignature& signature) const noexcept
 {
-    return validSignaturesBitmask[resource.getSignature().getValue()];
+    return validSignaturesBitmask[signature.getValue()];
 }

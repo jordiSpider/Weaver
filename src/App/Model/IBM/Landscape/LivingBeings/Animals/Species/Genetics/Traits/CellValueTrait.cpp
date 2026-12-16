@@ -1,4 +1,5 @@
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Genetics/Traits/CellValueTrait.h"
+#include "Misc/SerializationTrace.h"
 
 
 using namespace std;
@@ -111,11 +112,11 @@ string CellValueTrait::getJsonFieldName()
 }
 
 
-BOOST_CLASS_EXPORT(CellValueTrait)
+BOOST_CLASS_EXPORT_IMPLEMENT(CellValueTrait)
 
 template <class Archive>
 void CellValueTrait::serialize(Archive &ar, const unsigned int) {
-	ar & boost::serialization::base_object<Trait>(*this);
+	WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<Trait>(*this));
 } 
 
 // Specialisation

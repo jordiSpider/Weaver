@@ -1,4 +1,5 @@
 #include "App/Model/IBM/Landscape/Map/Patches/Source/ResourceSource.h"
+#include "Misc/SerializationTrace.h"
 
 
 using namespace std;
@@ -108,18 +109,18 @@ BOOST_CLASS_EXPORT(ResourceSource)
 
 template<class Archive>
 void ResourceSource::serialize(Archive & ar, const unsigned int) {
-    ar & boost::serialization::base_object<PathSource>(*this);
+    WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<PathSource>(*this));
 
-	ar & resourceSpeciesId;
-	ar & resourceSpeciesName;
+	WEAVER_SERIALIZE_FIELD(ar, resourceSpeciesId);
+	WEAVER_SERIALIZE_FIELD(ar, resourceSpeciesName);
 
-    ar & resourceMaximumCapacity;
-    ar & edibleFractionOfMaxCarryingCapacity;
-	ar & minimumEdibleBiomass;
+    WEAVER_SERIALIZE_FIELD(ar, resourceMaximumCapacity);
+    WEAVER_SERIALIZE_FIELD(ar, edibleFractionOfMaxCarryingCapacity);
+	WEAVER_SERIALIZE_FIELD(ar, minimumEdibleBiomass);
 
-    ar & patchSpread;
+    WEAVER_SERIALIZE_FIELD(ar, patchSpread);
 
-    ar & growthDynamics;
+    WEAVER_SERIALIZE_FIELD(ar, growthDynamics);
 }
 
 // Specialisation

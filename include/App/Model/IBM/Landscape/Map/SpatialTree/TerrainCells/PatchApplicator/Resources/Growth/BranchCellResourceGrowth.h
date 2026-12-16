@@ -66,4 +66,6 @@ protected:
     WetMass minimumEdibleBiomass;
 };
 
+BOOST_CLASS_EXPORT_KEY(BranchCellResourceGrowth)
+
 #endif /* BRANCH_CELL_RESOURCE_GROWTH_H_ */

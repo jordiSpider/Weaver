@@ -1,4 +1,5 @@
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Genetics/Genetics.h"
+#include "Misc/SerializationTrace.h"
 
 
 #include <fmt/compile.h>
@@ -221,9 +222,9 @@ void Genetics::tune(const Temperature& temperature, const TimeStep actualTimeSte
 template <class Archive>
 void Genetics::serialize(Archive &ar, const unsigned int) 
 {
-	ar & genome;
+	WEAVER_SERIALIZE_FIELD(ar, genome);
 
-	ar & allIndividualTraits;
+	WEAVER_SERIALIZE_FIELD(ar, allIndividualTraits);
 }
 
 // Specialisation

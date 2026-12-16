@@ -14,6 +14,7 @@
 #include <windows.h>
 #endif
 
+#include "App/Manager/TbbManager.h"
 #include "App/Model/Model.h"
 #include "App/View/Console.h"
 
@@ -60,7 +61,7 @@ int runCLI(int argc, char ** argv)
 	unsigned int requestedThreads;
 
 	options.add_options("Common")
-		("mode", "Description mode", cxxopts::value<string>(mode)->default_value("FromConfig"))
+		("mode", "Execution mode: FromConfig, FromTextCheckpoint, FromBinaryCheckpoint (prompts if omitted)", cxxopts::value<string>(mode))
 		("I,input_config", "Description input config", cxxopts::value<string>(inputConfig)->default_value(""))
 		("O,output_folder", "Description output folder", cxxopts::value<string>(outputFolder)->default_value(""))
 		("silent", "Run the program in silent mode", cxxopts::value<bool>(silent)->implicit_value("true"))
@@ -100,6 +101,8 @@ int runCLI(int argc, char ** argv)
 
 int main(int argc, char ** argv)
 {
+	TbbManager::ShutdownGuard tbbShutdownGuard;
+
 	cout << setprecision(numeric_limits<double>::max_digits10) << fixed;
 	cerr << setprecision(numeric_limits<double>::max_digits10) << fixed;
 

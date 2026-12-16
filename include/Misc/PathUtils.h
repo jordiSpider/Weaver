@@ -23,6 +23,18 @@
  */
 std::filesystem::path getDefaultOutputFolderPath();
 
+/**
+ * @brief Expands a leading home-directory shorthand and resolves a path.
+ *
+ * On non-Windows platforms, a leading ``~`` or ``~/`` is expanded using
+ * the HOME environment variable. Relative paths are resolved from the current
+ * working directory.
+ *
+ * @param path Path to resolve.
+ * @return The weakly canonical absolute path.
+ */
+std::filesystem::path resolvePath(const std::filesystem::path& path);
+
 #ifdef _WIN32
 /**
  * @brief Safely retrieves the value of an environment variable.

@@ -1,8 +1,9 @@
 
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Decisions/DecisionProbability/EdibleDecisionProbability.h"
+#include "Misc/SerializationTrace.h"
 
 
-#include "App/Model/IBM/Landscape/LivingBeings/Animals/AnimalNonStatistical.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Animals/DecisionAgent.h"
 
 
 using namespace std;
@@ -18,8 +19,8 @@ EdibleDecisionProbability::EdibleDecisionProbability()
 EdibleDecisionProbability::EdibleDecisionProbability(const json& config, const vector<Trait*> &probabilityWeightTraits)
     : DecisionProbability(config, probabilityWeightTraits)
 {
-    probabilityFunctions.resize(probabilityWeightTraits.size(), [this](const AnimalNonStatistical&, const Edible&, const DryMass&) { return defaultProbabilityFunction(); });
-    remainingProbabilityFunction = [this](const AnimalNonStatistical&, const Edible&, const DryMass&) { return defaultProbabilityFunction(); };
+    probabilityFunctions.resize(probabilityWeightTraits.size(), [this](const DecisionAgent&, const Edible&, const DryMass&) { return defaultProbabilityFunction(); });
+    remainingProbabilityFunction = [this](const DecisionAgent&, const Edible&, const DryMass&) { return defaultProbabilityFunction(); };
 }
 
 EdibleDecisionProbability::~EdibleDecisionProbability()
@@ -28,25 +29,29 @@ EdibleDecisionProbability::~EdibleDecisionProbability()
 }
 
 
-void EdibleDecisionProbability::setProbabilityFunction(const size_t index, const std::function<PreciseDouble(const AnimalNonStatistical&, const Edible&, const DryMass&)>& newProbabilityFunction)
+void EdibleDecisionProbability::setProbabilityFunction(const size_t index, const std::function<PreciseDouble(const DecisionAgent&, const Edible&, const DryMass&)>& newProbabilityFunction)
 {
+    if (index >= probabilityFunctions.size()) {
+        probabilityFunctions.resize(index + 1, [this](const DecisionAgent&, const Edible&, const DryMass&) { return defaultProbabilityFunction(); });
+    }
+
     probabilityFunctions[index] = newProbabilityFunction;
 }
 
 
-void EdibleDecisionProbability::setRemainingProbabilityFunction(const std::function<PreciseDouble(const AnimalNonStatistical&, const Edible&, const DryMass&)>& newProbabilityFunction)
+void EdibleDecisionProbability::setRemainingProbabilityFunction(const std::function<PreciseDouble(const DecisionAgent&, const Edible&, const DryMass&)>& newProbabilityFunction)
 {
     remainingProbabilityFunction = newProbabilityFunction;
 }
 
 
-PreciseDouble EdibleDecisionProbability::applyProbabilityFunctions(const size_t index, const AnimalNonStatistical& predator, const Edible& prey, const DryMass& preyDryMass) const
+PreciseDouble EdibleDecisionProbability::applyProbabilityFunctions(const size_t index, const DecisionAgent& predator, const Edible& prey, const DryMass& preyDryMass) const
 {
     return probabilityFunctions[index](predator, prey, preyDryMass);
 }
 
 
-PreciseDouble EdibleDecisionProbability::applyRemainingProbabilityFunctions(const AnimalNonStatistical& predator, const Edible& prey, const DryMass& preyDryMass) const
+PreciseDouble EdibleDecisionProbability::applyRemainingProbabilityFunctions(const DecisionAgent& predator, const Edible& prey, const DryMass& preyDryMass) const
 {
     return remainingProbabilityFunction(predator, prey, preyDryMass);
 }
@@ -62,7 +67,7 @@ BOOST_SERIALIZATION_ASSUME_ABSTRACT(EdibleDecisionProbability)
 
 template <class Archive>
 void EdibleDecisionProbability::serialize(Archive &ar, const unsigned int) {
-    ar & boost::serialization::base_object<DecisionProbability>(*this);
+    WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<DecisionProbability>(*this));
 }
 
 // Specialisation

@@ -1,4 +1,5 @@
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Genetics/Traits/EdibilityValueWeightTrait.h"
+#include "Misc/SerializationTrace.h"
 
 
 using namespace std;
@@ -109,7 +110,7 @@ BOOST_CLASS_EXPORT(EdibilityValueWeightTrait)
 
 template <class Archive>
 void EdibilityValueWeightTrait::serialize(Archive &ar, const unsigned int) {
-	ar & boost::serialization::base_object<DecisionsTrait>(*this);
+	WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<DecisionsTrait>(*this));
 } 
 
 // Specialisation

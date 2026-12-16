@@ -1,4 +1,5 @@
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/AnimalSpeciesID.h"
+#include "Misc/SerializationTrace.h"
 
 
 using namespace std;
@@ -17,7 +18,7 @@ size_t hash<AnimalSpeciesID>::operator()(const AnimalSpeciesID& animalSpeciesID)
 
 template <class Archive>
 void AnimalSpeciesID::serialize(Archive &ar, const unsigned int) {
-	ar & value;
+	WEAVER_SERIALIZE_FIELD(ar, value);
 }
 
 // // Specialisation

@@ -11,6 +11,7 @@
 #define SERIALIZABLE_PATH_H_
 
 #include <boost/serialization/access.hpp>
+#include "Misc/SerializationTrace.h"
 #include <boost/serialization/string.hpp>
 
 #include <filesystem>
@@ -39,13 +40,13 @@ namespace boost {
 
             if (Archive::is_loading::value) {
                 // Deserialization: read string and construct path
-                ar & pathString;
+                WEAVER_SERIALIZE_FIELD(ar, pathString);
                 serializablePath = std::filesystem::path(pathString);
             }
             else {
                 // Serialization: convert path to string and save
                 pathString = serializablePath.string();
-                ar & pathString;
+                WEAVER_SERIALIZE_FIELD(ar, pathString);
             }
         }
     }

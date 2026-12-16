@@ -1,4 +1,5 @@
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Genetics/Genome.h"
+#include "Misc/SerializationTrace.h"
 
 using namespace std;
 
@@ -281,9 +282,9 @@ BOOST_CLASS_EXPORT(Genome)
 
 template<class Archive>
 void Genome::serialize(Archive & ar, const unsigned int) {
-	ar & homologousChromosomes;
-	ar & numberOfLociPerChromosome;
-	ar & numberOfChiasmasPerChromosome;
+	WEAVER_SERIALIZE_FIELD(ar, homologousChromosomes);
+	WEAVER_SERIALIZE_FIELD(ar, numberOfLociPerChromosome);
+	WEAVER_SERIALIZE_FIELD(ar, numberOfChiasmasPerChromosome);
 }
 
 // Specialisation

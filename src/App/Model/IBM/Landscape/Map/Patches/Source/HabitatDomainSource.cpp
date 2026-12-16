@@ -1,4 +1,5 @@
 #include "App/Model/IBM/Landscape/Map/Patches/Source/HabitatDomainSource.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/AnimalSpecies.h"
 
 
 #include <fmt/format.h>

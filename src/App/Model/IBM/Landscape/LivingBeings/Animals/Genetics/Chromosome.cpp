@@ -1,4 +1,5 @@
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Genetics/Chromosome.h"
+#include "Misc/SerializationTrace.h"
 
 using namespace std;
 
@@ -70,7 +71,7 @@ BOOST_CLASS_EXPORT(Chromosome)
 
 template<class Archive>
 void Chromosome::serialize(Archive & ar, const unsigned int) {
-	ar & alleles;
+	WEAVER_SERIALIZE_FIELD(ar, alleles);
 }
 
 // Specialisation

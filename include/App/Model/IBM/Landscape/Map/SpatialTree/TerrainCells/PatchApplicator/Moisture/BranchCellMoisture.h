@@ -107,8 +107,8 @@ protected:
 
     BranchTerrainCell* summaryTerrainCell; ///< Pointer to the branch cell being summarized.
 
-    bool inEnemyFreeSpace; ///< Flag indicating if the cell is free of enemies.
-    bool inCompetitorFreeSpace; ///< Flag indicating if the cell is free of competitors.
+    bool inEnemyFreeSpace = false; ///< Flag indicating if the cell is free of enemies.
+    bool inCompetitorFreeSpace = false; ///< Flag indicating if the cell is free of competitors.
 
     Temperature temperature; ///< Current temperature.
     PreciseDouble moisture; ///< Current humidity.
@@ -154,5 +154,7 @@ private:
      */
     static bool calculateInCompetitorFreeSpace(const BranchTerrainCell* const summaryTerrainCell);
 };
+
+BOOST_CLASS_EXPORT_KEY(BranchCellMoisture)
 
 #endif /* BRANCH_CELL_MOISTURE_H_ */

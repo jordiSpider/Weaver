@@ -1,4 +1,10 @@
 
+#include <boost/archive/binary_iarchive.hpp>
+#include "Misc/SerializationTrace.h"
+#include <boost/archive/binary_oarchive.hpp>
+#include <boost/archive/text_iarchive.hpp>
+#include <boost/archive/text_oarchive.hpp>
+
 #include "App/Model/IBM/Landscape/Map/SpatialTree/Points/PointSpatialTree.h"
 
 using namespace std;
@@ -69,13 +75,13 @@ bool PointSpatialTree::operator!=(const PointSpatialTree& other) const
 
 
 
-BOOST_CLASS_EXPORT(PointSpatialTree)
+BOOST_CLASS_EXPORT_IMPLEMENT(PointSpatialTree)
 
 template <class Archive>
 void PointSpatialTree::serialize(Archive &ar, const unsigned int) {
-    ar & boost::serialization::base_object<PointMap>(*this);
+    WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<PointMap>(*this));
 
-    ar & depth;
+    WEAVER_SERIALIZE_FIELD(ar, depth);
 }
 
 // Specialisation

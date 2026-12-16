@@ -1,7 +1,10 @@
 #include "App/Model/IBM/Landscape/Map/SpatialTree/TerrainCells/PatchApplicator/LeafPatchApplicator.h"
+#include "Misc/SerializationTrace.h"
 
 #include "App/Model/IBM/Landscape/Map/TerrainCells/TerrainCell.h"
-#include "App/Model/IBM/Landscape/Landscape.h"
+#include "App/Model/IBM/Landscape/Map/MapWorld.h"
+#include "App/Model/IBM/Landscape/Map/SpatialTree/TerrainCells/BranchTerrainCell.h"
+#include "App/Model/IBM/Landscape/Map/SpatialTree/TerrainCells/PatchApplicator/BranchPatchApplicator.h"
 
 
 using namespace std;
@@ -14,8 +17,7 @@ LeafPatchApplicator::LeafPatchApplicator()
 }
 
 LeafPatchApplicator::LeafPatchApplicator(TerrainCell* cell, MoistureSource* const moistureBaseSource)
-    : SpatialTreePatchApplicator(cell, new CellMoisture(moistureBaseSource, 0u), new CellObstacle(0u), new CellHabitatDomain(0u)),
-      totalResourceBiomass(0.0), totalFullCapacity(false)
+    : SpatialTreePatchApplicator(cell, new CellMoisture(moistureBaseSource, 0u), new CellObstacle(0u), new CellHabitatDomain(0u))
 {
 
 }
@@ -68,7 +70,7 @@ CellHabitatDomain& LeafPatchApplicator::getMutableCellHabitatDomain()
 }
 
 
-void LeafPatchApplicator::addResourceSpecies(Landscape* const landscape, vector<vector<vector<CellResource*>>>& landscapeResources, ResourceSpecies& resourceSpecies, ResourceSource* const resourceBaseSource)
+void LeafPatchApplicator::addResourceSpecies(MapWorld* const landscape, vector<vector<vector<CellResource*>>>& landscapeResources, ResourceSpecies& resourceSpecies, ResourceSource* const resourceBaseSource)
 {
     CellResource* newResource = new CellResource(landscape, owner, 0u, resourceSpecies, resourceBaseSource);
 
@@ -81,7 +83,7 @@ void LeafPatchApplicator::addResourceSpecies(Landscape* const landscape, vector<
 
 
 
-pair<bool, bool> LeafPatchApplicator::applyPatch(Landscape* const landscape, const Patch &patch)
+pair<bool, bool> LeafPatchApplicator::applyPatch(MapWorld* const landscape, const Patch &patch)
 {
     if(canApplyFullCoverage(patch))
     {
@@ -98,13 +100,13 @@ pair<bool, bool> LeafPatchApplicator::applyPatch(Landscape* const landscape, con
 }
 
 
-pair<bool, bool> LeafPatchApplicator::applyPartialCoveragePatch(Landscape* const landscape, const Patch &patch)
+pair<bool, bool> LeafPatchApplicator::applyPartialCoveragePatch(MapWorld* const landscape, const Patch &patch)
 {
     return applyPatch(landscape, patch);
 }
 
 
-void LeafPatchApplicator::applySource(Landscape* const landscape, const PathSource &source, const size_t newPatchPriority)
+void LeafPatchApplicator::applySource(MapWorld* const landscape, const PathSource &source, const size_t newPatchPriority)
 {
     setCellElement(landscape, source, newPatchPriority);
 
@@ -115,20 +117,20 @@ void LeafPatchApplicator::applySource(Landscape* const landscape, const PathSour
 }
 
 
-void LeafPatchApplicator::applyDown(Landscape* const landscape, const PathSource &source, const size_t newPatchPriority)
+void LeafPatchApplicator::applyDown(MapWorld* const landscape, const PathSource &source, const size_t newPatchPriority)
 {
     setCellElement(landscape, source, newPatchPriority);
 }
 
 
 
-void LeafPatchApplicator::setCellMoisture(Landscape* const, const MoistureSource &source, const size_t newMoisturePatchPriority)
+void LeafPatchApplicator::setCellMoisture(MapWorld* const, const MoistureSource &source, const size_t newMoisturePatchPriority)
 {
     getMutableCellMoisture().applySource(&source, newMoisturePatchPriority, owner->getSize());
 }
 
 
-void LeafPatchApplicator::setCellResource(Landscape* const landscape, const ResourceSource &source, const size_t newResourcePatchPriority)
+void LeafPatchApplicator::setCellResource(MapWorld* const landscape, const ResourceSource &source, const size_t newResourcePatchPriority)
 {
     getMutableCellResource(source.getResourceSpeciesId()).applySource(landscape, &source, newResourcePatchPriority);
 }
@@ -146,55 +148,22 @@ void LeafPatchApplicator::registerResources(vector<vector<vector<CellResource*>>
 }
 
 
-void LeafPatchApplicator::setCellObstacle(Landscape* const, const ObstacleSource&, const size_t newObstaclePatchPriority)
+void LeafPatchApplicator::setCellObstacle(MapWorld* const, const ObstacleSource&, const size_t newObstaclePatchPriority)
 {
     getMutableCellObstacle().applySource(newObstaclePatchPriority);
 }
 
 
-void LeafPatchApplicator::setCellHabitatDomain(Landscape* const, const HabitatDomainSource &source, const size_t newHabitatDomainPatchPriority)
+void LeafPatchApplicator::setCellHabitatDomain(MapWorld* const, const HabitatDomainSource &source, const size_t newHabitatDomainPatchPriority)
 {
     getMutableCellHabitatDomain().applySource(source, newHabitatDomainPatchPriority);
 }
 
-const WetMass& LeafPatchApplicator::getTotalResourceBiomass() const
-{
-    return totalResourceBiomass;
-}
-
-void LeafPatchApplicator::addResourceBiomass(const WetMass& biomassToAdd)
-{
-    totalResourceBiomass = totalResourceBiomass + biomassToAdd;
-}
-
-void LeafPatchApplicator::removeResourceBiomass(const WetMass& biomassToRemove)
-{
-    totalResourceBiomass = totalResourceBiomass - biomassToRemove;
-}
-
-bool LeafPatchApplicator::isTotalFullCapacity() const
-{
-    return totalFullCapacity;
-}
-
-void LeafPatchApplicator::setTotalFullCapacity(const bool newTotalFullCapacityValue)
-{
-    totalFullCapacity = newTotalFullCapacityValue;
-}
-
-
-
-
-
-BOOST_CLASS_EXPORT(LeafPatchApplicator)
+BOOST_CLASS_EXPORT_IMPLEMENT(LeafPatchApplicator)
 
 template <class Archive>
 void LeafPatchApplicator::serialize(Archive &ar, const unsigned int) {
-    ar & boost::serialization::base_object<SpatialTreePatchApplicator>(*this);
-
-    ar & totalResourceBiomass;
-
-    ar & totalFullCapacity;
+    WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<SpatialTreePatchApplicator>(*this));
 }
 
 // Specialisation

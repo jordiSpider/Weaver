@@ -116,4 +116,6 @@ private:
     bool null;
 };
 
+BOOST_CLASS_EXPORT_KEY(SpeciesLevelTrait)
+
 #endif // SPECIES_LEVEL_TRAIT_H_

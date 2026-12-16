@@ -1,48 +1,8 @@
 #include "App/Model/IBM/Landscape/LivingBeings/Species/Species.h"
+#include "Misc/SerializationTrace.h"
 
 
 using namespace std;
-
-
-Species::ID::ID()
-{
-
-}
-
-Species::ID::ID(const id_type& value)
-	: value(value)
-{
-
-}
-
-const id_type& Species::ID::getValue() const
-{
-	return value;
-}
-
-Species::ID::operator size_t() const {
-	return static_cast<size_t>(value);
-}
-
-size_t hash<Species::ID>::operator()(const Species::ID& id) const
-{
-    return hash<size_t>{}(id.getValue());
-}
-
-template <class Archive>
-void Species::ID::serialize(Archive &ar, const unsigned int) {
-	ar & value;
-}
-
-// Specialisation
-template void Species::ID::serialize<boost::archive::text_iarchive>(boost::archive::text_iarchive&, const unsigned int);
-template void Species::ID::serialize<boost::archive::text_oarchive>(boost::archive::text_oarchive&, const unsigned int);
-
-template void Species::ID::serialize<boost::archive::binary_iarchive>(boost::archive::binary_iarchive&, const unsigned int);
-template void Species::ID::serialize<boost::archive::binary_oarchive>(boost::archive::binary_oarchive&, const unsigned int);
-
-
-
 
 
 Species::Species()
@@ -94,9 +54,9 @@ BOOST_SERIALIZATION_ASSUME_ABSTRACT(Species)
 
 template <class Archive>
 void Species::serialize(Archive &ar, const unsigned int) {
-	ar & id;
-	ar & scientificName;
-	ar & extinguished;
+	WEAVER_SERIALIZE_FIELD(ar, id);
+	WEAVER_SERIALIZE_FIELD(ar, scientificName);
+	WEAVER_SERIALIZE_FIELD(ar, extinguished);
 }
 
 // // Specialisation

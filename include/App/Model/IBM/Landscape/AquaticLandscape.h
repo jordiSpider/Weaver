@@ -131,4 +131,6 @@ public:
     void serialize(Archive &ar, const unsigned int version);
 };
 
+BOOST_CLASS_EXPORT_KEY(AquaticLandscape)
+
 #endif /* AQUATIC_LANDSCAPE_H_ */

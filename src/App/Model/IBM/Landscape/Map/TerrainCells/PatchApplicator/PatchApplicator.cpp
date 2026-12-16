@@ -1,8 +1,9 @@
 
 #include "App/Model/IBM/Landscape/Map/TerrainCells/PatchApplicator/PatchApplicator.h"
+#include "Misc/SerializationTrace.h"
 
 #include "App/Model/IBM/Landscape/Map/TerrainCells/TerrainCell.h"
-#include "App/Model/IBM/Landscape/Landscape.h"
+#include "App/Model/IBM/Landscape/Map/MapWorld.h"
 
 
 using namespace std;
@@ -66,6 +67,30 @@ size_t PatchApplicator::getNumberOfResources() const
     return cellResources.size();
 }
 
+const WetMass& PatchApplicator::getTotalResourceBiomass() const
+{
+    return totalResourceBiomass;
+}
+
+void PatchApplicator::addResourceBiomass(const WetMass& biomassToAdd)
+{
+    totalResourceBiomass = totalResourceBiomass + biomassToAdd;
+}
+
+void PatchApplicator::removeResourceBiomass(const WetMass& biomassToRemove)
+{
+    totalResourceBiomass = totalResourceBiomass - biomassToRemove;
+}
+
+bool PatchApplicator::isTotalFullCapacity() const
+{
+    return totalFullCapacity;
+}
+
+void PatchApplicator::setTotalFullCapacity(const bool newTotalFullCapacityValue)
+{
+    totalFullCapacity = newTotalFullCapacityValue;
+}
 
 const CellObstacleInterface& PatchApplicator::getCellObstacle() const
 {
@@ -192,7 +217,7 @@ bool PatchApplicator::canApplyFullCoverageHabitatDomain(const size_t patchPriori
 }
 
 
-void PatchApplicator::setCellElement(Landscape* const landscape, const PathSource &source, const size_t newPatchPriority)
+void PatchApplicator::setCellElement(MapWorld* const landscape, const PathSource &source, const size_t newPatchPriority)
 {
     switch(source.getType()) {
         case PathSource::Type::Moisture: {
@@ -224,13 +249,16 @@ BOOST_SERIALIZATION_ASSUME_ABSTRACT(PatchApplicator)
 
 template <class Archive>
 void PatchApplicator::serialize(Archive& ar, const unsigned int) {
-    ar & cellMoisture;
+    WEAVER_SERIALIZE_FIELD(ar, cellMoisture);
 
-    ar & cellResources;
+    WEAVER_SERIALIZE_FIELD(ar, cellResources);
 
-    ar & cellObstacle;
+    WEAVER_SERIALIZE_FIELD(ar, cellObstacle);
 
-    ar & cellHabitatDomain;
+    WEAVER_SERIALIZE_FIELD(ar, cellHabitatDomain);
+
+    WEAVER_SERIALIZE_FIELD(ar, totalResourceBiomass);
+    WEAVER_SERIALIZE_FIELD(ar, totalFullCapacity);
 }
 
 // Specialisation

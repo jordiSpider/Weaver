@@ -69,14 +69,14 @@ protected:
      * @param index Index of the probability function.
      * @param newProbabilityFunction Function to compute probability based on predator, prey, and prey dry mass.
      */
-    void setProbabilityFunction(const size_t index, const std::function<PreciseDouble(const AnimalNonStatistical&, const AnimalNonStatistical&, const DryMass&)>& newProbabilityFunction);
+    void setProbabilityFunction(const size_t index, const std::function<PreciseDouble(const DecisionAgent&, const DecisionAgent&, const DryMass&)>& newProbabilityFunction);
     
     /**
      * @brief Sets the remaining probability function for indices not explicitly assigned.
      *
      * @param newProbabilityFunction Function to compute remaining probabilities.
      */
-    void setRemainingProbabilityFunction(const std::function<PreciseDouble(const AnimalNonStatistical&, const AnimalNonStatistical&, const DryMass&)>& newProbabilityFunction);
+    void setRemainingProbabilityFunction(const std::function<PreciseDouble(const DecisionAgent&, const DecisionAgent&, const DryMass&)>& newProbabilityFunction);
 
     /**
      * @brief Applies the probability function at a given index.
@@ -87,7 +87,7 @@ protected:
      * @param preyDryMass Dry mass of the prey.
      * @return Computed probability as PreciseDouble.
      */
-    PreciseDouble applyProbabilityFunctions(const size_t index, const AnimalNonStatistical& predator, const Edible& prey, const DryMass& preyDryMass) const;
+    PreciseDouble applyProbabilityFunctions(const size_t index, const DecisionAgent& predator, const Edible& prey, const DryMass& preyDryMass) const;
     
     /**
      * @brief Applies the remaining probability function for unassigned indices.
@@ -97,14 +97,14 @@ protected:
      * @param preyDryMass Dry mass of the prey.
      * @return Computed probability as PreciseDouble.
      */
-    PreciseDouble applyRemainingProbabilityFunctions(const AnimalNonStatistical& predator, const Edible& prey, const DryMass& preyDryMass) const;
+    PreciseDouble applyRemainingProbabilityFunctions(const DecisionAgent& predator, const Edible& prey, const DryMass& preyDryMass) const;
 
 private:
     /// Vector of probability functions indexed by trait.
-    std::vector<std::function<PreciseDouble(const AnimalNonStatistical&, const AnimalNonStatistical&, const DryMass&)>> probabilityFunctions;
+    std::vector<std::function<PreciseDouble(const DecisionAgent&, const DecisionAgent&, const DryMass&)>> probabilityFunctions;
     
     /// Function to handle remaining probabilities for unassigned indices.
-    std::function<PreciseDouble(const AnimalNonStatistical&, const AnimalNonStatistical&, const DryMass&)> remainingProbabilityFunction;
+    std::function<PreciseDouble(const DecisionAgent&, const DecisionAgent&, const DryMass&)> remainingProbabilityFunction;
 
 
     /**

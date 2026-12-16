@@ -14,6 +14,7 @@
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Decisions/DecisionProbability/AnimalDecisionProbability.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Decisions/SensoryModel.h"
 
+class AnimalSpeciesGenetics;
 
 /**
  * @class EscapeProbability
@@ -45,6 +46,8 @@ public:
      */
     virtual ~EscapeProbability();
 
+    void setSensoryModel(const SensoryModel* newSensoryModel);
+
     // Delete copy constructor
     EscapeProbability(const EscapeProbability&) = delete;
 
@@ -73,7 +76,7 @@ protected:
      * @param predator Predator individual.
      * @return Vector of IndividualTrait references.
      */
-    const std::vector<IndividualTrait>& getWeightIndividualTraits(const AnimalNonStatistical& predator) const;
+    const std::vector<IndividualTrait>& getWeightIndividualTraits(const DecisionAgent& predator) const;
 
 private:
     /// Pointer to the species sensory model.
@@ -97,7 +100,7 @@ private:
      * @param preyDryMass Dry mass of the prey.
      * @return Probability component as PreciseDouble.
      */
-    PreciseDouble calculateVelocityProbability(const AnimalNonStatistical& predator, const AnimalNonStatistical& prey, const DryMass& preyDryMass);
+    PreciseDouble calculateVelocityProbability(const DecisionAgent& predator, const DecisionAgent& prey, const DryMass& preyDryMass);
     
     /**
      * @brief Calculates the attack distance-based component of escape probability.
@@ -107,7 +110,7 @@ private:
      * @param preyDryMass Dry mass of the prey.
      * @return Probability component as PreciseDouble.
      */
-    PreciseDouble calculateAttackDistanceProbability(const AnimalNonStatistical& predator, const AnimalNonStatistical& prey, const DryMass& preyDryMass);
+    PreciseDouble calculateAttackDistanceProbability(const DecisionAgent& predator, const DecisionAgent& prey, const DryMass& preyDryMass);
     
     /**
      * @brief Calculates the fleeing behavior component of escape probability.
@@ -117,7 +120,7 @@ private:
      * @param preyDryMass Dry mass of the prey.
      * @return Probability component as PreciseDouble.
      */
-    PreciseDouble calculateFleeingProbability(const AnimalNonStatistical& predator, const AnimalNonStatistical& prey, const DryMass& preyDryMass);
+    PreciseDouble calculateFleeingProbability(const DecisionAgent& predator, const DecisionAgent& prey, const DryMass& preyDryMass);
 };
 
 #endif /* ESCAPE_PROBABILITY_H_ */

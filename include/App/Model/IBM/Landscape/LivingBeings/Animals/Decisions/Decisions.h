@@ -14,12 +14,12 @@
 
 
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Decisions/AnimalSpeciesDecisions.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Animals/Decisions/FeedingPreferences.h"
 #include "Misc/RingBuffer.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Species/Species.h"
 
 
 class Edible;
-class CellResourceInterface;
 class AnimalNonStatistical;
 class Landscape;
 
@@ -99,7 +99,7 @@ public:
      * @param preyDryMass Dry mass of the resource.
      * @return Edibility value as PreciseDouble.
      */
-    PreciseDouble calculateEdibilityValue(const CellResourceInterface& prey, const DryMass& preyDryMass);
+    PreciseDouble calculateEdibilityValue(const Edible& prey, const DryMass& preyDryMass);
 
     /**
      * @brief Calculates the quality of a cell for a prey animal.
@@ -114,7 +114,7 @@ public:
      * @param preyDryMass Dry mass of the resource.
      * @return Cell quality as PreciseDouble.
      */
-    PreciseDouble calculateCellQuality(const CellResourceInterface& prey, const DryMass& preyDryMass);
+    PreciseDouble calculateCellQuality(const Edible& prey, const DryMass& preyDryMass);
 
     /**
      * @brief Calculates the biomass of conspecific animals in the vicinity.
@@ -243,8 +243,7 @@ protected:
     PreciseDouble maximumCumulativePredationProbabilityCurrentTimeStep; /**< Maximum cumulative predation probability at current time step. */
     PreciseDouble lastCumulativePredationProbability; /**< Last cumulative predation probability. */
 
-    CustomIndexedVector<Species::ID, CustomIndexedVector<Instar, RingBuffer<PreciseDouble>>> experienceBuffer; /**< Experience buffers per species and instar. */
-    CustomIndexedVector<Species::ID, CustomIndexedVector<Instar, PreciseDouble>> preferences; /**< Preferences per species and instar. */
+    FeedingPreferences feedingPreferences;
 
     /**
      * @brief Maximum edibility value of the patch for the individual animal.

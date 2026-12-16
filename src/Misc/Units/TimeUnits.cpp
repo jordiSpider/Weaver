@@ -1,4 +1,5 @@
-#include "App/Model/IBM/Landscape/LivingBeings/TimeUnits.h"
+#include "Misc/Units/TimeUnits.h"
+#include "Misc/SerializationTrace.h"
 
 using namespace std;
 
@@ -140,7 +141,7 @@ ostream& operator<<(ostream& os, const TimeStep& timeStep)
 
 template <class Archive>
 void TimeStep::serialize(Archive &ar, const unsigned int) {
-    ar & value;
+    WEAVER_SERIALIZE_FIELD(ar, value);
 }
 
 // // Specialisation
@@ -259,7 +260,7 @@ ostream& operator<<(ostream& os, const Day& day)
 
 template <class Archive>
 void Day::serialize(Archive &ar, const unsigned int) {
-    ar & value;
+    WEAVER_SERIALIZE_FIELD(ar, value);
 }
 
 // // Specialisation

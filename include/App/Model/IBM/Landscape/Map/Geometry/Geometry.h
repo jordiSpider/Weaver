@@ -38,23 +38,11 @@
 #include <fstream>
 #include <ostream>
 
-#include "App/Model/IBM/Landscape/Map/Points/PointContinuous.h"
+#include "App/Model/IBM/Landscape/Map/Geometry/GeometryTypes.h"
 #include "App/Model/IBM/Landscape/Map/Geometry/Coverage.h"
-#include "App/Model/IBM/Landscape/Map/Points/PointMap.h"
-#include "App/Model/IBM/Maths/Random.h"
 #include "Misc/Types.h"
 
-
-/// @brief Box model using boost::geometry.
-using BoxModel = boost::geometry::model::box<PointContinuous>;
-/// @brief Ring model using boost::geometry.
-using RingModel = boost::geometry::model::ring<PointContinuous>;
-/// @brief Polygon model using boost::geometry.
-using PolygonModel = boost::geometry::model::polygon<PointContinuous>;
-/// @brief Line string model using boost::geometry.
-using LineStringModel = boost::geometry::model::linestring<PointContinuous>;
-/// @brief Segment model using boost::geometry.
-using SegmentModel = boost::geometry::model::segment<PointContinuous>;
+class PointMap;
 
 
 /**

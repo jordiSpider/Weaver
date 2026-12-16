@@ -1,4 +1,5 @@
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Genetics/Traits/TemperatureSection/PawarTraitTemperatureSection.h"
+#include "Misc/SerializationTrace.h"
 
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Genetics/Traits/PawarIndividualTraitTemperatureSection.h"
 
@@ -84,16 +85,16 @@ void PawarTraitTemperatureSection::deserializeIndividualLevelTraits(std::vector<
 }
 
 
-BOOST_CLASS_EXPORT(PawarTraitTemperatureSection)
+BOOST_CLASS_EXPORT_IMPLEMENT(PawarTraitTemperatureSection)
 
 template <class Archive>
 void PawarTraitTemperatureSection::serialize(Archive &ar, const unsigned int) {
-	ar & boost::serialization::base_object<TraitTemperatureSection>(*this);
+	WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<TraitTemperatureSection>(*this));
 	
-	ar & elements;
+	WEAVER_SERIALIZE_FIELD(ar, elements);
 
-    ar & inverse;
-	ar & strictlyPositive;
+    WEAVER_SERIALIZE_FIELD(ar, inverse);
+	WEAVER_SERIALIZE_FIELD(ar, strictlyPositive);
 }
 
 // Specialisation

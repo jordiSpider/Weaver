@@ -1,4 +1,5 @@
 #include "App/Model/IBM/Maths/Dynamics/MassBased/GrowthRateDynamics.h"
+#include "Misc/SerializationTrace.h"
 
 
 using namespace std;
@@ -120,24 +121,26 @@ PreciseDouble GrowthRateDynamics::getRateOfIncrease(const Temperature& temperatu
 
 
 
-BOOST_CLASS_EXPORT(GrowthRateDynamics)
+BOOST_CLASS_EXPORT_IMPLEMENT(GrowthRateDynamics)
 
 template<class Archive>
 void GrowthRateDynamics::serialize(Archive & ar, const unsigned int) {
-    ar & boost::serialization::base_object<MassBasedDynamics>(*this);
+    WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<MassBasedDynamics>(*this));
 
-    ar & initialValue;
+    WEAVER_SERIALIZE_FIELD(ar, initialValue);
 
-    ar & M;
+    WEAVER_SERIALIZE_FIELD(ar, M);
 
-    ar & variableIntrinsicRateOfIncrease;
+    WEAVER_SERIALIZE_FIELD(ar, variableIntrinsicRateOfIncrease);
 
-    ar & temperatureOptimal;
-	ar & energyDecay;
-	ar & activationEnergy;
-	ar & temperatureRef;
+    WEAVER_SERIALIZE_FIELD(ar, temperatureOptimal);
+	WEAVER_SERIALIZE_FIELD(ar, energyDecay);
+	WEAVER_SERIALIZE_FIELD(ar, activationEnergy);
+	WEAVER_SERIALIZE_FIELD(ar, temperatureRef);
 
-    ar & rMaxScale;
+    WEAVER_SERIALIZE_FIELD(ar, rMaxScale);
+
+	WEAVER_SERIALIZE_FIELD(ar, resourceMaximumCapacity);
 }
 
 // Specialisation

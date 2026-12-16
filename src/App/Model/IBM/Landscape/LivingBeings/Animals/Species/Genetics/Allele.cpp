@@ -1,4 +1,5 @@
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Genetics/Allele.h"
+#include "Misc/SerializationTrace.h"
 
 using namespace std;
 
@@ -41,8 +42,8 @@ BOOST_CLASS_EXPORT(Allele)
 template<class Archive>
 void Allele::serialize(Archive & ar, const unsigned int)
 {
-	ar & value; 
-	ar & alphabeticOrder;
+	WEAVER_SERIALIZE_FIELD(ar, value);
+	WEAVER_SERIALIZE_FIELD(ar, alphabeticOrder);
 }
 
 // Specialisation

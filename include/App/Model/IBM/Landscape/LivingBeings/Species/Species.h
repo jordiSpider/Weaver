@@ -20,9 +20,10 @@
 #include "Misc/string/trim.h"
 #include "Misc/Types.h"
 #include "Misc/CustomIndexedVector.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Core/SpeciesId.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Species/Growth/SpeciesGrowth.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Species/SpeciesType.h"
-#include "App/Model/IBM/Landscape/LivingBeings/StructuralUnits.h"
+#include "Misc/Units/StructuralUnits.h"
 
 
 
@@ -39,42 +40,12 @@ class Species
 {
 public:
 	/**
-     * @class Species::ID
-	   * @ingroup weaver_landscape
-     * @brief Unique identifier for a Species.
-     *
-     * Provides type-safe identification for species instances within the simulation.
-     */
-	class ID
-	{
-	public:
-		/// Default constructor, creates an empty ID.
-		ID();
-
-		/// Constructs an ID with a specific value.
-        /// @param value The identifier value.
-		ID(const id_type& value);
-
-		/// Returns the underlying ID value.
-        /// @return The stored id_type.
-		const id_type& getValue() const;
-
-		/// Converts the ID to a size_t for hashing or indexing.
-		operator size_t() const;
-
-		/**
-		* @brief Serializes the object for persistence.
-		*
-		* @tparam Archive Serialization archive type.
-		* @param ar Archive instance.
-		* @param version Serialization version.
-		*/
-		template <class Archive>
-    	void serialize(Archive &ar, const unsigned int version);
-	
-	private:
-		id_type value; ///< The underlying identifier value.
-	};
+	 * @ingroup weaver_landscape
+	 * @brief Unique identifier for a Species.
+	 *
+	 * Provides type-safe identification for species instances within the simulation.
+	 */
+	using ID = SpeciesId;
 
 	/// Default constructor.
 	Species();
@@ -139,22 +110,6 @@ private:
 	ID id;                     	///< Unique identifier of the species.
     std::string scientificName; ///< Scientific name of the species.
     bool extinguished;         	///< True if the species is extinct.
-};
-
-/**
- * @brief Specialization of std::hash for Species::ID.
- *
- * This allows Species::ID objects to be used as keys in unordered containers
- * such as `std::unordered_map` and `std::unordered_set`.
- */
-template <>
-struct std::hash<Species::ID> {
-	/**
-     * @brief Computes a hash value for a Species::ID.
-     * @param id The Species::ID object to hash.
-     * @return A size_t hash value corresponding to the given Species::ID.
-     */
-	std::size_t operator()(const Species::ID& id) const;
 };
 
 #endif /* SPECIES_H_ */

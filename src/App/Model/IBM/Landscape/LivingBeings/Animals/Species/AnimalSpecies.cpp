@@ -1,14 +1,15 @@
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/AnimalSpecies.h"
+#include "Misc/SerializationTrace.h"
 
-#include "App/Model/IBM/Landscape/Map/SpatialTree.h"
+#include "App/Model/IBM/Maths/Random.h"
 
-#include "App/Model/IBM/Landscape/LivingBeings/Animals/Animal.h"
-#include "App/Manager/LogManager.h"
+#include "Misc/LogManager.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Genetics/Traits/DefinitionSection/SpeciesLevelTrait.h"
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Genetics/Traits/DefinitionSection/IndividualLevelTrait.h"
 
 
 #include <cmath>
+#include <rapidcsv.h>
 
 
 
@@ -61,7 +62,9 @@ AnimalSpecies::AnimalSpecies(const AnimalSpecies::ID& speciesId, const AnimalSpe
 
 
 
-	edibleSpecies = CustomIndexedVector<Instar, CustomIndexedVector<SpeciesType, std::unordered_map<ID, std::vector<Instar>>>>(getGrowthBuildingBlock().getNumberOfInstars(), vector<unordered_map<Species::ID, vector<Instar>>>(EnumClass<SpeciesType>::size()));
+	edibleSpecies = EdibleSpeciesByInstar(
+		getGrowthBuildingBlock().getNumberOfInstars(),
+		EdibleSpeciesByType(std::vector<EdibleSpeciesMap>(EnumClass<SpeciesType>::size())));
 	
 	maximumInteractionArea = CustomIndexedVector<Instar, PreciseDouble>(getGrowthBuildingBlock().getNumberOfInstars(), 0.0);
 
@@ -600,7 +603,7 @@ void AnimalSpecies::obtainLifeStageSearchParams()
     }
 }
 
-const CustomIndexedVector<SpeciesType, unordered_map<Species::ID, vector<Instar>>>& AnimalSpecies::getInstarEdibleSpecies(const Instar &instar) const
+const AnimalSpecies::EdibleSpeciesByType& AnimalSpecies::getInstarEdibleSpecies(const Instar &instar) const
 {
 	return edibleSpecies[instar];
 }
@@ -827,19 +830,6 @@ const PreciseDouble& AnimalSpecies::getMaximumInteractionArea(const Instar& inst
 	return maximumInteractionArea[instar];
 }
 
-void AnimalSpecies::interactionRanges(Animal& predator, Animal& prey, CustomIndexedVector<Instar, PreciseDouble>& newMaximumInteractionArea)
-{
-	getMutableDecisionsBuildingBlock()->updateMaximumPDF(predator.getInstarToEvaluateCells(), PredationProbability::calculateProbabilityDensityFunction(predator, prey));
-
-	PreciseDouble interactionAreaRadius = predator.applyAllometricModel(
-		predator.getGenetics().getBaseIndividualTraits(BaseTraitType::coeffMassForInteractionRadius).getPhenotypicValue(),
-		predator.getGenetics().getBaseIndividualTraits(BaseTraitType::scaleMassForInteractionRadius).getPhenotypicValue()
-	);
-
-	PreciseDouble& instarMaximumInteractionArea = newMaximumInteractionArea[predator.getGrowthBuildingBlock().getInstar()];
-	instarMaximumInteractionArea = fmax(instarMaximumInteractionArea, interactionAreaRadius);
-}
-
 bool AnimalSpecies::getActivatedHandling() const
 {
 	return activatedHandling;
@@ -861,84 +851,84 @@ AnimalSpeciesGenetics& AnimalSpecies::getMutableGenetics()
 }
 
 
-BOOST_CLASS_EXPORT(AnimalSpecies)
+BOOST_CLASS_EXPORT_IMPLEMENT(AnimalSpecies)
 
 template <class Archive>
 void AnimalSpecies::serialize(Archive &ar, const unsigned int) {
-    ar & boost::serialization::base_object<Species>(*this);
+    WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<Species>(*this));
 	
-	ar & genetics;
+	WEAVER_SERIALIZE_FIELD(ar, genetics);
 
-	ar & animalSpeciesGrowth;
+	WEAVER_SERIALIZE_FIELD(ar, animalSpeciesGrowth);
 
-	ar & decisions;
+	WEAVER_SERIALIZE_FIELD(ar, decisions);
 
 	if (Archive::is_loading::value) {
 		decisions.deserializeProbabilityFunctions();
 	}
 
-	ar & animalSpeciesId;
-	ar & defaultHuntingMode;
+	WEAVER_SERIALIZE_FIELD(ar, animalSpeciesId);
+	WEAVER_SERIALIZE_FIELD(ar, defaultHuntingMode);
 
-	ar & edibleSpecies;
+	WEAVER_SERIALIZE_FIELD(ar, edibleSpecies);
 
-	ar & edibleOntogeneticLink;
+	WEAVER_SERIALIZE_FIELD(ar, edibleOntogeneticLink);
 
-	ar & predationEventsOnOtherSpecies;
+	WEAVER_SERIALIZE_FIELD(ar, predationEventsOnOtherSpecies);
 
-	ar & tempFromLab;
+	WEAVER_SERIALIZE_FIELD(ar, tempFromLab);
 
-	ar & populationHistory;
+	WEAVER_SERIALIZE_FIELD(ar, populationHistory);
 
-	ar & population;
+	WEAVER_SERIALIZE_FIELD(ar, population);
 
-	ar & coefficientOfVariation;
+	WEAVER_SERIALIZE_FIELD(ar, coefficientOfVariation);
 
-	ar & activatedHandling;
+	WEAVER_SERIALIZE_FIELD(ar, activatedHandling);
 
-	ar & individualsPerInstar;
-	ar & statisticsIndividualsPerInstar;
+	WEAVER_SERIALIZE_FIELD(ar, individualsPerInstar);
+	WEAVER_SERIALIZE_FIELD(ar, statisticsIndividualsPerInstar);
 
-	ar & minRelativeHumidityThreshold;
+	WEAVER_SERIALIZE_FIELD(ar, minRelativeHumidityThreshold);
 
-	ar & plasticityDueToConditionSearch;
-	ar & plasticityDueToConditionSpeed;
+	WEAVER_SERIALIZE_FIELD(ar, plasticityDueToConditionSearch);
+	WEAVER_SERIALIZE_FIELD(ar, plasticityDueToConditionSpeed);
 
-	ar & timeStepsWithoutFoodForMetabolicDownregulation;
-	ar & percentageMetabolicDownregulation;
-	ar & percentageCostForMetabolicDownregulationVoracity;
-	ar & percentageCostForMetabolicDownregulationSearchArea;
-	ar & percentageCostForMetabolicDownregulationSpeed;
+	WEAVER_SERIALIZE_FIELD(ar, timeStepsWithoutFoodForMetabolicDownregulation);
+	WEAVER_SERIALIZE_FIELD(ar, percentageMetabolicDownregulation);
+	WEAVER_SERIALIZE_FIELD(ar, percentageCostForMetabolicDownregulationVoracity);
+	WEAVER_SERIALIZE_FIELD(ar, percentageCostForMetabolicDownregulationSearchArea);
+	WEAVER_SERIALIZE_FIELD(ar, percentageCostForMetabolicDownregulationSpeed);
 
-	ar & sexualType;
-	ar & sexRatio;
-	ar & femaleMaxReproductionEvents;
+	WEAVER_SERIALIZE_FIELD(ar, sexualType);
+	WEAVER_SERIALIZE_FIELD(ar, sexRatio);
+	WEAVER_SERIALIZE_FIELD(ar, femaleMaxReproductionEvents);
 
-	ar & totFec;
+	WEAVER_SERIALIZE_FIELD(ar, totFec);
 
-	ar & maleMaxReproductionEvents;
-	ar & maleMobility;
-	ar & surviveWithoutFood;
-	ar & activityUnderPredationRisk;
-	ar & probabilityDeathFromBackground;
+	WEAVER_SERIALIZE_FIELD(ar, maleMaxReproductionEvents);
+	WEAVER_SERIALIZE_FIELD(ar, maleMobility);
+	WEAVER_SERIALIZE_FIELD(ar, surviveWithoutFood);
+	WEAVER_SERIALIZE_FIELD(ar, activityUnderPredationRisk);
+	WEAVER_SERIALIZE_FIELD(ar, probabilityDeathFromBackground);
 
-	ar & habitatShiftBeforeBreeding;
-	ar & habitatShiftAfterBreeding;
+	WEAVER_SERIALIZE_FIELD(ar, habitatShiftBeforeBreeding);
+	WEAVER_SERIALIZE_FIELD(ar, habitatShiftAfterBreeding);
 
-	ar & habitatShiftBeforeBreedingFactor;
-	ar & habitatShiftAfterBreedingFactor;
+	WEAVER_SERIALIZE_FIELD(ar, habitatShiftBeforeBreedingFactor);
+	WEAVER_SERIALIZE_FIELD(ar, habitatShiftAfterBreedingFactor);
 
-	ar & poreUsePerInstar;
+	WEAVER_SERIALIZE_FIELD(ar, poreUsePerInstar);
 
-	ar & forcePresenceAllResourcesInvolved;
-	ar & preserveLeftovers;
+	WEAVER_SERIALIZE_FIELD(ar, forcePresenceAllResourcesInvolved);
+	WEAVER_SERIALIZE_FIELD(ar, preserveLeftovers);
 
-	ar & YodzisA;
-	ar & YodzisB;
+	WEAVER_SERIALIZE_FIELD(ar, YodzisA);
+	WEAVER_SERIALIZE_FIELD(ar, YodzisB);
 
-	ar & maximumPredationEncountersPerDay;
+	WEAVER_SERIALIZE_FIELD(ar, maximumPredationEncountersPerDay);
 
-	ar & maximumInteractionArea;
+	WEAVER_SERIALIZE_FIELD(ar, maximumInteractionArea);
 }
 
 // Specialisation

@@ -1,4 +1,5 @@
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/Genetics/Traits/DefinitionSection/SpeciesLevelTrait.h"
+#include "Misc/SerializationTrace.h"
 
 
 using namespace std;
@@ -73,14 +74,14 @@ bool SpeciesLevelTrait::isNull() const
 
 
 
-BOOST_CLASS_EXPORT(SpeciesLevelTrait)
+BOOST_CLASS_EXPORT_IMPLEMENT(SpeciesLevelTrait)
 
 template <class Archive>
 void SpeciesLevelTrait::serialize(Archive &ar, const unsigned int) {
-	ar & boost::serialization::base_object<TraitDefinitionSection>(*this);
+	WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<TraitDefinitionSection>(*this));
 	
-	ar & value; 
-	ar & null;
+	WEAVER_SERIALIZE_FIELD(ar, value);
+	WEAVER_SERIALIZE_FIELD(ar, null);
 }
 
 // Specialisation

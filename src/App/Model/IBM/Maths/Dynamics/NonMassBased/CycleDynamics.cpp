@@ -1,4 +1,5 @@
 #include "App/Model/IBM/Maths/Dynamics/NonMassBased/CycleDynamics.h"
+#include "Misc/SerializationTrace.h"
 
 
 using namespace std;
@@ -84,15 +85,15 @@ std::string CycleDynamics::showInfo(const std::string& indentation) const
 
 
 
-BOOST_CLASS_EXPORT(CycleDynamics)
+BOOST_CLASS_EXPORT_IMPLEMENT(CycleDynamics)
 
 template<class Archive>
 void CycleDynamics::serialize(Archive & ar, const unsigned int) {
-    ar & boost::serialization::base_object<NonMassBasedDynamics>(*this);
+    WEAVER_SERIALIZE_FIELD(ar, boost::serialization::base_object<NonMassBasedDynamics>(*this));
 
-	ar & cycle;
+	WEAVER_SERIALIZE_FIELD(ar, cycle);
 
-	ar & currentIndex;
+	WEAVER_SERIALIZE_FIELD(ar, currentIndex);
 }
 
 // Specialisation

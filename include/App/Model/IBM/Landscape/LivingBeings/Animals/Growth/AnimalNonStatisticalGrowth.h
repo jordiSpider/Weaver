@@ -11,13 +11,12 @@
 #include <boost/serialization/vector.hpp>
 
 #include "App/Model/IBM/Landscape/LivingBeings/Animals/Growth/AnimalGrowth.h"
-#include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/LifeStage.h"
-#include "App/Model/IBM/Landscape/LivingBeings/Animals/Species/SexualType.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Core/LifeStage.h"
+#include "App/Model/IBM/Landscape/LivingBeings/Core/SexualType.h"
 
 
 
-class Landscape;
-class AnimalNonStatistical;
+class InstarTransitionObserver;
 
 
 /**
@@ -103,7 +102,7 @@ public:
      * 
      * @return A pair of status flags and life stage information.
      */
-    std::pair<std::pair<bool, TimeStep>, std::pair<bool, LifeStage>> grow(Landscape* const landscape, AnimalNonStatistical* animal, Gender gender, const TimeStep& pupaPeriodTime, const unsigned int reproCounter, const unsigned int femaleMaxReproductionEvents, const PreciseDouble& growthValue, const PreciseDouble& totFec, const SexualType sexualType, const bool isMated, const TimeStep actualTimeStep, const PreciseDouble& energyTankFinalTraitValue, const PreciseDouble& timeStepsPerDay);
+    std::pair<std::pair<bool, TimeStep>, std::pair<bool, LifeStage>> grow(bool dinosaurGrowth, InstarTransitionObserver& transitionObserver, Gender gender, const TimeStep& pupaPeriodTime, const unsigned int reproCounter, const unsigned int femaleMaxReproductionEvents, const PreciseDouble& growthValue, const PreciseDouble& totFec, const SexualType sexualType, const bool isMated, const TimeStep actualTimeStep, const PreciseDouble& energyTankFinalTraitValue, const PreciseDouble& timeStepsPerDay);
 
     /**
      * @brief Checks if the animal can resume growth from pupation or needs to decrease pupation timer.
@@ -287,11 +286,6 @@ public:
     const DryMass& getPreviousNextMassPredicted() const;
 
     /**
-     * @brief Sets the animal's instar and updates relevant growth parameters.
-     */
-    void setInstar(Landscape* const landscape, const Instar& newInstar, AnimalNonStatistical* animal, const PreciseDouble& timeStepsPerDay);
-
-    /**
      * @brief Calculates targets for the next reproduction event after maturation.
      */
     void calculateMatureNextReproductionTargets(const TimeStep& pupaPeriodTime, const unsigned int femaleMaxReproductionEvents, const unsigned int reproCounter, const PreciseDouble& growthValue, const PreciseDouble& totFec, const bool updatePreviousReproMassTarget, const PreciseDouble& timeStepsPerDay);
@@ -430,14 +424,7 @@ protected:
      */
     void setDateEgg(Day newDateEgg);
 
-    /**
-     * @brief Moves the animal to the next instar stage.
-     * 
-     * @param landscape Pointer to the landscape object.
-     * @param animal Pointer to the animal object.
-     * @param timeStepsPerDay Number of simulation time steps per day.
-     */
-    void moveOnNextInstar(Landscape* const landscape, AnimalNonStatistical* animal, const PreciseDouble& timeStepsPerDay);
+    void moveOnNextInstar(InstarTransitionObserver& transitionObserver);
 
     /**
      * @brief Sets the age at which the animal will perform its next reproduction event.
@@ -446,5 +433,7 @@ protected:
      */
     void setAgeForNextReproduction(const TimeStep& newAgeForNextReproduction);
 };
+
+BOOST_CLASS_EXPORT_KEY(AnimalNonStatisticalGrowth)
 
 #endif /* ANIMAL_NON_STATISTICAL_GROWTH_MODULE_H_ */
