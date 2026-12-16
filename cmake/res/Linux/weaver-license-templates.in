@@ -1,0 +1,10 @@
+Template: weaver/license
+Type: note
+Description: Weaver MIT License
+ @WEAVER_LICENSE_DEBCONF@
+
+Template: weaver/license-accepted
+Type: boolean
+Default: false
+Description: Do you accept the Weaver MIT License?
+ You must accept the license terms above to install Weaver.

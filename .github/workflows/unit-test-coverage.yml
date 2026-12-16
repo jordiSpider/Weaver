@@ -1,0 +1,43 @@
+name: Unit Test Coverage
+
+on:
+  # Manual trigger from the GitHub Actions interface
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux-coverage:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Install build and coverage tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake g++ make curl pkg-config gcovr
+
+      - name: Cache vcpkg dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            build/Linux/vcpkg_installed
+            build/Linux/vcpkg_cache
+          key: ${{ runner.os }}-vcpkg-${{ hashFiles('vcpkg.json') }}
+
+      - name: Configure, build and run unit tests
+        run: cmake --workflow --preset linux-unit-coverage
+
+      - name: Upload coverage reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-unit-test-coverage
+          path: build/Linux/linux-unit-coverage/coverage/
+          if-no-files-found: warn

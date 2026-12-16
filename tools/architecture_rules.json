@@ -1,0 +1,119 @@
+[
+  {
+    "name": "Animal no arrastra la implementación completa de AnimalSpecies en su cabecera",
+    "files": ["App/Model/IBM/Landscape/LivingBeings/Animals/Animal.h"],
+    "forbid_includes": [
+      "App/Model/IBM/Landscape/LivingBeings/Animals/Species/AnimalSpecies.h"
+    ]
+  },
+  {
+    "name": "Los animales dependen de interfaces, no del paisaje concreto",
+    "files": ["App/Model/IBM/Landscape/LivingBeings/Animals/*"],
+    "forbid_includes": [
+      "App/Model/IBM/Landscape/Landscape.h",
+      "App/Model/IBM/Landscape/Map/TerrainCells/*",
+      "App/Model/IBM/Landscape/Map/SpatialTree/*"
+    ]
+  },
+  {
+    "name": "Core de seres vivos es una capa base",
+    "files": ["*/LivingBeings/Core/*"],
+    "forbid_includes": [
+      "*/Animals/*",
+      "*/Species/*",
+      "*/Resources/*",
+      "App/Model/IBM/Landscape/Landscape.h",
+      "App/Model/IBM/Landscape/Map/TerrainCells/*",
+      "App/Model/IBM/Landscape/Map/SpatialTree/*",
+      "App/Model/IBM/Landscape/Map/Map.h"
+    ]
+  },
+  {
+    "name": "Misc no depende de App",
+    "files": ["Misc/*"],
+    "forbid_includes": ["App/*"]
+  },
+  {
+    "name": "Maths no depende de seres vivos, mapa ni vista",
+    "files": ["App/Model/IBM/Maths/*"],
+    "forbid_includes": [
+      "App/Model/IBM/Landscape/*",
+      "App/View/*",
+      "App/Manager/*"
+    ]
+  },
+  {
+    "name": "Crecimiento no conoce Animal, Landscape ni mapa",
+    "files": ["App/Model/IBM/Landscape/LivingBeings/Animals/Growth/*"],
+    "forbid_includes": [
+      "*/Animals/Animal.h",
+      "*/Animals/AnimalNonStatistical.h",
+      "*/Animals/AnimalStatistical.h",
+      "App/Model/IBM/Landscape/Landscape.h",
+      "App/Model/IBM/Landscape/Map/*"
+    ]
+  },
+  {
+    "name": "Formula de densidad pura",
+    "files": [
+      "*/Animals/Decisions/PredationDensity.*",
+      "*/Animals/Decisions/FeedingPreferences.*"
+    ],
+    "forbid_includes": [
+      "*/Animals/Animal*.h",
+      "*/Species/*",
+      "App/Model/IBM/Landscape/Landscape.h",
+      "App/Model/IBM/Landscape/Map/*"
+    ]
+  },
+  {
+    "name": "Navegacion e interfaces de mapa independientes del mapa concreto",
+    "files": ["*/Animals/Navigation/*", "*/Map/Navigation/*"],
+    "forbid_includes": [
+      "*/Map/SpatialTree/*",
+      "*/Animals/Animal.h",
+      "*/Animals/AnimalNonStatistical.h",
+      "*/Map/TerrainCells/*"
+    ]
+  },
+  {
+    "name": "Codigo generico de animales no nombra el mapa concreto",
+    "files": ["App/Model/IBM/Landscape/LivingBeings/*"],
+    "forbid_includes": ["*/Map/SpatialTree/*"]
+  },
+  {
+    "name": "Alimentacion no conoce al animal ni al paisaje",
+    "files": ["*/Animals/Feeding/*"],
+    "forbid_includes": [
+      "*/Animals/Animal.h",
+      "*/Animals/AnimalNonStatistical.h",
+      "App/Model/IBM/Landscape/Landscape.h",
+      "*/Map/SpatialTree/*"
+    ]
+  },
+  {
+    "name": "El mapa depende de MapWorld, no del paisaje concreto",
+    "files": ["App/Model/IBM/Landscape/Map/*"],
+    "forbid_includes": ["App/Model/IBM/Landscape/Landscape.h", "App/Model/IBM/Landscape/Landscape*.h"]
+  },
+  {
+    "name": "MapWorld es el contrato del mundo para el nucleo del mapa",
+    "assign_to": "weaver_map_core",
+    "files": ["App/Model/IBM/Landscape/Map/MapWorld.h"]
+  },
+  {
+    "name": "MapFactory es la fachada que une el nucleo y el arbol espacial",
+    "assign_to": "weaver_map",
+    "files": ["App/Model/IBM/Landscape/Map/MapFactory.h"]
+  },
+  {
+    "name": "Los modelos de decision dependen de DecisionAgent, no del animal concreto",
+    "files": ["*/Animals/Species/Decisions/*"],
+    "forbid_includes": ["*/Animals/AnimalNonStatistical.h", "*/Animals/AnimalStatistical.h", "App/Model/IBM/Landscape/Landscape.h", "*/Map/SpatialTree/*"]
+  },
+  {
+    "name": "La base de modelos de decision no conoce los animales ni la especie concretos",
+    "files": ["*/Decisions/SensoryModel.*", "*/Decisions/DecisionProbability/DecisionProbability.*"],
+    "forbid_includes": ["*/Animals/Animal.h", "*/Animals/DecisionAgent.h", "*/Animals/AnimalNonStatistical.h", "*/Animals/AnimalStatistical.h", "*/Animals/Genetics/Genetics.h", "*/Animals/Species/AnimalSpecies.h"]
+  }
+]

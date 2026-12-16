@@ -81,15 +81,15 @@ jobs:
             installer/${{ matrix.preset }}/*.exe
 
   # ======================================================
-  # 1️⃣ Build Linux executables (GUI and non-GUI)
+  # 1️⃣ Build Linux DEB packages (GUI and server)
   # ======================================================
   build-linux:
     runs-on: ubuntu-latest
 
     strategy:
       matrix:
-        # 🧱 Build both GUI and non-GUI release presets
-        preset: [linux-gui-release, linux-non-gui-release]
+        # 🧱 Build the release DEB packages, including optional R companions
+        preset: [linux-pack-desktop, linux-pack-server]
       fail-fast: true
     
     steps:
@@ -111,13 +111,13 @@ jobs:
             build/Linux/vcpkg_cache
           key: ${{ runner.os }}-vcpkg-${{ hashFiles('vcpkg.json') }}
 
-      # 🛠️ Install required development packages for building GUI applications
+      # 🛠️ Install build tools, R, and GUI development packages
       - name: Install dependencies
         run: |
           sudo apt update
-          sudo apt install -y g++ cmake make curl pkg-config libx11-dev libxft-dev libxcursor-dev
+          sudo apt install -y g++ cmake make curl pkg-config r-base-dev libx11-dev libxft-dev libxcursor-dev
 
-      # 🔨 Configure and build the project using CMake workflow presets
+      # 🔨 Configure, build, and package the project using the CMake workflow preset
       - name: Configure and build
         run: cmake --workflow --preset ${{ matrix.preset }}
 
@@ -131,19 +131,13 @@ jobs:
             build/Linux/vcpkg_cache
           key: ${{ runner.os }}-vcpkg-${{ hashFiles('vcpkg.json') }}
 
-      # 📦 Package the build output into an installer using CPack
-      - name: Package
-        run: |
-          cd build/${{ matrix.preset }}
-          cpack
-
       # ☁️ Upload the generated installer as an artifact
       - name: Upload installer
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.preset }}-installer
           path: |
-            installer/${{ matrix.preset }}/*.tar.gz
+            installer/*.deb
 
   # ======================================================
   # 2️⃣ Create GitHub Release and attach installers
@@ -192,7 +186,7 @@ jobs:
         with:
           files: |
             ./artifacts/**/*.exe
-            ./artifacts/**/*.tar.gz
+            ./artifacts/**/*.deb
           draft: true
           tag_name: ${{ env.TAG }}
         env:

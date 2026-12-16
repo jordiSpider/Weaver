@@ -1,0 +1,1804 @@
+{
+ "nodes": [
+  {
+   "id": "(unassigned)",
+   "files": 1,
+   "loc": 58,
+   "fan_in": 0,
+   "fan_out": 2,
+   "instability": 1.0,
+   "cyclic": false,
+   "external": [
+    "iomanip",
+    "iostream",
+    "limits",
+    "nana",
+    "string"
+   ]
+  },
+  {
+   "id": "WeaverCLI",
+   "files": 1,
+   "loc": 127,
+   "fan_in": 0,
+   "fan_out": 2,
+   "instability": 1.0,
+   "cyclic": false,
+   "external": [
+    "conio.h",
+    "cstdlib",
+    "cxxopts.hpp",
+    "iomanip",
+    "iostream",
+    "limits",
+    "memory",
+    "string",
+    "thread",
+    "windows.h"
+   ]
+  },
+  {
+   "id": "weaver_animal_growth",
+   "files": 21,
+   "loc": 4611,
+   "fan_in": 2,
+   "fan_out": 6,
+   "instability": 0.75,
+   "cyclic": false,
+   "external": [
+    "boost",
+    "cmath",
+    "memory",
+    "nlohmann",
+    "vector"
+   ]
+  },
+  {
+   "id": "weaver_animal_warmup",
+   "files": 4,
+   "loc": 389,
+   "fan_in": 2,
+   "fan_out": 3,
+   "instability": 0.6,
+   "cyclic": false,
+   "external": []
+  },
+  {
+   "id": "weaver_app_landscape",
+   "files": 13,
+   "loc": 5166,
+   "fan_in": 1,
+   "fan_out": 10,
+   "instability": 0.91,
+   "cyclic": false,
+   "external": [
+    "algorithm",
+    "atomic",
+    "boost",
+    "chrono",
+    "filesystem",
+    "fmt",
+    "fstream",
+    "future",
+    "iomanip",
+    "ios",
+    "iostream",
+    "iterator",
+    "magic_enum",
+    "memory",
+    "nlohmann",
+    "numeric",
+    "oneapi",
+    "ostream",
+    "queue",
+    "rapidcsv.h",
+    "set",
+    "sstream",
+    "string",
+    "tbb",
+    "thread",
+    "typeinfo",
+    "unordered_map",
+    "unordered_set",
+    "utility",
+    "vector"
+   ]
+  },
+  {
+   "id": "weaver_app_living_beings",
+   "files": 42,
+   "loc": 9586,
+   "fan_in": 5,
+   "fan_out": 13,
+   "instability": 0.72,
+   "cyclic": false,
+   "external": [
+    "algorithm",
+    "atomic",
+    "boost",
+    "climits",
+    "cmath",
+    "deque",
+    "fmt",
+    "fstream",
+    "functional",
+    "iterator",
+    "list",
+    "memory",
+    "nlohmann",
+    "numeric",
+    "ostream",
+    "rapidcsv.h",
+    "string",
+    "tuple",
+    "unordered_map",
+    "utility",
+    "vector"
+   ]
+  },
+  {
+   "id": "weaver_app_maths_physics",
+   "files": 32,
+   "loc": 3942,
+   "fan_in": 12,
+   "fan_out": 2,
+   "instability": 0.14,
+   "cyclic": false,
+   "external": [
+    "algorithm",
+    "atomic",
+    "boost",
+    "cmath",
+    "float.h",
+    "fmt",
+    "fstream",
+    "functional",
+    "iostream",
+    "list",
+    "map",
+    "math.h",
+    "memory",
+    "nlohmann",
+    "numeric",
+    "random",
+    "sstream",
+    "stdexcept",
+    "stdlib.h",
+    "string",
+    "utility",
+    "vector"
+   ]
+  },
+  {
+   "id": "weaver_app_model",
+   "files": 5,
+   "loc": 435,
+   "fan_in": 3,
+   "fan_out": 5,
+   "instability": 0.62,
+   "cyclic": false,
+   "external": [
+    "boost",
+    "chrono",
+    "cstdlib",
+    "filesystem",
+    "fstream",
+    "iostream",
+    "nlohmann",
+    "ostream",
+    "stdio.h",
+    "stdlib.h",
+    "string",
+    "thread",
+    "utility"
+   ]
+  },
+  {
+   "id": "weaver_app_storage",
+   "files": 2,
+   "loc": 143,
+   "fan_in": 3,
+   "fan_out": 1,
+   "instability": 0.25,
+   "cyclic": false,
+   "external": [
+    "cstdio",
+    "filesystem",
+    "fmt",
+    "fstream",
+    "map",
+    "string",
+    "unordered_map"
+   ]
+  },
+  {
+   "id": "weaver_app_view",
+   "files": 16,
+   "loc": 1410,
+   "fan_in": 2,
+   "fan_out": 4,
+   "instability": 0.67,
+   "cyclic": false,
+   "external": [
+    "atomic",
+    "chrono",
+    "condition_variable",
+    "cstdlib",
+    "ctime",
+    "filesystem",
+    "fmt",
+    "fstream",
+    "initializer_list",
+    "iomanip",
+    "iostream",
+    "mutex",
+    "nana",
+    "pwd.h",
+    "queue",
+    "sstream",
+    "string",
+    "thread",
+    "unistd.h",
+    "vector",
+    "windows.h"
+   ]
+  },
+  {
+   "id": "weaver_config_validator",
+   "files": 28,
+   "loc": 4690,
+   "fan_in": 1,
+   "fan_out": 2,
+   "instability": 0.67,
+   "cyclic": false,
+   "external": [
+    "algorithm",
+    "cctype",
+    "cmath",
+    "cstdlib",
+    "filesystem",
+    "fstream",
+    "iostream",
+    "iterator",
+    "limits",
+    "memory",
+    "nlohmann",
+    "regex",
+    "set",
+    "sstream",
+    "stack",
+    "stdexcept",
+    "string",
+    "string_view",
+    "unordered_map",
+    "utility",
+    "vector"
+   ]
+  },
+  {
+   "id": "weaver_core_misc",
+   "files": 23,
+   "loc": 4567,
+   "fan_in": 21,
+   "fan_out": 1,
+   "instability": 0.05,
+   "cyclic": false,
+   "external": [
+    "algorithm",
+    "boost",
+    "cctype",
+    "cfloat",
+    "chrono",
+    "cmath",
+    "cstddef",
+    "ctime",
+    "filesystem",
+    "fmt",
+    "fstream",
+    "functional",
+    "iostream",
+    "limits",
+    "locale",
+    "magic_enum",
+    "mutex",
+    "nlohmann",
+    "numeric",
+    "ostream",
+    "regex",
+    "set",
+    "sstream",
+    "stack",
+    "stdexcept",
+    "string",
+    "type_traits",
+    "unistd.h",
+    "unordered_map",
+    "vector",
+    "windows.h"
+   ]
+  },
+  {
+   "id": "weaver_decision_models_base",
+   "files": 4,
+   "loc": 413,
+   "fan_in": 1,
+   "fan_out": 3,
+   "instability": 0.75,
+   "cyclic": false,
+   "external": [
+    "boost",
+    "cmath",
+    "nlohmann",
+    "vector"
+   ]
+  },
+  {
+   "id": "weaver_exceptions",
+   "files": 2,
+   "loc": 129,
+   "fan_in": 16,
+   "fan_out": 0,
+   "instability": 0.0,
+   "cyclic": false,
+   "external": [
+    "exception",
+    "string"
+   ]
+  },
+  {
+   "id": "weaver_feeding",
+   "files": 3,
+   "loc": 104,
+   "fan_in": 2,
+   "fan_out": 3,
+   "instability": 0.6,
+   "cyclic": false,
+   "external": [
+    "tuple",
+    "vector"
+   ]
+  },
+  {
+   "id": "weaver_feeding_preferences",
+   "files": 2,
+   "loc": 109,
+   "fan_in": 1,
+   "fan_out": 2,
+   "instability": 0.67,
+   "cyclic": false,
+   "external": []
+  },
+  {
+   "id": "weaver_geometry",
+   "files": 9,
+   "loc": 1164,
+   "fan_in": 8,
+   "fan_out": 3,
+   "instability": 0.27,
+   "cyclic": false,
+   "external": [
+    "boost",
+    "fmt",
+    "fstream",
+    "iostream",
+    "magic_enum",
+    "memory",
+    "ostream",
+    "string",
+    "vector"
+   ]
+  },
+  {
+   "id": "weaver_living_base",
+   "files": 12,
+   "loc": 1179,
+   "fan_in": 6,
+   "fan_out": 4,
+   "instability": 0.4,
+   "cyclic": false,
+   "external": [
+    "boost",
+    "cmath",
+    "cstddef",
+    "list",
+    "string",
+    "vector"
+   ]
+  },
+  {
+   "id": "weaver_living_core",
+   "files": 11,
+   "loc": 857,
+   "fan_in": 8,
+   "fan_out": 4,
+   "instability": 0.33,
+   "cyclic": false,
+   "external": [
+    "boost",
+    "cstddef",
+    "fmt",
+    "fstream",
+    "functional",
+    "ostream",
+    "string"
+   ]
+  },
+  {
+   "id": "weaver_map",
+   "files": 1,
+   "loc": 15,
+   "fan_in": 0,
+   "fan_out": 2,
+   "instability": 1.0,
+   "cyclic": false,
+   "external": []
+  },
+  {
+   "id": "weaver_map_core",
+   "files": 31,
+   "loc": 5476,
+   "fan_in": 3,
+   "fan_out": 13,
+   "instability": 0.81,
+   "cyclic": false,
+   "external": [
+    "algorithm",
+    "boost",
+    "cmath",
+    "fstream",
+    "functional",
+    "map",
+    "memory",
+    "mutex",
+    "nlohmann",
+    "optional",
+    "ostream",
+    "unordered_set",
+    "utility",
+    "vector"
+   ]
+  },
+  {
+   "id": "weaver_map_patches",
+   "files": 24,
+   "loc": 1933,
+   "fan_in": 3,
+   "fan_out": 7,
+   "instability": 0.7,
+   "cyclic": false,
+   "external": [
+    "boost",
+    "cstddef",
+    "fmt",
+    "nlohmann",
+    "sstream",
+    "stdexcept",
+    "string",
+    "vector"
+   ]
+  },
+  {
+   "id": "weaver_map_spatial_tree",
+   "files": 33,
+   "loc": 5920,
+   "fan_in": 1,
+   "fan_out": 12,
+   "instability": 0.92,
+   "cyclic": false,
+   "external": [
+    "algorithm",
+    "boost",
+    "cmath",
+    "cstddef",
+    "cstdint",
+    "functional",
+    "iostream",
+    "limits",
+    "magic_enum",
+    "memory",
+    "nlohmann",
+    "numeric",
+    "queue",
+    "stdexcept",
+    "string",
+    "tbb",
+    "unordered_set",
+    "utility",
+    "vector"
+   ]
+  },
+  {
+   "id": "weaver_navigation",
+   "files": 17,
+   "loc": 986,
+   "fan_in": 2,
+   "fan_out": 3,
+   "instability": 0.6,
+   "cyclic": false,
+   "external": [
+    "algorithm",
+    "cmath",
+    "cstddef",
+    "cstdint",
+    "functional",
+    "limits",
+    "memory",
+    "numeric",
+    "queue",
+    "utility",
+    "vector"
+   ]
+  },
+  {
+   "id": "weaver_obstacle_engine",
+   "files": 2,
+   "loc": 456,
+   "fan_in": 1,
+   "fan_out": 0,
+   "instability": 0.0,
+   "cyclic": false,
+   "external": [
+    "algorithm",
+    "cmath",
+    "cstddef",
+    "cstdint",
+    "limits",
+    "noise",
+    "stdexcept",
+    "vector"
+   ]
+  },
+  {
+   "id": "weaver_predation_density",
+   "files": 2,
+   "loc": 23,
+   "fan_in": 1,
+   "fan_out": 1,
+   "instability": 0.5,
+   "cyclic": false,
+   "external": []
+  },
+  {
+   "id": "weaver_resources",
+   "files": 8,
+   "loc": 722,
+   "fan_in": 5,
+   "fan_out": 4,
+   "instability": 0.44,
+   "cyclic": false,
+   "external": [
+    "boost",
+    "climits",
+    "cmath",
+    "fstream",
+    "nlohmann",
+    "ostream",
+    "vector"
+   ]
+  },
+  {
+   "id": "weaver_traits",
+   "files": 63,
+   "loc": 7330,
+   "fan_in": 6,
+   "fan_out": 4,
+   "instability": 0.4,
+   "cyclic": false,
+   "external": [
+    "algorithm",
+    "atomic",
+    "boost",
+    "filesystem",
+    "fmt",
+    "fstream",
+    "functional",
+    "iterator",
+    "limits",
+    "map",
+    "nlohmann",
+    "oneapi",
+    "ostream",
+    "string",
+    "string_view",
+    "sys",
+    "thread",
+    "utility",
+    "variant",
+    "vector",
+    "windows.h"
+   ]
+  }
+ ],
+ "links": [
+  {
+   "source": "(unassigned)",
+   "target": "weaver_app_model",
+   "weight": 1
+  },
+  {
+   "source": "(unassigned)",
+   "target": "weaver_app_view",
+   "weight": 1
+  },
+  {
+   "source": "WeaverCLI",
+   "target": "weaver_app_model",
+   "weight": 1
+  },
+  {
+   "source": "WeaverCLI",
+   "target": "weaver_app_view",
+   "weight": 1
+  },
+  {
+   "source": "weaver_animal_growth",
+   "target": "weaver_app_maths_physics",
+   "weight": 2
+  },
+  {
+   "source": "weaver_animal_growth",
+   "target": "weaver_core_misc",
+   "weight": 8
+  },
+  {
+   "source": "weaver_animal_growth",
+   "target": "weaver_exceptions",
+   "weight": 3
+  },
+  {
+   "source": "weaver_animal_growth",
+   "target": "weaver_living_base",
+   "weight": 2
+  },
+  {
+   "source": "weaver_animal_growth",
+   "target": "weaver_living_core",
+   "weight": 3
+  },
+  {
+   "source": "weaver_animal_growth",
+   "target": "weaver_traits",
+   "weight": 3
+  },
+  {
+   "source": "weaver_animal_warmup",
+   "target": "weaver_animal_growth",
+   "weight": 1
+  },
+  {
+   "source": "weaver_animal_warmup",
+   "target": "weaver_app_living_beings",
+   "weight": 2
+  },
+  {
+   "source": "weaver_animal_warmup",
+   "target": "weaver_living_core",
+   "weight": 1
+  },
+  {
+   "source": "weaver_app_landscape",
+   "target": "weaver_app_living_beings",
+   "weight": 8
+  },
+  {
+   "source": "weaver_app_landscape",
+   "target": "weaver_app_maths_physics",
+   "weight": 6
+  },
+  {
+   "source": "weaver_app_landscape",
+   "target": "weaver_app_storage",
+   "weight": 2
+  },
+  {
+   "source": "weaver_app_landscape",
+   "target": "weaver_core_misc",
+   "weight": 16
+  },
+  {
+   "source": "weaver_app_landscape",
+   "target": "weaver_exceptions",
+   "weight": 3
+  },
+  {
+   "source": "weaver_app_landscape",
+   "target": "weaver_living_base",
+   "weight": 1
+  },
+  {
+   "source": "weaver_app_landscape",
+   "target": "weaver_map_core",
+   "weight": 4
+  },
+  {
+   "source": "weaver_app_landscape",
+   "target": "weaver_map_patches",
+   "weight": 6
+  },
+  {
+   "source": "weaver_app_landscape",
+   "target": "weaver_resources",
+   "weight": 2
+  },
+  {
+   "source": "weaver_app_landscape",
+   "target": "weaver_traits",
+   "weight": 2
+  },
+  {
+   "source": "weaver_app_living_beings",
+   "target": "weaver_animal_growth",
+   "weight": 5
+  },
+  {
+   "source": "weaver_app_living_beings",
+   "target": "weaver_app_maths_physics",
+   "weight": 6
+  },
+  {
+   "source": "weaver_app_living_beings",
+   "target": "weaver_core_misc",
+   "weight": 23
+  },
+  {
+   "source": "weaver_app_living_beings",
+   "target": "weaver_decision_models_base",
+   "weight": 4
+  },
+  {
+   "source": "weaver_app_living_beings",
+   "target": "weaver_exceptions",
+   "weight": 4
+  },
+  {
+   "source": "weaver_app_living_beings",
+   "target": "weaver_feeding",
+   "weight": 3
+  },
+  {
+   "source": "weaver_app_living_beings",
+   "target": "weaver_feeding_preferences",
+   "weight": 1
+  },
+  {
+   "source": "weaver_app_living_beings",
+   "target": "weaver_geometry",
+   "weight": 6
+  },
+  {
+   "source": "weaver_app_living_beings",
+   "target": "weaver_living_base",
+   "weight": 4
+  },
+  {
+   "source": "weaver_app_living_beings",
+   "target": "weaver_living_core",
+   "weight": 20
+  },
+  {
+   "source": "weaver_app_living_beings",
+   "target": "weaver_predation_density",
+   "weight": 1
+  },
+  {
+   "source": "weaver_app_living_beings",
+   "target": "weaver_resources",
+   "weight": 3
+  },
+  {
+   "source": "weaver_app_living_beings",
+   "target": "weaver_traits",
+   "weight": 9
+  },
+  {
+   "source": "weaver_app_maths_physics",
+   "target": "weaver_core_misc",
+   "weight": 22
+  },
+  {
+   "source": "weaver_app_maths_physics",
+   "target": "weaver_exceptions",
+   "weight": 2
+  },
+  {
+   "source": "weaver_app_model",
+   "target": "weaver_app_landscape",
+   "weight": 1
+  },
+  {
+   "source": "weaver_app_model",
+   "target": "weaver_app_maths_physics",
+   "weight": 1
+  },
+  {
+   "source": "weaver_app_model",
+   "target": "weaver_config_validator",
+   "weight": 2
+  },
+  {
+   "source": "weaver_app_model",
+   "target": "weaver_core_misc",
+   "weight": 3
+  },
+  {
+   "source": "weaver_app_model",
+   "target": "weaver_exceptions",
+   "weight": 2
+  },
+  {
+   "source": "weaver_app_storage",
+   "target": "weaver_core_misc",
+   "weight": 1
+  },
+  {
+   "source": "weaver_app_view",
+   "target": "weaver_app_model",
+   "weight": 3
+  },
+  {
+   "source": "weaver_app_view",
+   "target": "weaver_app_storage",
+   "weight": 2
+  },
+  {
+   "source": "weaver_app_view",
+   "target": "weaver_core_misc",
+   "weight": 8
+  },
+  {
+   "source": "weaver_app_view",
+   "target": "weaver_traits",
+   "weight": 2
+  },
+  {
+   "source": "weaver_config_validator",
+   "target": "weaver_core_misc",
+   "weight": 3
+  },
+  {
+   "source": "weaver_config_validator",
+   "target": "weaver_exceptions",
+   "weight": 1
+  },
+  {
+   "source": "weaver_core_misc",
+   "target": "weaver_exceptions",
+   "weight": 3
+  },
+  {
+   "source": "weaver_decision_models_base",
+   "target": "weaver_core_misc",
+   "weight": 1
+  },
+  {
+   "source": "weaver_decision_models_base",
+   "target": "weaver_exceptions",
+   "weight": 1
+  },
+  {
+   "source": "weaver_decision_models_base",
+   "target": "weaver_traits",
+   "weight": 2
+  },
+  {
+   "source": "weaver_feeding",
+   "target": "weaver_core_misc",
+   "weight": 1
+  },
+  {
+   "source": "weaver_feeding",
+   "target": "weaver_geometry",
+   "weight": 1
+  },
+  {
+   "source": "weaver_feeding",
+   "target": "weaver_living_base",
+   "weight": 2
+  },
+  {
+   "source": "weaver_feeding_preferences",
+   "target": "weaver_core_misc",
+   "weight": 3
+  },
+  {
+   "source": "weaver_feeding_preferences",
+   "target": "weaver_living_core",
+   "weight": 3
+  },
+  {
+   "source": "weaver_geometry",
+   "target": "weaver_app_maths_physics",
+   "weight": 1
+  },
+  {
+   "source": "weaver_geometry",
+   "target": "weaver_core_misc",
+   "weight": 2
+  },
+  {
+   "source": "weaver_geometry",
+   "target": "weaver_exceptions",
+   "weight": 2
+  },
+  {
+   "source": "weaver_living_base",
+   "target": "weaver_core_misc",
+   "weight": 14
+  },
+  {
+   "source": "weaver_living_base",
+   "target": "weaver_exceptions",
+   "weight": 1
+  },
+  {
+   "source": "weaver_living_base",
+   "target": "weaver_geometry",
+   "weight": 2
+  },
+  {
+   "source": "weaver_living_base",
+   "target": "weaver_living_core",
+   "weight": 4
+  },
+  {
+   "source": "weaver_living_core",
+   "target": "weaver_app_maths_physics",
+   "weight": 1
+  },
+  {
+   "source": "weaver_living_core",
+   "target": "weaver_core_misc",
+   "weight": 4
+  },
+  {
+   "source": "weaver_living_core",
+   "target": "weaver_exceptions",
+   "weight": 1
+  },
+  {
+   "source": "weaver_living_core",
+   "target": "weaver_geometry",
+   "weight": 1
+  },
+  {
+   "source": "weaver_map",
+   "target": "weaver_map_core",
+   "weight": 1
+  },
+  {
+   "source": "weaver_map",
+   "target": "weaver_map_spatial_tree",
+   "weight": 1
+  },
+  {
+   "source": "weaver_map_core",
+   "target": "weaver_animal_warmup",
+   "weight": 1
+  },
+  {
+   "source": "weaver_map_core",
+   "target": "weaver_app_living_beings",
+   "weight": 16
+  },
+  {
+   "source": "weaver_map_core",
+   "target": "weaver_app_maths_physics",
+   "weight": 4
+  },
+  {
+   "source": "weaver_map_core",
+   "target": "weaver_core_misc",
+   "weight": 14
+  },
+  {
+   "source": "weaver_map_core",
+   "target": "weaver_exceptions",
+   "weight": 1
+  },
+  {
+   "source": "weaver_map_core",
+   "target": "weaver_feeding",
+   "weight": 1
+  },
+  {
+   "source": "weaver_map_core",
+   "target": "weaver_geometry",
+   "weight": 6
+  },
+  {
+   "source": "weaver_map_core",
+   "target": "weaver_living_base",
+   "weight": 2
+  },
+  {
+   "source": "weaver_map_core",
+   "target": "weaver_living_core",
+   "weight": 5
+  },
+  {
+   "source": "weaver_map_core",
+   "target": "weaver_map_patches",
+   "weight": 10
+  },
+  {
+   "source": "weaver_map_core",
+   "target": "weaver_navigation",
+   "weight": 2
+  },
+  {
+   "source": "weaver_map_core",
+   "target": "weaver_resources",
+   "weight": 4
+  },
+  {
+   "source": "weaver_map_core",
+   "target": "weaver_traits",
+   "weight": 1
+  },
+  {
+   "source": "weaver_map_patches",
+   "target": "weaver_app_living_beings",
+   "weight": 2
+  },
+  {
+   "source": "weaver_map_patches",
+   "target": "weaver_app_maths_physics",
+   "weight": 5
+  },
+  {
+   "source": "weaver_map_patches",
+   "target": "weaver_core_misc",
+   "weight": 5
+  },
+  {
+   "source": "weaver_map_patches",
+   "target": "weaver_exceptions",
+   "weight": 1
+  },
+  {
+   "source": "weaver_map_patches",
+   "target": "weaver_geometry",
+   "weight": 1
+  },
+  {
+   "source": "weaver_map_patches",
+   "target": "weaver_living_core",
+   "weight": 1
+  },
+  {
+   "source": "weaver_map_patches",
+   "target": "weaver_resources",
+   "weight": 1
+  },
+  {
+   "source": "weaver_map_spatial_tree",
+   "target": "weaver_animal_warmup",
+   "weight": 1
+  },
+  {
+   "source": "weaver_map_spatial_tree",
+   "target": "weaver_app_living_beings",
+   "weight": 10
+  },
+  {
+   "source": "weaver_map_spatial_tree",
+   "target": "weaver_app_maths_physics",
+   "weight": 1
+  },
+  {
+   "source": "weaver_map_spatial_tree",
+   "target": "weaver_core_misc",
+   "weight": 4
+  },
+  {
+   "source": "weaver_map_spatial_tree",
+   "target": "weaver_exceptions",
+   "weight": 3
+  },
+  {
+   "source": "weaver_map_spatial_tree",
+   "target": "weaver_geometry",
+   "weight": 8
+  },
+  {
+   "source": "weaver_map_spatial_tree",
+   "target": "weaver_living_core",
+   "weight": 4
+  },
+  {
+   "source": "weaver_map_spatial_tree",
+   "target": "weaver_map_core",
+   "weight": 27
+  },
+  {
+   "source": "weaver_map_spatial_tree",
+   "target": "weaver_map_patches",
+   "weight": 3
+  },
+  {
+   "source": "weaver_map_spatial_tree",
+   "target": "weaver_navigation",
+   "weight": 4
+  },
+  {
+   "source": "weaver_map_spatial_tree",
+   "target": "weaver_obstacle_engine",
+   "weight": 1
+  },
+  {
+   "source": "weaver_map_spatial_tree",
+   "target": "weaver_resources",
+   "weight": 1
+  },
+  {
+   "source": "weaver_navigation",
+   "target": "weaver_app_maths_physics",
+   "weight": 1
+  },
+  {
+   "source": "weaver_navigation",
+   "target": "weaver_core_misc",
+   "weight": 3
+  },
+  {
+   "source": "weaver_navigation",
+   "target": "weaver_geometry",
+   "weight": 11
+  },
+  {
+   "source": "weaver_predation_density",
+   "target": "weaver_core_misc",
+   "weight": 2
+  },
+  {
+   "source": "weaver_resources",
+   "target": "weaver_app_maths_physics",
+   "weight": 3
+  },
+  {
+   "source": "weaver_resources",
+   "target": "weaver_core_misc",
+   "weight": 5
+  },
+  {
+   "source": "weaver_resources",
+   "target": "weaver_exceptions",
+   "weight": 1
+  },
+  {
+   "source": "weaver_resources",
+   "target": "weaver_living_base",
+   "weight": 2
+  },
+  {
+   "source": "weaver_traits",
+   "target": "weaver_app_maths_physics",
+   "weight": 9
+  },
+  {
+   "source": "weaver_traits",
+   "target": "weaver_app_storage",
+   "weight": 1
+  },
+  {
+   "source": "weaver_traits",
+   "target": "weaver_core_misc",
+   "weight": 13
+  },
+  {
+   "source": "weaver_traits",
+   "target": "weaver_exceptions",
+   "weight": 5
+  }
+ ],
+ "cycles": [],
+ "undeclared": [
+  {
+   "from": "weaver_config_validator",
+   "to": "weaver_core_misc",
+   "includes": 3,
+   "example": [
+    "Misc/JsonValidator/Operators.cpp",
+    "Misc/EnumClass.h"
+   ]
+  }
+ ],
+ "unused_links": [
+  {
+   "from": "WeaverCLI",
+   "to": "weaver_animal_growth"
+  },
+  {
+   "from": "WeaverCLI",
+   "to": "weaver_animal_warmup"
+  },
+  {
+   "from": "WeaverCLI",
+   "to": "weaver_app_landscape"
+  },
+  {
+   "from": "WeaverCLI",
+   "to": "weaver_app_living_beings"
+  },
+  {
+   "from": "WeaverCLI",
+   "to": "weaver_app_maths_physics"
+  },
+  {
+   "from": "WeaverCLI",
+   "to": "weaver_app_storage"
+  },
+  {
+   "from": "WeaverCLI",
+   "to": "weaver_config_validator"
+  },
+  {
+   "from": "WeaverCLI",
+   "to": "weaver_core_misc"
+  },
+  {
+   "from": "WeaverCLI",
+   "to": "weaver_decision_models_base"
+  },
+  {
+   "from": "WeaverCLI",
+   "to": "weaver_exceptions"
+  },
+  {
+   "from": "WeaverCLI",
+   "to": "weaver_feeding"
+  },
+  {
+   "from": "WeaverCLI",
+   "to": "weaver_feeding_preferences"
+  },
+  {
+   "from": "WeaverCLI",
+   "to": "weaver_geometry"
+  },
+  {
+   "from": "WeaverCLI",
+   "to": "weaver_living_base"
+  },
+  {
+   "from": "WeaverCLI",
+   "to": "weaver_living_core"
+  },
+  {
+   "from": "WeaverCLI",
+   "to": "weaver_map"
+  },
+  {
+   "from": "WeaverCLI",
+   "to": "weaver_map_core"
+  },
+  {
+   "from": "WeaverCLI",
+   "to": "weaver_map_patches"
+  },
+  {
+   "from": "WeaverCLI",
+   "to": "weaver_map_spatial_tree"
+  },
+  {
+   "from": "WeaverCLI",
+   "to": "weaver_navigation"
+  },
+  {
+   "from": "WeaverCLI",
+   "to": "weaver_obstacle_engine"
+  },
+  {
+   "from": "WeaverCLI",
+   "to": "weaver_predation_density"
+  },
+  {
+   "from": "WeaverCLI",
+   "to": "weaver_resources"
+  },
+  {
+   "from": "WeaverCLI",
+   "to": "weaver_traits"
+  },
+  {
+   "from": "weaver_animal_growth",
+   "to": "weaver_app_storage"
+  },
+  {
+   "from": "weaver_animal_growth",
+   "to": "weaver_geometry"
+  },
+  {
+   "from": "weaver_animal_warmup",
+   "to": "weaver_app_maths_physics"
+  },
+  {
+   "from": "weaver_animal_warmup",
+   "to": "weaver_app_storage"
+  },
+  {
+   "from": "weaver_animal_warmup",
+   "to": "weaver_core_misc"
+  },
+  {
+   "from": "weaver_animal_warmup",
+   "to": "weaver_decision_models_base"
+  },
+  {
+   "from": "weaver_animal_warmup",
+   "to": "weaver_exceptions"
+  },
+  {
+   "from": "weaver_animal_warmup",
+   "to": "weaver_feeding"
+  },
+  {
+   "from": "weaver_animal_warmup",
+   "to": "weaver_feeding_preferences"
+  },
+  {
+   "from": "weaver_animal_warmup",
+   "to": "weaver_geometry"
+  },
+  {
+   "from": "weaver_animal_warmup",
+   "to": "weaver_living_base"
+  },
+  {
+   "from": "weaver_animal_warmup",
+   "to": "weaver_predation_density"
+  },
+  {
+   "from": "weaver_animal_warmup",
+   "to": "weaver_resources"
+  },
+  {
+   "from": "weaver_animal_warmup",
+   "to": "weaver_traits"
+  },
+  {
+   "from": "weaver_app_landscape",
+   "to": "weaver_animal_growth"
+  },
+  {
+   "from": "weaver_app_landscape",
+   "to": "weaver_animal_warmup"
+  },
+  {
+   "from": "weaver_app_landscape",
+   "to": "weaver_decision_models_base"
+  },
+  {
+   "from": "weaver_app_landscape",
+   "to": "weaver_feeding"
+  },
+  {
+   "from": "weaver_app_landscape",
+   "to": "weaver_feeding_preferences"
+  },
+  {
+   "from": "weaver_app_landscape",
+   "to": "weaver_geometry"
+  },
+  {
+   "from": "weaver_app_landscape",
+   "to": "weaver_living_core"
+  },
+  {
+   "from": "weaver_app_landscape",
+   "to": "weaver_map"
+  },
+  {
+   "from": "weaver_app_landscape",
+   "to": "weaver_map_spatial_tree"
+  },
+  {
+   "from": "weaver_app_landscape",
+   "to": "weaver_navigation"
+  },
+  {
+   "from": "weaver_app_landscape",
+   "to": "weaver_obstacle_engine"
+  },
+  {
+   "from": "weaver_app_landscape",
+   "to": "weaver_predation_density"
+  },
+  {
+   "from": "weaver_app_living_beings",
+   "to": "weaver_app_storage"
+  },
+  {
+   "from": "weaver_app_model",
+   "to": "weaver_animal_growth"
+  },
+  {
+   "from": "weaver_app_model",
+   "to": "weaver_animal_warmup"
+  },
+  {
+   "from": "weaver_app_model",
+   "to": "weaver_app_living_beings"
+  },
+  {
+   "from": "weaver_app_model",
+   "to": "weaver_app_storage"
+  },
+  {
+   "from": "weaver_app_model",
+   "to": "weaver_decision_models_base"
+  },
+  {
+   "from": "weaver_app_model",
+   "to": "weaver_feeding"
+  },
+  {
+   "from": "weaver_app_model",
+   "to": "weaver_feeding_preferences"
+  },
+  {
+   "from": "weaver_app_model",
+   "to": "weaver_geometry"
+  },
+  {
+   "from": "weaver_app_model",
+   "to": "weaver_living_base"
+  },
+  {
+   "from": "weaver_app_model",
+   "to": "weaver_living_core"
+  },
+  {
+   "from": "weaver_app_model",
+   "to": "weaver_map"
+  },
+  {
+   "from": "weaver_app_model",
+   "to": "weaver_map_core"
+  },
+  {
+   "from": "weaver_app_model",
+   "to": "weaver_map_patches"
+  },
+  {
+   "from": "weaver_app_model",
+   "to": "weaver_map_spatial_tree"
+  },
+  {
+   "from": "weaver_app_model",
+   "to": "weaver_navigation"
+  },
+  {
+   "from": "weaver_app_model",
+   "to": "weaver_obstacle_engine"
+  },
+  {
+   "from": "weaver_app_model",
+   "to": "weaver_predation_density"
+  },
+  {
+   "from": "weaver_app_model",
+   "to": "weaver_resources"
+  },
+  {
+   "from": "weaver_app_model",
+   "to": "weaver_traits"
+  },
+  {
+   "from": "weaver_app_storage",
+   "to": "weaver_exceptions"
+  },
+  {
+   "from": "weaver_app_view",
+   "to": "weaver_animal_growth"
+  },
+  {
+   "from": "weaver_app_view",
+   "to": "weaver_animal_warmup"
+  },
+  {
+   "from": "weaver_app_view",
+   "to": "weaver_app_landscape"
+  },
+  {
+   "from": "weaver_app_view",
+   "to": "weaver_app_living_beings"
+  },
+  {
+   "from": "weaver_app_view",
+   "to": "weaver_app_maths_physics"
+  },
+  {
+   "from": "weaver_app_view",
+   "to": "weaver_config_validator"
+  },
+  {
+   "from": "weaver_app_view",
+   "to": "weaver_decision_models_base"
+  },
+  {
+   "from": "weaver_app_view",
+   "to": "weaver_exceptions"
+  },
+  {
+   "from": "weaver_app_view",
+   "to": "weaver_feeding"
+  },
+  {
+   "from": "weaver_app_view",
+   "to": "weaver_feeding_preferences"
+  },
+  {
+   "from": "weaver_app_view",
+   "to": "weaver_geometry"
+  },
+  {
+   "from": "weaver_app_view",
+   "to": "weaver_living_base"
+  },
+  {
+   "from": "weaver_app_view",
+   "to": "weaver_living_core"
+  },
+  {
+   "from": "weaver_app_view",
+   "to": "weaver_map"
+  },
+  {
+   "from": "weaver_app_view",
+   "to": "weaver_map_core"
+  },
+  {
+   "from": "weaver_app_view",
+   "to": "weaver_map_patches"
+  },
+  {
+   "from": "weaver_app_view",
+   "to": "weaver_map_spatial_tree"
+  },
+  {
+   "from": "weaver_app_view",
+   "to": "weaver_navigation"
+  },
+  {
+   "from": "weaver_app_view",
+   "to": "weaver_obstacle_engine"
+  },
+  {
+   "from": "weaver_app_view",
+   "to": "weaver_predation_density"
+  },
+  {
+   "from": "weaver_app_view",
+   "to": "weaver_resources"
+  },
+  {
+   "from": "weaver_decision_models_base",
+   "to": "weaver_app_maths_physics"
+  },
+  {
+   "from": "weaver_decision_models_base",
+   "to": "weaver_app_storage"
+  },
+  {
+   "from": "weaver_feeding",
+   "to": "weaver_app_maths_physics"
+  },
+  {
+   "from": "weaver_feeding",
+   "to": "weaver_exceptions"
+  },
+  {
+   "from": "weaver_feeding",
+   "to": "weaver_living_core"
+  },
+  {
+   "from": "weaver_feeding_preferences",
+   "to": "weaver_app_maths_physics"
+  },
+  {
+   "from": "weaver_feeding_preferences",
+   "to": "weaver_exceptions"
+  },
+  {
+   "from": "weaver_feeding_preferences",
+   "to": "weaver_geometry"
+  },
+  {
+   "from": "weaver_living_base",
+   "to": "weaver_app_maths_physics"
+  },
+  {
+   "from": "weaver_map",
+   "to": "weaver_animal_growth"
+  },
+  {
+   "from": "weaver_map",
+   "to": "weaver_animal_warmup"
+  },
+  {
+   "from": "weaver_map",
+   "to": "weaver_app_living_beings"
+  },
+  {
+   "from": "weaver_map",
+   "to": "weaver_app_maths_physics"
+  },
+  {
+   "from": "weaver_map",
+   "to": "weaver_app_storage"
+  },
+  {
+   "from": "weaver_map",
+   "to": "weaver_core_misc"
+  },
+  {
+   "from": "weaver_map",
+   "to": "weaver_decision_models_base"
+  },
+  {
+   "from": "weaver_map",
+   "to": "weaver_exceptions"
+  },
+  {
+   "from": "weaver_map",
+   "to": "weaver_feeding"
+  },
+  {
+   "from": "weaver_map",
+   "to": "weaver_feeding_preferences"
+  },
+  {
+   "from": "weaver_map",
+   "to": "weaver_geometry"
+  },
+  {
+   "from": "weaver_map",
+   "to": "weaver_living_base"
+  },
+  {
+   "from": "weaver_map",
+   "to": "weaver_living_core"
+  },
+  {
+   "from": "weaver_map",
+   "to": "weaver_map_patches"
+  },
+  {
+   "from": "weaver_map",
+   "to": "weaver_navigation"
+  },
+  {
+   "from": "weaver_map",
+   "to": "weaver_obstacle_engine"
+  },
+  {
+   "from": "weaver_map",
+   "to": "weaver_predation_density"
+  },
+  {
+   "from": "weaver_map",
+   "to": "weaver_resources"
+  },
+  {
+   "from": "weaver_map",
+   "to": "weaver_traits"
+  },
+  {
+   "from": "weaver_map_core",
+   "to": "weaver_animal_growth"
+  },
+  {
+   "from": "weaver_map_core",
+   "to": "weaver_app_storage"
+  },
+  {
+   "from": "weaver_map_core",
+   "to": "weaver_decision_models_base"
+  },
+  {
+   "from": "weaver_map_core",
+   "to": "weaver_feeding_preferences"
+  },
+  {
+   "from": "weaver_map_core",
+   "to": "weaver_predation_density"
+  },
+  {
+   "from": "weaver_map_patches",
+   "to": "weaver_animal_growth"
+  },
+  {
+   "from": "weaver_map_patches",
+   "to": "weaver_app_storage"
+  },
+  {
+   "from": "weaver_map_patches",
+   "to": "weaver_decision_models_base"
+  },
+  {
+   "from": "weaver_map_patches",
+   "to": "weaver_feeding"
+  },
+  {
+   "from": "weaver_map_patches",
+   "to": "weaver_feeding_preferences"
+  },
+  {
+   "from": "weaver_map_patches",
+   "to": "weaver_living_base"
+  },
+  {
+   "from": "weaver_map_patches",
+   "to": "weaver_predation_density"
+  },
+  {
+   "from": "weaver_map_patches",
+   "to": "weaver_traits"
+  },
+  {
+   "from": "weaver_map_spatial_tree",
+   "to": "weaver_animal_growth"
+  },
+  {
+   "from": "weaver_map_spatial_tree",
+   "to": "weaver_app_storage"
+  },
+  {
+   "from": "weaver_map_spatial_tree",
+   "to": "weaver_decision_models_base"
+  },
+  {
+   "from": "weaver_map_spatial_tree",
+   "to": "weaver_feeding"
+  },
+  {
+   "from": "weaver_map_spatial_tree",
+   "to": "weaver_feeding_preferences"
+  },
+  {
+   "from": "weaver_map_spatial_tree",
+   "to": "weaver_living_base"
+  },
+  {
+   "from": "weaver_map_spatial_tree",
+   "to": "weaver_predation_density"
+  },
+  {
+   "from": "weaver_map_spatial_tree",
+   "to": "weaver_traits"
+  },
+  {
+   "from": "weaver_navigation",
+   "to": "weaver_exceptions"
+  },
+  {
+   "from": "weaver_predation_density",
+   "to": "weaver_exceptions"
+  },
+  {
+   "from": "weaver_resources",
+   "to": "weaver_geometry"
+  },
+  {
+   "from": "weaver_resources",
+   "to": "weaver_living_core"
+  }
+ ],
+ "violations": [],
+ "unassigned": [
+  "gui/mainGUI.cpp"
+ ],
+ "summary": {
+  "targets": 28,
+  "files": 412,
+  "target_edges": 116,
+  "cross_target_includes": 479,
+  "targets_in_cycles": 0,
+  "largest_cycle": 0,
+  "undeclared_dependencies": 1,
+  "unused_links": 145,
+  "rule_violations": 0,
+  "unassigned_files": 1
+ }
+}

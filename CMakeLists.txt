@@ -17,9 +17,43 @@ cmake_minimum_required(VERSION 3.25)
 
 
 # ------------------------------------------------------------
+# 🧰 Vcpkg Toolchain Configuration
+# ------------------------------------------------------------
+if(NOT DEFINED CMAKE_TOOLCHAIN_FILE OR "${CMAKE_TOOLCHAIN_FILE}" STREQUAL "")
+  if(NOT DEFINED ENV{VCPKG_ROOT} OR "$ENV{VCPKG_ROOT}" STREQUAL "")
+    message(FATAL_ERROR
+      "VCPKG_ROOT environment variable is not set.\n"
+      "Please define VCPKG_ROOT to the vcpkg installation directory, or set CMAKE_TOOLCHAIN_FILE "
+      "to the path of an existing vcpkg toolchain file."
+    )
+  endif()
+
+  set(CMAKE_TOOLCHAIN_FILE "$ENV{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake" CACHE FILEPATH "Vcpkg toolchain file" FORCE)
+endif()
+
+if(NOT EXISTS "${CMAKE_TOOLCHAIN_FILE}")
+  if(NOT DEFINED ENV{VCPKG_ROOT} OR "$ENV{VCPKG_ROOT}" STREQUAL "")
+    message(FATAL_ERROR
+      "CMAKE_TOOLCHAIN_FILE is set to '${CMAKE_TOOLCHAIN_FILE}', but the path does not exist.\n"
+      "VCPKG_ROOT is not set. Define VCPKG_ROOT to the vcpkg installation directory, or set "
+      "CMAKE_TOOLCHAIN_FILE to the path of an existing vcpkg toolchain file."
+    )
+  else()
+    message(FATAL_ERROR
+      "CMAKE_TOOLCHAIN_FILE is set to '${CMAKE_TOOLCHAIN_FILE}', but the path does not exist.\n"
+      "Please set CMAKE_TOOLCHAIN_FILE to an existing vcpkg toolchain file."
+    )
+  endif()
+endif()
+
+
+# ------------------------------------------------------------
 # 📦 Vcpkg Manifest Feature Configuration
 # ------------------------------------------------------------
 option(INSTALLER_INCLUDE_R "Include the R library in the installer" OFF)
+option(WEAVER_BUILD_UNIT_TESTS "Build Weaver's C++ unit test suite" OFF)
+option(WEAVER_BUILD_FUNCTIONAL_TESTS "Enable Weaver's functional test suite" OFF)
+option(WEAVER_ENABLE_COVERAGE "Enable GCC source coverage instrumentation" OFF)
 
 set(VCPKG_MANIFEST_FEATURES "")
 
@@ -38,6 +72,10 @@ endif()
 
 if(BUILD_R_PACKAGES OR INSTALLER_INCLUDE_R)
     list(APPEND VCPKG_MANIFEST_FEATURES "obstacle-engine")
+endif()
+
+if(WEAVER_BUILD_UNIT_TESTS)
+    list(APPEND VCPKG_MANIFEST_FEATURES "unit-tests")
 endif()
 
 
@@ -80,6 +118,12 @@ include(GNUInstallDirs)
 
 string(TOUPPER "${PROJECT_NAME}" PROJECT_NAME_UPPER)
 string(TOLOWER "${PROJECT_NAME}" PROJECT_NAME_LOWER)
+set(WEAVER_CLI_EXECUTABLE_NAME "${PROJECT_NAME}CLI")
+set(WEAVER_GUI_EXECUTABLE_NAME "${PROJECT_NAME}GUI")
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    set(WEAVER_CLI_EXECUTABLE_NAME "weaver-cli")
+    set(WEAVER_GUI_EXECUTABLE_NAME "weaver-gui")
+endif()
 
 if(ENABLE_GUI)
     set(WEAVER_EDITION "Desktop")
@@ -107,8 +151,26 @@ set(CMAKE_INSTALL_INFODIR "${CMAKE_INSTALL_DATADIR}/info")
 set(CMAKE_INSTALL_MANDIR "${CMAKE_INSTALL_DATADIR}/man")
 set(CMAKE_INSTALL_DOCDIR "${CMAKE_INSTALL_DATADIR}/doc/${PROJECT_NAME}")
 
+if(UNIX AND NOT APPLE)
+    file(RELATIVE_PATH _WEAVER_LIBDIR_FROM_BINDIR
+        "${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_BINDIR}"
+        "${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_LIBDIR}"
+    )
+    # Resolve private shared libraries relative to each installed binary.
+    set(CMAKE_INSTALL_RPATH "$ORIGIN/${_WEAVER_LIBDIR_FROM_BINDIR}")
+endif()
+
 if(MSVC)
     add_compile_options(/MP)
+endif()
+
+if(WEAVER_ENABLE_COVERAGE)
+    if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+        add_compile_options(--coverage -O0 -g -fprofile-abs-path)
+        add_link_options(--coverage)
+    else()
+        message(FATAL_ERROR "WEAVER_ENABLE_COVERAGE requires the GNU C++ compiler.")
+    endif()
 endif()
 
 # Inject global preprocessor definitions for target binaries
@@ -130,11 +192,35 @@ if(BUILD_APP OR BUILD_BENCHMARKS OR BUILD_R_PACKAGES OR INSTALLER_INCLUDE_R)
     include(cmake/weaver_shared_targets.cmake)
 endif()
 
+include(cmake/weaver_architecture.cmake)
+weaver_enable_architecture_check()
+
+include(cmake/weaver_regression.cmake)
+weaver_enable_regression_check()
+
+if(WEAVER_BUILD_UNIT_TESTS)
+    if(NOT BUILD_APP)
+        message(FATAL_ERROR "WEAVER_BUILD_UNIT_TESTS requires BUILD_APP=ON")
+    endif()
+    enable_testing()
+endif()
+
+if(WEAVER_BUILD_FUNCTIONAL_TESTS)
+    if(NOT BUILD_APP)
+        message(FATAL_ERROR "WEAVER_BUILD_FUNCTIONAL_TESTS requires BUILD_APP=ON")
+    endif()
+    enable_testing()
+endif()
+
 # ------------------------------------------------------------
 # 📂 Subdirectory Targets & External Disclosures
 # ------------------------------------------------------------
 if(BUILD_APP OR BUILD_BENCHMARKS)
     add_subdirectory(src)
+
+    if(WEAVER_BUILD_UNIT_TESTS)
+        add_subdirectory(tests/unit)
+    endif()
 
     # Generate third-party open-source attribution notices
     include(cmake/third_party_notices.cmake)
@@ -156,6 +242,10 @@ if(BUILD_APP)
     # 1. Always include the CLI target (serves as the core simulator foundation)
     add_subdirectory(src/cli)
 
+    if(WEAVER_BUILD_FUNCTIONAL_TESTS)
+        add_subdirectory(tests/functional)
+    endif()
+
     # 2. Conditionally append the Graphical User Interface (GUI) target layer
     if(ENABLE_GUI)
         add_subdirectory(src/gui)
@@ -165,7 +255,7 @@ endif()
 if(BUILD_APP)
     install(TARGETS weaver_config_validator weaver_obstacle_engine
         RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR} COMPONENT Unspecified
-        LIBRARY DESTINATION ${CMAKE_INSTALL_BINDIR} COMPONENT Unspecified
+        LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR} COMPONENT Unspecified
         ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR} COMPONENT Unspecified
     )
 endif()
@@ -218,12 +308,19 @@ if(BUILD_APP)
         set(DATA_DEST_PATH "${CMAKE_INSTALL_DATADIR}/${PROJECT_NAME_LOWER}")
     endif()
  
-    # Install the legal license file
-    install(FILES
-        "${CMAKE_CURRENT_SOURCE_DIR}/LICENSE"
-        DESTINATION ${CMAKE_INSTALL_DOCDIR}
-        COMPONENT Unspecified
-    )
+    # Debian packages expose license terms in the standard copyright file.
+    if(UNIX AND NOT APPLE)
+        install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/LICENSE"
+            DESTINATION "/usr/share/doc/${PROJECT_NAME_LOWER}-${PROGRAM_VERSION_PADDED}-${WEAVER_EDITION_LOWER}"
+            RENAME copyright
+            COMPONENT Unspecified
+        )
+    else()
+        install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/LICENSE"
+            DESTINATION ${CMAKE_INSTALL_DOCDIR}
+            COMPONENT Unspecified
+        )
+    endif()
  
     # Install the README documentation file
     install(FILES
@@ -513,6 +610,10 @@ if(BUILD_APP)
                 RENAME "${WEAVER_DESKTOP_ID}.svg"
                 COMPONENT GUI
             )
+            install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/assets/branding/generated/weaver-icon-512.png"
+                DESTINATION "${CMAKE_INSTALL_DATADIR}/${PROJECT_NAME_LOWER}/icons"
+                COMPONENT GUI
+            )
         endif()
  
         # Debian Maintainer Details
@@ -523,35 +624,158 @@ if(BUILD_APP)
         set(CPACK_DEBIAN_PACKAGE_VERSION "${PROGRAM_VERSION_PADDED}")
  
         set(CPACK_DEBIAN_PACKAGE_LICENSE "MIT")
- 
-        # Single monolithic .deb (GUI, CLI and base content together)
-        set(CPACK_DEB_COMPONENT_INSTALL OFF)
- 
-        # R packages: the .deb ships the weaverR tarball and dependency
-        # metadata. The postinst installs the package and dependencies in this
-        # version and edition's private library under the installation prefix.
+
+        # Debian has no component-selection wizard. Emit a core package and,
+        # when enabled, separate optional GUI and R integration packages.
+        set(CPACK_DEB_COMPONENT_INSTALL ON)
+        set(CPACK_COMPONENTS_GROUPING ONE_PER_GROUP)
+        set(CPACK_COMPONENT_UNSPECIFIED_GROUP Weaver)
+        set(CPACK_COMPONENT_CLI_GROUP Weaver)
+        if(ENABLE_GUI)
+            set(CPACK_COMPONENT_GUI_GROUP WeaverGUI)
+        endif()
+
+        set(CPACK_DEBIAN_WEAVER_PACKAGE_NAME
+            "${PROJECT_NAME_LOWER}-${PROGRAM_VERSION_PADDED}-${WEAVER_EDITION_LOWER}")
+        set(CPACK_DEBIAN_WEAVER_FILE_NAME "${CPACK_PACKAGE_FILE_NAME}-Core.deb")
+        set(CPACK_DEBIAN_WEAVER_DESCRIPTION "Weaver ${WEAVER_EDITION} application")
+        set(CPACK_DEBIAN_WEAVER_PACKAGE_DEPENDS "debconf")
+
+        # Encode the numeric version first; prefer Desktop for an equal version.
+        string(REPLACE "." ";" _WEAVER_VERSION_COMPONENTS "${PROGRAM_VERSION}")
+        list(GET _WEAVER_VERSION_COMPONENTS 0 _WEAVER_VERSION_MAJOR)
+        list(GET _WEAVER_VERSION_COMPONENTS 1 _WEAVER_VERSION_MINOR)
+        list(GET _WEAVER_VERSION_COMPONENTS 2 _WEAVER_VERSION_PATCH)
+        if(WEAVER_EDITION STREQUAL "Desktop")
+            set(_WEAVER_EDITION_PRIORITY 1)
+        else()
+            set(_WEAVER_EDITION_PRIORITY 0)
+        endif()
+        math(EXPR WEAVER_CLI_ALTERNATIVE_PRIORITY
+            "${_WEAVER_VERSION_MAJOR} * 100000 + ${_WEAVER_VERSION_MINOR} * 1000 + ${_WEAVER_VERSION_PATCH} * 10 + ${_WEAVER_EDITION_PRIORITY}"
+        )
+        set(WEAVER_CLI_ALTERNATIVE_PATH
+            "${CPACK_PACKAGING_INSTALL_PREFIX}/${CMAKE_INSTALL_BINDIR}/${WEAVER_CLI_EXECUTABLE_NAME}"
+        )
+
+        if(ENABLE_GUI)
+            set(CPACK_DEBIAN_WEAVERGUI_PACKAGE_NAME
+                "${CPACK_DEBIAN_WEAVER_PACKAGE_NAME}-gui")
+            set(CPACK_DEBIAN_WEAVERGUI_FILE_NAME "${CPACK_PACKAGE_FILE_NAME}-GUI.deb")
+            set(CPACK_DEBIAN_WEAVERGUI_DESCRIPTION "Optional Weaver graphical interface")
+            set(CPACK_DEBIAN_WEAVERGUI_PACKAGE_DEPENDS
+                "${CPACK_DEBIAN_WEAVER_PACKAGE_NAME} (= ${CPACK_DEBIAN_PACKAGE_VERSION})")
+            set(WEAVER_GUI_ALTERNATIVE_PATH
+                "${CPACK_PACKAGING_INSTALL_PREFIX}/${CMAKE_INSTALL_BINDIR}/${WEAVER_GUI_EXECUTABLE_NAME}")
+            set(WEAVER_GUI_ALTERNATIVE_PRIORITY "${WEAVER_CLI_ALTERNATIVE_PRIORITY}")
+        endif()
+
+        set(_WEAVER_DEBIAN_CONTROL_DIR "${CMAKE_CURRENT_BINARY_DIR}/debian/weaver")
+        file(MAKE_DIRECTORY "${_WEAVER_DEBIAN_CONTROL_DIR}")
+        file(READ "${CMAKE_CURRENT_SOURCE_DIR}/LICENSE" WEAVER_LICENSE_DEBCONF)
+        string(REPLACE "\r\n" "\n" WEAVER_LICENSE_DEBCONF "${WEAVER_LICENSE_DEBCONF}")
+        string(REPLACE "\n\n" "\n.\n" WEAVER_LICENSE_DEBCONF "${WEAVER_LICENSE_DEBCONF}")
+        string(REPLACE "\n" "\n " WEAVER_LICENSE_DEBCONF "${WEAVER_LICENSE_DEBCONF}")
+        configure_file(
+            "${CMAKE_CURRENT_SOURCE_DIR}/cmake/res/Linux/weaver-license-config.in"
+            "${_WEAVER_DEBIAN_CONTROL_DIR}/config"
+            @ONLY NEWLINE_STYLE UNIX
+        )
+        configure_file(
+            "${CMAKE_CURRENT_SOURCE_DIR}/cmake/res/Linux/weaver-license-templates.in"
+            "${_WEAVER_DEBIAN_CONTROL_DIR}/templates"
+            @ONLY NEWLINE_STYLE UNIX
+        )
+        configure_file(
+            "${CMAKE_CURRENT_SOURCE_DIR}/cmake/res/Linux/weaver-license-preinst.in"
+            "${_WEAVER_DEBIAN_CONTROL_DIR}/preinst"
+            @ONLY NEWLINE_STYLE UNIX
+        )
+        set(WEAVER_ALTERNATIVE_NAME weaver-cli)
+        set(WEAVER_ALTERNATIVE_PATH "${WEAVER_CLI_ALTERNATIVE_PATH}")
+        set(WEAVER_ALTERNATIVE_PRIORITY "${WEAVER_CLI_ALTERNATIVE_PRIORITY}")
+        configure_file(
+            "${CMAKE_CURRENT_SOURCE_DIR}/cmake/res/Linux/weaver-alternative-postinst.in"
+            "${_WEAVER_DEBIAN_CONTROL_DIR}/postinst"
+            @ONLY NEWLINE_STYLE UNIX
+        )
+        configure_file(
+            "${CMAKE_CURRENT_SOURCE_DIR}/cmake/res/Linux/weaver-alternative-prerm.in"
+            "${_WEAVER_DEBIAN_CONTROL_DIR}/prerm"
+            @ONLY NEWLINE_STYLE UNIX
+        )
+        configure_file(
+            "${CMAKE_CURRENT_SOURCE_DIR}/cmake/res/Linux/weaver-license-postrm.in"
+            "${_WEAVER_DEBIAN_CONTROL_DIR}/postrm"
+            @ONLY NEWLINE_STYLE UNIX
+        )
+        set(CPACK_DEBIAN_WEAVER_PACKAGE_CONTROL_EXTRA
+            "${_WEAVER_DEBIAN_CONTROL_DIR}/config"
+            "${_WEAVER_DEBIAN_CONTROL_DIR}/templates"
+            "${_WEAVER_DEBIAN_CONTROL_DIR}/preinst"
+            "${_WEAVER_DEBIAN_CONTROL_DIR}/postinst"
+            "${_WEAVER_DEBIAN_CONTROL_DIR}/prerm"
+            "${_WEAVER_DEBIAN_CONTROL_DIR}/postrm"
+        )
+        set(CPACK_DEBIAN_PACKAGE_CONTROL_STRICT_PERMISSION TRUE)
+
+        if(ENABLE_GUI)
+            set(_WEAVER_GUI_DEBIAN_CONTROL_DIR "${CMAKE_CURRENT_BINARY_DIR}/debian/weavergui")
+            file(MAKE_DIRECTORY "${_WEAVER_GUI_DEBIAN_CONTROL_DIR}")
+            set(WEAVER_ALTERNATIVE_NAME weaver-gui)
+            set(WEAVER_ALTERNATIVE_PATH "${WEAVER_GUI_ALTERNATIVE_PATH}")
+            set(WEAVER_ALTERNATIVE_PRIORITY "${WEAVER_GUI_ALTERNATIVE_PRIORITY}")
+            configure_file(
+                "${CMAKE_CURRENT_SOURCE_DIR}/cmake/res/Linux/weaver-alternative-postinst.in"
+                "${_WEAVER_GUI_DEBIAN_CONTROL_DIR}/postinst"
+                @ONLY NEWLINE_STYLE UNIX
+            )
+            configure_file(
+                "${CMAKE_CURRENT_SOURCE_DIR}/cmake/res/Linux/weaver-alternative-prerm.in"
+                "${_WEAVER_GUI_DEBIAN_CONTROL_DIR}/prerm"
+                @ONLY NEWLINE_STYLE UNIX
+            )
+            set(CPACK_DEBIAN_WEAVERGUI_PACKAGE_CONTROL_EXTRA
+                "${_WEAVER_GUI_DEBIAN_CONTROL_DIR}/postinst"
+                "${_WEAVER_GUI_DEBIAN_CONTROL_DIR}/prerm"
+            )
+        endif()
+
         if(INSTALLER_INCLUDE_R)
-            # Keep in sync with R_PAYLOAD_DEST in R/weaverR/CMakeLists.txt
+            set(CPACK_COMPONENT_RPACKAGES_GROUP RIntegration)
+            set(CPACK_DEBIAN_RINTEGRATION_PACKAGE_NAME
+                "${CPACK_DEBIAN_WEAVER_PACKAGE_NAME}-r")
+            set(CPACK_DEBIAN_RINTEGRATION_FILE_NAME "${CPACK_PACKAGE_FILE_NAME}-R.deb")
+            if(ENABLE_GUI)
+                set(CPACK_DEBIAN_RINTEGRATION_DESCRIPTION
+                    "Optional R integration with the Shiny tool hub and GUI modules")
+            else()
+                set(CPACK_DEBIAN_RINTEGRATION_DESCRIPTION
+                    "Optional headless R integration without the Shiny web hub")
+            endif()
+            set(CPACK_DEBIAN_RINTEGRATION_PACKAGE_DEPENDS
+                "${CPACK_DEBIAN_WEAVER_PACKAGE_NAME} (= ${CPACK_DEBIAN_PACKAGE_VERSION}), r-base-dev, pkg-config, libcurl4-openssl-dev, libuv1-dev, libssl-dev, libfontconfig1-dev, libharfbuzz-dev, libfribidi-dev, libfreetype-dev | libfreetype6-dev"
+            )
+
+            # Keep payload and library paths in sync with R/weaverR/CMakeLists.txt.
             set(WEAVER_R_PAYLOAD_DIR "${CPACK_PACKAGING_INSTALL_PREFIX}/${CMAKE_INSTALL_DATADIR}/${PROJECT_NAME_LOWER}/R")
             set(WEAVER_R_LIBRARY_DIR "${CPACK_PACKAGING_INSTALL_PREFIX}/${CMAKE_INSTALL_LIBDIR}/R")
+            set(_WEAVER_R_DEBIAN_CONTROL_DIR "${CMAKE_CURRENT_BINARY_DIR}/debian/rpackages")
+            file(MAKE_DIRECTORY "${_WEAVER_R_DEBIAN_CONTROL_DIR}")
             configure_file(
                 "${CMAKE_CURRENT_SOURCE_DIR}/cmake/res/Linux/postinst.in"
-                "${CMAKE_CURRENT_BINARY_DIR}/debian/postinst"
-                @ONLY
+                "${_WEAVER_R_DEBIAN_CONTROL_DIR}/postinst"
+                @ONLY NEWLINE_STYLE UNIX
             )
             configure_file(
                 "${CMAKE_CURRENT_SOURCE_DIR}/cmake/res/Linux/postrm.in"
-                "${CMAKE_CURRENT_BINARY_DIR}/debian/postrm"
-                @ONLY
+                "${_WEAVER_R_DEBIAN_CONTROL_DIR}/postrm"
+                @ONLY NEWLINE_STYLE UNIX
             )
-            set(CPACK_DEBIAN_PACKAGE_CONTROL_EXTRA
-                "${CMAKE_CURRENT_BINARY_DIR}/debian/postinst"
-                "${CMAKE_CURRENT_BINARY_DIR}/debian/postrm"
+            set(CPACK_DEBIAN_RINTEGRATION_PACKAGE_CONTROL_EXTRA
+                "${_WEAVER_R_DEBIAN_CONTROL_DIR}/postinst"
+                "${_WEAVER_R_DEBIAN_CONTROL_DIR}/postrm"
             )
-            # Force 0755 on the maintainer scripts regardless of the build host
-            set(CPACK_DEBIAN_PACKAGE_CONTROL_STRICT_PERMISSION TRUE)
-            # apt installs R if it is missing
-            set(CPACK_DEBIAN_PACKAGE_DEPENDS "r-base-core")
         endif()
     endif()
  
