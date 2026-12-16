@@ -1,0 +1,260 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_animal_feeding" kind="class" language="C++" prot="public">
+    <compoundname>AnimalFeeding</compoundname>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="class_animal_feeding_1a564801cb07ae0b3955d6100a9b4f75e9" prot="public" static="no">
+        <type>std::tuple&lt; <ref refid="class_edible" kindref="compound">Edible</ref> *, <ref refid="class_dry_mass" kindref="compound">DryMass</ref>, bool &gt;</type>
+        <definition>using AnimalFeeding::Candidate = std::tuple&lt;Edible*, DryMass, bool&gt;</definition>
+        <argsstring></argsstring>
+        <name>Candidate</name>
+        <qualifiedname>AnimalFeeding::Candidate</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/Feeding/AnimalFeeding.h" line="16" column="1" bodyfile="App/Model/IBM/Landscape/LivingBeings/Animals/Feeding/AnimalFeeding.h" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_animal_feeding_1a6c0d810377ce39a71ea8fb775feecf20" prot="public" static="no">
+        <type>std::vector&lt; Candidate &gt;</type>
+        <definition>using AnimalFeeding::Candidates = std::vector&lt;Candidate&gt;</definition>
+        <argsstring></argsstring>
+        <name>Candidates</name>
+        <qualifiedname>AnimalFeeding::Candidates</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/Feeding/AnimalFeeding.h" line="17" column="1" bodyfile="App/Model/IBM/Landscape/LivingBeings/Animals/Feeding/AnimalFeeding.h" bodystart="17" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_animal_feeding_1a0b948f65125adfd8ab78742ba8197410" prot="private" static="no" mutable="no">
+        <type>Candidates</type>
+        <definition>Candidates AnimalFeeding::candidates</definition>
+        <argsstring></argsstring>
+        <name>candidates</name>
+        <qualifiedname>AnimalFeeding::candidates</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/Feeding/AnimalFeeding.h" line="31" column="12" bodyfile="App/Model/IBM/Landscape/LivingBeings/Animals/Feeding/AnimalFeeding.h" bodystart="31" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_animal_feeding_1a2926eadbad298cf8f82c280cd586470b" prot="private" static="no" mutable="no">
+        <type><ref refid="class_prey" kindref="compound">Prey</ref></type>
+        <definition>Prey AnimalFeeding::currentPrey</definition>
+        <argsstring></argsstring>
+        <name>currentPrey</name>
+        <qualifiedname>AnimalFeeding::currentPrey</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/Feeding/AnimalFeeding.h" line="30" column="6" bodyfile="App/Model/IBM/Landscape/LivingBeings/Animals/Feeding/AnimalFeeding.h" bodystart="30" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_animal_feeding_1ab95840dbc25dce3838ae45f9474f7845" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_dry_mass" kindref="compound">DryMass</ref></type>
+        <definition>DryMass AnimalFeeding::capture</definition>
+        <argsstring>(const Candidates &amp;candidates, const PreciseDouble &amp;remainingVoracity, const PointContinuous &amp;position, const PreciseDouble &amp;radius, const PredationContext &amp;context) const</argsstring>
+        <name>capture</name>
+        <qualifiedname>AnimalFeeding::capture</qualifiedname>
+        <param>
+          <type>const Candidates &amp;</type>
+          <declname>candidates</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_precise_double" kindref="compound">PreciseDouble</ref> &amp;</type>
+          <declname>remainingVoracity</declname>
+        </param>
+        <param>
+          <type>const PointContinuous &amp;</type>
+          <declname>position</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_precise_double" kindref="compound">PreciseDouble</ref> &amp;</type>
+          <declname>radius</declname>
+        </param>
+        <param>
+          <type>const PredationContext &amp;</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/Feeding/AnimalFeeding.h" line="26" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="class_animal_feeding_1a0574a380f03159c091cf6a4526e2fd13" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AnimalFeeding::clearCurrentPrey</definition>
+        <argsstring>()</argsstring>
+        <name>clearCurrentPrey</name>
+        <qualifiedname>AnimalFeeding::clearCurrentPrey</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/Feeding/AnimalFeeding.h" line="22" column="6"/>
+      </memberdef>
+      <memberdef kind="function" id="class_animal_feeding_1ab9e183b1694f2165dee397080ea5d760" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>Candidates &amp;</type>
+        <definition>Candidates &amp; AnimalFeeding::getCandidates</definition>
+        <argsstring>()</argsstring>
+        <name>getCandidates</name>
+        <qualifiedname>AnimalFeeding::getCandidates</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/Feeding/AnimalFeeding.h" line="23" column="12"/>
+      </memberdef>
+      <memberdef kind="function" id="class_animal_feeding_1a8c1c9982ad924fc3d4c6df788595ead1" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>const Candidates &amp;</type>
+        <definition>const Candidates &amp; AnimalFeeding::getCandidates</definition>
+        <argsstring>() const</argsstring>
+        <name>getCandidates</name>
+        <qualifiedname>AnimalFeeding::getCandidates</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/Feeding/AnimalFeeding.h" line="24" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="class_animal_feeding_1ae7c9ef317242e1df6cb738e2b325bee0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_prey" kindref="compound">Prey</ref> &amp;</type>
+        <definition>Prey &amp; AnimalFeeding::getCurrentPrey</definition>
+        <argsstring>()</argsstring>
+        <name>getCurrentPrey</name>
+        <qualifiedname>AnimalFeeding::getCurrentPrey</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/Feeding/AnimalFeeding.h" line="19" column="6"/>
+      </memberdef>
+      <memberdef kind="function" id="class_animal_feeding_1a9bee74df43b54d1c80e4ae2ec87e7753" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>const <ref refid="class_prey" kindref="compound">Prey</ref> &amp;</type>
+        <definition>const Prey &amp; AnimalFeeding::getCurrentPrey</definition>
+        <argsstring>() const</argsstring>
+        <name>getCurrentPrey</name>
+        <qualifiedname>AnimalFeeding::getCurrentPrey</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/Feeding/AnimalFeeding.h" line="20" column="12"/>
+      </memberdef>
+      <memberdef kind="function" id="class_animal_feeding_1a030b4191084672b16e6e20fd8c426ba6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AnimalFeeding::setCurrentPrey</definition>
+        <argsstring>(const Prey &amp;prey)</argsstring>
+        <name>setCurrentPrey</name>
+        <qualifiedname>AnimalFeeding::setCurrentPrey</qualifiedname>
+        <param>
+          <type>const <ref refid="class_prey" kindref="compound">Prey</ref> &amp;</type>
+          <declname>prey</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/Feeding/AnimalFeeding.h" line="21" column="6"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>AnimalFeeding</label>
+        <childnode refid="2" relation="usage">
+          <edgelabel>currentPrey</edgelabel>
+        </childnode>
+      </node>
+      <node id="7">
+        <label>Day</label>
+        <link refid="class_day"/>
+        <childnode refid="6" relation="usage">
+          <edgelabel>value</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>DryMass</label>
+        <link refid="class_dry_mass"/>
+        <childnode refid="6" relation="usage">
+          <edgelabel>value</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>Instar</label>
+        <link refid="class_instar"/>
+      </node>
+      <node id="6">
+        <label>PreciseDouble</label>
+        <link refid="class_precise_double"/>
+      </node>
+      <node id="2">
+        <label>Prey</label>
+        <link refid="class_prey"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>id</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>instar</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>foodDryMass</edgelabel>
+          <edgelabel>foodDryMassPerTimeStep</edgelabel>
+          <edgelabel>initialDryMass</edgelabel>
+        </childnode>
+        <childnode refid="7" relation="usage">
+          <edgelabel>handlingTime</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>SpeciesId</label>
+        <link refid="class_species_id"/>
+      </node>
+    </collaborationgraph>
+    <location file="App/Model/IBM/Landscape/LivingBeings/Animals/Feeding/AnimalFeeding.h" line="13" column="1" bodyfile="App/Model/IBM/Landscape/LivingBeings/Animals/Feeding/AnimalFeeding.h" bodystart="14" bodyend="32"/>
+    <listofallmembers>
+      <member refid="class_animal_feeding_1a564801cb07ae0b3955d6100a9b4f75e9" prot="public" virt="non-virtual"><scope>AnimalFeeding</scope><name>Candidate</name></member>
+      <member refid="class_animal_feeding_1a6c0d810377ce39a71ea8fb775feecf20" prot="public" virt="non-virtual"><scope>AnimalFeeding</scope><name>Candidates</name></member>
+      <member refid="class_animal_feeding_1a0b948f65125adfd8ab78742ba8197410" prot="private" virt="non-virtual"><scope>AnimalFeeding</scope><name>candidates</name></member>
+      <member refid="class_animal_feeding_1ab95840dbc25dce3838ae45f9474f7845" prot="public" virt="non-virtual"><scope>AnimalFeeding</scope><name>capture</name></member>
+      <member refid="class_animal_feeding_1a0574a380f03159c091cf6a4526e2fd13" prot="public" virt="non-virtual"><scope>AnimalFeeding</scope><name>clearCurrentPrey</name></member>
+      <member refid="class_animal_feeding_1a2926eadbad298cf8f82c280cd586470b" prot="private" virt="non-virtual"><scope>AnimalFeeding</scope><name>currentPrey</name></member>
+      <member refid="class_animal_feeding_1ab9e183b1694f2165dee397080ea5d760" prot="public" virt="non-virtual"><scope>AnimalFeeding</scope><name>getCandidates</name></member>
+      <member refid="class_animal_feeding_1a8c1c9982ad924fc3d4c6df788595ead1" prot="public" virt="non-virtual"><scope>AnimalFeeding</scope><name>getCandidates</name></member>
+      <member refid="class_animal_feeding_1ae7c9ef317242e1df6cb738e2b325bee0" prot="public" virt="non-virtual"><scope>AnimalFeeding</scope><name>getCurrentPrey</name></member>
+      <member refid="class_animal_feeding_1a9bee74df43b54d1c80e4ae2ec87e7753" prot="public" virt="non-virtual"><scope>AnimalFeeding</scope><name>getCurrentPrey</name></member>
+      <member refid="class_animal_feeding_1a030b4191084672b16e6e20fd8c426ba6" prot="public" virt="non-virtual"><scope>AnimalFeeding</scope><name>setCurrentPrey</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

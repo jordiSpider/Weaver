@@ -1,0 +1,148 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_tbb_adaptive_wrapper" kind="class" language="C++" prot="public">
+    <compoundname>TbbAdaptiveWrapper</compoundname>
+    <includes refid="_tbb_adaptive_wrapper_8h" local="no">TbbAdaptiveWrapper.h</includes>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_tbb_adaptive_wrapper_1a73b3d317488ea9d1b86d43bbcb968692" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Container</type>
+          </param>
+          <param>
+            <type>typename SeqOp</type>
+          </param>
+          <param>
+            <type>typename ParOp</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>static void TbbAdaptiveWrapper::Execute</definition>
+        <argsstring>(Container &amp;container, size_t startIndex, size_t endIndex, double crossoverPerThread, SeqOp seqOp, ParOp parOp)</argsstring>
+        <name>Execute</name>
+        <qualifiedname>TbbAdaptiveWrapper::Execute</qualifiedname>
+        <param>
+          <type>Container &amp;</type>
+          <declname>container</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>startIndex</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>endIndex</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>crossoverPerThread</declname>
+        </param>
+        <param>
+          <type>SeqOp</type>
+          <declname>seqOp</declname>
+        </param>
+        <param>
+          <type>ParOp</type>
+          <declname>parOp</declname>
+        </param>
+        <briefdescription>
+<para>Runs <computeroutput>parOp</computeroutput> if the range is large enough, otherwise <computeroutput>seqOp</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The range <computeroutput>[startIndex, endIndex)</computeroutput> is clamped to the container size, and an empty range returns immediately. The parallel branch is chosen when the range holds at least <computeroutput>activeThreads * crossoverPerThread</computeroutput> elements and the current arena has more than one thread. Both callbacks must perform the same operation, and the call returns only after the chosen one finishes.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Container</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Indexable container exposing <computeroutput>size()</computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>SeqOp</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Callable <computeroutput>(Container&amp;, size_t start, size_t end)</computeroutput> for sequential execution. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ParOp</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Callable <computeroutput>(Container&amp;, size_t start, size_t end)</computeroutput> for parallel execution. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>container</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Container being processed. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>startIndex</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>First index of the range. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>endIndex</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>One past the last index of the range. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>crossoverPerThread</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Elements per arena thread from which the parallel branch is used (obtained with the crossover benchmark). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>seqOp</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Sequential implementation. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>parOp</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Parallel implementation, normally based on <computeroutput>tbb::parallel_for</computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Manager/TbbAdaptiveWrapper.h" line="46" column="17" bodyfile="App/Manager/TbbAdaptiveWrapper.h" bodystart="46" bodyend="77"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Runs a loop sequentially or with oneTBB depending on how much work it has. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Starting tasks has a cost, so small ranges are faster on one thread. The wrapper compares the range size with <computeroutput>max_concurrency() * crossoverPerThread</computeroutput> and selects the matching callback.</para>
+<para><verbatim>embed:rst:leading-asterisk
+* See :ref:`parallelization-guide` for how the crossover is measured.
+* </verbatim> </para>
+    </detaileddescription>
+    <location file="App/Manager/TbbAdaptiveWrapper.h" line="22" column="1" bodyfile="App/Manager/TbbAdaptiveWrapper.h" bodystart="23" bodyend="78"/>
+    <listofallmembers>
+      <member refid="class_tbb_adaptive_wrapper_1a73b3d317488ea9d1b86d43bbcb968692" prot="public" virt="non-virtual"><scope>TbbAdaptiveWrapper</scope><name>Execute</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -144,6 +144,10 @@ jobs:
             cmake --workflow --preset generate-landing
           fi
 
+      - name: Synchronize latest documentation aliases
+        if: steps.detect.outputs.operation == 'generate' || steps.detect.outputs.operation == 'remove-weaver' || steps.detect.outputs.operation == 'remove-manager'
+        run: cmake --workflow --preset sync-latest-docs
+
       - name: Record processed source revision
         if: steps.detect.outputs.operation != 'none'
         run: |

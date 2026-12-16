@@ -1,0 +1,234 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_animal_habitat" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>AnimalHabitat</compoundname>
+    <derivedcompoundref refid="class_terrain_cell" prot="public" virt="non-virtual">TerrainCell</derivedcompoundref>
+    <includes refid="_animal_habitat_8h" local="no">AnimalHabitat.h</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_animal_habitat_1a287579f260ed9f1042dfee1ed0f3ac46" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual AnimalHabitat::~AnimalHabitat</definition>
+        <argsstring>()=default</argsstring>
+        <name>~AnimalHabitat</name>
+        <qualifiedname>AnimalHabitat::~AnimalHabitat</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalHabitat.h" line="119" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="class_animal_habitat_1aa76ec2b04307e5fb8d6b69c193302d64" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void AnimalHabitat::applyFunctionToEdiblesInRadius</definition>
+        <argsstring>(const PointContinuous &amp;sourcePosition, const PreciseDouble &amp;radius, const std::vector&lt; std::pair&lt; const AnimalSearchParams &amp;, AnimalFunctions &gt; &gt; &amp;animalFunctions, const std::vector&lt; std::pair&lt; const ResourceSearchParams &amp;, ResourceFunctions &gt; &gt; &amp;resourceFunctions, const PreciseDouble &amp;animalBodySection)=0</argsstring>
+        <name>applyFunctionToEdiblesInRadius</name>
+        <qualifiedname>AnimalHabitat::applyFunctionToEdiblesInRadius</qualifiedname>
+        <reimplementedby refid="class_root_terrain_cell_1ac442601ef1a7bcb185f3e6c1110cec7f">applyFunctionToEdiblesInRadius</reimplementedby>
+        <reimplementedby refid="class_spatial_tree_terrain_cell_1ae168fb156a3198f7e8ab050c00ed6280">applyFunctionToEdiblesInRadius</reimplementedby>
+        <reimplementedby refid="class_terrain_cell_1a93073f99de7a11ba85f37d1931c18be7">applyFunctionToEdiblesInRadius</reimplementedby>
+        <param>
+          <type>const PointContinuous &amp;</type>
+          <declname>sourcePosition</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_precise_double" kindref="compound">PreciseDouble</ref> &amp;</type>
+          <declname>radius</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; std::pair&lt; const <ref refid="class_animal_search_params" kindref="compound">AnimalSearchParams</ref> &amp;, AnimalFunctions &gt; &gt; &amp;</type>
+          <declname>animalFunctions</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; std::pair&lt; const <ref refid="class_resource_search_params" kindref="compound">ResourceSearchParams</ref> &amp;, ResourceFunctions &gt; &gt; &amp;</type>
+          <declname>resourceFunctions</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_precise_double" kindref="compound">PreciseDouble</ref> &amp;</type>
+          <declname>animalBodySection</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalHabitat.h" line="131" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="class_animal_habitat_1ac69916137879cc91213502040c229987" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void AnimalHabitat::changeAnimalToSenesced</definition>
+        <argsstring>(AnimalWorld *const world, Animal *targetAnimal, const TimeStep numberOfTimeSteps)=0</argsstring>
+        <name>changeAnimalToSenesced</name>
+        <qualifiedname>AnimalHabitat::changeAnimalToSenesced</qualifiedname>
+        <reimplementedby refid="class_terrain_cell_1a105c6f736482b6cde951edca7f326c03">changeAnimalToSenesced</reimplementedby>
+        <param>
+          <type><ref refid="class_animal_world" kindref="compound">AnimalWorld</ref> *const</type>
+          <declname>world</declname>
+        </param>
+        <param>
+          <type><ref refid="class_animal" kindref="compound">Animal</ref> *</type>
+          <declname>targetAnimal</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_time_step" kindref="compound">TimeStep</ref></type>
+          <declname>numberOfTimeSteps</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalHabitat.h" line="125" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="class_animal_habitat_1a68bb2a7ae1aeac657c27babc5484e08f" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void AnimalHabitat::eraseAnimal</definition>
+        <argsstring>(Animal *const animalToRemove)=0</argsstring>
+        <name>eraseAnimal</name>
+        <qualifiedname>AnimalHabitat::eraseAnimal</qualifiedname>
+        <reimplementedby refid="class_terrain_cell_1a0a503d41960923c1cbb2ebfa3f7df301">eraseAnimal</reimplementedby>
+        <param>
+          <type><ref refid="class_animal" kindref="compound">Animal</ref> *const</type>
+          <declname>animalToRemove</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalHabitat.h" line="123" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="class_animal_habitat_1a91277638c03a2ffd25d23abe64ef9569" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="class_animal_habitat" kindref="compound">AnimalHabitat</ref> *</type>
+        <definition>virtual AnimalHabitat * AnimalHabitat::getCellAtSameResolution</definition>
+        <argsstring>(const PointMap &amp;dstPos)=0</argsstring>
+        <name>getCellAtSameResolution</name>
+        <qualifiedname>AnimalHabitat::getCellAtSameResolution</qualifiedname>
+        <reimplementedby refid="class_spatial_tree_terrain_cell_1a92b3a3c91f6fa517607e1b353203c932">getCellAtSameResolution</reimplementedby>
+        <reimplementedby refid="class_terrain_cell_1ad2b2e94410ed43b88f8f5e67e8183b45">getCellAtSameResolution</reimplementedby>
+        <param>
+          <type>const <ref refid="class_point_map" kindref="compound">PointMap</ref> &amp;</type>
+          <declname>dstPos</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalHabitat.h" line="129" column="23"/>
+      </memberdef>
+      <memberdef kind="function" id="class_animal_habitat_1a83e457a1869b58669f660cc18e5496ec" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void AnimalHabitat::insertAnimal</definition>
+        <argsstring>(AnimalWorld *const world, Animal *const newAnimal)=0</argsstring>
+        <name>insertAnimal</name>
+        <qualifiedname>AnimalHabitat::insertAnimal</qualifiedname>
+        <reimplementedby refid="class_terrain_cell_1abc9591b7447ba0d098a6e80764ce540a">insertAnimal</reimplementedby>
+        <param>
+          <type><ref refid="class_animal_world" kindref="compound">AnimalWorld</ref> *const</type>
+          <declname>world</declname>
+        </param>
+        <param>
+          <type><ref refid="class_animal" kindref="compound">Animal</ref> *const</type>
+          <declname>newAnimal</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalHabitat.h" line="121" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="class_animal_habitat_1a92770cde8a7d53cafc3d71681ee21337" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void AnimalHabitat::migrateAnimalTo</definition>
+        <argsstring>(AnimalWorld *const world, Animal *animalToMigrate, AnimalHabitat *newHabitat, const PointContinuous &amp;newPosition)=0</argsstring>
+        <name>migrateAnimalTo</name>
+        <qualifiedname>AnimalHabitat::migrateAnimalTo</qualifiedname>
+        <reimplementedby refid="class_spatial_tree_terrain_cell_1a5c3d6ffc5bb6072020fc7064e8c40976">migrateAnimalTo</reimplementedby>
+        <reimplementedby refid="class_terrain_cell_1a293cc2c9d76b0b7b29df5c911cc02ec4">migrateAnimalTo</reimplementedby>
+        <param>
+          <type><ref refid="class_animal_world" kindref="compound">AnimalWorld</ref> *const</type>
+          <declname>world</declname>
+        </param>
+        <param>
+          <type><ref refid="class_animal" kindref="compound">Animal</ref> *</type>
+          <declname>animalToMigrate</declname>
+        </param>
+        <param>
+          <type><ref refid="class_animal_habitat" kindref="compound">AnimalHabitat</ref> *</type>
+          <declname>newHabitat</declname>
+        </param>
+        <param>
+          <type>const PointContinuous &amp;</type>
+          <declname>newPosition</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalHabitat.h" line="127" column="14"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Operations an animal needs from the cell that contains it. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Lets animals insert, remove, migrate and search around themselves without depending on the concrete terrain cell implementation. </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>AnimalHabitat</label>
+        <link refid="class_animal_habitat"/>
+      </node>
+      <node id="4">
+        <label>BranchTerrainCell</label>
+        <link refid="class_branch_terrain_cell"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>LeafTerrainCell</label>
+        <link refid="class_leaf_terrain_cell"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>RootTerrainCell</label>
+        <link refid="class_root_terrain_cell"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>SpatialTreeTerrainCell</label>
+        <link refid="class_spatial_tree_terrain_cell"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>TerrainCell</label>
+        <link refid="class_terrain_cell"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <location file="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalHabitat.h" line="117" column="1" bodyfile="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalHabitat.h" bodystart="117" bodyend="137"/>
+    <listofallmembers>
+      <member refid="class_animal_habitat_1aa76ec2b04307e5fb8d6b69c193302d64" prot="public" virt="pure-virtual"><scope>AnimalHabitat</scope><name>applyFunctionToEdiblesInRadius</name></member>
+      <member refid="class_animal_habitat_1ac69916137879cc91213502040c229987" prot="public" virt="pure-virtual"><scope>AnimalHabitat</scope><name>changeAnimalToSenesced</name></member>
+      <member refid="class_animal_habitat_1a68bb2a7ae1aeac657c27babc5484e08f" prot="public" virt="pure-virtual"><scope>AnimalHabitat</scope><name>eraseAnimal</name></member>
+      <member refid="class_animal_habitat_1a91277638c03a2ffd25d23abe64ef9569" prot="public" virt="pure-virtual"><scope>AnimalHabitat</scope><name>getCellAtSameResolution</name></member>
+      <member refid="class_animal_habitat_1a83e457a1869b58669f660cc18e5496ec" prot="public" virt="pure-virtual"><scope>AnimalHabitat</scope><name>insertAnimal</name></member>
+      <member refid="class_animal_habitat_1a92770cde8a7d53cafc3d71681ee21337" prot="public" virt="pure-virtual"><scope>AnimalHabitat</scope><name>migrateAnimalTo</name></member>
+      <member refid="class_animal_habitat_1a287579f260ed9f1042dfee1ed0f3ac46" prot="public" virt="virtual"><scope>AnimalHabitat</scope><name>~AnimalHabitat</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

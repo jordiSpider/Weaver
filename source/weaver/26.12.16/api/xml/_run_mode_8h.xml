@@ -1,0 +1,103 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="_run_mode_8h" kind="file" language="C++">
+    <compoundname>RunMode.h</compoundname>
+    <includedby refid="_model_8h" local="yes">App/Model/Model.h</includedby>
+    <includedby refid="_view_8h" local="yes">App/View/View.h</includedby>
+    <invincdepgraph>
+      <node id="3">
+        <label>App/Model/IBM/IBM.h</label>
+        <link refid="_i_b_m_8h_source"/>
+      </node>
+      <node id="2">
+        <label>App/Model/Model.h</label>
+        <link refid="_model_8h_source"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>App/Model/RunMode.h</label>
+        <link refid="_run_mode_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>App/View/Console.h</label>
+        <link refid="_console_8h_source"/>
+      </node>
+      <node id="6">
+        <label>App/View/GUI/GUI.h</label>
+        <link refid="_g_u_i_8h_source"/>
+      </node>
+      <node id="4">
+        <label>App/View/View.h</label>
+        <link refid="_view_8h_source"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+    <sectiondef kind="enum">
+      <memberdef kind="enum" id="_run_mode_8h_1a3dfe11cf1a3a8121f6cd7fec4bf5947e" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>RunMode</name>
+        <enumvalue id="_run_mode_8h_1a3dfe11cf1a3a8121f6cd7fec4bf5947ea4dad20b885d2ad438b489e93ea66eb9f" prot="public">
+          <name>FromConfig</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+<para>Run the simulation using the configuration file as input. </para>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="_run_mode_8h_1a3dfe11cf1a3a8121f6cd7fec4bf5947ea3adfb357e352dd8d3fa03d558aa86219" prot="public">
+          <name>FromTextCheckpoint</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+<para>Run the simulation by restoring from a text checkpoint. </para>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="_run_mode_8h_1a3dfe11cf1a3a8121f6cd7fec4bf5947ea891af2c51a0468356ceb0243e5fa9418" prot="public">
+          <name>FromBinaryCheckpoint</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+<para>Run the simulation by restoring from a binary checkpoint. </para>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>Specifies the different modes in which a simulation can be executed. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This enumeration is used to determine how the simulation should be initialized and run. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/RunMode.h" line="12" column="1" bodyfile="App/Model/RunMode.h" bodystart="13" bodyend="17"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>RUN_MODE_H_</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>RUN_MODE_H_</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/>RunMode</highlight></codeline>
+<codeline lineno="13"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="14"><highlight class="normal"><sp/><sp/><sp/><sp/>FromConfig,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"><sp/><sp/><sp/><sp/>FromTextCheckpoint,<sp/></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"><sp/><sp/><sp/><sp/>FromBinaryCheckpoint</highlight></codeline>
+<codeline lineno="17"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">//<sp/>RUN_MODE_H_</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="App/Model/RunMode.h"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,127 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="_path_utils_8h" kind="file" language="C++">
+    <compoundname>PathUtils.h</compoundname>
+    <includes local="no">filesystem</includes>
+    <includes local="no">string</includes>
+    <includedby refid="_view_8h" local="yes">App/View/View.h</includedby>
+    <incdepgraph>
+      <node id="1">
+        <label>Misc/PathUtils.h</label>
+        <link refid="_path_utils_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>filesystem</label>
+      </node>
+      <node id="3">
+        <label>string</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="3">
+        <label>App/View/Console.h</label>
+        <link refid="_console_8h_source"/>
+      </node>
+      <node id="4">
+        <label>App/View/GUI/GUI.h</label>
+        <link refid="_g_u_i_8h_source"/>
+      </node>
+      <node id="2">
+        <label>App/View/View.h</label>
+        <link refid="_view_8h_source"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>Misc/PathUtils.h</label>
+        <link refid="_path_utils_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="_path_utils_8h_1a70bf670f6feef6692eb67983c911ddec" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::filesystem::path</type>
+        <definition>std::filesystem::path getDefaultOutputFolderPath</definition>
+        <argsstring>()</argsstring>
+        <name>getDefaultOutputFolderPath</name>
+        <briefdescription>
+<para>Obtains the default folder path for program outputs. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This function returns the standard output directory path used by the application when no custom output path is specified.</para>
+<para><simplesect kind="return"><para>The default output folder as a std::filesystem::path. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Misc/PathUtils.h" line="24" column="23" declfile="Misc/PathUtils.h" declline="24" declcolumn="23"/>
+      </memberdef>
+      <memberdef kind="function" id="_path_utils_8h_1a8c5f53dd2291c54b2bc630c4c64805ff" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::filesystem::path</type>
+        <definition>std::filesystem::path resolvePath</definition>
+        <argsstring>(const std::filesystem::path &amp;path)</argsstring>
+        <name>resolvePath</name>
+        <param>
+          <type>const std::filesystem::path &amp;</type>
+          <declname>path</declname>
+        </param>
+        <briefdescription>
+<para>Expands a leading home-directory shorthand and resolves a path. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>On non-Windows platforms, a leading <computeroutput>~</computeroutput> or <computeroutput>~/</computeroutput> is expanded using the HOME environment variable. Relative paths are resolved from the current working directory.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>path</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Path to resolve. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The weakly canonical absolute path. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Misc/PathUtils.h" line="36" column="23" declfile="Misc/PathUtils.h" declline="36" declcolumn="23"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Utility functions for handling filesystem paths. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>This file defines functions for retrieving default output paths, resolving relative paths, and safely accessing environment variables. </para>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#ifndef<sp/>PATH_UTILS_H_</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>PATH_UTILS_H_</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;filesystem&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;string&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight></codeline>
+<codeline lineno="24"><highlight class="normal">std::filesystem::path<sp/>getDefaultOutputFolderPath();</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight></codeline>
+<codeline lineno="36"><highlight class="normal">std::filesystem::path<sp/>resolvePath(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::filesystem::path&amp;<sp/>path);</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>_WIN32</highlight><highlight class="preprocessor"></highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="48"><highlight class="normal">std::string<sp/>getEnvSafe(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal">*<sp/>varName);</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="50"><highlight class="normal"></highlight></codeline>
+<codeline lineno="51"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">//<sp/>PATH_UTILS_H_</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="Misc/PathUtils.h"/>
+  </compounddef>
+</doxygen>

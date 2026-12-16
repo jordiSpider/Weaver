@@ -1,0 +1,118 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_cell_environment" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>CellEnvironment</compoundname>
+    <derivedcompoundref refid="class_terrain_cell" prot="public" virt="non-virtual">TerrainCell</derivedcompoundref>
+    <includes refid="_cell_environment_8h" local="no">CellEnvironment.h</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_cell_environment_1a1918b3b627d55deedba3216c4a953789" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual CellEnvironment::~CellEnvironment</definition>
+        <argsstring>()=default</argsstring>
+        <name>~CellEnvironment</name>
+        <qualifiedname>CellEnvironment::~CellEnvironment</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Core/CellEnvironment.h" line="17" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="class_cell_environment_1afa9a664240ce3efb2249831e37a9b117" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>const RingModel &amp;</type>
+        <definition>virtual const RingModel &amp; CellEnvironment::getEffectiveArea</definition>
+        <argsstring>() const =0</argsstring>
+        <name>getEffectiveArea</name>
+        <qualifiedname>CellEnvironment::getEffectiveArea</qualifiedname>
+        <reimplementedby refid="class_terrain_cell_1a6398d25ddc6186ca6583eda8a0edbdba">getEffectiveArea</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Core/CellEnvironment.h" line="23" column="25"/>
+      </memberdef>
+      <memberdef kind="function" id="class_cell_environment_1a25cd99d14e8deed4217505871b13d472" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>const <ref refid="class_precise_double" kindref="compound">PreciseDouble</ref> &amp;</type>
+        <definition>virtual const PreciseDouble &amp; CellEnvironment::getMoisture</definition>
+        <argsstring>() const =0</argsstring>
+        <name>getMoisture</name>
+        <qualifiedname>CellEnvironment::getMoisture</qualifiedname>
+        <reimplementedby refid="class_terrain_cell_1afc8968f254b44a96d5e936eb224c8837">getMoisture</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Core/CellEnvironment.h" line="21" column="29"/>
+      </memberdef>
+      <memberdef kind="function" id="class_cell_environment_1aec17621aad7b89824613f3d76055a0d3" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>const <ref refid="class_temperature" kindref="compound">Temperature</ref> &amp;</type>
+        <definition>virtual const Temperature &amp; CellEnvironment::getTemperature</definition>
+        <argsstring>() const =0</argsstring>
+        <name>getTemperature</name>
+        <qualifiedname>CellEnvironment::getTemperature</qualifiedname>
+        <reimplementedby refid="class_terrain_cell_1a403405fb2ef6306a796a12f2a0a26c10">getTemperature</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Core/CellEnvironment.h" line="19" column="27"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Minimal view of the cell where a living being is located. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Lets living beings read the environmental conditions of their cell without depending on the concrete terrain cell implementation. </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="4">
+        <label>BranchTerrainCell</label>
+        <link refid="class_branch_terrain_cell"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>CellEnvironment</label>
+        <link refid="class_cell_environment"/>
+      </node>
+      <node id="6">
+        <label>LeafTerrainCell</label>
+        <link refid="class_leaf_terrain_cell"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>RootTerrainCell</label>
+        <link refid="class_root_terrain_cell"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>SpatialTreeTerrainCell</label>
+        <link refid="class_spatial_tree_terrain_cell"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>TerrainCell</label>
+        <link refid="class_terrain_cell"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <location file="App/Model/IBM/Landscape/LivingBeings/Core/CellEnvironment.h" line="15" column="1" bodyfile="App/Model/IBM/Landscape/LivingBeings/Core/CellEnvironment.h" bodystart="15" bodyend="24"/>
+    <listofallmembers>
+      <member refid="class_cell_environment_1afa9a664240ce3efb2249831e37a9b117" prot="public" virt="pure-virtual"><scope>CellEnvironment</scope><name>getEffectiveArea</name></member>
+      <member refid="class_cell_environment_1a25cd99d14e8deed4217505871b13d472" prot="public" virt="pure-virtual"><scope>CellEnvironment</scope><name>getMoisture</name></member>
+      <member refid="class_cell_environment_1aec17621aad7b89824613f3d76055a0d3" prot="public" virt="pure-virtual"><scope>CellEnvironment</scope><name>getTemperature</name></member>
+      <member refid="class_cell_environment_1a1918b3b627d55deedba3216c4a953789" prot="public" virt="virtual"><scope>CellEnvironment</scope><name>~CellEnvironment</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,139 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_stable_unordered_map" kind="class" language="C++" prot="public">
+    <compoundname>StableUnorderedMap</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">std::unordered_map&lt; Key, Value, std::hash&lt; Key &gt;, std::equal_to&lt; Key &gt;, std::allocator&lt; std::pair&lt; const Key, Value &gt; &gt; &gt;</basecompoundref>
+    <templateparamlist>
+      <param>
+        <type>typename Key</type>
+      </param>
+      <param>
+        <type>typename Value</type>
+      </param>
+      <param>
+        <type>typename Hash</type>
+        <defval>std::hash&lt;Key&gt;</defval>
+      </param>
+      <param>
+        <type>typename KeyEqual</type>
+        <defval>std::equal_to&lt;Key&gt;</defval>
+      </param>
+      <param>
+        <type>typename Allocator</type>
+        <defval>std::allocator&lt;std::pair&lt;const Key, Value&gt;&gt;</defval>
+      </param>
+      <param>
+        <type>typename Compare</type>
+        <defval>std::less&lt;Key&gt;</defval>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="class_stable_unordered_map_1a2439fe5801d42919d44d6f9a535ebe37" prot="private" static="no">
+        <type>std::unordered_map&lt; Key, Value, Hash, KeyEqual, Allocator &gt;</type>
+        <definition>using StableUnorderedMap&lt; Key, Value, Hash, KeyEqual, Allocator, Compare &gt;::Base = std::unordered_map&lt;Key, Value, Hash, KeyEqual, Allocator&gt;</definition>
+        <argsstring></argsstring>
+        <name>Base</name>
+        <qualifiedname>StableUnorderedMap::Base</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Misc/StableUnorderedMap.h" line="65" column="1" bodyfile="Misc/StableUnorderedMap.h" bodystart="65" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_stable_unordered_map_1af5f2645bbd83c7285f66b9dac4a1c1fb" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Archive</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void StableUnorderedMap&lt; Key, Value, Hash, KeyEqual, Allocator, Compare &gt;::load</definition>
+        <argsstring>(Archive &amp;archive, const unsigned int)</argsstring>
+        <name>load</name>
+        <qualifiedname>StableUnorderedMap::load</qualifiedname>
+        <param>
+          <type>Archive &amp;</type>
+          <declname>archive</declname>
+        </param>
+        <param>
+          <type>const unsigned int</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Misc/StableUnorderedMap.h" line="82" column="6" bodyfile="Misc/StableUnorderedMap.h" bodystart="82" bodyend="87"/>
+      </memberdef>
+      <memberdef kind="function" id="class_stable_unordered_map_1a75e014110a478ccec35d718bfc58cac1" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Archive</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void StableUnorderedMap&lt; Key, Value, Hash, KeyEqual, Allocator, Compare &gt;::save</definition>
+        <argsstring>(Archive &amp;archive, const unsigned int) const</argsstring>
+        <name>save</name>
+        <qualifiedname>StableUnorderedMap::save</qualifiedname>
+        <param>
+          <type>Archive &amp;</type>
+          <declname>archive</declname>
+        </param>
+        <param>
+          <type>const unsigned int</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Misc/StableUnorderedMap.h" line="71" column="6" bodyfile="Misc/StableUnorderedMap.h" bodystart="71" bodyend="79"/>
+      </memberdef>
+      <memberdef kind="function" id="class_stable_unordered_map_1aa06ed9fc68217e7304dee0b514531258" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Archive</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void StableUnorderedMap&lt; Key, Value, Hash, KeyEqual, Allocator, Compare &gt;::serialize</definition>
+        <argsstring>(Archive &amp;archive, const unsigned int version)</argsstring>
+        <name>serialize</name>
+        <qualifiedname>StableUnorderedMap::serialize</qualifiedname>
+        <param>
+          <type>Archive &amp;</type>
+          <declname>archive</declname>
+        </param>
+        <param>
+          <type>const unsigned int</type>
+          <declname>version</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Misc/StableUnorderedMap.h" line="90" column="6" bodyfile="Misc/StableUnorderedMap.h" bodystart="90" bodyend="93"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Misc/StableUnorderedMap.h" line="63" column="1" bodyfile="Misc/StableUnorderedMap.h" bodystart="64" bodyend="94"/>
+    <listofallmembers>
+      <member refid="class_stable_unordered_map_1a2439fe5801d42919d44d6f9a535ebe37" prot="private" virt="non-virtual"><scope>StableUnorderedMap</scope><name>Base</name></member>
+      <member refid="class_stable_unordered_map_1af5f2645bbd83c7285f66b9dac4a1c1fb" prot="public" virt="non-virtual"><scope>StableUnorderedMap</scope><name>load</name></member>
+      <member refid="class_stable_unordered_map_1a75e014110a478ccec35d718bfc58cac1" prot="public" virt="non-virtual"><scope>StableUnorderedMap</scope><name>save</name></member>
+      <member refid="class_stable_unordered_map_1aa06ed9fc68217e7304dee0b514531258" prot="public" virt="non-virtual"><scope>StableUnorderedMap</scope><name>serialize</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

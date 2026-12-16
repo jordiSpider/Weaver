@@ -1,0 +1,319 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_euclidean_route_cost_policy" kind="class" language="C++" prot="public" final="yes">
+    <compoundname>EuclideanRouteCostPolicy</compoundname>
+    <basecompoundref refid="class_route_cost_policy" prot="public" virt="non-virtual">RouteCostPolicy</basecompoundref>
+    <includes refid="_route_cost_policy_8h" local="no">RouteCostPolicy.h</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_euclidean_route_cost_policy_1a716747e2339d45b6630555b5140ebc31" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="class_precise_double" kindref="compound">PreciseDouble</ref></type>
+        <definition>PreciseDouble EuclideanRouteCostPolicy::calculateTransitionCost</definition>
+        <argsstring>(const NavigationCell &amp;from, const NavigationCell &amp;to, const AnimalNonStatistical &amp;animal) const override</argsstring>
+        <name>calculateTransitionCost</name>
+        <qualifiedname>EuclideanRouteCostPolicy::calculateTransitionCost</qualifiedname>
+        <reimplements refid="class_route_cost_policy_1ac0bb4efe102b4d0942676b0357609b0a">calculateTransitionCost</reimplements>
+        <param>
+          <type>const <ref refid="class_navigation_cell" kindref="compound">NavigationCell</ref> &amp;</type>
+          <declname>from</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_navigation_cell" kindref="compound">NavigationCell</ref> &amp;</type>
+          <declname>to</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_animal_non_statistical" kindref="compound">AnimalNonStatistical</ref> &amp;</type>
+          <declname>animal</declname>
+        </param>
+        <briefdescription>
+<para>Calculates the Euclidean distance between cell centers. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>from</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Cell being left. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>to</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Cell being entered. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>animal</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="class_animal" kindref="compound">Animal</ref> for which the cost is evaluated (unused). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Euclidean transition cost. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/RouteCostPolicy.h" line="68" column="15"/>
+      </memberdef>
+      <memberdef kind="function" id="class_euclidean_route_cost_policy_1a4e1b9c24258a818e8ee4dd8a4a260462" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="class_precise_double" kindref="compound">PreciseDouble</ref></type>
+        <definition>PreciseDouble EuclideanRouteCostPolicy::calculateTransitionCost</definition>
+        <argsstring>(const PointContinuous &amp;fromPosition, const NavigationCell &amp;from, const PointContinuous &amp;toPosition, const NavigationCell &amp;to, const AnimalNonStatistical &amp;animal) const override</argsstring>
+        <name>calculateTransitionCost</name>
+        <qualifiedname>EuclideanRouteCostPolicy::calculateTransitionCost</qualifiedname>
+        <reimplements refid="class_route_cost_policy_1a340f3029fca99097a451cf39e5030178">calculateTransitionCost</reimplements>
+        <param>
+          <type>const PointContinuous &amp;</type>
+          <declname>fromPosition</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_navigation_cell" kindref="compound">NavigationCell</ref> &amp;</type>
+          <declname>from</declname>
+        </param>
+        <param>
+          <type>const PointContinuous &amp;</type>
+          <declname>toPosition</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_navigation_cell" kindref="compound">NavigationCell</ref> &amp;</type>
+          <declname>to</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_animal_non_statistical" kindref="compound">AnimalNonStatistical</ref> &amp;</type>
+          <declname>animal</declname>
+        </param>
+        <briefdescription>
+<para>Calculates distance between exact continuous endpoint positions. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>fromPosition</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Exact position being left. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>from</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Cell being left (unused by this policy). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>toPosition</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Exact position being entered. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>to</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Cell being entered (unused by this policy). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>animal</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="class_animal" kindref="compound">Animal</ref> for which the cost is evaluated (unused). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Euclidean transition cost. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/RouteCostPolicy.h" line="84" column="15"/>
+      </memberdef>
+      <memberdef kind="function" id="class_euclidean_route_cost_policy_1afbaa16f5962c4517f470362bd6a6f69f" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="class_precise_double" kindref="compound">PreciseDouble</ref></type>
+        <definition>PreciseDouble EuclideanRouteCostPolicy::estimateRemainingCost</definition>
+        <argsstring>(const NavigationCell &amp;from, const NavigationCell &amp;goal, const AnimalNonStatistical &amp;animal) const override</argsstring>
+        <name>estimateRemainingCost</name>
+        <qualifiedname>EuclideanRouteCostPolicy::estimateRemainingCost</qualifiedname>
+        <reimplements refid="class_route_cost_policy_1ad91e2ad2dbb6081de79e266db9173745">estimateRemainingCost</reimplements>
+        <param>
+          <type>const <ref refid="class_navigation_cell" kindref="compound">NavigationCell</ref> &amp;</type>
+          <declname>from</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_navigation_cell" kindref="compound">NavigationCell</ref> &amp;</type>
+          <declname>goal</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_animal_non_statistical" kindref="compound">AnimalNonStatistical</ref> &amp;</type>
+          <declname>animal</declname>
+        </param>
+        <briefdescription>
+<para>Estimates the Euclidean distance between cell centers. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>from</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Current cell. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>goal</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Goal cell. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>animal</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="class_animal" kindref="compound">Animal</ref> for which the estimate is evaluated (unused). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Euclidean remaining-cost estimate. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/RouteCostPolicy.h" line="75" column="15"/>
+      </memberdef>
+      <memberdef kind="function" id="class_euclidean_route_cost_policy_1af6b0172301bf25943d2a7352d8be7d34" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="class_precise_double" kindref="compound">PreciseDouble</ref></type>
+        <definition>PreciseDouble EuclideanRouteCostPolicy::estimateRemainingCost</definition>
+        <argsstring>(const PointContinuous &amp;fromPosition, const NavigationCell &amp;from, const PointContinuous &amp;goalPosition, const NavigationCell &amp;goal, const AnimalNonStatistical &amp;animal) const override</argsstring>
+        <name>estimateRemainingCost</name>
+        <qualifiedname>EuclideanRouteCostPolicy::estimateRemainingCost</qualifiedname>
+        <reimplements refid="class_route_cost_policy_1a854c64f8945b836680c2b2eded510966">estimateRemainingCost</reimplements>
+        <param>
+          <type>const PointContinuous &amp;</type>
+          <declname>fromPosition</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_navigation_cell" kindref="compound">NavigationCell</ref> &amp;</type>
+          <declname>from</declname>
+        </param>
+        <param>
+          <type>const PointContinuous &amp;</type>
+          <declname>goalPosition</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_navigation_cell" kindref="compound">NavigationCell</ref> &amp;</type>
+          <declname>goal</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_animal_non_statistical" kindref="compound">AnimalNonStatistical</ref> &amp;</type>
+          <declname>animal</declname>
+        </param>
+        <briefdescription>
+<para>Estimates distance from an exact current position to the exact goal. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>fromPosition</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Exact current position. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>from</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Current cell (unused by this policy). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>goalPosition</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Exact goal position. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>goal</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Goal cell (unused by this policy). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>animal</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="class_animal" kindref="compound">Animal</ref> for which the estimate is evaluated (unused). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Euclidean remaining-cost estimate. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/RouteCostPolicy.h" line="93" column="15"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Route cost policy based on Euclidean distance. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>EuclideanRouteCostPolicy</label>
+        <link refid="class_euclidean_route_cost_policy"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>RouteCostPolicy</label>
+        <link refid="class_route_cost_policy"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>EuclideanRouteCostPolicy</label>
+        <link refid="class_euclidean_route_cost_policy"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>RouteCostPolicy</label>
+        <link refid="class_route_cost_policy"/>
+      </node>
+    </collaborationgraph>
+    <location file="App/Model/IBM/Landscape/Map/Navigation/RouteCostPolicy.h" line="59" column="1" bodyfile="App/Model/IBM/Landscape/Map/Navigation/RouteCostPolicy.h" bodystart="60" bodyend="94"/>
+    <listofallmembers>
+      <member refid="class_euclidean_route_cost_policy_1a716747e2339d45b6630555b5140ebc31" prot="public" virt="virtual"><scope>EuclideanRouteCostPolicy</scope><name>calculateTransitionCost</name></member>
+      <member refid="class_euclidean_route_cost_policy_1a4e1b9c24258a818e8ee4dd8a4a260462" prot="public" virt="virtual"><scope>EuclideanRouteCostPolicy</scope><name>calculateTransitionCost</name></member>
+      <member refid="class_euclidean_route_cost_policy_1afbaa16f5962c4517f470362bd6a6f69f" prot="public" virt="virtual"><scope>EuclideanRouteCostPolicy</scope><name>estimateRemainingCost</name></member>
+      <member refid="class_euclidean_route_cost_policy_1af6b0172301bf25943d2a7352d8be7d34" prot="public" virt="virtual"><scope>EuclideanRouteCostPolicy</scope><name>estimateRemainingCost</name></member>
+      <member refid="class_route_cost_policy_1a1b9345d0f809e57c560f961378df6c40" prot="public" virt="virtual"><scope>EuclideanRouteCostPolicy</scope><name>~RouteCostPolicy</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,560 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_animal_navigation" kind="class" language="C++" prot="public">
+    <compoundname>AnimalNavigation</compoundname>
+    <includes refid="_animal_navigation_8h" local="no">AnimalNavigation.h</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_animal_navigation_1a3ddfb0cf10e43ca9c64eeb4b74d8bf68" prot="private" static="no" mutable="no">
+        <type>std::shared_ptr&lt; const <ref refid="class_destination_selection_policy" kindref="compound">DestinationSelectionPolicy</ref> &gt;</type>
+        <definition>std::shared_ptr&lt;const DestinationSelectionPolicy&gt; AnimalNavigation::destinationSelectionPolicy</definition>
+        <argsstring></argsstring>
+        <name>destinationSelectionPolicy</name>
+        <qualifiedname>AnimalNavigation::destinationSelectionPolicy</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/AnimalNavigation.h" line="91" column="17" bodyfile="App/Model/IBM/Landscape/Map/Navigation/AnimalNavigation.h" bodystart="91" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_animal_navigation_1a89fb414a35b7ac5cbf02efe9aeac79ac" prot="private" static="no" mutable="no">
+        <type><ref refid="struct_navigation_route" kindref="compound">NavigationRoute</ref></type>
+        <definition>NavigationRoute AnimalNavigation::navigationRoute</definition>
+        <argsstring></argsstring>
+        <name>navigationRoute</name>
+        <qualifiedname>AnimalNavigation::navigationRoute</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/AnimalNavigation.h" line="96" column="17" bodyfile="App/Model/IBM/Landscape/Map/Navigation/AnimalNavigation.h" bodystart="96" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_animal_navigation_1a6eee209a4718a3422ad5a5da1a245cf0" prot="private" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t AnimalNavigation::nextRouteCellIndex</definition>
+        <argsstring></argsstring>
+        <name>nextRouteCellIndex</name>
+        <qualifiedname>AnimalNavigation::nextRouteCellIndex</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/AnimalNavigation.h" line="97" column="8" bodyfile="App/Model/IBM/Landscape/Map/Navigation/AnimalNavigation.h" bodystart="97" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_animal_navigation_1a7260fcd11044be373a4e49867b4ed146" prot="private" static="no" mutable="no">
+        <type>std::shared_ptr&lt; const <ref refid="class_route_cost_policy" kindref="compound">RouteCostPolicy</ref> &gt;</type>
+        <definition>std::shared_ptr&lt;const RouteCostPolicy&gt; AnimalNavigation::routeCostPolicy</definition>
+        <argsstring></argsstring>
+        <name>routeCostPolicy</name>
+        <qualifiedname>AnimalNavigation::routeCostPolicy</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/AnimalNavigation.h" line="92" column="17" bodyfile="App/Model/IBM/Landscape/Map/Navigation/AnimalNavigation.h" bodystart="92" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_animal_navigation_1a0aa577c3a3c0a74343184d3ccc31d406" prot="private" static="no" mutable="no">
+        <type>std::shared_ptr&lt; const <ref refid="class_route_destination_selection_policy" kindref="compound">RouteDestinationSelectionPolicy</ref> &gt;</type>
+        <definition>std::shared_ptr&lt;const RouteDestinationSelectionPolicy&gt; AnimalNavigation::routeDestinationSelectionPolicy</definition>
+        <argsstring></argsstring>
+        <name>routeDestinationSelectionPolicy</name>
+        <qualifiedname>AnimalNavigation::routeDestinationSelectionPolicy</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/AnimalNavigation.h" line="93" column="17" bodyfile="App/Model/IBM/Landscape/Map/Navigation/AnimalNavigation.h" bodystart="93" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_animal_navigation_1ae2a322d9c452f0a6ceadcedc23128c90" prot="private" static="no" mutable="no">
+        <type>std::shared_ptr&lt; const <ref refid="class_route_following_policy" kindref="compound">RouteFollowingPolicy</ref> &gt;</type>
+        <definition>std::shared_ptr&lt;const RouteFollowingPolicy&gt; AnimalNavigation::routeFollowingPolicy</definition>
+        <argsstring></argsstring>
+        <name>routeFollowingPolicy</name>
+        <qualifiedname>AnimalNavigation::routeFollowingPolicy</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/AnimalNavigation.h" line="95" column="17" bodyfile="App/Model/IBM/Landscape/Map/Navigation/AnimalNavigation.h" bodystart="95" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_animal_navigation_1a0953c4893212d13e4075d31aeaa09685" prot="private" static="no" mutable="no">
+        <type>std::shared_ptr&lt; const <ref refid="class_route_planner" kindref="compound">RoutePlanner</ref> &gt;</type>
+        <definition>std::shared_ptr&lt;const RoutePlanner&gt; AnimalNavigation::routePlanner</definition>
+        <argsstring></argsstring>
+        <name>routePlanner</name>
+        <qualifiedname>AnimalNavigation::routePlanner</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/AnimalNavigation.h" line="94" column="17" bodyfile="App/Model/IBM/Landscape/Map/Navigation/AnimalNavigation.h" bodystart="94" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_animal_navigation_1af5d539a106c0ce684eaecd02e2b06cce" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AnimalNavigation::AnimalNavigation</definition>
+        <argsstring>()</argsstring>
+        <name>AnimalNavigation</name>
+        <qualifiedname>AnimalNavigation::AnimalNavigation</qualifiedname>
+        <briefdescription>
+<para>Creates navigation with the default destination, planning, cost, and following policies. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/AnimalNavigation.h" line="34" column="1"/>
+      </memberdef>
+      <memberdef kind="function" id="class_animal_navigation_1afcb9de194374cf1931081a7457f7e3f0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_route_following_result" kindref="compound">RouteFollowingResult</ref></type>
+        <definition>RouteFollowingResult AnimalNavigation::advance</definition>
+        <argsstring>(const NavigationEnvironment &amp;map, NavigationCell &amp;start, const PointContinuous &amp;position, const PointContinuous &amp;destination, const AnimalNonStatistical &amp;animal, const PreciseDouble &amp;remainingDistance, const PreciseDouble &amp;bodySection)</argsstring>
+        <name>advance</name>
+        <qualifiedname>AnimalNavigation::advance</qualifiedname>
+        <param>
+          <type>const <ref refid="class_navigation_environment" kindref="compound">NavigationEnvironment</ref> &amp;</type>
+          <declname>map</declname>
+        </param>
+        <param>
+          <type><ref refid="class_navigation_cell" kindref="compound">NavigationCell</ref> &amp;</type>
+          <declname>start</declname>
+        </param>
+        <param>
+          <type>const PointContinuous &amp;</type>
+          <declname>position</declname>
+        </param>
+        <param>
+          <type>const PointContinuous &amp;</type>
+          <declname>destination</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_animal_non_statistical" kindref="compound">AnimalNonStatistical</ref> &amp;</type>
+          <declname>animal</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_precise_double" kindref="compound">PreciseDouble</ref> &amp;</type>
+          <declname>remainingDistance</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_precise_double" kindref="compound">PreciseDouble</ref> &amp;</type>
+          <declname>bodySection</declname>
+        </param>
+        <briefdescription>
+<para>Advances along the current route and replans if it becomes blocked. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>map</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Environment used to check and plan movement. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>start</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Cell containing the animal&apos;s current position. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>position</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="class_animal" kindref="compound">Animal</ref>&apos;s current continuous position. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>destination</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Current route destination. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>animal</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="class_animal" kindref="compound">Animal</ref> used by the route cost policy. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>remainingDistance</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Movement distance available for this step. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>bodySection</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="class_animal" kindref="compound">Animal</ref> body section used for traversability checks. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Proposed movement position, cell, route progress, and destination/block status. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/AnimalNavigation.h" line="84" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="class_animal_navigation_1a9935341bb1f597034676217a9d8f1445" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AnimalNavigation::clearRoute</definition>
+        <argsstring>()</argsstring>
+        <name>clearRoute</name>
+        <qualifiedname>AnimalNavigation::clearRoute</qualifiedname>
+        <briefdescription>
+<para>Discards the current route and resets route progress. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/AnimalNavigation.h" line="88" column="6"/>
+      </memberdef>
+      <memberdef kind="function" id="class_animal_navigation_1a7150b74f125944018433f1d22279872d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t AnimalNavigation::planRouteToBestGoal</definition>
+        <argsstring>(const NavigationEnvironment &amp;map, const NavigationCell &amp;start, const PointContinuous &amp;position, const std::vector&lt; RouteGoal &gt; &amp;goals, const AnimalNonStatistical &amp;animal, const PreciseDouble &amp;bodySection)</argsstring>
+        <name>planRouteToBestGoal</name>
+        <qualifiedname>AnimalNavigation::planRouteToBestGoal</qualifiedname>
+        <param>
+          <type>const <ref refid="class_navigation_environment" kindref="compound">NavigationEnvironment</ref> &amp;</type>
+          <declname>map</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_navigation_cell" kindref="compound">NavigationCell</ref> &amp;</type>
+          <declname>start</declname>
+        </param>
+        <param>
+          <type>const PointContinuous &amp;</type>
+          <declname>position</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; <ref refid="struct_route_goal" kindref="compound">RouteGoal</ref> &gt; &amp;</type>
+          <declname>goals</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_animal_non_statistical" kindref="compound">AnimalNonStatistical</ref> &amp;</type>
+          <declname>animal</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_precise_double" kindref="compound">PreciseDouble</ref> &amp;</type>
+          <declname>bodySection</declname>
+        </param>
+        <briefdescription>
+<para>Plans a route and chooses the best reachable goal. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>map</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Environment in which routes are planned. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>start</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Cell containing the animal&apos;s current position. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>position</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="class_animal" kindref="compound">Animal</ref>&apos;s current continuous position. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>goals</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Candidate route goals. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>animal</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="class_animal" kindref="compound">Animal</ref> used by cost policies to evaluate transitions. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>bodySection</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="class_animal" kindref="compound">Animal</ref> body section used for traversability checks. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Index of the selected goal, or goals.size() if no goal is reachable. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/AnimalNavigation.h" line="72" column="8"/>
+      </memberdef>
+      <memberdef kind="function" id="class_animal_navigation_1ae584b607822eebf7617ed89ddf8d53db" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; size_t &gt;</type>
+        <definition>std::vector&lt; size_t &gt; AnimalNavigation::rankCandidates</definition>
+        <argsstring>(size_t candidateCount, const std::function&lt; bool(size_t, size_t)&gt; &amp;isBetter) const</argsstring>
+        <name>rankCandidates</name>
+        <qualifiedname>AnimalNavigation::rankCandidates</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>candidateCount</declname>
+        </param>
+        <param>
+          <type>const std::function&lt; bool(size_t, size_t)&gt; &amp;</type>
+          <declname>isBetter</declname>
+        </param>
+        <briefdescription>
+<para>Ranks destination candidates using the configured destination policy. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>candidateCount</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="class_number" kindref="compound">Number</ref> of candidates to rank. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>isBetter</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Comparator that returns true when its first index is preferred. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Candidate indices in selection order. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/AnimalNavigation.h" line="62" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="class_animal_navigation_1a64a57dd7c29c1facc180a3e323522b58" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AnimalNavigation::setDestinationSelectionPolicy</definition>
+        <argsstring>(std::shared_ptr&lt; const DestinationSelectionPolicy &gt; policy)</argsstring>
+        <name>setDestinationSelectionPolicy</name>
+        <qualifiedname>AnimalNavigation::setDestinationSelectionPolicy</qualifiedname>
+        <param>
+          <type>std::shared_ptr&lt; const <ref refid="class_destination_selection_policy" kindref="compound">DestinationSelectionPolicy</ref> &gt;</type>
+          <declname>policy</declname>
+        </param>
+        <briefdescription>
+<para>Replaces the policy used to rank ecological destination candidates. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>policy</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Policy to install. A null pointer is ignored. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/AnimalNavigation.h" line="39" column="6"/>
+      </memberdef>
+      <memberdef kind="function" id="class_animal_navigation_1a1a94833ca5839dc5748aa30d79222b92" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AnimalNavigation::setRouteCostPolicy</definition>
+        <argsstring>(std::shared_ptr&lt; const RouteCostPolicy &gt; policy)</argsstring>
+        <name>setRouteCostPolicy</name>
+        <qualifiedname>AnimalNavigation::setRouteCostPolicy</qualifiedname>
+        <param>
+          <type>std::shared_ptr&lt; const <ref refid="class_route_cost_policy" kindref="compound">RouteCostPolicy</ref> &gt;</type>
+          <declname>policy</declname>
+        </param>
+        <briefdescription>
+<para>Replaces the route cost and heuristic policy. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>policy</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Policy to install. A null pointer is ignored. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/AnimalNavigation.h" line="43" column="6"/>
+      </memberdef>
+      <memberdef kind="function" id="class_animal_navigation_1a0ccdcc67f73896257dd2c81c943ddb2e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AnimalNavigation::setRouteDestinationSelectionPolicy</definition>
+        <argsstring>(std::shared_ptr&lt; const RouteDestinationSelectionPolicy &gt; policy)</argsstring>
+        <name>setRouteDestinationSelectionPolicy</name>
+        <qualifiedname>AnimalNavigation::setRouteDestinationSelectionPolicy</qualifiedname>
+        <param>
+          <type>std::shared_ptr&lt; const <ref refid="class_route_destination_selection_policy" kindref="compound">RouteDestinationSelectionPolicy</ref> &gt;</type>
+          <declname>policy</declname>
+        </param>
+        <briefdescription>
+<para>Replaces the policy used to choose among reachable route goals. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>policy</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Policy to install. A null pointer is ignored. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/AnimalNavigation.h" line="47" column="6"/>
+      </memberdef>
+      <memberdef kind="function" id="class_animal_navigation_1a7352d3520776641f50561508eaa5f564" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AnimalNavigation::setRouteFollowingPolicy</definition>
+        <argsstring>(std::shared_ptr&lt; const RouteFollowingPolicy &gt; policy)</argsstring>
+        <name>setRouteFollowingPolicy</name>
+        <qualifiedname>AnimalNavigation::setRouteFollowingPolicy</qualifiedname>
+        <param>
+          <type>std::shared_ptr&lt; const <ref refid="class_route_following_policy" kindref="compound">RouteFollowingPolicy</ref> &gt;</type>
+          <declname>policy</declname>
+        </param>
+        <briefdescription>
+<para>Replaces the policy used to advance along a planned route. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>policy</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Policy to install. A null pointer is ignored. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/AnimalNavigation.h" line="55" column="6"/>
+      </memberdef>
+      <memberdef kind="function" id="class_animal_navigation_1a039442108c0095f2966a7038762d5641" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AnimalNavigation::setRoutePlanner</definition>
+        <argsstring>(std::shared_ptr&lt; const RoutePlanner &gt; planner)</argsstring>
+        <name>setRoutePlanner</name>
+        <qualifiedname>AnimalNavigation::setRoutePlanner</qualifiedname>
+        <param>
+          <type>std::shared_ptr&lt; const <ref refid="class_route_planner" kindref="compound">RoutePlanner</ref> &gt;</type>
+          <declname>planner</declname>
+        </param>
+        <briefdescription>
+<para>Replaces the route planning algorithm. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>planner</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Planner to install. A null pointer is ignored. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/AnimalNavigation.h" line="51" column="6"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Coordinates an animal&apos;s destination and route navigation policies. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Owns the active policies and route progress for one animal. Replacing a policy clears the current route so that it is replanned with the new policy. </para>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>AnimalNavigation</label>
+        <link refid="class_animal_navigation"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>navigationRoute</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>NavigationRoute</label>
+        <link refid="struct_navigation_route"/>
+      </node>
+    </collaborationgraph>
+    <location file="App/Model/IBM/Landscape/Map/Navigation/AnimalNavigation.h" line="30" column="1" bodyfile="App/Model/IBM/Landscape/Map/Navigation/AnimalNavigation.h" bodystart="31" bodyend="98"/>
+    <listofallmembers>
+      <member refid="class_animal_navigation_1afcb9de194374cf1931081a7457f7e3f0" prot="public" virt="non-virtual"><scope>AnimalNavigation</scope><name>advance</name></member>
+      <member refid="class_animal_navigation_1af5d539a106c0ce684eaecd02e2b06cce" prot="public" virt="non-virtual"><scope>AnimalNavigation</scope><name>AnimalNavigation</name></member>
+      <member refid="class_animal_navigation_1a9935341bb1f597034676217a9d8f1445" prot="public" virt="non-virtual"><scope>AnimalNavigation</scope><name>clearRoute</name></member>
+      <member refid="class_animal_navigation_1a3ddfb0cf10e43ca9c64eeb4b74d8bf68" prot="private" virt="non-virtual"><scope>AnimalNavigation</scope><name>destinationSelectionPolicy</name></member>
+      <member refid="class_animal_navigation_1a89fb414a35b7ac5cbf02efe9aeac79ac" prot="private" virt="non-virtual"><scope>AnimalNavigation</scope><name>navigationRoute</name></member>
+      <member refid="class_animal_navigation_1a6eee209a4718a3422ad5a5da1a245cf0" prot="private" virt="non-virtual"><scope>AnimalNavigation</scope><name>nextRouteCellIndex</name></member>
+      <member refid="class_animal_navigation_1a7150b74f125944018433f1d22279872d" prot="public" virt="non-virtual"><scope>AnimalNavigation</scope><name>planRouteToBestGoal</name></member>
+      <member refid="class_animal_navigation_1ae584b607822eebf7617ed89ddf8d53db" prot="public" virt="non-virtual"><scope>AnimalNavigation</scope><name>rankCandidates</name></member>
+      <member refid="class_animal_navigation_1a7260fcd11044be373a4e49867b4ed146" prot="private" virt="non-virtual"><scope>AnimalNavigation</scope><name>routeCostPolicy</name></member>
+      <member refid="class_animal_navigation_1a0aa577c3a3c0a74343184d3ccc31d406" prot="private" virt="non-virtual"><scope>AnimalNavigation</scope><name>routeDestinationSelectionPolicy</name></member>
+      <member refid="class_animal_navigation_1ae2a322d9c452f0a6ceadcedc23128c90" prot="private" virt="non-virtual"><scope>AnimalNavigation</scope><name>routeFollowingPolicy</name></member>
+      <member refid="class_animal_navigation_1a0953c4893212d13e4075d31aeaa09685" prot="private" virt="non-virtual"><scope>AnimalNavigation</scope><name>routePlanner</name></member>
+      <member refid="class_animal_navigation_1a64a57dd7c29c1facc180a3e323522b58" prot="public" virt="non-virtual"><scope>AnimalNavigation</scope><name>setDestinationSelectionPolicy</name></member>
+      <member refid="class_animal_navigation_1a1a94833ca5839dc5748aa30d79222b92" prot="public" virt="non-virtual"><scope>AnimalNavigation</scope><name>setRouteCostPolicy</name></member>
+      <member refid="class_animal_navigation_1a0ccdcc67f73896257dd2c81c943ddb2e" prot="public" virt="non-virtual"><scope>AnimalNavigation</scope><name>setRouteDestinationSelectionPolicy</name></member>
+      <member refid="class_animal_navigation_1a7352d3520776641f50561508eaa5f564" prot="public" virt="non-virtual"><scope>AnimalNavigation</scope><name>setRouteFollowingPolicy</name></member>
+      <member refid="class_animal_navigation_1a039442108c0095f2966a7038762d5641" prot="public" virt="non-virtual"><scope>AnimalNavigation</scope><name>setRoutePlanner</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

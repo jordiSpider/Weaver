@@ -44,6 +44,11 @@
       }
     },
     {
+      "name": "docs-sync-latest",
+      "inherits": "docs-base",
+      "description": "Configure synchronization of latest documentation aliases."
+    },
+    {
       "name": "remove-weaver",
       "inherits": "docs-base",
       "description": "Configure removal of one Weaver documentation version.",
@@ -79,6 +84,11 @@
       "targets": [ "generate-landing" ]
     },
     {
+      "name": "sync-latest-docs",
+      "configurePreset": "docs-sync-latest",
+      "targets": [ "sync-latest-docs" ]
+    },
+    {
       "name": "remove-weaver-version",
       "configurePreset": "remove-weaver",
       "targets": [ "remove-weaver-version" ]
@@ -109,6 +119,13 @@
       "steps": [
         { "type": "configure", "name": "docs-landing" },
         { "type": "build", "name": "generate-landing" }
+      ]
+    },
+    {
+      "name": "sync-latest-docs",
+      "steps": [
+        { "type": "configure", "name": "docs-sync-latest" },
+        { "type": "build", "name": "sync-latest-docs" }
       ]
     },
     {

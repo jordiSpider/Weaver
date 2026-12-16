@@ -1,0 +1,130 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_species_id" kind="class" language="C++" prot="public">
+    <compoundname>SpeciesId</compoundname>
+    <includes refid="_species_id_8h" local="no">SpeciesId.h</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_species_id_1a2cf75044665c57fd8b9b1dfb35d9765c" prot="private" static="no" mutable="no">
+        <type>id_type</type>
+        <definition>id_type SpeciesId::value</definition>
+        <argsstring></argsstring>
+        <name>value</name>
+        <qualifiedname>SpeciesId::value</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Core/SpeciesId.h" line="32" column="9" bodyfile="App/Model/IBM/Landscape/LivingBeings/Core/SpeciesId.h" bodystart="32" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_species_id_1a6a6602b617745992130570ed1baf80eb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>SpeciesId::SpeciesId</definition>
+        <argsstring>()</argsstring>
+        <name>SpeciesId</name>
+        <qualifiedname>SpeciesId::SpeciesId</qualifiedname>
+        <briefdescription>
+<para>Default constructor, creates an empty ID. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Core/SpeciesId.h" line="17" column="1"/>
+      </memberdef>
+      <memberdef kind="function" id="class_species_id_1a789fc48055bcf41002bd97c4e683ff23" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>SpeciesId::SpeciesId</definition>
+        <argsstring>(const id_type &amp;value)</argsstring>
+        <name>SpeciesId</name>
+        <qualifiedname>SpeciesId::SpeciesId</qualifiedname>
+        <param>
+          <type>const id_type &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Constructs an ID with a specific value. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Core/SpeciesId.h" line="20" column="1"/>
+      </memberdef>
+      <memberdef kind="function" id="class_species_id_1ac40aa05f514adacbbbfdb55c3bcfe2fc" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>const id_type &amp;</type>
+        <definition>const id_type &amp; SpeciesId::getValue</definition>
+        <argsstring>() const</argsstring>
+        <name>getValue</name>
+        <qualifiedname>SpeciesId::getValue</qualifiedname>
+        <briefdescription>
+<para>Returns the underlying ID value. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Core/SpeciesId.h" line="23" column="15"/>
+      </memberdef>
+      <memberdef kind="function" id="class_species_id_1ad20c610a963255a8f8b3d21cede8ae95" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>SpeciesId::operator size_t</definition>
+        <argsstring>() const</argsstring>
+        <name>operator size_t</name>
+        <qualifiedname>SpeciesId::operator size_t</qualifiedname>
+        <briefdescription>
+<para>Converts the ID to a size_t for hashing or indexing. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Core/SpeciesId.h" line="26" column="1"/>
+      </memberdef>
+      <memberdef kind="function" id="class_species_id_1a21601638f3c9097ec3181511a9ecb5fa" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class Archive</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void SpeciesId::serialize</definition>
+        <argsstring>(Archive &amp;ar, const unsigned int version)</argsstring>
+        <name>serialize</name>
+        <qualifiedname>SpeciesId::serialize</qualifiedname>
+        <param>
+          <type>Archive &amp;</type>
+          <declname>ar</declname>
+        </param>
+        <param>
+          <type>const unsigned int</type>
+          <declname>version</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Core/SpeciesId.h" line="29" column="6"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Type-safe unique identifier of a species, independent from the <ref refid="class_species" kindref="compound">Species</ref> hierarchy. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="App/Model/IBM/Landscape/LivingBeings/Core/SpeciesId.h" line="13" column="1" bodyfile="App/Model/IBM/Landscape/LivingBeings/Core/SpeciesId.h" bodystart="14" bodyend="33"/>
+    <listofallmembers>
+      <member refid="class_species_id_1ac40aa05f514adacbbbfdb55c3bcfe2fc" prot="public" virt="non-virtual"><scope>SpeciesId</scope><name>getValue</name></member>
+      <member refid="class_species_id_1ad20c610a963255a8f8b3d21cede8ae95" prot="public" virt="non-virtual"><scope>SpeciesId</scope><name>operator size_t</name></member>
+      <member refid="class_species_id_1a21601638f3c9097ec3181511a9ecb5fa" prot="public" virt="non-virtual"><scope>SpeciesId</scope><name>serialize</name></member>
+      <member refid="class_species_id_1a6a6602b617745992130570ed1baf80eb" prot="public" virt="non-virtual"><scope>SpeciesId</scope><name>SpeciesId</name></member>
+      <member refid="class_species_id_1a789fc48055bcf41002bd97c4e683ff23" prot="public" virt="non-virtual"><scope>SpeciesId</scope><name>SpeciesId</name></member>
+      <member refid="class_species_id_1a2cf75044665c57fd8b9b1dfb35d9765c" prot="private" virt="non-virtual"><scope>SpeciesId</scope><name>value</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

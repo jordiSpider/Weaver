@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="structstd_1_1hash_3_01_species_id_01_4" kind="struct" language="C++" prot="public">
+    <compoundname>std::hash&lt; SpeciesId &gt;</compoundname>
+    <templateparamlist>
+    </templateparamlist>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structstd_1_1hash_3_01_species_id_01_4_1ac52700cc4b878f58c56747fcb7f88f90" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>std::size_t</type>
+        <definition>std::size_t std::hash&lt; SpeciesId &gt;::operator()</definition>
+        <argsstring>(const SpeciesId &amp;id) const</argsstring>
+        <name>operator()</name>
+        <qualifiedname>std::hash&lt; SpeciesId &gt;::operator()</qualifiedname>
+        <param>
+          <type>const <ref refid="class_species_id" kindref="compound">SpeciesId</ref> &amp;</type>
+          <declname>id</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Core/SpeciesId.h" line="37" column="13"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="App/Model/IBM/Landscape/LivingBeings/Core/SpeciesId.h" line="36" column="1" bodyfile="App/Model/IBM/Landscape/LivingBeings/Core/SpeciesId.h" bodystart="36" bodyend="38"/>
+    <listofallmembers>
+      <member refid="structstd_1_1hash_3_01_species_id_01_4_1ac52700cc4b878f58c56747fcb7f88f90" prot="public" virt="non-virtual"><scope>std::hash&lt; SpeciesId &gt;</scope><name>operator()</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

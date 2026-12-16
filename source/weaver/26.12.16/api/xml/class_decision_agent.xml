@@ -1,0 +1,644 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_decision_agent" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>DecisionAgent</compoundname>
+    <basecompoundref refid="class_animal" prot="public" virt="non-virtual">Animal</basecompoundref>
+    <derivedcompoundref refid="class_animal_non_statistical" prot="public" virt="non-virtual">AnimalNonStatistical</derivedcompoundref>
+    <includes refid="_decision_agent_8h" local="no">DecisionAgent.h</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_decision_agent_1a80200996f58cf67cf73eeb61180c63ba" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>DecisionAgent::DecisionAgent</definition>
+        <argsstring>()=default</argsstring>
+        <name>DecisionAgent</name>
+        <qualifiedname>DecisionAgent::DecisionAgent</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/DecisionAgent.h" line="19" column="1"/>
+      </memberdef>
+      <memberdef kind="function" id="class_decision_agent_1a153999401a6f5d455723e879516cc145" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual DecisionAgent::~DecisionAgent</definition>
+        <argsstring>()=default</argsstring>
+        <name>~DecisionAgent</name>
+        <qualifiedname>DecisionAgent::~DecisionAgent</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/DecisionAgent.h" line="21" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="class_decision_agent_1a1e726a49ec952443190ac62dad22353c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>Animal::Animal</definition>
+        <argsstring>()</argsstring>
+        <name>Animal</name>
+        <qualifiedname>DecisionAgent::Animal</qualifiedname>
+        <briefdescription>
+<para>Default constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/DecisionAgent.h" line="17" column="1"/>
+      </memberdef>
+      <memberdef kind="function" id="class_decision_agent_1a5f306799edf02bb7f025894d6d59662d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>Animal::Animal</definition>
+        <argsstring>(const Animal &amp;)=delete</argsstring>
+        <name>Animal</name>
+        <qualifiedname>DecisionAgent::Animal</qualifiedname>
+        <param>
+          <type>const <ref refid="class_animal" kindref="compound">Animal</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/DecisionAgent.h" line="17" column="1"/>
+      </memberdef>
+      <memberdef kind="function" id="class_decision_agent_1ad4bbd234af51a4e7f321a1410e74c59c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>Animal::Animal</definition>
+        <argsstring>(id_type id, AnimalSpecies *const mySpecies, TerrainCell *terrainCell, const Genome *const genome, const LifeStage &amp;lifeStage)</argsstring>
+        <name>Animal</name>
+        <qualifiedname>DecisionAgent::Animal</qualifiedname>
+        <param>
+          <type>id_type</type>
+          <declname>id</declname>
+        </param>
+        <param>
+          <type><ref refid="class_animal_species" kindref="compound">AnimalSpecies</ref> *const</type>
+          <declname>mySpecies</declname>
+        </param>
+        <param>
+          <type><ref refid="class_terrain_cell" kindref="compound">TerrainCell</ref> *</type>
+          <declname>terrainCell</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_genome" kindref="compound">Genome</ref> *const</type>
+          <declname>genome</declname>
+        </param>
+        <param>
+          <type>const LifeStage &amp;</type>
+          <declname>lifeStage</declname>
+        </param>
+        <briefdescription>
+<para>Constructor for a newly created animal. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Unique identifier for the animal. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>mySpecies</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the animal&apos;s species. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>terrainCell</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the cell the animal occupies. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>lifeStage</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Current life stage of the animal. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/DecisionAgent.h" line="17" column="1"/>
+      </memberdef>
+      <memberdef kind="function" id="class_decision_agent_1aac0fb375f31c671e3fa2b021aaf298ef" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>Animal::Animal</definition>
+        <argsstring>(id_type id, AnimalSpecies *const mySpecies, TerrainCell *terrainCell, const LifeStage &amp;lifeStage, Gamete *const firstParentGamete, Gamete *const secondParentGamete, const Gender &amp;gender)</argsstring>
+        <name>Animal</name>
+        <qualifiedname>DecisionAgent::Animal</qualifiedname>
+        <param>
+          <type>id_type</type>
+          <declname>id</declname>
+        </param>
+        <param>
+          <type><ref refid="class_animal_species" kindref="compound">AnimalSpecies</ref> *const</type>
+          <declname>mySpecies</declname>
+        </param>
+        <param>
+          <type><ref refid="class_terrain_cell" kindref="compound">TerrainCell</ref> *</type>
+          <declname>terrainCell</declname>
+        </param>
+        <param>
+          <type>const LifeStage &amp;</type>
+          <declname>lifeStage</declname>
+        </param>
+        <param>
+          <type><ref refid="class_gamete" kindref="compound">Gamete</ref> *const</type>
+          <declname>firstParentGamete</declname>
+        </param>
+        <param>
+          <type><ref refid="class_gamete" kindref="compound">Gamete</ref> *const</type>
+          <declname>secondParentGamete</declname>
+        </param>
+        <param>
+          <type>const Gender &amp;</type>
+          <declname>gender</declname>
+        </param>
+        <briefdescription>
+<para>Constructor for an animal created via reproduction. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Unique identifier for the animal. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>mySpecies</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the animal&apos;s species. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>terrainCell</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the cell the animal occupies. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>lifeStage</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Current life stage of the animal. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>firstParentGamete</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the first parent&apos;s gamete. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>secondParentGamete</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the second parent&apos;s gamete. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>gender</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Gender of the offspring. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/DecisionAgent.h" line="17" column="1"/>
+      </memberdef>
+      <memberdef kind="function" id="class_decision_agent_1aaff414e85a504b995febb68613d302b5" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="class_dry_mass" kindref="compound">DryMass</ref></type>
+        <definition>virtual DryMass DecisionAgent::calculateAssimilatedMass</definition>
+        <argsstring>(const DryMass &amp;nonAssimilatedMass, const Species::ID &amp;preySpeciesId, const Instar &amp;preyInstar) const =0</argsstring>
+        <name>calculateAssimilatedMass</name>
+        <qualifiedname>DecisionAgent::calculateAssimilatedMass</qualifiedname>
+        <reimplementedby refid="class_animal_non_statistical_1aa3ed6a1aaec97c3b199d85497249b247">calculateAssimilatedMass</reimplementedby>
+        <param>
+          <type>const <ref refid="class_dry_mass" kindref="compound">DryMass</ref> &amp;</type>
+          <declname>nonAssimilatedMass</declname>
+        </param>
+        <param>
+          <type>const <ref refid="group__weaver__landscape_1ga0978bb0180c0eedf51f4b0262fc68438" kindref="member">Species::ID</ref> &amp;</type>
+          <declname>preySpeciesId</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_instar" kindref="compound">Instar</ref> &amp;</type>
+          <declname>preyInstar</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/DecisionAgent.h" line="27" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="class_decision_agent_1ae27a96de53048f1b72319ef2116f23ce" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="class_dry_mass" kindref="compound">DryMass</ref></type>
+        <definition>virtual DryMass DecisionAgent::calculateMassLoad</definition>
+        <argsstring>() const =0</argsstring>
+        <name>calculateMassLoad</name>
+        <qualifiedname>DecisionAgent::calculateMassLoad</qualifiedname>
+        <reimplementedby refid="class_animal_non_statistical_1acaf3dbfc96720327bcaf2a4815f24bef">calculateMassLoad</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/DecisionAgent.h" line="23" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="class_decision_agent_1a7d61b66e9074a8b810d36ddd6dd9ea23" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>const <ref refid="class_precise_double" kindref="compound">PreciseDouble</ref> &amp;</type>
+        <definition>virtual const PreciseDouble &amp; DecisionAgent::getInteractionAreaRadius</definition>
+        <argsstring>() const =0</argsstring>
+        <name>getInteractionAreaRadius</name>
+        <qualifiedname>DecisionAgent::getInteractionAreaRadius</qualifiedname>
+        <reimplementedby refid="class_animal_non_statistical_1a89b2fc478d940940a51a0d0f2372bf13">getInteractionAreaRadius</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/DecisionAgent.h" line="35" column="29"/>
+      </memberdef>
+      <memberdef kind="function" id="class_decision_agent_1a0a8ba8e24ff6918d86c289fa65061c57" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>const <ref refid="class_precise_double" kindref="compound">PreciseDouble</ref> &amp;</type>
+        <definition>virtual const PreciseDouble &amp; DecisionAgent::getPreference</definition>
+        <argsstring>(const Species::ID &amp;preySpeciesId, const Instar &amp;preyInstar) const =0</argsstring>
+        <name>getPreference</name>
+        <qualifiedname>DecisionAgent::getPreference</qualifiedname>
+        <reimplementedby refid="class_animal_non_statistical_1a093da984ddb13a4e938f7d1753f7e7e2">getPreference</reimplementedby>
+        <param>
+          <type>const <ref refid="group__weaver__landscape_1ga0978bb0180c0eedf51f4b0262fc68438" kindref="member">Species::ID</ref> &amp;</type>
+          <declname>preySpeciesId</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_instar" kindref="compound">Instar</ref> &amp;</type>
+          <declname>preyInstar</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/DecisionAgent.h" line="25" column="29"/>
+      </memberdef>
+      <memberdef kind="function" id="class_decision_agent_1afd8e949b579726fa513dd1513bc8791b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>const <ref refid="class_precise_double" kindref="compound">PreciseDouble</ref> &amp;</type>
+        <definition>virtual const PreciseDouble &amp; DecisionAgent::getScopeAreaRadius</definition>
+        <argsstring>() const =0</argsstring>
+        <name>getScopeAreaRadius</name>
+        <qualifiedname>DecisionAgent::getScopeAreaRadius</qualifiedname>
+        <reimplementedby refid="class_animal_non_statistical_1ad6fc100cec253b9c307dfe77dd3b3bde">getScopeAreaRadius</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/DecisionAgent.h" line="33" column="29"/>
+      </memberdef>
+      <memberdef kind="function" id="class_decision_agent_1a1c9f61a95022bf75822db110be7aa3e2" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>const <ref refid="class_precise_double" kindref="compound">PreciseDouble</ref> &amp;</type>
+        <definition>virtual const PreciseDouble &amp; DecisionAgent::getSpeed</definition>
+        <argsstring>() const =0</argsstring>
+        <name>getSpeed</name>
+        <qualifiedname>DecisionAgent::getSpeed</qualifiedname>
+        <reimplementedby refid="class_animal_non_statistical_1a1abb639514f3075f62f8b4ab2bfe290e">getSpeed</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/DecisionAgent.h" line="31" column="29"/>
+      </memberdef>
+      <memberdef kind="function" id="class_decision_agent_1ade0ce49860a33a427fd66ae6675ec685" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>const <ref refid="class_precise_double" kindref="compound">PreciseDouble</ref> &amp;</type>
+        <definition>virtual const PreciseDouble &amp; DecisionAgent::getVoracity</definition>
+        <argsstring>() const =0</argsstring>
+        <name>getVoracity</name>
+        <qualifiedname>DecisionAgent::getVoracity</qualifiedname>
+        <reimplementedby refid="class_animal_non_statistical_1a51e3f62cc7af108de7d5413a58deba70">getVoracity</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/DecisionAgent.h" line="29" column="29"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>What the decision models (predation, edibility, escape, cell quality) need from an animal. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Lets the decision code depend on this contract instead of on <ref refid="class_animal_non_statistical" kindref="compound">AnimalNonStatistical</ref>. </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>Animal</label>
+        <link refid="class_animal"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>AnimalNonStatistical</label>
+        <link refid="class_animal_non_statistical"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>DecisionAgent</label>
+        <link refid="class_decision_agent"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>Edible</label>
+        <link refid="class_edible"/>
+      </node>
+      <node id="5">
+        <label>SpatialTreeAnimal</label>
+        <link refid="class_spatial_tree_animal"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>Animal</label>
+        <link refid="class_animal"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+        <childnode refid="19" relation="usage">
+          <edgelabel>genetics</edgelabel>
+        </childnode>
+        <childnode refid="24" relation="usage">
+          <edgelabel>animalSpeciesId</edgelabel>
+        </childnode>
+      </node>
+      <node id="9">
+        <label>AnimalHabitat</label>
+        <link refid="class_animal_habitat"/>
+      </node>
+      <node id="20">
+        <label>AnimalSpeciesGenetics</label>
+        <link refid="class_animal_species_genetics"/>
+        <childnode refid="21" relation="usage">
+          <edgelabel>allTraits</edgelabel>
+        </childnode>
+      </node>
+      <node id="24">
+        <label>AnimalSpeciesID</label>
+        <link refid="class_animal_species_i_d"/>
+      </node>
+      <node id="12">
+        <label>CellElement</label>
+        <link refid="class_cell_element"/>
+      </node>
+      <node id="8">
+        <label>CellEnvironment</label>
+        <link refid="class_cell_environment"/>
+      </node>
+      <node id="16">
+        <label>CellHabitatDomainInterface</label>
+        <link refid="class_cell_habitat_domain_interface"/>
+        <childnode refid="12" relation="public-inheritance">
+        </childnode>
+        <childnode refid="17" relation="usage">
+          <edgelabel>habitatDomainStatus</edgelabel>
+        </childnode>
+      </node>
+      <node id="11">
+        <label>CellMoistureInterface</label>
+        <link refid="class_cell_moisture_interface"/>
+        <childnode refid="12" relation="public-inheritance">
+        </childnode>
+        <childnode refid="13" relation="usage">
+          <edgelabel>totalMaximumResourceCapacity</edgelabel>
+        </childnode>
+      </node>
+      <node id="15">
+        <label>CellObstacleInterface</label>
+        <link refid="class_cell_obstacle_interface"/>
+        <childnode refid="12" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="17">
+        <label>CustomIndexedVector&lt; AnimalSpeciesID, CustomIndexedVector&lt; Instar, bool &gt; &gt;</label>
+        <link refid="class_custom_indexed_vector"/>
+      </node>
+      <node id="23">
+        <label>CustomIndexedVector&lt; Trait::ExecutionOrder, std::vector&lt; IndividualTrait &gt; &gt;</label>
+        <link refid="class_custom_indexed_vector"/>
+      </node>
+      <node id="21">
+        <label>CustomIndexedVector&lt; Trait::ExecutionOrder, std::vector&lt; Trait * &gt; &gt;</label>
+        <link refid="class_custom_indexed_vector"/>
+      </node>
+      <node id="1">
+        <label>DecisionAgent</label>
+        <link refid="class_decision_agent"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>Edible</label>
+        <link refid="class_edible"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>mySpecies</edgelabel>
+        </childnode>
+        <childnode refid="6" relation="usage">
+          <edgelabel>terrainCell</edgelabel>
+        </childnode>
+      </node>
+      <node id="19">
+        <label>Genetics</label>
+        <link refid="class_genetics"/>
+        <childnode refid="20" relation="usage">
+          <edgelabel>speciesGenetics</edgelabel>
+        </childnode>
+        <childnode refid="22" relation="usage">
+          <edgelabel>genome</edgelabel>
+        </childnode>
+        <childnode refid="23" relation="usage">
+          <edgelabel>allIndividualTraits</edgelabel>
+        </childnode>
+      </node>
+      <node id="22">
+        <label>Genome</label>
+        <link refid="class_genome"/>
+      </node>
+      <node id="7">
+        <label>NavigationCell</label>
+        <link refid="class_navigation_cell"/>
+      </node>
+      <node id="10">
+        <label>PatchApplicator</label>
+        <link refid="class_patch_applicator"/>
+        <childnode refid="6" relation="usage">
+          <edgelabel>owner</edgelabel>
+        </childnode>
+        <childnode refid="11" relation="usage">
+          <edgelabel>cellMoisture</edgelabel>
+        </childnode>
+        <childnode refid="15" relation="usage">
+          <edgelabel>cellObstacle</edgelabel>
+        </childnode>
+        <childnode refid="16" relation="usage">
+          <edgelabel>cellHabitatDomain</edgelabel>
+        </childnode>
+        <childnode refid="13" relation="usage">
+          <edgelabel>totalResourceBiomass</edgelabel>
+        </childnode>
+      </node>
+      <node id="18">
+        <label>PointMap</label>
+        <link refid="class_point_map"/>
+      </node>
+      <node id="14">
+        <label>PreciseDouble</label>
+        <link refid="class_precise_double"/>
+      </node>
+      <node id="4">
+        <label>Species</label>
+        <link refid="class_species"/>
+        <childnode refid="5" relation="usage">
+          <edgelabel>id</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>SpeciesId</label>
+        <link refid="class_species_id"/>
+      </node>
+      <node id="6">
+        <label>TerrainCell</label>
+        <link refid="class_terrain_cell"/>
+        <childnode refid="7" relation="public-inheritance">
+        </childnode>
+        <childnode refid="8" relation="public-inheritance">
+        </childnode>
+        <childnode refid="9" relation="public-inheritance">
+        </childnode>
+        <childnode refid="10" relation="usage">
+          <edgelabel>patchApplicator</edgelabel>
+        </childnode>
+        <childnode refid="18" relation="usage">
+          <edgelabel>position</edgelabel>
+        </childnode>
+        <childnode refid="14" relation="usage">
+          <edgelabel>hyperVolume</edgelabel>
+          <edgelabel>size</edgelabel>
+        </childnode>
+      </node>
+      <node id="13">
+        <label>WetMass</label>
+        <link refid="class_wet_mass"/>
+        <childnode refid="14" relation="usage">
+          <edgelabel>value</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="App/Model/IBM/Landscape/LivingBeings/Animals/DecisionAgent.h" line="15" column="1" bodyfile="App/Model/IBM/Landscape/LivingBeings/Animals/DecisionAgent.h" bodystart="15" bodyend="36"/>
+    <listofallmembers>
+      <member refid="class_decision_agent_1a1e726a49ec952443190ac62dad22353c" prot="public" virt="non-virtual"><scope>DecisionAgent</scope><name>Animal</name></member>
+      <member refid="class_decision_agent_1ad4bbd234af51a4e7f321a1410e74c59c" prot="public" virt="non-virtual"><scope>DecisionAgent</scope><name>Animal</name></member>
+      <member refid="class_decision_agent_1aac0fb375f31c671e3fa2b021aaf298ef" prot="public" virt="non-virtual"><scope>DecisionAgent</scope><name>Animal</name></member>
+      <member refid="class_decision_agent_1a5f306799edf02bb7f025894d6d59662d" prot="public" virt="non-virtual"><scope>DecisionAgent</scope><name>Animal</name></member>
+      <member refid="class_animal_1a2707620937fd718e432e88dbd95583bd" prot="protected" virt="non-virtual"><scope>DecisionAgent</scope><name>animalSpeciesId</name></member>
+      <member refid="class_animal_1a2f767a1dc23025e6a87996cbe1f2c986" prot="public" virt="non-virtual"><scope>DecisionAgent</scope><name>applyAllometricModel</name></member>
+      <member refid="class_decision_agent_1aaff414e85a504b995febb68613d302b5" prot="public" virt="pure-virtual"><scope>DecisionAgent</scope><name>calculateAssimilatedMass</name></member>
+      <member refid="class_animal_1a7bc588c7ed8d59558c12efd1af84a4a6" prot="public" virt="virtual"><scope>DecisionAgent</scope><name>calculateAvailableDryMass</name></member>
+      <member refid="class_decision_agent_1ae27a96de53048f1b72319ef2116f23ce" prot="public" virt="pure-virtual"><scope>DecisionAgent</scope><name>calculateMassLoad</name></member>
+      <member refid="class_decision_agent_1a80200996f58cf67cf73eeb61180c63ba" prot="public" virt="non-virtual"><scope>DecisionAgent</scope><name>DecisionAgent</name></member>
+      <member refid="class_edible_1ad2bd330d8bddee1968a782c8c7417f6c" prot="public" virt="non-virtual"><scope>DecisionAgent</scope><name>Edible</name></member>
+      <member refid="class_edible_1a6eeeb715ddf2707990356e169cbc3ab6" prot="public" virt="non-virtual"><scope>DecisionAgent</scope><name>Edible</name></member>
+      <member refid="class_edible_1aead81535b712265418ab786a8ada4f51" prot="public" virt="non-virtual"><scope>DecisionAgent</scope><name>Edible</name></member>
+      <member refid="class_animal_1ac17391b9290aa4231a7c835de66cd3e1" prot="protected" virt="non-virtual"><scope>DecisionAgent</scope><name>gender</name></member>
+      <member refid="class_animal_1a6c071bac7b6d9a6ed6599261dd134e16" prot="protected" virt="non-virtual"><scope>DecisionAgent</scope><name>genetics</name></member>
+      <member refid="class_animal_1ab836e557886d8fc9642c62e276eb6ee8" prot="public" virt="non-virtual"><scope>DecisionAgent</scope><name>getAnimalSpeciesId</name></member>
+      <member refid="class_edible_1a7a84b058fde2cde7a84e0868a566f4ff" prot="public" virt="non-virtual"><scope>DecisionAgent</scope><name>getCellEnvironment</name></member>
+      <member refid="class_animal_1a706c22141587830a4ebcb5599e1c0b59" prot="public" virt="non-virtual"><scope>DecisionAgent</scope><name>getGender</name></member>
+      <member refid="class_animal_1a9389d2cf85ecab5fe1d2ba13f3992c06" prot="public" virt="non-virtual"><scope>DecisionAgent</scope><name>getGenetics</name></member>
+      <member refid="class_animal_1a6ae311c4dc8862ef1dbf2cf2f301be3c" prot="public" virt="pure-virtual"><scope>DecisionAgent</scope><name>getGrowthBuildingBlock</name></member>
+      <member refid="class_animal_1a552cd047a35250457b3d1cc9e3f0e824" prot="public" virt="non-virtual"><scope>DecisionAgent</scope><name>getHabitat</name></member>
+      <member refid="class_edible_1a89223f30f79d20181aa5e5e477f4a96a" prot="public" virt="non-virtual"><scope>DecisionAgent</scope><name>getId</name></member>
+      <member refid="class_edible_1ac0ad9e1a6d3049f445cd78f1eb7da95d" prot="public" virt="non-virtual"><scope>DecisionAgent</scope><name>getInstar</name></member>
+      <member refid="class_animal_1a363ef1f74e4bbecacc8fbf8533272e52" prot="public" virt="pure-virtual"><scope>DecisionAgent</scope><name>getInstarToEvaluateCells</name></member>
+      <member refid="class_decision_agent_1a7d61b66e9074a8b810d36ddd6dd9ea23" prot="public" virt="pure-virtual"><scope>DecisionAgent</scope><name>getInteractionAreaRadius</name></member>
+      <member refid="class_animal_1a907f8feab5539db1ce7fbfed320d6fff" prot="public" virt="non-virtual"><scope>DecisionAgent</scope><name>getLifeStage</name></member>
+      <member refid="class_animal_1aa21b22f0ad2a36e52cd56ff4252914f9" prot="public" virt="non-virtual"><scope>DecisionAgent</scope><name>getMutableGenetics</name></member>
+      <member refid="class_animal_1a4b65e8a158b2d3be496d174c956f40f3" prot="public" virt="pure-virtual"><scope>DecisionAgent</scope><name>getMutableGrowthBuildingBlock</name></member>
+      <member refid="class_animal_1adaf3c8075a306eb4d132a5901c637169" prot="public" virt="non-virtual"><scope>DecisionAgent</scope><name>getMutablePosition</name></member>
+      <member refid="class_animal_1a311b5098fe43e3ca5883ae38ec9e9c2b" prot="public" virt="non-virtual"><scope>DecisionAgent</scope><name>getMutableSpecies</name></member>
+      <member refid="class_edible_1ae8427bf3b3cced2e4c10dabbf7d25bb9" prot="public" virt="non-virtual"><scope>DecisionAgent</scope><name>getMutableTerrainCell</name></member>
+      <member refid="class_animal_1a8260dfe71396ffb117d311d56ef57ee6" prot="public" virt="non-virtual"><scope>DecisionAgent</scope><name>getPosition</name></member>
+      <member refid="class_decision_agent_1a0a8ba8e24ff6918d86c289fa65061c57" prot="public" virt="pure-virtual"><scope>DecisionAgent</scope><name>getPreference</name></member>
+      <member refid="class_animal_1a4c68dbb1c563da519131983c226e6693" prot="public" virt="pure-virtual"><scope>DecisionAgent</scope><name>getRemainingVoracity</name></member>
+      <member refid="class_decision_agent_1afd8e949b579726fa513dd1513bc8791b" prot="public" virt="pure-virtual"><scope>DecisionAgent</scope><name>getScopeAreaRadius</name></member>
+      <member refid="class_animal_1a8e64dce62963045cb37ac3be0440c052" prot="public" virt="non-virtual"><scope>DecisionAgent</scope><name>getSignature</name></member>
+      <member refid="class_animal_1a7305aa2245f6b908eb66019b14d2673e" prot="public" virt="non-virtual"><scope>DecisionAgent</scope><name>getSpecies</name></member>
+      <member refid="class_decision_agent_1a1c9f61a95022bf75822db110be7aa3e2" prot="public" virt="pure-virtual"><scope>DecisionAgent</scope><name>getSpeed</name></member>
+      <member refid="class_edible_1a40371658641bb50c113dcced827247ac" prot="public" virt="non-virtual"><scope>DecisionAgent</scope><name>getTerrainCell</name></member>
+      <member refid="class_decision_agent_1ade0ce49860a33a427fd66ae6675ec685" prot="public" virt="pure-virtual"><scope>DecisionAgent</scope><name>getVoracity</name></member>
+      <member refid="class_edible_1a54e4c51c58f7126ec542f2a41dd1467e" prot="protected" virt="non-virtual"><scope>DecisionAgent</scope><name>id</name></member>
+      <member refid="class_edible_1a323034d9cc4ba4182252ad04433984db" prot="public" virt="pure-virtual"><scope>DecisionAgent</scope><name>isHunting</name></member>
+      <member refid="class_animal_1aa3723364c1393355127c54741e7ba0cc" prot="protected" virt="non-virtual"><scope>DecisionAgent</scope><name>lifeStage</name></member>
+      <member refid="class_edible_1a2ee0ce7e08eee8fc76858a05398152ec" prot="protected" virt="non-virtual"><scope>DecisionAgent</scope><name>mySpecies</name></member>
+      <member refid="class_animal_1a24e9d2411ec42c6c1a7f66fe112ce78d" prot="public" virt="virtual"><scope>DecisionAgent</scope><name>onPredated</name></member>
+      <member refid="class_animal_1a932bf27aadf410f5bde29d30e65c1ac3" prot="public" virt="non-virtual"><scope>DecisionAgent</scope><name>operator=</name></member>
+      <member refid="class_edible_1a8c112449263b7f7c057718102c0e56f8" prot="public" virt="non-virtual" ambiguityscope="Edible::"><scope>DecisionAgent</scope><name>operator=</name></member>
+      <member refid="class_animal_1a082bb5e6de6932e203f51425869313a1" prot="protected" virt="non-virtual"><scope>DecisionAgent</scope><name>position</name></member>
+      <member refid="class_animal_1aa225bb2edec8e4b53fc2feb6da54c0e6" prot="public" virt="non-virtual"><scope>DecisionAgent</scope><name>serialize</name></member>
+      <member refid="class_animal_1ab2086233d0d1c6d1ec2f75fd20c7803b" prot="public" virt="pure-virtual"><scope>DecisionAgent</scope><name>setNewLifeStage</name></member>
+      <member refid="class_animal_1ad0c98ef984148cc372c9afff9df91986" prot="public" virt="pure-virtual"><scope>DecisionAgent</scope><name>setNewLifeStage</name></member>
+      <member refid="class_animal_1a258412bad2340fa3fb4c66ff26355995" prot="public" virt="pure-virtual"><scope>DecisionAgent</scope><name>setNewLifeStage</name></member>
+      <member refid="class_animal_1ab785f02af7406b949885216db5cfcae9" prot="public" virt="non-virtual"><scope>DecisionAgent</scope><name>setPosition</name></member>
+      <member refid="class_animal_1a6efd9361684e8513016ff2cf317ba56e" prot="public" virt="non-virtual"><scope>DecisionAgent</scope><name>setPosition</name></member>
+      <member refid="class_animal_1af499bfdd6a58e30cea4ddc228462068d" prot="public" virt="virtual"><scope>DecisionAgent</scope><name>setSpecies</name></member>
+      <member refid="class_edible_1a42f012c8bd16e3c9b1c48f774527d9f0" prot="protected" virt="pure-virtual"><scope>DecisionAgent</scope><name>setSpeciesGrowth</name></member>
+      <member refid="class_edible_1aacd97af4f965dadd80be8cc711829f77" prot="public" virt="virtual"><scope>DecisionAgent</scope><name>setTerrainCell</name></member>
+      <member refid="class_animal_1a0d1644086e4f62fe31074b798607e8ed" prot="protected" virt="non-virtual"><scope>DecisionAgent</scope><name>signature</name></member>
+      <member refid="class_edible_1a035e2c46b32ea4e77f457a8c114106c7" prot="protected" virt="non-virtual"><scope>DecisionAgent</scope><name>terrainCell</name></member>
+      <member refid="class_edible_1a0e4e6440021a0065de183c97cd2fa5bd" prot="public" virt="pure-virtual"><scope>DecisionAgent</scope><name>turnIntoDryMass</name></member>
+      <member refid="class_animal_1a67af488e90ea55012e1a2e9be0a9a7d8" prot="public" virt="non-virtual"><scope>DecisionAgent</scope><name>updateSignature</name></member>
+      <member refid="class_animal_1a16d8b7f94611cc65f5cdb58cc105527b" prot="public" virt="virtual"><scope>DecisionAgent</scope><name>~Animal</name></member>
+      <member refid="class_decision_agent_1a153999401a6f5d455723e879516cc145" prot="public" virt="virtual"><scope>DecisionAgent</scope><name>~DecisionAgent</name></member>
+      <member refid="class_edible_1a8645217fd9d754597e5398be80f03094" prot="public" virt="virtual"><scope>DecisionAgent</scope><name>~Edible</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

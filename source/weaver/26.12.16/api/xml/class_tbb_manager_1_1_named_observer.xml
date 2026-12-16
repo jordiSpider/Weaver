@@ -1,0 +1,195 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_tbb_manager_1_1_named_observer" kind="class" language="C++" prot="public">
+    <compoundname>TbbManager::NamedObserver</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">tbb::task_scheduler_observer</basecompoundref>
+    <includes refid="_tbb_manager_8h" local="no">TbbManager.h</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_tbb_manager_1_1_named_observer_1aa2da81b6bcb3f6dfcf448193ffad7ffb" prot="private" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string TbbManager::NamedObserver::prefijo</definition>
+        <argsstring></argsstring>
+        <name>prefijo</name>
+        <qualifiedname>TbbManager::NamedObserver::prefijo</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Manager/TbbManager.h" line="49" column="21" bodyfile="App/Manager/TbbManager.h" bodystart="49" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_tbb_manager_1_1_named_observer_1a7484ac3ab267e72423dedc3f6edf51e7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>TbbManager::NamedObserver::NamedObserver</definition>
+        <argsstring>(const NamedObserver &amp;)=delete</argsstring>
+        <name>NamedObserver</name>
+        <qualifiedname>TbbManager::NamedObserver::NamedObserver</qualifiedname>
+        <param>
+          <type>const NamedObserver &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Manager/TbbManager.h" line="63" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="class_tbb_manager_1_1_named_observer_1abb021662c96bedaf46b9d523b6394093" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>TbbManager::NamedObserver::NamedObserver</definition>
+        <argsstring>(NamedObserver &amp;&amp;)=delete</argsstring>
+        <name>NamedObserver</name>
+        <qualifiedname>TbbManager::NamedObserver::NamedObserver</qualifiedname>
+        <param>
+          <type>NamedObserver &amp;&amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Manager/TbbManager.h" line="65" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="class_tbb_manager_1_1_named_observer_1aabfa77c1fdd9d10538139e0bca7d0d65" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>TbbManager::NamedObserver::NamedObserver</definition>
+        <argsstring>(tbb::task_arena &amp;arena, std::string p)</argsstring>
+        <name>NamedObserver</name>
+        <qualifiedname>TbbManager::NamedObserver::NamedObserver</qualifiedname>
+        <param>
+          <type>tbb::task_arena &amp;</type>
+          <declname>arena</declname>
+        </param>
+        <param>
+          <type>std::string</type>
+          <declname>p</declname>
+        </param>
+        <briefdescription>
+<para>Starts observing an arena. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>arena</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Arena whose threads will be named. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>p</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Prefix used for worker thread names. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Manager/TbbManager.h" line="57" column="9" bodyfile="App/Manager/TbbManager.h" bodystart="57" bodyend="61"/>
+      </memberdef>
+      <memberdef kind="function" id="class_tbb_manager_1_1_named_observer_1ac7f1ff21e4c7302399a2630067d80a99" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>TbbManager::NamedObserver::~NamedObserver</definition>
+        <argsstring>()</argsstring>
+        <name>~NamedObserver</name>
+        <qualifiedname>TbbManager::NamedObserver::~NamedObserver</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Manager/TbbManager.h" line="68" column="9" bodyfile="App/Manager/TbbManager.h" bodystart="68" bodyend="70"/>
+      </memberdef>
+      <memberdef kind="function" id="class_tbb_manager_1_1_named_observer_1ad79169659c9b6a4a7bde7430b3d4a6dd" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void TbbManager::NamedObserver::on_scheduler_entry</definition>
+        <argsstring>(bool is_worker) override</argsstring>
+        <name>on_scheduler_entry</name>
+        <qualifiedname>TbbManager::NamedObserver::on_scheduler_entry</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>is_worker</declname>
+        </param>
+        <briefdescription>
+<para>Names the current thread when it enters the arena. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>is_worker</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>True for a oneTBB worker, false for a thread that joined the arena from outside. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Manager/TbbManager.h" line="77" column="14" bodyfile="App/Manager/TbbManager.h" bodystart="77" bodyend="97"/>
+      </memberdef>
+      <memberdef kind="function" id="class_tbb_manager_1_1_named_observer_1af73f86b749d1f158c2f25cf5add73e15" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_tbb_manager_1_1_named_observer_1aabfa77c1fdd9d10538139e0bca7d0d65" kindref="member">NamedObserver</ref> &amp;</type>
+        <definition>NamedObserver &amp; TbbManager::NamedObserver::operator=</definition>
+        <argsstring>(const NamedObserver &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>TbbManager::NamedObserver::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="class_tbb_manager_1_1_named_observer_1aabfa77c1fdd9d10538139e0bca7d0d65" kindref="member">NamedObserver</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Manager/TbbManager.h" line="64" column="23"/>
+      </memberdef>
+      <memberdef kind="function" id="class_tbb_manager_1_1_named_observer_1ad35a6f28fa121968810659862779e659" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_tbb_manager_1_1_named_observer_1aabfa77c1fdd9d10538139e0bca7d0d65" kindref="member">NamedObserver</ref> &amp;</type>
+        <definition>NamedObserver &amp; TbbManager::NamedObserver::operator=</definition>
+        <argsstring>(NamedObserver &amp;&amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>TbbManager::NamedObserver::operator=</qualifiedname>
+        <param>
+          <type><ref refid="class_tbb_manager_1_1_named_observer_1aabfa77c1fdd9d10538139e0bca7d0d65" kindref="member">NamedObserver</ref> &amp;&amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Manager/TbbManager.h" line="66" column="23"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Names every thread that enters an observed arena for debugging. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Worker threads are named <computeroutput>&lt;prefix&gt;_&lt;index&gt;</computeroutput>. The calling thread that participates in the arena at index one is named <computeroutput>Main_IO_Worker</computeroutput>. The name is only a label; it does not give the thread a special role. Names are set with <computeroutput>SetThreadDescription</computeroutput> on Windows and <computeroutput>prctl</computeroutput> on Linux (truncated to 15 characters); other platforms are not named. </para>
+    </detaileddescription>
+    <location file="App/Manager/TbbManager.h" line="47" column="5" bodyfile="App/Manager/TbbManager.h" bodystart="47" bodyend="98"/>
+    <listofallmembers>
+      <member refid="class_tbb_manager_1_1_named_observer_1aabfa77c1fdd9d10538139e0bca7d0d65" prot="public" virt="non-virtual"><scope>TbbManager::NamedObserver</scope><name>NamedObserver</name></member>
+      <member refid="class_tbb_manager_1_1_named_observer_1a7484ac3ab267e72423dedc3f6edf51e7" prot="public" virt="non-virtual"><scope>TbbManager::NamedObserver</scope><name>NamedObserver</name></member>
+      <member refid="class_tbb_manager_1_1_named_observer_1abb021662c96bedaf46b9d523b6394093" prot="public" virt="non-virtual"><scope>TbbManager::NamedObserver</scope><name>NamedObserver</name></member>
+      <member refid="class_tbb_manager_1_1_named_observer_1ad79169659c9b6a4a7bde7430b3d4a6dd" prot="public" virt="non-virtual"><scope>TbbManager::NamedObserver</scope><name>on_scheduler_entry</name></member>
+      <member refid="class_tbb_manager_1_1_named_observer_1af73f86b749d1f158c2f25cf5add73e15" prot="public" virt="non-virtual"><scope>TbbManager::NamedObserver</scope><name>operator=</name></member>
+      <member refid="class_tbb_manager_1_1_named_observer_1ad35a6f28fa121968810659862779e659" prot="public" virt="non-virtual"><scope>TbbManager::NamedObserver</scope><name>operator=</name></member>
+      <member refid="class_tbb_manager_1_1_named_observer_1aa2da81b6bcb3f6dfcf448193ffad7ffb" prot="private" virt="non-virtual"><scope>TbbManager::NamedObserver</scope><name>prefijo</name></member>
+      <member refid="class_tbb_manager_1_1_named_observer_1ac7f1ff21e4c7302399a2630067d80a99" prot="public" virt="non-virtual"><scope>TbbManager::NamedObserver</scope><name>~NamedObserver</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

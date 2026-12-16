@@ -1,0 +1,494 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_spatial_tree_patch_applicator" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>SpatialTreePatchApplicator</compoundname>
+    <basecompoundref refid="class_patch_applicator" prot="public" virt="non-virtual">PatchApplicator</basecompoundref>
+    <derivedcompoundref refid="class_branch_patch_applicator" prot="public" virt="non-virtual">BranchPatchApplicator</derivedcompoundref>
+    <derivedcompoundref refid="class_leaf_patch_applicator" prot="public" virt="non-virtual">LeafPatchApplicator</derivedcompoundref>
+    <includes refid="_spatial_tree_patch_applicator_8h" local="no">SpatialTreePatchApplicator.h</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_spatial_tree_patch_applicator_1af71926fd1bafaf7a07b866a3db58ba83" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>SpatialTreePatchApplicator::SpatialTreePatchApplicator</definition>
+        <argsstring>()</argsstring>
+        <name>SpatialTreePatchApplicator</name>
+        <qualifiedname>SpatialTreePatchApplicator::SpatialTreePatchApplicator</qualifiedname>
+        <briefdescription>
+<para>Default constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/SpatialTree/TerrainCells/PatchApplicator/SpatialTreePatchApplicator.h" line="33" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="class_spatial_tree_patch_applicator_1adc5ea3a66a116526bda03236027549cb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>SpatialTreePatchApplicator::SpatialTreePatchApplicator</definition>
+        <argsstring>(const SpatialTreePatchApplicator &amp;)=delete</argsstring>
+        <name>SpatialTreePatchApplicator</name>
+        <qualifiedname>SpatialTreePatchApplicator::SpatialTreePatchApplicator</qualifiedname>
+        <param>
+          <type>const <ref refid="class_spatial_tree_patch_applicator" kindref="compound">SpatialTreePatchApplicator</ref> &amp;</type>
+        </param>
+        <briefdescription>
+<para>Deleted copy constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/SpatialTree/TerrainCells/PatchApplicator/SpatialTreePatchApplicator.h" line="51" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="class_spatial_tree_patch_applicator_1a4077924488f6122f3cd53a99d0239045" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>SpatialTreePatchApplicator::SpatialTreePatchApplicator</definition>
+        <argsstring>(TerrainCell *cell, CellMoistureInterface *cellMoisture, CellObstacleInterface *cellObstacle, CellHabitatDomainInterface *cellHabitatDomain)</argsstring>
+        <name>SpatialTreePatchApplicator</name>
+        <qualifiedname>SpatialTreePatchApplicator::SpatialTreePatchApplicator</qualifiedname>
+        <param>
+          <type><ref refid="class_terrain_cell" kindref="compound">TerrainCell</ref> *</type>
+          <declname>cell</declname>
+        </param>
+        <param>
+          <type><ref refid="class_cell_moisture_interface" kindref="compound">CellMoistureInterface</ref> *</type>
+          <declname>cellMoisture</declname>
+        </param>
+        <param>
+          <type><ref refid="class_cell_obstacle_interface" kindref="compound">CellObstacleInterface</ref> *</type>
+          <declname>cellObstacle</declname>
+        </param>
+        <param>
+          <type><ref refid="class_cell_habitat_domain_interface" kindref="compound">CellHabitatDomainInterface</ref> *</type>
+          <declname>cellHabitatDomain</declname>
+        </param>
+        <briefdescription>
+<para>Constructor initializing the patch applicator with pointers to cell interfaces. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>cell</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the terrain cell that owns this patch applicator. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>cellMoisture</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the cell&apos;s moisture interface. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>cellObstacle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the cell&apos;s obstacle interface. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>cellHabitatDomain</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the cell&apos;s habitat domain interface. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/SpatialTree/TerrainCells/PatchApplicator/SpatialTreePatchApplicator.h" line="42" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="class_spatial_tree_patch_applicator_1aaf0bfb6d200523611492c428d604c269" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual SpatialTreePatchApplicator::~SpatialTreePatchApplicator</definition>
+        <argsstring>()</argsstring>
+        <name>~SpatialTreePatchApplicator</name>
+        <qualifiedname>SpatialTreePatchApplicator::~SpatialTreePatchApplicator</qualifiedname>
+        <briefdescription>
+<para>Destructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/SpatialTree/TerrainCells/PatchApplicator/SpatialTreePatchApplicator.h" line="48" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="class_spatial_tree_patch_applicator_1a5308e19655a5966c94ccc5630eda25d2" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void SpatialTreePatchApplicator::applyDown</definition>
+        <argsstring>(MapWorld *const landscape, const PathSource &amp;source, const size_t newPatchPriority)=0</argsstring>
+        <name>applyDown</name>
+        <qualifiedname>SpatialTreePatchApplicator::applyDown</qualifiedname>
+        <reimplementedby refid="class_branch_patch_applicator_1a6d68a7517565023c559b0c73b31ad4d7">applyDown</reimplementedby>
+        <reimplementedby refid="class_leaf_patch_applicator_1a70b34ceee001fa6d12ef7e97f0723545">applyDown</reimplementedby>
+        <param>
+          <type><ref refid="class_map_world" kindref="compound">MapWorld</ref> *const</type>
+          <declname>landscape</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_path_source" kindref="compound">PathSource</ref> &amp;</type>
+          <declname>source</declname>
+        </param>
+        <param>
+          <type>const size_t</type>
+          <declname>newPatchPriority</declname>
+        </param>
+        <briefdescription>
+<para>Applies a patch recursively downward in the spatial tree. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This method must be implemented by derived classes. It handles applying the patch to this cell and potentially propagating it to child cells.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>landscape</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the landscape containing the terrain cells. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>source</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The patch source to apply. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>newPatchPriority</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Priority of the patch to apply. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/SpatialTree/TerrainCells/PatchApplicator/SpatialTreePatchApplicator.h" line="66" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="class_spatial_tree_patch_applicator_1a06e3a862b4a08defc9b33905ff329406" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_spatial_tree_patch_applicator" kindref="compound">SpatialTreePatchApplicator</ref> &amp;</type>
+        <definition>SpatialTreePatchApplicator &amp; SpatialTreePatchApplicator::operator=</definition>
+        <argsstring>(const SpatialTreePatchApplicator &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>SpatialTreePatchApplicator::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="class_spatial_tree_patch_applicator" kindref="compound">SpatialTreePatchApplicator</ref> &amp;</type>
+        </param>
+        <briefdescription>
+<para>Deleted copy assignment. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/SpatialTree/TerrainCells/PatchApplicator/SpatialTreePatchApplicator.h" line="54" column="32"/>
+      </memberdef>
+      <memberdef kind="function" id="class_spatial_tree_patch_applicator_1afd092822d49ed7bb7ebc5277e66bab8d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class Archive</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void SpatialTreePatchApplicator::serialize</definition>
+        <argsstring>(Archive &amp;ar, const unsigned int version)</argsstring>
+        <name>serialize</name>
+        <qualifiedname>SpatialTreePatchApplicator::serialize</qualifiedname>
+        <param>
+          <type>Archive &amp;</type>
+          <declname>ar</declname>
+        </param>
+        <param>
+          <type>const unsigned int</type>
+          <declname>version</declname>
+        </param>
+        <briefdescription>
+<para>Serialization method for persistence. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Archive</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of archive used. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ar</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Archive object. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>version</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Version of the serialized object. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/SpatialTree/TerrainCells/PatchApplicator/SpatialTreePatchApplicator.h" line="75" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="protected-func">
+      <memberdef kind="function" id="class_spatial_tree_patch_applicator_1a4a2a38fc48c11a8e7897d33dac4f3037" prot="protected" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>std::pair&lt; bool, bool &gt;</type>
+        <definition>virtual std::pair&lt; bool, bool &gt; SpatialTreePatchApplicator::applyPartialCoveragePatch</definition>
+        <argsstring>(MapWorld *const landscape, const Patch &amp;patch)=0</argsstring>
+        <name>applyPartialCoveragePatch</name>
+        <qualifiedname>SpatialTreePatchApplicator::applyPartialCoveragePatch</qualifiedname>
+        <reimplementedby refid="class_branch_patch_applicator_1a579728cc44278ed78ffdc984801a0a36">applyPartialCoveragePatch</reimplementedby>
+        <reimplementedby refid="class_leaf_patch_applicator_1ad07bbfd217d62152ef532c5c045e0f6b">applyPartialCoveragePatch</reimplementedby>
+        <param>
+          <type><ref refid="class_map_world" kindref="compound">MapWorld</ref> *const</type>
+          <declname>landscape</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_patch" kindref="compound">Patch</ref> &amp;</type>
+          <declname>patch</declname>
+        </param>
+        <briefdescription>
+<para>Applies a patch with partial coverage. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This method must be implemented by derived classes. It handles patches that do not fully cover the cell area and may require more complex logic to update the cell properties.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>landscape</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the landscape. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>patch</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The patch to apply partially. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A pair of bool values indicating the status of the patch application. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/SpatialTree/TerrainCells/PatchApplicator/SpatialTreePatchApplicator.h" line="89" column="23"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Abstract class for applying environmental patches to a spatial tree of terrain cells. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>This class extends <ref refid="class_patch_applicator" kindref="compound">PatchApplicator</ref> and adds functionality specific to the spatial tree hierarchy (<ref refid="class_spatial_tree_terrain_cell" kindref="compound">SpatialTreeTerrainCell</ref>). It provides an interface for applying patches recursively down the tree. </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="3">
+        <label>BranchPatchApplicator</label>
+        <link refid="class_branch_patch_applicator"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>LeafPatchApplicator</label>
+        <link refid="class_leaf_patch_applicator"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>PatchApplicator</label>
+        <link refid="class_patch_applicator"/>
+      </node>
+      <node id="1">
+        <label>SpatialTreePatchApplicator</label>
+        <link refid="class_spatial_tree_patch_applicator"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="6">
+        <label>AnimalHabitat</label>
+        <link refid="class_animal_habitat"/>
+      </node>
+      <node id="10">
+        <label>CellElement</label>
+        <link refid="class_cell_element"/>
+      </node>
+      <node id="5">
+        <label>CellEnvironment</label>
+        <link refid="class_cell_environment"/>
+      </node>
+      <node id="13">
+        <label>CellHabitatDomainInterface</label>
+        <link refid="class_cell_habitat_domain_interface"/>
+        <childnode refid="10" relation="public-inheritance">
+        </childnode>
+        <childnode refid="14" relation="usage">
+          <edgelabel>habitatDomainStatus</edgelabel>
+        </childnode>
+      </node>
+      <node id="9">
+        <label>CellMoistureInterface</label>
+        <link refid="class_cell_moisture_interface"/>
+        <childnode refid="10" relation="public-inheritance">
+        </childnode>
+        <childnode refid="11" relation="usage">
+          <edgelabel>totalMaximumResourceCapacity</edgelabel>
+        </childnode>
+      </node>
+      <node id="12">
+        <label>CellObstacleInterface</label>
+        <link refid="class_cell_obstacle_interface"/>
+        <childnode refid="10" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="14">
+        <label>CustomIndexedVector&lt; AnimalSpeciesID, CustomIndexedVector&lt; Instar, bool &gt; &gt;</label>
+        <link refid="class_custom_indexed_vector"/>
+      </node>
+      <node id="4">
+        <label>NavigationCell</label>
+        <link refid="class_navigation_cell"/>
+      </node>
+      <node id="2">
+        <label>PatchApplicator</label>
+        <link refid="class_patch_applicator"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>owner</edgelabel>
+        </childnode>
+        <childnode refid="9" relation="usage">
+          <edgelabel>cellMoisture</edgelabel>
+        </childnode>
+        <childnode refid="12" relation="usage">
+          <edgelabel>cellObstacle</edgelabel>
+        </childnode>
+        <childnode refid="13" relation="usage">
+          <edgelabel>cellHabitatDomain</edgelabel>
+        </childnode>
+        <childnode refid="11" relation="usage">
+          <edgelabel>totalResourceBiomass</edgelabel>
+        </childnode>
+      </node>
+      <node id="7">
+        <label>PointMap</label>
+        <link refid="class_point_map"/>
+      </node>
+      <node id="8">
+        <label>PreciseDouble</label>
+        <link refid="class_precise_double"/>
+      </node>
+      <node id="1">
+        <label>SpatialTreePatchApplicator</label>
+        <link refid="class_spatial_tree_patch_applicator"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>TerrainCell</label>
+        <link refid="class_terrain_cell"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+        <childnode refid="6" relation="public-inheritance">
+        </childnode>
+        <childnode refid="2" relation="usage">
+          <edgelabel>patchApplicator</edgelabel>
+        </childnode>
+        <childnode refid="7" relation="usage">
+          <edgelabel>position</edgelabel>
+        </childnode>
+        <childnode refid="8" relation="usage">
+          <edgelabel>hyperVolume</edgelabel>
+          <edgelabel>size</edgelabel>
+        </childnode>
+      </node>
+      <node id="11">
+        <label>WetMass</label>
+        <link refid="class_wet_mass"/>
+        <childnode refid="8" relation="usage">
+          <edgelabel>value</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="App/Model/IBM/Landscape/Map/SpatialTree/TerrainCells/PatchApplicator/SpatialTreePatchApplicator.h" line="29" column="1" bodyfile="App/Model/IBM/Landscape/Map/SpatialTree/TerrainCells/PatchApplicator/SpatialTreePatchApplicator.h" bodystart="30" bodyend="90"/>
+    <listofallmembers>
+      <member refid="class_patch_applicator_1aca94b40e80615c1a0058a4b61ada5549" prot="public" virt="non-virtual"><scope>SpatialTreePatchApplicator</scope><name>addAnimalSpecies</name></member>
+      <member refid="class_patch_applicator_1a83b1f098ce1e394313cffbfd5b3f66a2" prot="public" virt="non-virtual"><scope>SpatialTreePatchApplicator</scope><name>addResourceBiomass</name></member>
+      <member refid="class_patch_applicator_1a6ccb319406646008e850c66c51153479" prot="public" virt="pure-virtual"><scope>SpatialTreePatchApplicator</scope><name>addResourceSpecies</name></member>
+      <member refid="class_spatial_tree_patch_applicator_1a5308e19655a5966c94ccc5630eda25d2" prot="public" virt="pure-virtual"><scope>SpatialTreePatchApplicator</scope><name>applyDown</name></member>
+      <member refid="class_spatial_tree_patch_applicator_1a4a2a38fc48c11a8e7897d33dac4f3037" prot="protected" virt="pure-virtual"><scope>SpatialTreePatchApplicator</scope><name>applyPartialCoveragePatch</name></member>
+      <member refid="class_patch_applicator_1a44bf33594df0dc4bb65da21bcf825660" prot="public" virt="pure-virtual"><scope>SpatialTreePatchApplicator</scope><name>applyPatch</name></member>
+      <member refid="class_patch_applicator_1a08e3568795c9b82a990afd977fb2d588" prot="protected" virt="pure-virtual"><scope>SpatialTreePatchApplicator</scope><name>applySource</name></member>
+      <member refid="class_patch_applicator_1ad0079632516b530b1f24c30562d89bee" prot="protected" virt="non-virtual"><scope>SpatialTreePatchApplicator</scope><name>canApplyFullCoverage</name></member>
+      <member refid="class_patch_applicator_1a851b689aa29ccd29d353797058156552" prot="private" virt="non-virtual"><scope>SpatialTreePatchApplicator</scope><name>canApplyFullCoverageHabitatDomain</name></member>
+      <member refid="class_patch_applicator_1a036eb5e683fb515afae6048790fa517d" prot="private" virt="non-virtual"><scope>SpatialTreePatchApplicator</scope><name>canApplyFullCoverageMoisture</name></member>
+      <member refid="class_patch_applicator_1a42e3efe5814ee4f5a3e57ee981bfc92b" prot="private" virt="non-virtual"><scope>SpatialTreePatchApplicator</scope><name>canApplyFullCoverageObstacle</name></member>
+      <member refid="class_patch_applicator_1a30f4d4544e1e151de8e8907def8dd3b1" prot="private" virt="non-virtual"><scope>SpatialTreePatchApplicator</scope><name>canApplyFullCoverageResource</name></member>
+      <member refid="class_patch_applicator_1af0b25a02b5a1d4c8c526a05b356ddaa4" prot="protected" virt="non-virtual"><scope>SpatialTreePatchApplicator</scope><name>cellHabitatDomain</name></member>
+      <member refid="class_patch_applicator_1ac3a5cfeafd0f361d2e7452c4f3c9a6c9" prot="protected" virt="non-virtual"><scope>SpatialTreePatchApplicator</scope><name>cellMoisture</name></member>
+      <member refid="class_patch_applicator_1ac7d2889435a8f30ea487348cfae0d188" prot="protected" virt="non-virtual"><scope>SpatialTreePatchApplicator</scope><name>cellObstacle</name></member>
+      <member refid="class_patch_applicator_1a0a40921ab5b649609b203f855822f529" prot="protected" virt="non-virtual"><scope>SpatialTreePatchApplicator</scope><name>cellResources</name></member>
+      <member refid="class_patch_applicator_1a0a8c04762c9f9c16ee69a8408f7e3278" prot="public" virt="non-virtual"><scope>SpatialTreePatchApplicator</scope><name>deserializeSources</name></member>
+      <member refid="class_patch_applicator_1a604cc3e102feacfc9b2ef4376ed63dd7" prot="public" virt="non-virtual"><scope>SpatialTreePatchApplicator</scope><name>deserializeSpecies</name></member>
+      <member refid="class_patch_applicator_1ae7e11ad858cbf06b5efb77d7c8964714" prot="public" virt="virtual"><scope>SpatialTreePatchApplicator</scope><name>getCellHabitatDomain</name></member>
+      <member refid="class_patch_applicator_1a2e03fbbe7f8adb26df4f89ca91896261" prot="public" virt="virtual"><scope>SpatialTreePatchApplicator</scope><name>getCellMoisture</name></member>
+      <member refid="class_patch_applicator_1a1db070de32eb06630a9d620cc2abd2de" prot="public" virt="virtual"><scope>SpatialTreePatchApplicator</scope><name>getCellObstacle</name></member>
+      <member refid="class_patch_applicator_1a400033dfe4655013bc8399a1d6761b60" prot="public" virt="virtual"><scope>SpatialTreePatchApplicator</scope><name>getCellResource</name></member>
+      <member refid="class_patch_applicator_1a4d76c0fd0e2d738fc5c495ffb194da26" prot="public" virt="non-virtual"><scope>SpatialTreePatchApplicator</scope><name>getCellResourcePatchPriority</name></member>
+      <member refid="class_patch_applicator_1a459d13e8deaefc630eac1d6ff97163b3" prot="public" virt="virtual"><scope>SpatialTreePatchApplicator</scope><name>getMutableCellHabitatDomain</name></member>
+      <member refid="class_patch_applicator_1a56cdd3fa2b12e62db2e687e657daace2" prot="public" virt="virtual"><scope>SpatialTreePatchApplicator</scope><name>getMutableCellMoisture</name></member>
+      <member refid="class_patch_applicator_1ad3bda75c267fd8d69242d7bcab04d5fd" prot="public" virt="virtual"><scope>SpatialTreePatchApplicator</scope><name>getMutableCellObstacle</name></member>
+      <member refid="class_patch_applicator_1a22c066c80a2ec6f69b5ae8a60c225cfc" prot="public" virt="virtual"><scope>SpatialTreePatchApplicator</scope><name>getMutableCellResource</name></member>
+      <member refid="class_patch_applicator_1a82b7efade93d47b29e3f0b33fe3d8c56" prot="public" virt="non-virtual"><scope>SpatialTreePatchApplicator</scope><name>getNumberOfResources</name></member>
+      <member refid="class_patch_applicator_1a71cb6847e48c709852861d58ec9516de" prot="public" virt="non-virtual"><scope>SpatialTreePatchApplicator</scope><name>getTotalResourceBiomass</name></member>
+      <member refid="class_patch_applicator_1ac3c47d7baf6ac97ba8c53e1911da7648" prot="public" virt="non-virtual"><scope>SpatialTreePatchApplicator</scope><name>isTotalFullCapacity</name></member>
+      <member refid="class_spatial_tree_patch_applicator_1a06e3a862b4a08defc9b33905ff329406" prot="public" virt="non-virtual"><scope>SpatialTreePatchApplicator</scope><name>operator=</name></member>
+      <member refid="class_patch_applicator_1a3bd6e65fbaab4ff95d67b67e3718e2ff" prot="public" virt="non-virtual" ambiguityscope="PatchApplicator::"><scope>SpatialTreePatchApplicator</scope><name>operator=</name></member>
+      <member refid="class_patch_applicator_1a7c4c616f9b363efb023348c98475da24" prot="protected" virt="non-virtual"><scope>SpatialTreePatchApplicator</scope><name>owner</name></member>
+      <member refid="class_patch_applicator_1afb734f2184326f3d595c3ece1d824729" prot="public" virt="non-virtual"><scope>SpatialTreePatchApplicator</scope><name>PatchApplicator</name></member>
+      <member refid="class_patch_applicator_1a1c0b4fc546f3d8a7a271fbb23e105224" prot="public" virt="non-virtual"><scope>SpatialTreePatchApplicator</scope><name>PatchApplicator</name></member>
+      <member refid="class_patch_applicator_1ab572659a018152fe7f953eacd8e733ee" prot="public" virt="non-virtual"><scope>SpatialTreePatchApplicator</scope><name>PatchApplicator</name></member>
+      <member refid="class_patch_applicator_1afc29184428e137ad32f4127f3d8cf6b9" prot="public" virt="non-virtual"><scope>SpatialTreePatchApplicator</scope><name>removeResourceBiomass</name></member>
+      <member refid="class_spatial_tree_patch_applicator_1afd092822d49ed7bb7ebc5277e66bab8d" prot="public" virt="non-virtual"><scope>SpatialTreePatchApplicator</scope><name>serialize</name></member>
+      <member refid="class_patch_applicator_1a3878258d56683f0a6d5fe51465db8c2b" prot="protected" virt="non-virtual"><scope>SpatialTreePatchApplicator</scope><name>setCellElement</name></member>
+      <member refid="class_patch_applicator_1af8efc8055d5d556b67a330e42564ecac" prot="protected" virt="pure-virtual"><scope>SpatialTreePatchApplicator</scope><name>setCellHabitatDomain</name></member>
+      <member refid="class_patch_applicator_1a1b31142a658bc6054f334bda7faef925" prot="protected" virt="pure-virtual"><scope>SpatialTreePatchApplicator</scope><name>setCellMoisture</name></member>
+      <member refid="class_patch_applicator_1a5107ff54f1922ebf07d296a1f48494c8" prot="protected" virt="pure-virtual"><scope>SpatialTreePatchApplicator</scope><name>setCellObstacle</name></member>
+      <member refid="class_patch_applicator_1a850a46ecb76e8d69a3df29527d1beff0" prot="protected" virt="pure-virtual"><scope>SpatialTreePatchApplicator</scope><name>setCellResource</name></member>
+      <member refid="class_patch_applicator_1a72c65104fea1b2c72c54a92818c2e330" prot="public" virt="non-virtual"><scope>SpatialTreePatchApplicator</scope><name>setOwner</name></member>
+      <member refid="class_patch_applicator_1a794c56cba87ddfd0db95a3f3e4e3e743" prot="public" virt="non-virtual"><scope>SpatialTreePatchApplicator</scope><name>setTotalFullCapacity</name></member>
+      <member refid="class_spatial_tree_patch_applicator_1af71926fd1bafaf7a07b866a3db58ba83" prot="public" virt="non-virtual"><scope>SpatialTreePatchApplicator</scope><name>SpatialTreePatchApplicator</name></member>
+      <member refid="class_spatial_tree_patch_applicator_1a4077924488f6122f3cd53a99d0239045" prot="public" virt="non-virtual"><scope>SpatialTreePatchApplicator</scope><name>SpatialTreePatchApplicator</name></member>
+      <member refid="class_spatial_tree_patch_applicator_1adc5ea3a66a116526bda03236027549cb" prot="public" virt="non-virtual"><scope>SpatialTreePatchApplicator</scope><name>SpatialTreePatchApplicator</name></member>
+      <member refid="class_patch_applicator_1a47f1e34e5392be58ad83628f6dafc942" prot="protected" virt="non-virtual"><scope>SpatialTreePatchApplicator</scope><name>totalFullCapacity</name></member>
+      <member refid="class_patch_applicator_1a9e436c73f36aecdd2ca3eb0fe1603ba8" prot="protected" virt="non-virtual"><scope>SpatialTreePatchApplicator</scope><name>totalResourceBiomass</name></member>
+      <member refid="class_patch_applicator_1ae3a2ba870458e3833f8c146736d1fbd6" prot="public" virt="non-virtual"><scope>SpatialTreePatchApplicator</scope><name>update</name></member>
+      <member refid="class_patch_applicator_1a08e1ee7e3cff7bbd60a65663c9dff8e1" prot="public" virt="virtual"><scope>SpatialTreePatchApplicator</scope><name>~PatchApplicator</name></member>
+      <member refid="class_spatial_tree_patch_applicator_1aaf0bfb6d200523611492c428d604c269" prot="public" virt="virtual"><scope>SpatialTreePatchApplicator</scope><name>~SpatialTreePatchApplicator</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

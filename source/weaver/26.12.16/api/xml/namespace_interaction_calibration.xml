@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="namespace_interaction_calibration" kind="namespace" language="C++">
+    <compoundname>InteractionCalibration</compoundname>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="_interaction_calibration_8h_1ae4618a635321bef17ed0b00036b973bf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void InteractionCalibration::update</definition>
+        <argsstring>(const Instar &amp;evaluatedInstar, const Instar &amp;actualInstar, const PreciseDouble &amp;probabilityDensity, const PreciseDouble &amp;interactionRadius, AnimalSpeciesDecisions &amp;decisions, CustomIndexedVector&lt; Instar, PreciseDouble &gt; &amp;maximumInteractionArea)</argsstring>
+        <name>update</name>
+        <qualifiedname>InteractionCalibration::update</qualifiedname>
+        <param>
+          <type>const <ref refid="class_instar" kindref="compound">Instar</ref> &amp;</type>
+          <declname>evaluatedInstar</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_instar" kindref="compound">Instar</ref> &amp;</type>
+          <declname>actualInstar</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_precise_double" kindref="compound">PreciseDouble</ref> &amp;</type>
+          <declname>probabilityDensity</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_precise_double" kindref="compound">PreciseDouble</ref> &amp;</type>
+          <declname>interactionRadius</declname>
+        </param>
+        <param>
+          <type><ref refid="class_animal_species_decisions" kindref="compound">AnimalSpeciesDecisions</ref> &amp;</type>
+          <declname>decisions</declname>
+        </param>
+        <param>
+          <type><ref refid="class_custom_indexed_vector" kindref="compound">CustomIndexedVector</ref>&lt; <ref refid="class_instar" kindref="compound">Instar</ref>, <ref refid="class_precise_double" kindref="compound">PreciseDouble</ref> &gt; &amp;</type>
+          <declname>maximumInteractionArea</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/Decisions/InteractionCalibration.h" line="12" column="6" declfile="App/Model/IBM/Landscape/LivingBeings/Animals/Decisions/InteractionCalibration.h" declline="12" declcolumn="6"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="App/Model/IBM/Landscape/LivingBeings/Animals/Decisions/InteractionCalibration.h" line="10" column="1"/>
+  </compounddef>
+</doxygen>

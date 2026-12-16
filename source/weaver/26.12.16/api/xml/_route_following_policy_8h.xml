@@ -1,0 +1,202 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="_route_following_policy_8h" kind="file" language="C++">
+    <compoundname>RouteFollowingPolicy.h</compoundname>
+    <includes local="no">cstddef</includes>
+    <includes refid="_point_continuous_8h" local="yes">App/Model/IBM/Landscape/Map/Points/PointContinuous.h</includes>
+    <incdepgraph>
+      <node id="1">
+        <label>App/Model/IBM/Landscape/Map/Navigation/RouteFollowingPolicy.h</label>
+        <link refid="_route_following_policy_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>App/Model/IBM/Landscape/Map/Points/PointContinuous.h</label>
+        <link refid="_point_continuous_8h_source"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+      </node>
+      <node id="14">
+        <label>Exceptions/LineInfoException.h</label>
+        <link refid="_line_info_exception_8h_source"/>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+      </node>
+      <node id="17">
+        <label>Misc/Maths/PreciseDouble.h</label>
+        <link refid="_precise_double_8h_source"/>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+      </node>
+      <node id="18">
+        <label>Misc/SerializationTrace.h</label>
+        <link refid="_serialization_trace_8h_source"/>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+      </node>
+      <node id="23">
+        <label>algorithm</label>
+      </node>
+      <node id="12">
+        <label>boost/archive/binary_iarchive.hpp</label>
+      </node>
+      <node id="13">
+        <label>boost/archive/binary_oarchive.hpp</label>
+      </node>
+      <node id="10">
+        <label>boost/archive/text_iarchive.hpp</label>
+      </node>
+      <node id="11">
+        <label>boost/archive/text_oarchive.hpp</label>
+      </node>
+      <node id="6">
+        <label>boost/geometry/core/cs.hpp</label>
+      </node>
+      <node id="5">
+        <label>boost/geometry/geometries/point.hpp</label>
+      </node>
+      <node id="9">
+        <label>boost/serialization/vector.hpp</label>
+      </node>
+      <node id="22">
+        <label>cmath</label>
+      </node>
+      <node id="2">
+        <label>cstddef</label>
+      </node>
+      <node id="19">
+        <label>cstdint</label>
+      </node>
+      <node id="15">
+        <label>exception</label>
+      </node>
+      <node id="8">
+        <label>fmt/compile.h</label>
+      </node>
+      <node id="7">
+        <label>fmt/format.h</label>
+      </node>
+      <node id="26">
+        <label>functional</label>
+      </node>
+      <node id="24">
+        <label>iostream</label>
+      </node>
+      <node id="25">
+        <label>limits</label>
+      </node>
+      <node id="20">
+        <label>ostream</label>
+      </node>
+      <node id="21">
+        <label>stdexcept</label>
+      </node>
+      <node id="16">
+        <label>string</label>
+      </node>
+      <node id="4">
+        <label>vector</label>
+      </node>
+    </incdepgraph>
+    <innerclass refid="class_route_following_policy" prot="public">RouteFollowingPolicy</innerclass>
+    <innerclass refid="struct_route_following_result" prot="public">RouteFollowingResult</innerclass>
+    <innerclass refid="class_waypoint_route_following_policy" prot="public">WaypointRouteFollowingPolicy</innerclass>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>ROUTE_FOLLOWING_POLICY_H_</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ROUTE_FOLLOWING_POLICY_H_</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;cstddef&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;App/Model/IBM/Landscape/Map/Points/PointContinuous.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="class_navigation_cell" kindref="compound">NavigationCell</ref>;</highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="class_navigation_environment" kindref="compound">NavigationEnvironment</ref>;</highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="class_precise_double" kindref="compound">PreciseDouble</ref>;</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_navigation_route" kindref="compound">NavigationRoute</ref>;</highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight></codeline>
+<codeline lineno="17" refid="struct_route_following_result" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_route_following_result" kindref="compound">RouteFollowingResult</ref></highlight></codeline>
+<codeline lineno="18"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="20" refid="struct_route_following_result_1ae3a51dacd2ce79e9fad1088b4d7d6689" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>PointContinuous<sp/><ref refid="struct_route_following_result_1ae3a51dacd2ce79e9fad1088b4d7d6689" kindref="member">position</ref>;</highlight></codeline>
+<codeline lineno="22" refid="struct_route_following_result_1ad2aa4b0209be6103be73036378102b65" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_navigation_cell" kindref="compound">NavigationCell</ref>*<sp/><ref refid="struct_route_following_result_1ad2aa4b0209be6103be73036378102b65" kindref="member">terrainCell</ref>;</highlight></codeline>
+<codeline lineno="24" refid="struct_route_following_result_1a1161afa5dc0ecc7e65c6b1a98f385494" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/><ref refid="struct_route_following_result_1a1161afa5dc0ecc7e65c6b1a98f385494" kindref="member">nextCellIndex</ref>;</highlight></codeline>
+<codeline lineno="26" refid="struct_route_following_result_1a8defa4d7bd71426205bb9e603e38f48b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="struct_route_following_result_1a8defa4d7bd71426205bb9e603e38f48b" kindref="member">atDestination</ref>;</highlight></codeline>
+<codeline lineno="28" refid="struct_route_following_result_1ac1369e181cd58a6967e3eeaa004e2a78" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="struct_route_following_result_1ac1369e181cd58a6967e3eeaa004e2a78" kindref="member">routeBlocked</ref>;</highlight></codeline>
+<codeline lineno="29"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight></codeline>
+<codeline lineno="32" refid="class_route_following_policy" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="class_route_following_policy" kindref="compound">RouteFollowingPolicy</ref></highlight></codeline>
+<codeline lineno="33"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="36" refid="class_route_following_policy_1a570d6cd9b8a3240aeb8840d68d6a7fe4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/><ref refid="class_route_following_policy_1a570d6cd9b8a3240aeb8840d68d6a7fe4" kindref="member">~RouteFollowingPolicy</ref>()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="47" refid="class_route_following_policy_1a40b8eb616ed691d986b1cc8d64ee2022" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/><ref refid="struct_route_following_result" kindref="compound">RouteFollowingResult</ref><sp/><ref refid="class_route_following_policy_1a40b8eb616ed691d986b1cc8d64ee2022" kindref="member">advance</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="struct_navigation_route" kindref="compound">NavigationRoute</ref>&amp;<sp/>route,<sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>nextCellIndex,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="class_navigation_environment" kindref="compound">NavigationEnvironment</ref>&amp;<sp/>map,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>PointContinuous&amp;<sp/>currentPosition,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>PointContinuous&amp;<sp/>destination,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="class_precise_double" kindref="compound">PreciseDouble</ref>&amp;<sp/>remainingDistance,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="class_precise_double" kindref="compound">PreciseDouble</ref>&amp;<sp/>animalBodySection)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="48"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"></highlight></codeline>
+<codeline lineno="51" refid="class_waypoint_route_following_policy" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="class_waypoint_route_following_policy" kindref="compound">WaypointRouteFollowingPolicy</ref><sp/>final<sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/><ref refid="class_route_following_policy" kindref="compound">RouteFollowingPolicy</ref></highlight></codeline>
+<codeline lineno="52"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="64" refid="class_waypoint_route_following_policy_1ab113ab97c706a8222125b58b20e13dd6" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="struct_route_following_result" kindref="compound">RouteFollowingResult</ref><sp/><ref refid="class_waypoint_route_following_policy_1ab113ab97c706a8222125b58b20e13dd6" kindref="member">advance</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="struct_navigation_route" kindref="compound">NavigationRoute</ref>&amp;<sp/>route,<sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>nextCellIndex,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="class_navigation_environment" kindref="compound">NavigationEnvironment</ref>&amp;<sp/>map,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>PointContinuous&amp;<sp/>currentPosition,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>PointContinuous&amp;<sp/>destination,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="class_precise_double" kindref="compound">PreciseDouble</ref>&amp;<sp/>remainingDistance,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="class_precise_double" kindref="compound">PreciseDouble</ref>&amp;<sp/>animalBodySection)<sp/></highlight><highlight class="keyword">const<sp/>override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="65"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"></highlight></codeline>
+<codeline lineno="68"><highlight class="normal"></highlight></codeline>
+<codeline lineno="69"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
+    </programlisting>
+    <location file="App/Model/IBM/Landscape/Map/Navigation/RouteFollowingPolicy.h"/>
+  </compounddef>
+</doxygen>

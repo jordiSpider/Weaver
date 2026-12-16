@@ -1,0 +1,160 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="namespace_log_manager" kind="namespace" language="C++">
+    <compoundname>LogManager</compoundname>
+    <innerclass refid="struct_log_manager_1_1_log_message" prot="public">LogManager::LogMessage</innerclass>
+    <sectiondef kind="enum">
+      <memberdef kind="enum" id="namespace_log_manager_1a5359185ec1c2be9087ef22516768635d" prot="public" static="no" strong="yes">
+        <type>unsigned char</type>
+        <name>Subsystem</name>
+        <qualifiedname>LogManager::Subsystem</qualifiedname>
+        <enumvalue id="namespace_log_manager_1a5359185ec1c2be9087ef22516768635da4f502b57d2835715eaa382c7d4c32e94" prot="public">
+          <name>Simulation</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespace_log_manager_1a5359185ec1c2be9087ef22516768635dacf3882f1c43ab22bff0bd9d82d83251b" prot="public">
+          <name>IO</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Misc/LogManager.h" line="31" column="5" bodyfile="Misc/LogManager.h" bodystart="31" bodyend="34"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="namespace_log_manager_1aff15352296d7d3f5ff5aca6dcc72334f" prot="public" static="no">
+        <type>std::function&lt; void(const <ref refid="struct_log_manager_1_1_log_message" kindref="compound">LogMessage</ref> &amp;)&gt;</type>
+        <definition>using LogManager::LogHandler = std::function&lt;void(const LogMessage&amp;)&gt;</definition>
+        <argsstring></argsstring>
+        <name>LogHandler</name>
+        <qualifiedname>LogManager::LogHandler</qualifiedname>
+        <briefdescription>
+<para>Callback that receives every emitted message. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Misc/LogManager.h" line="49" column="5" bodyfile="Misc/LogManager.h" bodystart="49" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="var">
+      <memberdef kind="variable" id="namespace_log_manager_1ade899e884a520416ce7e6941254b77bb" prot="public" static="no" mutable="no">
+        <type>const std::string</type>
+        <definition>const std::string LogManager::CYAN</definition>
+        <argsstring></argsstring>
+        <name>CYAN</name>
+        <qualifiedname>LogManager::CYAN</qualifiedname>
+        <initializer>= &quot;\033[36m&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Misc/LogManager.h" line="27" column="30" bodyfile="Misc/LogManager.h" bodystart="27" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_log_manager_1a58a62a002b2e02046f8a20a81d867c63" prot="public" static="no" mutable="no">
+        <type>const std::string</type>
+        <definition>const std::string LogManager::GREEN</definition>
+        <argsstring></argsstring>
+        <name>GREEN</name>
+        <qualifiedname>LogManager::GREEN</qualifiedname>
+        <initializer>= &quot;\033[32m&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Misc/LogManager.h" line="26" column="30" bodyfile="Misc/LogManager.h" bodystart="26" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_log_manager_1a8b21532150cd79044d1eed388248f48e" prot="public" static="no" mutable="no">
+        <type><ref refid="namespace_log_manager_1aff15352296d7d3f5ff5aca6dcc72334f" kindref="member">LogHandler</ref></type>
+        <definition>LogHandler LogManager::handler</definition>
+        <argsstring></argsstring>
+        <name>handler</name>
+        <qualifiedname>LogManager::handler</qualifiedname>
+        <briefdescription>
+<para>Handler currently installed by the view. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Misc/LogManager.h" line="52" column="23" bodyfile="Misc/LogManager.h" bodystart="52" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_log_manager_1aa20b1a5e2cf9ca15c7934f5e811977b6" prot="public" static="no" mutable="no">
+        <type>const std::string</type>
+        <definition>const std::string LogManager::RED</definition>
+        <argsstring></argsstring>
+        <name>RED</name>
+        <qualifiedname>LogManager::RED</qualifiedname>
+        <initializer>= &quot;\033[31m&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Misc/LogManager.h" line="25" column="30" bodyfile="Misc/LogManager.h" bodystart="25" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_log_manager_1ace9bbab7f1d12d91fa84bed26468606c" prot="public" static="no" mutable="no">
+        <type>const std::string</type>
+        <definition>const std::string LogManager::RESET</definition>
+        <argsstring></argsstring>
+        <name>RESET</name>
+        <qualifiedname>LogManager::RESET</qualifiedname>
+        <initializer>= &quot;\033[0m&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Misc/LogManager.h" line="24" column="30" bodyfile="Misc/LogManager.h" bodystart="24" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_log_manager_1ab25d2eeb43009f211ecbf882ac96ba1c" prot="public" static="no" mutable="no">
+        <type>const std::string</type>
+        <definition>const std::string LogManager::YELLOW</definition>
+        <argsstring></argsstring>
+        <name>YELLOW</name>
+        <qualifiedname>LogManager::YELLOW</qualifiedname>
+        <initializer>= &quot;\033[33m&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Misc/LogManager.h" line="28" column="30" bodyfile="Misc/LogManager.h" bodystart="28" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <member refid="group__weaver__parallelization_1gaefbf3d78870c438eaa5c829bf8102343" kind="function"><name>emit</name></member>
+      <member refid="group__weaver__parallelization_1gafcd2f681351bf00fc4ef490c8caed7a9" kind="function"><name>emitError</name></member>
+      <member refid="group__weaver__parallelization_1ga4275e66e6c2c82d16bc3b2b0a69d767c" kind="function"><name>emitWarning</name></member>
+      <member refid="group__weaver__parallelization_1gadef246189dae09478ca2dfba67065b31" kind="function"><name>setHandler</name></member>
+    </sectiondef>
+    <briefdescription>
+<para>Channel through which the model reports messages without knowing the view. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>The view installs a handler with <ref refid="group__weaver__parallelization_1gadef246189dae09478ca2dfba67065b31" kindref="member">setHandler()</ref>; the model calls <ref refid="group__weaver__parallelization_1gaefbf3d78870c438eaa5c829bf8102343" kindref="member">emit()</ref>, <ref refid="group__weaver__parallelization_1ga4275e66e6c2c82d16bc3b2b0a69d767c" kindref="member">emitWarning()</ref> or <ref refid="group__weaver__parallelization_1gafcd2f681351bf00fc4ef490c8caed7a9" kindref="member">emitError()</ref>, possibly from several oneTBB threads at once. The handler is invoked on the calling thread and is not synchronized by this namespace, so it must be thread-safe (the <ref refid="class_g_u_i" kindref="compound">GUI</ref> handler only pushes into a <ref refid="class_safe_queue" kindref="compound">SafeQueue</ref>).</para>
+<para><verbatim>embed:rst:leading-asterisk
+* See :ref:`parallelization-gui-log` for the GUI message flow.
+* </verbatim> </para>
+    </detaileddescription>
+    <location file="Misc/LogManager.h" line="9" column="1"/>
+  </compounddef>
+</doxygen>

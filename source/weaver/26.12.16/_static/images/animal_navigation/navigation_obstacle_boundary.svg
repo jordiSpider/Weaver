@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" role="img" aria-labelledby="title desc">
+  <title id="title">Exposed obstacle boundary segments</title>
+  <desc id="desc">Six adjacent red obstacle cells form a rectangle. Their internal shared edges are thin dashed lines. The four outer boundaries are highlighted as segments with endpoints.</desc>
+  <rect width="640" height="310" fill="white"/>
+  <rect x="170" y="60" width="300" height="180" fill="#d94b4b"/>
+  <path d="M270 60v180 M370 60v180 M170 150h300" fill="none" stroke="#762424" stroke-width="2" stroke-dasharray="6 5"/>
+  <path d="M170 60H470V240H170Z" fill="none" stroke="#b88700" stroke-width="6"/>
+  <g fill="#173b5b" stroke="white" stroke-width="2">
+	<circle cx="170" cy="60" r="6"/><circle cx="470" cy="60" r="6"/>
+	<circle cx="470" cy="240" r="6"/><circle cx="170" cy="240" r="6"/>
+  </g>
+  <text x="320" y="30" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#173b5b">Free space</text>
+  <text x="320" y="132" text-anchor="middle" font-family="sans-serif" font-size="17" fill="white">Obstacle cells</text>
+  <text x="320" y="274" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#173b5b">Gold: exposed segments | Dots: endpoints</text>
+  <text x="320" y="297" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#173b5b">Dashed lines: internal edges, not boundary segments</text>
+</svg>

@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="namespace_tbb_manager" kind="namespace" language="C++">
+    <compoundname>TbbManager</compoundname>
+    <innerclass refid="class_tbb_manager_1_1_named_observer" prot="public">TbbManager::NamedObserver</innerclass>
+    <innerclass refid="struct_tbb_manager_1_1_shutdown_guard" prot="public">TbbManager::ShutdownGuard</innerclass>
+    <sectiondef kind="var">
+      <member refid="group__weaver__parallelization_1gab6a552961abde59c0125b8ccc9232501" kind="variable"><name>global_pool</name></member>
+      <member refid="group__weaver__parallelization_1gac9857cf12947ada2b3b0301e774d681d" kind="variable"><name>hardware_cores</name></member>
+      <member refid="group__weaver__parallelization_1ga7e4b3c3851f8db5c950eccb9512ea0fc" kind="variable"><name>is_simulation_running</name></member>
+      <member refid="group__weaver__parallelization_1ga2e0a9206841a9ad59398154451e598d7" kind="variable"><name>sim_namer</name></member>
+      <member refid="group__weaver__parallelization_1gaa6051e0077e803c2a2c8f6f2f21679e7" kind="variable"><name>simulation_arena</name></member>
+      <member refid="group__weaver__parallelization_1ga472a9f37c42467d2c69202c5dcbb7bcc" kind="variable"><name>simulation_threads</name></member>
+    </sectiondef>
+    <sectiondef kind="func">
+      <member refid="group__weaver__parallelization_1gaa8d2e76afc96a0da2b0892a557bcea71" kind="function"><name>configure_pool</name></member>
+      <member refid="group__weaver__parallelization_1ga2eb6d0c37327a9e5928bdae50f2b4a36" kind="function"><name>initialize_and_name_pool</name></member>
+      <member refid="group__weaver__parallelization_1ga1f1b7d82f2d6e71cf74169ecdfe30da8" kind="function"><name>shutdown_pool</name></member>
+    </sectiondef>
+    <briefdescription>
+<para>Creates and names the oneTBB arena in which the simulation runs. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><verbatim>embed:rst:leading-asterisk
+* See :ref:`parallelization-guide` for how the CLI and GUI use it.
+* </verbatim> </para>
+    </detaileddescription>
+    <location file="App/Manager/TbbManager.h" line="28" column="1"/>
+  </compounddef>
+</doxygen>

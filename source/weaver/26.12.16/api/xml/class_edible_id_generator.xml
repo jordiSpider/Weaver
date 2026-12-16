@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_edible_id_generator" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>EdibleIdGenerator</compoundname>
+    <derivedcompoundref refid="class_animal_world" prot="public" virt="non-virtual">AnimalWorld</derivedcompoundref>
+    <includes refid="_edible_id_generator_8h" local="no">EdibleIdGenerator.h</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_edible_id_generator_1a3bbd6c8339c37a3bec1a2088239609b4" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual EdibleIdGenerator::~EdibleIdGenerator</definition>
+        <argsstring>()=default</argsstring>
+        <name>~EdibleIdGenerator</name>
+        <qualifiedname>EdibleIdGenerator::~EdibleIdGenerator</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Core/EdibleIdGenerator.h" line="10" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="class_edible_id_generator_1a924a7c5b40707edd284186d55f5186a5" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>id_type</type>
+        <definition>virtual id_type EdibleIdGenerator::generateEdibleId</definition>
+        <argsstring>()=0</argsstring>
+        <name>generateEdibleId</name>
+        <qualifiedname>EdibleIdGenerator::generateEdibleId</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Core/EdibleIdGenerator.h" line="12" column="17"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Source of unique identifiers for edible entities. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>AnimalWorld</label>
+        <link refid="class_animal_world"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>EdibleIdGenerator</label>
+        <link refid="class_edible_id_generator"/>
+      </node>
+      <node id="3">
+        <label>MapWorld</label>
+        <link refid="class_map_world"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <location file="App/Model/IBM/Landscape/LivingBeings/Core/EdibleIdGenerator.h" line="8" column="1" bodyfile="App/Model/IBM/Landscape/LivingBeings/Core/EdibleIdGenerator.h" bodystart="8" bodyend="13"/>
+    <listofallmembers>
+      <member refid="class_edible_id_generator_1a924a7c5b40707edd284186d55f5186a5" prot="public" virt="pure-virtual"><scope>EdibleIdGenerator</scope><name>generateEdibleId</name></member>
+      <member refid="class_edible_id_generator_1a3bbd6c8339c37a3bec1a2088239609b4" prot="public" virt="virtual"><scope>EdibleIdGenerator</scope><name>~EdibleIdGenerator</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

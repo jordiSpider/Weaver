@@ -1,0 +1,277 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_a_star_route_planner" kind="class" language="C++" prot="public" final="yes">
+    <compoundname>AStarRoutePlanner</compoundname>
+    <basecompoundref refid="class_route_planner" prot="public" virt="non-virtual">RoutePlanner</basecompoundref>
+    <includes refid="_route_planner_8h" local="no">RoutePlanner.h</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_a_star_route_planner_1a42cc46bcd88ce988d3f6537f25caa0cc" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="struct_navigation_route" kindref="compound">NavigationRoute</ref></type>
+        <definition>NavigationRoute AStarRoutePlanner::planRoute</definition>
+        <argsstring>(const NavigationEnvironment &amp;map, const NavigationCell &amp;start, const NavigationCell &amp;goal, const PointContinuous &amp;startPosition, const PointContinuous &amp;goalPosition, const AnimalNonStatistical &amp;animal, const PreciseDouble &amp;animalBodySection, const RouteCostPolicy &amp;costPolicy) const override</argsstring>
+        <name>planRoute</name>
+        <qualifiedname>AStarRoutePlanner::planRoute</qualifiedname>
+        <reimplements refid="class_route_planner_1ab59f67e5fd40b9418d82844c2a971531">planRoute</reimplements>
+        <param>
+          <type>const <ref refid="class_navigation_environment" kindref="compound">NavigationEnvironment</ref> &amp;</type>
+          <declname>map</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_navigation_cell" kindref="compound">NavigationCell</ref> &amp;</type>
+          <declname>start</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_navigation_cell" kindref="compound">NavigationCell</ref> &amp;</type>
+          <declname>goal</declname>
+        </param>
+        <param>
+          <type>const PointContinuous &amp;</type>
+          <declname>startPosition</declname>
+        </param>
+        <param>
+          <type>const PointContinuous &amp;</type>
+          <declname>goalPosition</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_animal_non_statistical" kindref="compound">AnimalNonStatistical</ref> &amp;</type>
+          <declname>animal</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_precise_double" kindref="compound">PreciseDouble</ref> &amp;</type>
+          <declname>animalBodySection</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_route_cost_policy" kindref="compound">RouteCostPolicy</ref> &amp;</type>
+          <declname>costPolicy</declname>
+        </param>
+        <briefdescription>
+<para>Plans a route to a specified goal using A*. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>map</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Environment in which the route is planned. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>start</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Starting cell. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>goal</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Goal cell. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>startPosition</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Exact starting position. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>goalPosition</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Exact goal position. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>animal</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="class_animal" kindref="compound">Animal</ref> for which the route is planned. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>animalBodySection</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="class_animal" kindref="compound">Animal</ref> body section used for traversability. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>costPolicy</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Policy for transition costs and remaining-cost estimates. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Planned route, or an empty route if no route can be found. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/RoutePlanner.h" line="92" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_star_route_planner_1a4d041324f5ee2a424c3d22d6a3185f92" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="struct_route_plan_result" kindref="compound">RoutePlanResult</ref></type>
+        <definition>RoutePlanResult AStarRoutePlanner::planRouteToBestGoal</definition>
+        <argsstring>(const NavigationEnvironment &amp;map, const NavigationCell &amp;start, const PointContinuous &amp;startPosition, const std::vector&lt; RouteGoal &gt; &amp;goals, const AnimalNonStatistical &amp;animal, const PreciseDouble &amp;animalBodySection, const RouteCostPolicy &amp;costPolicy, const RouteDestinationSelectionPolicy &amp;selectionPolicy) const override</argsstring>
+        <name>planRouteToBestGoal</name>
+        <qualifiedname>AStarRoutePlanner::planRouteToBestGoal</qualifiedname>
+        <reimplements refid="class_route_planner_1aea61c295ce8308e41cdc03c3c7fdea28">planRouteToBestGoal</reimplements>
+        <param>
+          <type>const <ref refid="class_navigation_environment" kindref="compound">NavigationEnvironment</ref> &amp;</type>
+          <declname>map</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_navigation_cell" kindref="compound">NavigationCell</ref> &amp;</type>
+          <declname>start</declname>
+        </param>
+        <param>
+          <type>const PointContinuous &amp;</type>
+          <declname>startPosition</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; <ref refid="struct_route_goal" kindref="compound">RouteGoal</ref> &gt; &amp;</type>
+          <declname>goals</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_animal_non_statistical" kindref="compound">AnimalNonStatistical</ref> &amp;</type>
+          <declname>animal</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_precise_double" kindref="compound">PreciseDouble</ref> &amp;</type>
+          <declname>animalBodySection</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_route_cost_policy" kindref="compound">RouteCostPolicy</ref> &amp;</type>
+          <declname>costPolicy</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_route_destination_selection_policy" kindref="compound">RouteDestinationSelectionPolicy</ref> &amp;</type>
+          <declname>selectionPolicy</declname>
+        </param>
+        <briefdescription>
+<para>Plans routes to candidate goals with A* and selects a reachable one. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>map</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Environment in which the routes are planned. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>start</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Starting cell. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>startPosition</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Exact starting position. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>goals</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Candidate route goals. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>animal</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="class_animal" kindref="compound">Animal</ref> for which routes are planned. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>animalBodySection</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="class_animal" kindref="compound">Animal</ref> body section used for traversability. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>costPolicy</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Policy for transition costs and remaining-cost estimates. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>selectionPolicy</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Policy for choosing among reachable goals. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Planned route and selected goal index; an empty route and goals.size() indicate failure. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/RoutePlanner.h" line="104" column="17"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Route planner that searches the environment with the A* algorithm. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>AStarRoutePlanner</label>
+        <link refid="class_a_star_route_planner"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>RoutePlanner</label>
+        <link refid="class_route_planner"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>AStarRoutePlanner</label>
+        <link refid="class_a_star_route_planner"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>RoutePlanner</label>
+        <link refid="class_route_planner"/>
+      </node>
+    </collaborationgraph>
+    <location file="App/Model/IBM/Landscape/Map/Navigation/RoutePlanner.h" line="78" column="1" bodyfile="App/Model/IBM/Landscape/Map/Navigation/RoutePlanner.h" bodystart="79" bodyend="105"/>
+    <listofallmembers>
+      <member refid="class_a_star_route_planner_1a42cc46bcd88ce988d3f6537f25caa0cc" prot="public" virt="virtual"><scope>AStarRoutePlanner</scope><name>planRoute</name></member>
+      <member refid="class_a_star_route_planner_1a4d041324f5ee2a424c3d22d6a3185f92" prot="public" virt="virtual"><scope>AStarRoutePlanner</scope><name>planRouteToBestGoal</name></member>
+      <member refid="class_route_planner_1ad380be760d785b85fa7a103c39b30294" prot="public" virt="virtual"><scope>AStarRoutePlanner</scope><name>~RoutePlanner</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

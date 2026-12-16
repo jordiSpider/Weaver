@@ -1,0 +1,136 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_serialization_trace_1_1_scope" kind="class" language="C++" prot="public">
+    <compoundname>SerializationTrace::Scope</compoundname>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_serialization_trace_1_1_scope_1a932244a5ee41c8437116e0dd256b982f" prot="private" static="no" mutable="no">
+        <type>State *</type>
+        <definition>State* SerializationTrace::Scope::previousState</definition>
+        <argsstring></argsstring>
+        <name>previousState</name>
+        <qualifiedname>SerializationTrace::Scope::previousState</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Misc/SerializationTrace.h" line="50" column="7" bodyfile="Misc/SerializationTrace.h" bodystart="50" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_serialization_trace_1_1_scope_1a680c5dfe28d23071c0d00b0a7d5a79f3" prot="private" static="no" mutable="no">
+        <type>State</type>
+        <definition>State SerializationTrace::Scope::state</definition>
+        <argsstring></argsstring>
+        <name>state</name>
+        <qualifiedname>SerializationTrace::Scope::state</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Misc/SerializationTrace.h" line="51" column="7" bodyfile="Misc/SerializationTrace.h" bodystart="51" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_serialization_trace_1_1_scope_1a8d0ddc8e984b74fdd4fc04f06a659402" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>SerializationTrace::Scope::Scope</definition>
+        <argsstring>(const Scope &amp;)=delete</argsstring>
+        <name>Scope</name>
+        <qualifiedname>SerializationTrace::Scope::Scope</qualifiedname>
+        <param>
+          <type>const Scope &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Misc/SerializationTrace.h" line="30" column="1"/>
+      </memberdef>
+      <memberdef kind="function" id="class_serialization_trace_1_1_scope_1a90c2f07619dc2e5a9160d11d512202f2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>SerializationTrace::Scope::Scope</definition>
+        <argsstring>(std::ostream &amp;traceStream, std::ostream &amp;archiveStream)</argsstring>
+        <name>Scope</name>
+        <qualifiedname>SerializationTrace::Scope::Scope</qualifiedname>
+        <param>
+          <type>std::ostream &amp;</type>
+          <declname>traceStream</declname>
+        </param>
+        <param>
+          <type>std::ostream &amp;</type>
+          <declname>archiveStream</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Misc/SerializationTrace.h" line="24" column="1" bodyfile="Misc/SerializationTrace.h" bodystart="24" bodyend="28"/>
+      </memberdef>
+      <memberdef kind="function" id="class_serialization_trace_1_1_scope_1af7189e7d6c69728b7d7089f628d2d9a3" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>SerializationTrace::Scope::~Scope</definition>
+        <argsstring>()</argsstring>
+        <name>~Scope</name>
+        <qualifiedname>SerializationTrace::Scope::~Scope</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Misc/SerializationTrace.h" line="33" column="1" bodyfile="Misc/SerializationTrace.h" bodystart="33" bodyend="37"/>
+      </memberdef>
+      <memberdef kind="function" id="class_serialization_trace_1_1_scope_1ac272a9d8faf24b9f5d8b7d0f82fcd45b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void SerializationTrace::Scope::finish</definition>
+        <argsstring>()</argsstring>
+        <name>finish</name>
+        <qualifiedname>SerializationTrace::Scope::finish</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Misc/SerializationTrace.h" line="39" column="6" bodyfile="Misc/SerializationTrace.h" bodystart="39" bodyend="47"/>
+      </memberdef>
+      <memberdef kind="function" id="class_serialization_trace_1_1_scope_1a3b412b586d7b3a240093b2a48fc92d52" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>Scope &amp;</type>
+        <definition>Scope &amp; SerializationTrace::Scope::operator=</definition>
+        <argsstring>(const Scope &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>SerializationTrace::Scope::operator=</qualifiedname>
+        <param>
+          <type>const Scope &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Misc/SerializationTrace.h" line="31" column="7"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Misc/SerializationTrace.h" line="22" column="1" bodyfile="Misc/SerializationTrace.h" bodystart="22" bodyend="52"/>
+    <listofallmembers>
+      <member refid="class_serialization_trace_1_1_scope_1ac272a9d8faf24b9f5d8b7d0f82fcd45b" prot="public" virt="non-virtual"><scope>SerializationTrace::Scope</scope><name>finish</name></member>
+      <member refid="class_serialization_trace_1_1_scope_1a3b412b586d7b3a240093b2a48fc92d52" prot="public" virt="non-virtual"><scope>SerializationTrace::Scope</scope><name>operator=</name></member>
+      <member refid="class_serialization_trace_1_1_scope_1a932244a5ee41c8437116e0dd256b982f" prot="private" virt="non-virtual"><scope>SerializationTrace::Scope</scope><name>previousState</name></member>
+      <member refid="class_serialization_trace_1_1_scope_1a90c2f07619dc2e5a9160d11d512202f2" prot="public" virt="non-virtual"><scope>SerializationTrace::Scope</scope><name>Scope</name></member>
+      <member refid="class_serialization_trace_1_1_scope_1a8d0ddc8e984b74fdd4fc04f06a659402" prot="public" virt="non-virtual"><scope>SerializationTrace::Scope</scope><name>Scope</name></member>
+      <member refid="class_serialization_trace_1_1_scope_1a680c5dfe28d23071c0d00b0a7d5a79f3" prot="private" virt="non-virtual"><scope>SerializationTrace::Scope</scope><name>state</name></member>
+      <member refid="class_serialization_trace_1_1_scope_1af7189e7d6c69728b7d7089f628d2d9a3" prot="public" virt="non-virtual"><scope>SerializationTrace::Scope</scope><name>~Scope</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

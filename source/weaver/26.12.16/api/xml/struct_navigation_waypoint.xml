@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="struct_navigation_waypoint" kind="struct" language="C++" prot="public">
+    <compoundname>NavigationWaypoint</compoundname>
+    <includes refid="_navigation_route_8h" local="no">NavigationRoute.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_navigation_waypoint_1a1a0dc6f3393e214d5d789652a471dbd1" prot="public" static="no" mutable="no">
+        <type><ref refid="class_point_map" kindref="compound">PointMap</ref></type>
+        <definition>PointMap NavigationWaypoint::cell</definition>
+        <argsstring></argsstring>
+        <name>cell</name>
+        <qualifiedname>NavigationWaypoint::cell</qualifiedname>
+        <briefdescription>
+<para>Discrete map cell associated with the position. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/NavigationRoute.h" line="19" column="10" bodyfile="App/Model/IBM/Landscape/Map/Navigation/NavigationRoute.h" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_navigation_waypoint_1a29b26be351823969b5d2e4cbb94b7f1e" prot="public" static="no" mutable="no">
+        <type>PointContinuous</type>
+        <definition>PointContinuous NavigationWaypoint::position</definition>
+        <argsstring></argsstring>
+        <name>position</name>
+        <qualifiedname>NavigationWaypoint::position</qualifiedname>
+        <briefdescription>
+<para>Continuous position the route passes through. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/NavigationRoute.h" line="17" column="17" bodyfile="App/Model/IBM/Landscape/Map/Navigation/NavigationRoute.h" bodystart="17" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A continuous route point paired with its discrete map cell. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>NavigationWaypoint</label>
+        <link refid="struct_navigation_waypoint"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>cell</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>PointMap</label>
+        <link refid="class_point_map"/>
+      </node>
+    </collaborationgraph>
+    <location file="App/Model/IBM/Landscape/Map/Navigation/NavigationRoute.h" line="14" column="1" bodyfile="App/Model/IBM/Landscape/Map/Navigation/NavigationRoute.h" bodystart="15" bodyend="20"/>
+    <listofallmembers>
+      <member refid="struct_navigation_waypoint_1a1a0dc6f3393e214d5d789652a471dbd1" prot="public" virt="non-virtual"><scope>NavigationWaypoint</scope><name>cell</name></member>
+      <member refid="struct_navigation_waypoint_1a29b26be351823969b5d2e4cbb94b7f1e" prot="public" virt="non-virtual"><scope>NavigationWaypoint</scope><name>position</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

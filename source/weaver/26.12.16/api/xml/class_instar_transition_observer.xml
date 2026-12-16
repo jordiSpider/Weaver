@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_instar_transition_observer" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>InstarTransitionObserver</compoundname>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_instar_transition_observer_1aefb8657386a882b4d7241b22c41aed88" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual InstarTransitionObserver::~InstarTransitionObserver</definition>
+        <argsstring>()=default</argsstring>
+        <name>~InstarTransitionObserver</name>
+        <qualifiedname>InstarTransitionObserver::~InstarTransitionObserver</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/Growth/InstarTransitionObserver.h" line="9" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="class_instar_transition_observer_1aadd96ea9df40cc7734018891991644db" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void InstarTransitionObserver::afterInstarChange</definition>
+        <argsstring>()=0</argsstring>
+        <name>afterInstarChange</name>
+        <qualifiedname>InstarTransitionObserver::afterInstarChange</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/Growth/InstarTransitionObserver.h" line="13" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="class_instar_transition_observer_1a37def273eb8c2b7fb38eff40ad4c4adc" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void InstarTransitionObserver::beforeInstarChange</definition>
+        <argsstring>()=0</argsstring>
+        <name>beforeInstarChange</name>
+        <qualifiedname>InstarTransitionObserver::beforeInstarChange</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/Growth/InstarTransitionObserver.h" line="11" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="class_instar_transition_observer_1ad0c2e81d8b19ebe637e0f518d41b6783" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void InstarTransitionObserver::onInstarChanged</definition>
+        <argsstring>(const Instar &amp;newInstar)=0</argsstring>
+        <name>onInstarChanged</name>
+        <qualifiedname>InstarTransitionObserver::onInstarChanged</qualifiedname>
+        <param>
+          <type>const <ref refid="class_instar" kindref="compound">Instar</ref> &amp;</type>
+          <declname>newInstar</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/Growth/InstarTransitionObserver.h" line="12" column="14"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="App/Model/IBM/Landscape/LivingBeings/Animals/Growth/InstarTransitionObserver.h" line="6" column="1" bodyfile="App/Model/IBM/Landscape/LivingBeings/Animals/Growth/InstarTransitionObserver.h" bodystart="7" bodyend="14"/>
+    <listofallmembers>
+      <member refid="class_instar_transition_observer_1aadd96ea9df40cc7734018891991644db" prot="public" virt="pure-virtual"><scope>InstarTransitionObserver</scope><name>afterInstarChange</name></member>
+      <member refid="class_instar_transition_observer_1a37def273eb8c2b7fb38eff40ad4c4adc" prot="public" virt="pure-virtual"><scope>InstarTransitionObserver</scope><name>beforeInstarChange</name></member>
+      <member refid="class_instar_transition_observer_1ad0c2e81d8b19ebe637e0f518d41b6783" prot="public" virt="pure-virtual"><scope>InstarTransitionObserver</scope><name>onInstarChanged</name></member>
+      <member refid="class_instar_transition_observer_1aefb8657386a882b4d7241b22c41aed88" prot="public" virt="virtual"><scope>InstarTransitionObserver</scope><name>~InstarTransitionObserver</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

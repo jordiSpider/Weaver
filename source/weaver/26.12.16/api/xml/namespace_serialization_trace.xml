@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="namespace_serialization_trace" kind="namespace" language="C++">
+    <compoundname>SerializationTrace</compoundname>
+    <innerclass refid="class_serialization_trace_1_1_scope" prot="public">SerializationTrace::Scope</innerclass>
+    <innerclass refid="struct_serialization_trace_1_1_state" prot="public">SerializationTrace::State</innerclass>
+    <sectiondef kind="var">
+      <memberdef kind="variable" id="_serialization_trace_8h_1a9ef1df2735b2636f7f0cefc950da4695" prot="public" static="no" mutable="no" thread_local="yes">
+        <type>State *</type>
+        <definition>State* SerializationTrace::activeState</definition>
+        <argsstring></argsstring>
+        <name>activeState</name>
+        <qualifiedname>SerializationTrace::activeState</qualifiedname>
+        <initializer>= nullptr</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Misc/SerializationTrace.h" line="15" column="27" bodyfile="Misc/SerializationTrace.h" bodystart="15" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="_serialization_trace_8h_1aecc5fa50886b21d02a745cc64fa14fd2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class Archive</type>
+          </param>
+          <param>
+            <type>class Value</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void SerializationTrace::serializeField</definition>
+        <argsstring>(Archive &amp;archive, Value &amp;&amp;value, const char *field, const char *source, int line)</argsstring>
+        <name>serializeField</name>
+        <qualifiedname>SerializationTrace::serializeField</qualifiedname>
+        <param>
+          <type>Archive &amp;</type>
+          <declname>archive</declname>
+        </param>
+        <param>
+          <type>Value &amp;&amp;</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>field</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>source</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>line</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Misc/SerializationTrace.h" line="55" column="6" bodyfile="Misc/SerializationTrace.h" bodystart="55" bodyend="64"/>
+      </memberdef>
+      <memberdef kind="function" id="_serialization_trace_8h_1a6ca09bdf4ecaea45ae322f7e09591ecf" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::streamoff</type>
+        <definition>std::streamoff SerializationTrace::streamPosition</definition>
+        <argsstring>(std::ostream &amp;stream)</argsstring>
+        <name>streamPosition</name>
+        <qualifiedname>SerializationTrace::streamPosition</qualifiedname>
+        <param>
+          <type>std::ostream &amp;</type>
+          <declname>stream</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Misc/SerializationTrace.h" line="17" column="23" bodyfile="Misc/SerializationTrace.h" bodystart="17" bodyend="20"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Misc/SerializationTrace.h" line="7" column="1"/>
+  </compounddef>
+</doxygen>

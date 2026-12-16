@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="struct_route_plan_result" kind="struct" language="C++" prot="public">
+    <compoundname>RoutePlanResult</compoundname>
+    <includes refid="_route_planner_8h" local="no">RoutePlanner.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_route_plan_result_1a93645969d063d2e613e87050c0ed0210" prot="public" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t RoutePlanResult::goalIndex</definition>
+        <argsstring></argsstring>
+        <name>goalIndex</name>
+        <qualifiedname>RoutePlanResult::goalIndex</qualifiedname>
+        <briefdescription>
+<para>Index of the selected goal, or the goal count if none was selected. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/RoutePlanner.h" line="37" column="8" bodyfile="App/Model/IBM/Landscape/Map/Navigation/RoutePlanner.h" bodystart="37" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_route_plan_result_1a6934eb671bc225d1c71acc08cd421c9a" prot="public" static="no" mutable="no">
+        <type><ref refid="struct_navigation_route" kindref="compound">NavigationRoute</ref></type>
+        <definition>NavigationRoute RoutePlanResult::route</definition>
+        <argsstring></argsstring>
+        <name>route</name>
+        <qualifiedname>RoutePlanResult::route</qualifiedname>
+        <briefdescription>
+<para>Planned route; an empty route indicates planning failure. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/RoutePlanner.h" line="35" column="17" bodyfile="App/Model/IBM/Landscape/Map/Navigation/RoutePlanner.h" bodystart="35" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Route and goal index returned by multi-goal planning. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="2">
+        <label>NavigationRoute</label>
+        <link refid="struct_navigation_route"/>
+      </node>
+      <node id="1">
+        <label>RoutePlanResult</label>
+        <link refid="struct_route_plan_result"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>route</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="App/Model/IBM/Landscape/Map/Navigation/RoutePlanner.h" line="32" column="1" bodyfile="App/Model/IBM/Landscape/Map/Navigation/RoutePlanner.h" bodystart="33" bodyend="38"/>
+    <listofallmembers>
+      <member refid="struct_route_plan_result_1a93645969d063d2e613e87050c0ed0210" prot="public" virt="non-virtual"><scope>RoutePlanResult</scope><name>goalIndex</name></member>
+      <member refid="struct_route_plan_result_1a6934eb671bc225d1c71acc08cd421c9a" prot="public" virt="non-virtual"><scope>RoutePlanResult</scope><name>route</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -93,6 +93,13 @@ add_custom_target(remove-weaver-version
 		"DOCS_MANAGER_CATALOG=${DOCS_BUILD_ROOT}/weaver-manager/versions.json"
 		"DOCS_SPHINX_JOBS=${DOCS_SPHINX_JOBS}"
 		"${Python3_EXECUTABLE}" "${DOCS_SCRIPT_DIR}/BuildLanding.py"
+	COMMAND "${Python3_EXECUTABLE}" "${DOCS_SCRIPT_DIR}/SyncLatestDocs.py"
+		--docs-root "${DOCS_BUILD_ROOT}"
+		--source-root "${DOCS_SOURCE_ROOT}"
+		--work-root "${DOCS_WORK_ROOT}"
+		--default-language "${DOCS_DEFAULT_LANGUAGE}"
+		--sphinx-jobs "${DOCS_SPHINX_JOBS}"
+		--product "weaver"
 	VERBATIM
 	COMMENT "Removing Weaver documentation version ${DOCS_WEAVER_VERSION}"
 )
@@ -124,12 +131,30 @@ add_custom_target(remove-manager-version
 		"DOCS_MANAGER_CATALOG=${DOCS_BUILD_ROOT}/weaver-manager/versions.json"
 		"DOCS_SPHINX_JOBS=${DOCS_SPHINX_JOBS}"
 		"${Python3_EXECUTABLE}" "${DOCS_SCRIPT_DIR}/BuildLanding.py"
+	COMMAND "${Python3_EXECUTABLE}" "${DOCS_SCRIPT_DIR}/SyncLatestDocs.py"
+		--docs-root "${DOCS_BUILD_ROOT}"
+		--source-root "${DOCS_SOURCE_ROOT}"
+		--work-root "${DOCS_WORK_ROOT}"
+		--default-language "${DOCS_DEFAULT_LANGUAGE}"
+		--sphinx-jobs "${DOCS_SPHINX_JOBS}"
+		--product "weaver-manager"
 	VERBATIM
 	COMMENT "Removing Weaver Manager documentation version ${DOCS_MANAGER_VERSION}"
 )
 
 add_catalog_update_target(update-weaver-catalog "weaver" "${DOCS_WEAVER_SOURCE_DIR}")
 add_catalog_update_target(update-manager-catalog "weaver-manager" "${DOCS_MANAGER_SOURCE_DIR}")
+
+add_custom_target(sync-latest-docs
+	COMMAND "${Python3_EXECUTABLE}" "${DOCS_SCRIPT_DIR}/SyncLatestDocs.py"
+		--docs-root "${DOCS_BUILD_ROOT}"
+		--source-root "${DOCS_SOURCE_ROOT}"
+		--work-root "${DOCS_WORK_ROOT}"
+		--default-language "${DOCS_DEFAULT_LANGUAGE}"
+		--sphinx-jobs "${DOCS_SPHINX_JOBS}"
+	VERBATIM
+	COMMENT "Synchronizing latest documentation aliases"
+)
 
 add_custom_target(generate-weaver
 	COMMAND "${CMAKE_COMMAND}" -E env
@@ -151,6 +176,13 @@ add_custom_target(generate-weaver
 		"DOCS_MANAGER_CATALOG=${DOCS_BUILD_ROOT}/weaver-manager/versions.json"
 		"DOCS_SPHINX_JOBS=${DOCS_SPHINX_JOBS}"
 		"${Python3_EXECUTABLE}" "${DOCS_SCRIPT_DIR}/BuildLanding.py"
+	COMMAND "${Python3_EXECUTABLE}" "${DOCS_SCRIPT_DIR}/SyncLatestDocs.py"
+		--docs-root "${DOCS_BUILD_ROOT}"
+		--source-root "${DOCS_SOURCE_ROOT}"
+		--work-root "${DOCS_WORK_ROOT}"
+		--default-language "${DOCS_DEFAULT_LANGUAGE}"
+		--sphinx-jobs "${DOCS_SPHINX_JOBS}"
+		--product "weaver"
 	VERBATIM
 	COMMENT "Generating Weaver documentation version ${DOCS_WEAVER_VERSION}"
 )
@@ -177,6 +209,13 @@ add_custom_target(generate-manager
 		"DOCS_MANAGER_CATALOG=${DOCS_BUILD_ROOT}/weaver-manager/versions.json"
 		"DOCS_SPHINX_JOBS=${DOCS_SPHINX_JOBS}"
 		"${Python3_EXECUTABLE}" "${DOCS_SCRIPT_DIR}/BuildLanding.py"
+	COMMAND "${Python3_EXECUTABLE}" "${DOCS_SCRIPT_DIR}/SyncLatestDocs.py"
+		--docs-root "${DOCS_BUILD_ROOT}"
+		--source-root "${DOCS_SOURCE_ROOT}"
+		--work-root "${DOCS_WORK_ROOT}"
+		--default-language "${DOCS_DEFAULT_LANGUAGE}"
+		--sphinx-jobs "${DOCS_SPHINX_JOBS}"
+		--product "weaver-manager"
 	VERBATIM
 	COMMENT "Generating Weaver Manager documentation version ${DOCS_MANAGER_VERSION}"
 )
@@ -203,6 +242,12 @@ add_custom_target(generate-landing
 		"DOCS_MANAGER_CATALOG=${DOCS_BUILD_ROOT}/weaver-manager/versions.json"
 		"DOCS_SPHINX_JOBS=${DOCS_SPHINX_JOBS}"
 		"${Python3_EXECUTABLE}" "${DOCS_SCRIPT_DIR}/BuildLanding.py"
+	COMMAND "${Python3_EXECUTABLE}" "${DOCS_SCRIPT_DIR}/SyncLatestDocs.py"
+		--docs-root "${DOCS_BUILD_ROOT}"
+		--source-root "${DOCS_SOURCE_ROOT}"
+		--work-root "${DOCS_WORK_ROOT}"
+		--default-language "${DOCS_DEFAULT_LANGUAGE}"
+		--sphinx-jobs "${DOCS_SPHINX_JOBS}"
 	VERBATIM
 	COMMENT "Regenerating documentation landing page"
 )

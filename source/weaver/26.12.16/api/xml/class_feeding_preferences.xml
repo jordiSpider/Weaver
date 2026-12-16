@@ -1,0 +1,257 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_feeding_preferences" kind="class" language="C++" prot="public">
+    <compoundname>FeedingPreferences</compoundname>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="class_feeding_preferences_1aebd734d0a8f4c3a9a49467c7445fc493" prot="public" static="no">
+        <type><ref refid="class_custom_indexed_vector" kindref="compound">CustomIndexedVector</ref>&lt; <ref refid="class_species_id" kindref="compound">SpeciesId</ref>, <ref refid="class_custom_indexed_vector" kindref="compound">CustomIndexedVector</ref>&lt; <ref refid="class_instar" kindref="compound">Instar</ref>, <ref refid="class_ontogenetic_link" kindref="compound">OntogeneticLink</ref> &gt; &gt;</type>
+        <definition>using FeedingPreferences::Links = CustomIndexedVector&lt;SpeciesId, CustomIndexedVector&lt;Instar, OntogeneticLink&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>Links</name>
+        <qualifiedname>FeedingPreferences::Links</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/Decisions/FeedingPreferences.h" line="15" column="1" bodyfile="App/Model/IBM/Landscape/LivingBeings/Animals/Decisions/FeedingPreferences.h" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_feeding_preferences_1a9b514a6ed801a0b799e4764482145ba5" prot="public" static="no">
+        <type><ref refid="class_custom_indexed_vector" kindref="compound">CustomIndexedVector</ref>&lt; <ref refid="class_species_id" kindref="compound">SpeciesId</ref>, <ref refid="class_custom_indexed_vector" kindref="compound">CustomIndexedVector</ref>&lt; <ref refid="class_instar" kindref="compound">Instar</ref>, <ref refid="class_dry_mass" kindref="compound">DryMass</ref> &gt; &gt;</type>
+        <definition>using FeedingPreferences::Masses = CustomIndexedVector&lt;SpeciesId, CustomIndexedVector&lt;Instar, DryMass&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>Masses</name>
+        <qualifiedname>FeedingPreferences::Masses</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/Decisions/FeedingPreferences.h" line="16" column="1" bodyfile="App/Model/IBM/Landscape/LivingBeings/Animals/Decisions/FeedingPreferences.h" bodystart="16" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_feeding_preferences_1aaf523ebe109877477da69a419866976f" prot="private" static="no" mutable="no">
+        <type><ref refid="class_custom_indexed_vector" kindref="compound">CustomIndexedVector</ref>&lt; <ref refid="class_species_id" kindref="compound">SpeciesId</ref>, <ref refid="class_custom_indexed_vector" kindref="compound">CustomIndexedVector</ref>&lt; <ref refid="class_instar" kindref="compound">Instar</ref>, <ref refid="class_ring_buffer" kindref="compound">RingBuffer</ref>&lt; <ref refid="class_precise_double" kindref="compound">PreciseDouble</ref> &gt; &gt; &gt;</type>
+        <definition>CustomIndexedVector&lt;SpeciesId, CustomIndexedVector&lt;Instar, RingBuffer&lt;PreciseDouble&gt; &gt; &gt; FeedingPreferences::experienceBuffer</definition>
+        <argsstring></argsstring>
+        <name>experienceBuffer</name>
+        <qualifiedname>FeedingPreferences::experienceBuffer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/Decisions/FeedingPreferences.h" line="34" column="21" bodyfile="App/Model/IBM/Landscape/LivingBeings/Animals/Decisions/FeedingPreferences.h" bodystart="34" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_feeding_preferences_1a35fea277bd10506065af15baa8c314d1" prot="private" static="no" mutable="no">
+        <type><ref refid="class_custom_indexed_vector" kindref="compound">CustomIndexedVector</ref>&lt; <ref refid="class_species_id" kindref="compound">SpeciesId</ref>, <ref refid="class_custom_indexed_vector" kindref="compound">CustomIndexedVector</ref>&lt; <ref refid="class_instar" kindref="compound">Instar</ref>, <ref refid="class_precise_double" kindref="compound">PreciseDouble</ref> &gt; &gt;</type>
+        <definition>CustomIndexedVector&lt;SpeciesId, CustomIndexedVector&lt;Instar, PreciseDouble&gt; &gt; FeedingPreferences::preferences</definition>
+        <argsstring></argsstring>
+        <name>preferences</name>
+        <qualifiedname>FeedingPreferences::preferences</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/Decisions/FeedingPreferences.h" line="35" column="21" bodyfile="App/Model/IBM/Landscape/LivingBeings/Animals/Decisions/FeedingPreferences.h" bodystart="35" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_feeding_preferences_1af9ad7a9445f4a1dd24c21fb5046a4fac" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void FeedingPreferences::changeInstar</definition>
+        <argsstring>(const Links &amp;previousLinks, const Links &amp;currentLinks)</argsstring>
+        <name>changeInstar</name>
+        <qualifiedname>FeedingPreferences::changeInstar</qualifiedname>
+        <param>
+          <type>const Links &amp;</type>
+          <declname>previousLinks</declname>
+        </param>
+        <param>
+          <type>const Links &amp;</type>
+          <declname>currentLinks</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/Decisions/FeedingPreferences.h" line="19" column="6"/>
+      </memberdef>
+      <memberdef kind="function" id="class_feeding_preferences_1a0b08005b7cf9631e585f3a6f7b57ebd0" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_precise_double" kindref="compound">PreciseDouble</ref></type>
+        <definition>PreciseDouble FeedingPreferences::getMeanExperience</definition>
+        <argsstring>(const SpeciesId &amp;speciesId, const Instar &amp;instar) const</argsstring>
+        <name>getMeanExperience</name>
+        <qualifiedname>FeedingPreferences::getMeanExperience</qualifiedname>
+        <param>
+          <type>const <ref refid="class_species_id" kindref="compound">SpeciesId</ref> &amp;</type>
+          <declname>speciesId</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_instar" kindref="compound">Instar</ref> &amp;</type>
+          <declname>instar</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/Decisions/FeedingPreferences.h" line="24" column="15"/>
+      </memberdef>
+      <memberdef kind="function" id="class_feeding_preferences_1a14943f4d0c1197c397d176355c0d7085" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>const <ref refid="class_precise_double" kindref="compound">PreciseDouble</ref> &amp;</type>
+        <definition>const PreciseDouble &amp; FeedingPreferences::getPreference</definition>
+        <argsstring>(const SpeciesId &amp;speciesId, const Instar &amp;instar) const</argsstring>
+        <name>getPreference</name>
+        <qualifiedname>FeedingPreferences::getPreference</qualifiedname>
+        <param>
+          <type>const <ref refid="class_species_id" kindref="compound">SpeciesId</ref> &amp;</type>
+          <declname>speciesId</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_instar" kindref="compound">Instar</ref> &amp;</type>
+          <declname>instar</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/Decisions/FeedingPreferences.h" line="23" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="class_feeding_preferences_1a8502e8c5e5ae9f5dbb0f45ead7f7178f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void FeedingPreferences::initialize</definition>
+        <argsstring>(const Links &amp;links, size_t memoryDepth)</argsstring>
+        <name>initialize</name>
+        <qualifiedname>FeedingPreferences::initialize</qualifiedname>
+        <param>
+          <type>const Links &amp;</type>
+          <declname>links</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>memoryDepth</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/Decisions/FeedingPreferences.h" line="18" column="6"/>
+      </memberdef>
+      <memberdef kind="function" id="class_feeding_preferences_1a662611971ac40f9afc805d73475a721c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void FeedingPreferences::recordIngestion</definition>
+        <argsstring>(const Links &amp;links, const Masses &amp;assimilatedBySpecies, const DryMass &amp;assimilated, const Masses &amp;eatenBySpecies, const DryMass &amp;eaten, bool assessResourceQuality, const PreciseDouble &amp;experienceInfluence)</argsstring>
+        <name>recordIngestion</name>
+        <qualifiedname>FeedingPreferences::recordIngestion</qualifiedname>
+        <param>
+          <type>const Links &amp;</type>
+          <declname>links</declname>
+        </param>
+        <param>
+          <type>const Masses &amp;</type>
+          <declname>assimilatedBySpecies</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_dry_mass" kindref="compound">DryMass</ref> &amp;</type>
+          <declname>assimilated</declname>
+        </param>
+        <param>
+          <type>const Masses &amp;</type>
+          <declname>eatenBySpecies</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_dry_mass" kindref="compound">DryMass</ref> &amp;</type>
+          <declname>eaten</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>assessResourceQuality</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_precise_double" kindref="compound">PreciseDouble</ref> &amp;</type>
+          <declname>experienceInfluence</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/Decisions/FeedingPreferences.h" line="20" column="6"/>
+      </memberdef>
+      <memberdef kind="function" id="class_feeding_preferences_1a1106413c1bece9ef3a0f7cbcbca939c0" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class Archive</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void FeedingPreferences::serializeFields</definition>
+        <argsstring>(Archive &amp;ar)</argsstring>
+        <name>serializeFields</name>
+        <qualifiedname>FeedingPreferences::serializeFields</qualifiedname>
+        <param>
+          <type>Archive &amp;</type>
+          <declname>ar</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/Decisions/FeedingPreferences.h" line="27" column="6" bodyfile="App/Model/IBM/Landscape/LivingBeings/Animals/Decisions/FeedingPreferences.h" bodystart="27" bodyend="31"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="3">
+        <label>CustomIndexedVector&lt; SpeciesId, CustomIndexedVector&lt; Instar, PreciseDouble &gt; &gt;</label>
+        <link refid="class_custom_indexed_vector"/>
+      </node>
+      <node id="2">
+        <label>CustomIndexedVector&lt; SpeciesId, CustomIndexedVector&lt; Instar, RingBuffer&lt; PreciseDouble &gt; &gt; &gt;</label>
+        <link refid="class_custom_indexed_vector"/>
+      </node>
+      <node id="1">
+        <label>FeedingPreferences</label>
+        <childnode refid="2" relation="usage">
+          <edgelabel>experienceBuffer</edgelabel>
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>preferences</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="App/Model/IBM/Landscape/LivingBeings/Animals/Decisions/FeedingPreferences.h" line="12" column="1" bodyfile="App/Model/IBM/Landscape/LivingBeings/Animals/Decisions/FeedingPreferences.h" bodystart="13" bodyend="36"/>
+    <listofallmembers>
+      <member refid="class_feeding_preferences_1af9ad7a9445f4a1dd24c21fb5046a4fac" prot="public" virt="non-virtual"><scope>FeedingPreferences</scope><name>changeInstar</name></member>
+      <member refid="class_feeding_preferences_1aaf523ebe109877477da69a419866976f" prot="private" virt="non-virtual"><scope>FeedingPreferences</scope><name>experienceBuffer</name></member>
+      <member refid="class_feeding_preferences_1a0b08005b7cf9631e585f3a6f7b57ebd0" prot="public" virt="non-virtual"><scope>FeedingPreferences</scope><name>getMeanExperience</name></member>
+      <member refid="class_feeding_preferences_1a14943f4d0c1197c397d176355c0d7085" prot="public" virt="non-virtual"><scope>FeedingPreferences</scope><name>getPreference</name></member>
+      <member refid="class_feeding_preferences_1a8502e8c5e5ae9f5dbb0f45ead7f7178f" prot="public" virt="non-virtual"><scope>FeedingPreferences</scope><name>initialize</name></member>
+      <member refid="class_feeding_preferences_1aebd734d0a8f4c3a9a49467c7445fc493" prot="public" virt="non-virtual"><scope>FeedingPreferences</scope><name>Links</name></member>
+      <member refid="class_feeding_preferences_1a9b514a6ed801a0b799e4764482145ba5" prot="public" virt="non-virtual"><scope>FeedingPreferences</scope><name>Masses</name></member>
+      <member refid="class_feeding_preferences_1a35fea277bd10506065af15baa8c314d1" prot="private" virt="non-virtual"><scope>FeedingPreferences</scope><name>preferences</name></member>
+      <member refid="class_feeding_preferences_1a662611971ac40f9afc805d73475a721c" prot="public" virt="non-virtual"><scope>FeedingPreferences</scope><name>recordIngestion</name></member>
+      <member refid="class_feeding_preferences_1a1106413c1bece9ef3a0f7cbcbca939c0" prot="public" virt="non-virtual"><scope>FeedingPreferences</scope><name>serializeFields</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

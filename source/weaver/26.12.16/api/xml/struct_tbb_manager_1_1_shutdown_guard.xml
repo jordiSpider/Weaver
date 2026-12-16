@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="struct_tbb_manager_1_1_shutdown_guard" kind="struct" language="C++" prot="public">
+    <compoundname>TbbManager::ShutdownGuard</compoundname>
+    <includes refid="_tbb_manager_8h" local="no">TbbManager.h</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="struct_tbb_manager_1_1_shutdown_guard_1a818f90dd88056d6a259fa93b6301c661" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>TbbManager::ShutdownGuard::ShutdownGuard</definition>
+        <argsstring>()=default</argsstring>
+        <name>ShutdownGuard</name>
+        <qualifiedname>TbbManager::ShutdownGuard::ShutdownGuard</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Manager/TbbManager.h" line="197" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="struct_tbb_manager_1_1_shutdown_guard_1a38d18265088f9ec0dc4918e93efeaaa7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>TbbManager::ShutdownGuard::ShutdownGuard</definition>
+        <argsstring>(const ShutdownGuard &amp;)=delete</argsstring>
+        <name>ShutdownGuard</name>
+        <qualifiedname>TbbManager::ShutdownGuard::ShutdownGuard</qualifiedname>
+        <param>
+          <type>const ShutdownGuard &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Manager/TbbManager.h" line="198" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="struct_tbb_manager_1_1_shutdown_guard_1ad823afab03bed21db869cce9a0d348fa" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>TbbManager::ShutdownGuard::~ShutdownGuard</definition>
+        <argsstring>()</argsstring>
+        <name>~ShutdownGuard</name>
+        <qualifiedname>TbbManager::ShutdownGuard::~ShutdownGuard</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Manager/TbbManager.h" line="200" column="9" bodyfile="App/Manager/TbbManager.h" bodystart="200" bodyend="200"/>
+      </memberdef>
+      <memberdef kind="function" id="struct_tbb_manager_1_1_shutdown_guard_1a96b26b5f75337f97f31d1519c5a14eb8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>ShutdownGuard &amp;</type>
+        <definition>ShutdownGuard &amp; TbbManager::ShutdownGuard::operator=</definition>
+        <argsstring>(const ShutdownGuard &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>TbbManager::ShutdownGuard::operator=</qualifiedname>
+        <param>
+          <type>const ShutdownGuard &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Manager/TbbManager.h" line="199" column="23"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Calls <ref refid="group__weaver__parallelization_1ga1f1b7d82f2d6e71cf74169ecdfe30da8" kindref="member">shutdown_pool</ref> when it goes out of scope. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Declare one at the top of <computeroutput>main</computeroutput> so the pool is released on every exit path. </para>
+    </detaileddescription>
+    <location file="App/Manager/TbbManager.h" line="196" column="5" bodyfile="App/Manager/TbbManager.h" bodystart="196" bodyend="201"/>
+    <listofallmembers>
+      <member refid="struct_tbb_manager_1_1_shutdown_guard_1a96b26b5f75337f97f31d1519c5a14eb8" prot="public" virt="non-virtual"><scope>TbbManager::ShutdownGuard</scope><name>operator=</name></member>
+      <member refid="struct_tbb_manager_1_1_shutdown_guard_1a818f90dd88056d6a259fa93b6301c661" prot="public" virt="non-virtual"><scope>TbbManager::ShutdownGuard</scope><name>ShutdownGuard</name></member>
+      <member refid="struct_tbb_manager_1_1_shutdown_guard_1a38d18265088f9ec0dc4918e93efeaaa7" prot="public" virt="non-virtual"><scope>TbbManager::ShutdownGuard</scope><name>ShutdownGuard</name></member>
+      <member refid="struct_tbb_manager_1_1_shutdown_guard_1ad823afab03bed21db869cce9a0d348fa" prot="public" virt="non-virtual"><scope>TbbManager::ShutdownGuard</scope><name>~ShutdownGuard</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

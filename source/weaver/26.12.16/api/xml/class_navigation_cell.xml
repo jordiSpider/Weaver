@@ -1,0 +1,112 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_navigation_cell" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>NavigationCell</compoundname>
+    <derivedcompoundref refid="class_terrain_cell" prot="public" virt="non-virtual">TerrainCell</derivedcompoundref>
+    <includes refid="_navigation_cell_8h" local="no">NavigationCell.h</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_navigation_cell_1ada929d0810f0b1e500d5539a4ebd9054" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual NavigationCell::~NavigationCell</definition>
+        <argsstring>()=default</argsstring>
+        <name>~NavigationCell</name>
+        <qualifiedname>NavigationCell::~NavigationCell</qualifiedname>
+        <briefdescription>
+<para>Allows deletion through the interface. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/NavigationCell.h" line="19" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="class_navigation_cell_1a5bc761781728a26ddacdc5690e6355a8" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>const PointContinuous &amp;</type>
+        <definition>virtual const PointContinuous &amp; NavigationCell::getCenter</definition>
+        <argsstring>() const =0</argsstring>
+        <name>getCenter</name>
+        <qualifiedname>NavigationCell::getCenter</qualifiedname>
+        <reimplementedby refid="class_terrain_cell_1a47116f83ce3a9cefd191d21fd89fa0c6">getCenter</reimplementedby>
+        <briefdescription>
+<para>Gets the continuous center point of this cell. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Constant reference to the cell&apos;s center. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/NavigationCell.h" line="28" column="31"/>
+      </memberdef>
+      <memberdef kind="function" id="class_navigation_cell_1a5a6396c50b7d5b3194da9b5fbc6548c4" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>const <ref refid="class_point_map" kindref="compound">PointMap</ref> &amp;</type>
+        <definition>virtual const PointMap &amp; NavigationCell::getPosition</definition>
+        <argsstring>() const =0</argsstring>
+        <name>getPosition</name>
+        <qualifiedname>NavigationCell::getPosition</qualifiedname>
+        <reimplementedby refid="class_spatial_tree_terrain_cell_1a21a599bff464e52dcd0be5efb57242fa">getPosition</reimplementedby>
+        <reimplementedby refid="class_terrain_cell_1ac2b236498f458ec3ed2c0178e9774c00">getPosition</reimplementedby>
+        <briefdescription>
+<para>Gets the discrete map position of this cell. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Constant reference to the cell&apos;s map position. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/NavigationCell.h" line="24" column="24"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Minimal map-cell interface required by route planning. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Concrete map cells implement this interface so route algorithms can inspect a cell without depending on the map&apos;s storage implementation. </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="4">
+        <label>BranchTerrainCell</label>
+        <link refid="class_branch_terrain_cell"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>LeafTerrainCell</label>
+        <link refid="class_leaf_terrain_cell"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>NavigationCell</label>
+        <link refid="class_navigation_cell"/>
+      </node>
+      <node id="5">
+        <label>RootTerrainCell</label>
+        <link refid="class_root_terrain_cell"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>SpatialTreeTerrainCell</label>
+        <link refid="class_spatial_tree_terrain_cell"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>TerrainCell</label>
+        <link refid="class_terrain_cell"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <location file="App/Model/IBM/Landscape/Map/Navigation/NavigationCell.h" line="15" column="1" bodyfile="App/Model/IBM/Landscape/Map/Navigation/NavigationCell.h" bodystart="16" bodyend="29"/>
+    <listofallmembers>
+      <member refid="class_navigation_cell_1a5bc761781728a26ddacdc5690e6355a8" prot="public" virt="pure-virtual"><scope>NavigationCell</scope><name>getCenter</name></member>
+      <member refid="class_navigation_cell_1a5a6396c50b7d5b3194da9b5fbc6548c4" prot="public" virt="pure-virtual"><scope>NavigationCell</scope><name>getPosition</name></member>
+      <member refid="class_navigation_cell_1ada929d0810f0b1e500d5539a4ebd9054" prot="public" virt="virtual"><scope>NavigationCell</scope><name>~NavigationCell</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

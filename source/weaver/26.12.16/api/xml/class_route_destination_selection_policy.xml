@@ -1,0 +1,104 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_route_destination_selection_policy" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>RouteDestinationSelectionPolicy</compoundname>
+    <derivedcompoundref refid="class_candidate_priority_route_selection_policy" prot="public" virt="non-virtual">CandidatePriorityRouteSelectionPolicy</derivedcompoundref>
+    <includes refid="_destination_selection_policy_8h" local="no">DestinationSelectionPolicy.h</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_route_destination_selection_policy_1ad7e11d7ea97be3bc71d0a4491a3c7683" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual RouteDestinationSelectionPolicy::~RouteDestinationSelectionPolicy</definition>
+        <argsstring>()=default</argsstring>
+        <name>~RouteDestinationSelectionPolicy</name>
+        <qualifiedname>RouteDestinationSelectionPolicy::~RouteDestinationSelectionPolicy</qualifiedname>
+        <briefdescription>
+<para>Allows deletion through the policy interface. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/DestinationSelectionPolicy.h" line="54" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="class_route_destination_selection_policy_1a4413fdb122231a0d3ad736bca82eefd2" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>size_t</type>
+        <definition>virtual size_t RouteDestinationSelectionPolicy::selectGoal</definition>
+        <argsstring>(const std::vector&lt; RouteGoal &gt; &amp;goals, const std::vector&lt; size_t &gt; &amp;reachableGoalIndices, const std::vector&lt; double &gt; &amp;routeCosts) const =0</argsstring>
+        <name>selectGoal</name>
+        <qualifiedname>RouteDestinationSelectionPolicy::selectGoal</qualifiedname>
+        <reimplementedby refid="class_candidate_priority_route_selection_policy_1afacf89772ea177070a9fa7883be98af6">selectGoal</reimplementedby>
+        <param>
+          <type>const std::vector&lt; <ref refid="struct_route_goal" kindref="compound">RouteGoal</ref> &gt; &amp;</type>
+          <declname>goals</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; size_t &gt; &amp;</type>
+          <declname>reachableGoalIndices</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; double &gt; &amp;</type>
+          <declname>routeCosts</declname>
+        </param>
+        <briefdescription>
+<para>Chooses a goal among the reachable goals. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>goals</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>All candidate goals, indexed by the supplied indices. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>reachableGoalIndices</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Indices of goals with a valid route. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>routeCosts</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Route cost corresponding to each goal index. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Selected index into goals, or goals.size() if none is selected. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/DestinationSelectionPolicy.h" line="61" column="16"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Selects one route goal from the goals that the planner can reach. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>This policy runs after route feasibility and route costs have been determined; it does not rank ecological destination candidates. </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>CandidatePriorityRouteSelectionPolicy</label>
+        <link refid="class_candidate_priority_route_selection_policy"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>RouteDestinationSelectionPolicy</label>
+        <link refid="class_route_destination_selection_policy"/>
+      </node>
+    </inheritancegraph>
+    <location file="App/Model/IBM/Landscape/Map/Navigation/DestinationSelectionPolicy.h" line="50" column="1" bodyfile="App/Model/IBM/Landscape/Map/Navigation/DestinationSelectionPolicy.h" bodystart="51" bodyend="62"/>
+    <listofallmembers>
+      <member refid="class_route_destination_selection_policy_1a4413fdb122231a0d3ad736bca82eefd2" prot="public" virt="pure-virtual"><scope>RouteDestinationSelectionPolicy</scope><name>selectGoal</name></member>
+      <member refid="class_route_destination_selection_policy_1ad7e11d7ea97be3bc71d0a4491a3c7683" prot="public" virt="virtual"><scope>RouteDestinationSelectionPolicy</scope><name>~RouteDestinationSelectionPolicy</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

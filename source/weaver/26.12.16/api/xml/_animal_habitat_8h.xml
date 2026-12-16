@@ -1,0 +1,1006 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="_animal_habitat_8h" kind="file" language="C++">
+    <compoundname>AnimalHabitat.h</compoundname>
+    <includes local="no">vector</includes>
+    <includes local="no">memory</includes>
+    <includes local="no">functional</includes>
+    <includes local="no">tuple</includes>
+    <includes local="no">unordered_map</includes>
+    <includes local="no">utility</includes>
+    <includes refid="_point_continuous_8h" local="yes">App/Model/IBM/Landscape/Map/Points/PointContinuous.h</includes>
+    <includes refid="_point_map_8h" local="yes">App/Model/IBM/Landscape/Map/Points/PointMap.h</includes>
+    <includes refid="_animal_search_params_8h" local="yes">App/Model/IBM/Landscape/LivingBeings/Search/AnimalSearchParams.h</includes>
+    <includes refid="_resource_search_params_8h" local="yes">App/Model/IBM/Landscape/LivingBeings/Search/ResourceSearchParams.h</includes>
+    <includes refid="_structural_units_8h" local="yes">Misc/Units/StructuralUnits.h</includes>
+    <includes refid="_time_units_8h" local="yes">Misc/Units/TimeUnits.h</includes>
+    <includes refid="_precise_double_8h" local="yes">Misc/Maths/PreciseDouble.h</includes>
+    <includedby refid="_terrain_cell_8h" local="yes">App/Model/IBM/Landscape/Map/TerrainCells/TerrainCell.h</includedby>
+    <incdepgraph>
+      <node id="1">
+        <label>App/Model/IBM/Landscape/LivingBeings/Animals/AnimalHabitat.h</label>
+        <link refid="_animal_habitat_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
+        <childnode refid="33" relation="include">
+        </childnode>
+        <childnode refid="47" relation="include">
+        </childnode>
+        <childnode refid="59" relation="include">
+        </childnode>
+        <childnode refid="67" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+      </node>
+      <node id="46">
+        <label>App/Model/IBM/Landscape/LivingBeings/Animals/AnimalSignature.h</label>
+        <link refid="_animal_signature_8h_source"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="42" relation="include">
+        </childnode>
+        <childnode refid="43" relation="include">
+        </childnode>
+        <childnode refid="44" relation="include">
+        </childnode>
+        <childnode refid="45" relation="include">
+        </childnode>
+      </node>
+      <node id="44">
+        <label>App/Model/IBM/Landscape/LivingBeings/Animals/Species/AnimalSpeciesID.h</label>
+        <link refid="_animal_species_i_d_8h_source"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="35" relation="include">
+        </childnode>
+      </node>
+      <node id="42">
+        <label>App/Model/IBM/Landscape/LivingBeings/Core/Gender.h</label>
+        <link refid="_gender_8h_source"/>
+      </node>
+      <node id="45">
+        <label>App/Model/IBM/Landscape/LivingBeings/Core/Instar.h</label>
+        <link refid="_instar_8h_source"/>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="43">
+        <label>App/Model/IBM/Landscape/LivingBeings/Core/LifeStage.h</label>
+        <link refid="_life_stage_8h_source"/>
+      </node>
+      <node id="55">
+        <label>App/Model/IBM/Landscape/LivingBeings/Core/SpeciesId.h</label>
+        <link refid="_species_id_8h_source"/>
+        <childnode refid="56" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="35" relation="include">
+        </childnode>
+      </node>
+      <node id="60">
+        <label>App/Model/IBM/Landscape/LivingBeings/Resources/Species/Growth/ResourceSpeciesGrowth.h</label>
+        <link refid="_resource_species_growth_8h_source"/>
+        <childnode refid="49" relation="include">
+        </childnode>
+        <childnode refid="50" relation="include">
+        </childnode>
+        <childnode refid="57" relation="include">
+        </childnode>
+        <childnode refid="59" relation="include">
+        </childnode>
+        <childnode refid="61" relation="include">
+        </childnode>
+        <childnode refid="62" relation="include">
+        </childnode>
+        <childnode refid="63" relation="include">
+        </childnode>
+        <childnode refid="65" relation="include">
+        </childnode>
+      </node>
+      <node id="48">
+        <label>App/Model/IBM/Landscape/LivingBeings/Resources/Species/ResourceSpecies.h</label>
+        <link refid="_resource_species_8h_source"/>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="49" relation="include">
+        </childnode>
+        <childnode refid="50" relation="include">
+        </childnode>
+        <childnode refid="51" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="39" relation="include">
+        </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+        <childnode refid="60" relation="include">
+        </childnode>
+      </node>
+      <node id="33">
+        <label>App/Model/IBM/Landscape/LivingBeings/Search/AnimalSearchParams.h</label>
+        <link refid="_animal_search_params_8h_source"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="34" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="39" relation="include">
+        </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+        <childnode refid="42" relation="include">
+        </childnode>
+        <childnode refid="43" relation="include">
+        </childnode>
+        <childnode refid="44" relation="include">
+        </childnode>
+        <childnode refid="45" relation="include">
+        </childnode>
+        <childnode refid="46" relation="include">
+        </childnode>
+      </node>
+      <node id="47">
+        <label>App/Model/IBM/Landscape/LivingBeings/Search/ResourceSearchParams.h</label>
+        <link refid="_resource_search_params_8h_source"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="34" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="48" relation="include">
+        </childnode>
+        <childnode refid="66" relation="include">
+        </childnode>
+      </node>
+      <node id="66">
+        <label>App/Model/IBM/Landscape/LivingBeings/Search/ResourceSignature.h</label>
+        <link refid="_resource_signature_8h_source"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="48" relation="include">
+        </childnode>
+      </node>
+      <node id="57">
+        <label>App/Model/IBM/Landscape/LivingBeings/Species/Growth/SpeciesGrowth.h</label>
+        <link refid="_species_growth_8h_source"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="45" relation="include">
+        </childnode>
+        <childnode refid="39" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+      </node>
+      <node id="51">
+        <label>App/Model/IBM/Landscape/LivingBeings/Species/Species.h</label>
+        <link refid="_species_2_species_8h_source"/>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="52" relation="include">
+        </childnode>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="39" relation="include">
+        </childnode>
+        <childnode refid="55" relation="include">
+        </childnode>
+        <childnode refid="57" relation="include">
+        </childnode>
+        <childnode refid="58" relation="include">
+        </childnode>
+        <childnode refid="59" relation="include">
+        </childnode>
+      </node>
+      <node id="58">
+        <label>App/Model/IBM/Landscape/LivingBeings/Species/SpeciesType.h</label>
+        <link refid="_species_type_8h_source"/>
+      </node>
+      <node id="32">
+        <label>App/Model/IBM/Landscape/Map/Points/Axis.h</label>
+        <link refid="_axis_8h_source"/>
+      </node>
+      <node id="8">
+        <label>App/Model/IBM/Landscape/Map/Points/PointContinuous.h</label>
+        <link refid="_point_continuous_8h_source"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+      </node>
+      <node id="30">
+        <label>App/Model/IBM/Landscape/Map/Points/PointMap.h</label>
+        <link refid="_point_map_8h_source"/>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="31" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="28" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="32" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+      </node>
+      <node id="63">
+        <label>App/Model/IBM/Maths/MathFunctions.h</label>
+        <link refid="_math_functions_8h_source"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="64" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="28" relation="include">
+        </childnode>
+        <childnode refid="62" relation="include">
+        </childnode>
+        <childnode refid="59" relation="include">
+        </childnode>
+        <childnode refid="65" relation="include">
+        </childnode>
+      </node>
+      <node id="61">
+        <label>App/Model/IBM/Maths/Parabola.h</label>
+        <link refid="_parabola_8h_source"/>
+        <childnode refid="21" relation="include">
+        </childnode>
+      </node>
+      <node id="62">
+        <label>App/Model/IBM/Physics/Temperature.h</label>
+        <link refid="_temperature_8h_source"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="34" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+      </node>
+      <node id="18">
+        <label>Exceptions/LineInfoException.h</label>
+        <link refid="_line_info_exception_8h_source"/>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+      </node>
+      <node id="36">
+        <label>Coordinate3D.h</label>
+        <link refid="_coordinate3_d_8h_source"/>
+        <childnode refid="37" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="34" relation="include">
+        </childnode>
+      </node>
+      <node id="39">
+        <label>Misc/CustomIndexedVector.h</label>
+        <link refid="_custom_indexed_vector_8h_source"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
+      <node id="40">
+        <label>Misc/EnumClass.h</label>
+        <link refid="_enum_class_8h_source"/>
+        <childnode refid="41" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="31" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+      </node>
+      <node id="65">
+        <label>Misc/Maths/Constants.h</label>
+        <link refid="_constants_8h_source"/>
+      </node>
+      <node id="21">
+        <label>Misc/Maths/PreciseDouble.h</label>
+        <link refid="_precise_double_8h_source"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="28" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="22">
+        <label>Misc/SerializationTrace.h</label>
+        <link refid="_serialization_trace_8h_source"/>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+      </node>
+      <node id="35">
+        <label>Misc/Types.h</label>
+        <link refid="_types_8h_source"/>
+        <childnode refid="36" relation="include">
+        </childnode>
+        <childnode refid="38" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+      </node>
+      <node id="59">
+        <label>Misc/Units/StructuralUnits.h</label>
+        <link refid="_structural_units_8h_source"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+      </node>
+      <node id="67">
+        <label>Misc/Units/TimeUnits.h</label>
+        <link refid="_time_units_8h_source"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+      </node>
+      <node id="52">
+        <label>Misc/string/trim.h</label>
+        <link refid="trim_8h_source"/>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="53" relation="include">
+        </childnode>
+        <childnode refid="54" relation="include">
+        </childnode>
+      </node>
+      <node id="27">
+        <label>algorithm</label>
+      </node>
+      <node id="16">
+        <label>boost/archive/binary_iarchive.hpp</label>
+      </node>
+      <node id="17">
+        <label>boost/archive/binary_oarchive.hpp</label>
+      </node>
+      <node id="14">
+        <label>boost/archive/text_iarchive.hpp</label>
+      </node>
+      <node id="15">
+        <label>boost/archive/text_oarchive.hpp</label>
+      </node>
+      <node id="10">
+        <label>boost/geometry/core/cs.hpp</label>
+      </node>
+      <node id="9">
+        <label>boost/geometry/geometries/point.hpp</label>
+      </node>
+      <node id="37">
+        <label>boost/serialization/access.hpp</label>
+      </node>
+      <node id="50">
+        <label>boost/serialization/export.hpp</label>
+      </node>
+      <node id="13">
+        <label>boost/serialization/vector.hpp</label>
+      </node>
+      <node id="53">
+        <label>cctype</label>
+      </node>
+      <node id="38">
+        <label>cfloat</label>
+      </node>
+      <node id="26">
+        <label>cmath</label>
+      </node>
+      <node id="56">
+        <label>cstddef</label>
+      </node>
+      <node id="23">
+        <label>cstdint</label>
+      </node>
+      <node id="19">
+        <label>exception</label>
+      </node>
+      <node id="12">
+        <label>fmt/compile.h</label>
+      </node>
+      <node id="11">
+        <label>fmt/format.h</label>
+      </node>
+      <node id="34">
+        <label>fstream</label>
+      </node>
+      <node id="4">
+        <label>functional</label>
+      </node>
+      <node id="28">
+        <label>iostream</label>
+      </node>
+      <node id="29">
+        <label>limits</label>
+      </node>
+      <node id="54">
+        <label>locale</label>
+      </node>
+      <node id="31">
+        <label>magic_enum/magic_enum.hpp</label>
+      </node>
+      <node id="64">
+        <label>map</label>
+      </node>
+      <node id="3">
+        <label>memory</label>
+      </node>
+      <node id="49">
+        <label>nlohmann/json.hpp</label>
+      </node>
+      <node id="24">
+        <label>ostream</label>
+      </node>
+      <node id="41">
+        <label>sstream</label>
+      </node>
+      <node id="25">
+        <label>stdexcept</label>
+      </node>
+      <node id="20">
+        <label>string</label>
+      </node>
+      <node id="5">
+        <label>tuple</label>
+      </node>
+      <node id="6">
+        <label>unordered_map</label>
+      </node>
+      <node id="7">
+        <label>utility</label>
+      </node>
+      <node id="2">
+        <label>vector</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="4">
+        <label>App/Model/IBM/IBM.h</label>
+        <link refid="_i_b_m_8h_source"/>
+      </node>
+      <node id="5">
+        <label>App/Model/IBM/Landscape/AquaticLandscape.h</label>
+        <link refid="_aquatic_landscape_8h_source"/>
+      </node>
+      <node id="6">
+        <label>App/Model/IBM/Landscape/ArthropodsLandscape.h</label>
+        <link refid="_arthropods_landscape_8h_source"/>
+      </node>
+      <node id="7">
+        <label>App/Model/IBM/Landscape/DinosaursLandscape.h</label>
+        <link refid="_dinosaurs_landscape_8h_source"/>
+      </node>
+      <node id="3">
+        <label>App/Model/IBM/Landscape/Landscape.h</label>
+        <link refid="_landscape_8h_source"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>App/Model/IBM/Landscape/LivingBeings/Animals/AnimalHabitat.h</label>
+        <link refid="_animal_habitat_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>App/Model/IBM/Landscape/Map/Map.h</label>
+        <link refid="_map_8h_source"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>App/Model/IBM/Landscape/Map/SpatialTree.h</label>
+        <link refid="_spatial_tree_8h_source"/>
+      </node>
+      <node id="11">
+        <label>App/Model/IBM/Landscape/Map/SpatialTree/TerrainCells/BranchTerrainCell.h</label>
+        <link refid="_branch_terrain_cell_8h_source"/>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+      <node id="13">
+        <label>App/Model/IBM/Landscape/Map/SpatialTree/TerrainCells/LeafTerrainCell.h</label>
+        <link refid="_leaf_terrain_cell_8h_source"/>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="12">
+        <label>App/Model/IBM/Landscape/Map/SpatialTree/TerrainCells/RootTerrainCell.h</label>
+        <link refid="_root_terrain_cell_8h_source"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>App/Model/IBM/Landscape/Map/SpatialTree/TerrainCells/SpatialTreeTerrainCell.h</label>
+        <link refid="_spatial_tree_terrain_cell_8h_source"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>App/Model/IBM/Landscape/Map/TerrainCells/TerrainCell.h</label>
+        <link refid="_terrain_cell_8h_source"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="class_animal_habitat" prot="public">AnimalHabitat</innerclass>
+    <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="_animal_habitat_8h_1adfb8b5935313f7f3b4c748c661e0325d" prot="public" static="no">
+        <type>std::tuple&lt; PreviousAnimalFunctions, IndividualFunctions, PostAnimalFunctions &gt;</type>
+        <definition>using AnimalFunctions = std::tuple&lt;PreviousAnimalFunctions, IndividualFunctions, PostAnimalFunctions&gt;</definition>
+        <argsstring></argsstring>
+        <name>AnimalFunctions</name>
+        <briefdescription>
+<para><ref refid="class_tuple" kindref="compound">Tuple</ref> of previous, individual, and post animal functions. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalHabitat.h" line="102" column="1" bodyfile="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalHabitat.h" bodystart="102" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_animal_habitat_8h_1ae8d50d5eae8afb5d9cfb7d6c74423b7a" prot="public" static="no">
+        <type>std::vector&lt; <ref refid="class_animal" kindref="compound">Animal</ref> * &gt;</type>
+        <definition>typedef std::vector&lt;Animal*&gt; AnimalVector</definition>
+        <argsstring></argsstring>
+        <name>AnimalVector</name>
+        <briefdescription>
+<para>Vector of pointers to <ref refid="class_animal" kindref="compound">Animal</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalHabitat.h" line="36" column="21" bodyfile="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalHabitat.h" bodystart="36" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_animal_habitat_8h_1a791f872557614528be8ac05e6b844416" prot="public" static="no">
+        <type>std::vector&lt; const <ref refid="class_animal" kindref="compound">Animal</ref> * &gt;</type>
+        <definition>typedef std::vector&lt;const Animal*&gt; ConstAnimalVector</definition>
+        <argsstring></argsstring>
+        <name>ConstAnimalVector</name>
+        <briefdescription>
+<para>Vector of constant pointers to <ref refid="class_animal" kindref="compound">Animal</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalHabitat.h" line="30" column="21" bodyfile="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalHabitat.h" bodystart="30" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_animal_habitat_8h_1a73aef5359fe9afea4745663e41cf9066" prot="public" static="no">
+        <type>std::pair&lt; std::unique_ptr&lt; ResourcesOnRadius &gt;, SearchableAnimals &gt;</type>
+        <definition>typedef std::pair&lt;std::unique_ptr&lt;ResourcesOnRadius&gt;, SearchableAnimals&gt; EdiblesOnRadius</definition>
+        <argsstring></argsstring>
+        <name>EdiblesOnRadius</name>
+        <briefdescription>
+<para>Pair of resources and animals within a radius. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalHabitat.h" line="72" column="19" bodyfile="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalHabitat.h" bodystart="72" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_animal_habitat_8h_1a3c540bb3a87aeba1a3ddb7c07966e429" prot="public" static="no">
+        <type>std::vector&lt; std::unique_ptr&lt; std::vector&lt; AnimalVector * &gt; &gt; &gt;</type>
+        <definition>typedef std::vector&lt;std::unique_ptr&lt;std::vector&lt;AnimalVector*&gt; &gt; &gt; FullCoverageAnimals</definition>
+        <argsstring></argsstring>
+        <name>FullCoverageAnimals</name>
+        <briefdescription>
+<para>Full coverage structure for animal search. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalHabitat.h" line="48" column="21" bodyfile="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalHabitat.h" bodystart="48" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_animal_habitat_8h_1acae493370220f0def1b0796ac353dd6a" prot="public" static="no">
+        <type>std::vector&lt; std::function&lt; void(<ref refid="class_animal" kindref="compound">Animal</ref> &amp;)&gt; &gt;</type>
+        <definition>using IndividualFunctions = std::vector&lt;std::function&lt;void(Animal&amp;)&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>IndividualFunctions</name>
+        <briefdescription>
+<para>Functions to apply to individual animals. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalHabitat.h" line="90" column="1" bodyfile="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalHabitat.h" bodystart="90" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_animal_habitat_8h_1adbb10cbd6ec9ece5fe860946ad02bb97" prot="public" static="no">
+        <type>std::vector&lt; std::unique_ptr&lt; AnimalVector &gt; &gt;</type>
+        <definition>typedef std::vector&lt;std::unique_ptr&lt;AnimalVector&gt; &gt; PartialCoverageAnimals</definition>
+        <argsstring></argsstring>
+        <name>PartialCoverageAnimals</name>
+        <briefdescription>
+<para>Partial coverage structure for animal search. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalHabitat.h" line="42" column="21" bodyfile="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalHabitat.h" bodystart="42" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_animal_habitat_8h_1a25eccacc727d332d8df1566b2463963b" prot="public" static="no">
+        <type>std::vector&lt; std::function&lt; void(AnimalVector &amp;)&gt; &gt;</type>
+        <definition>using PostAnimalFunctions = std::vector&lt;std::function&lt;void(AnimalVector&amp;)&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>PostAnimalFunctions</name>
+        <briefdescription>
+<para>Functions to apply to animals after main processing. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalHabitat.h" line="96" column="1" bodyfile="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalHabitat.h" bodystart="96" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_animal_habitat_8h_1a46d44d5e06d19c0c5550455f70f7ad0e" prot="public" static="no">
+        <type>std::vector&lt; std::function&lt; void(AnimalVector &amp;)&gt; &gt;</type>
+        <definition>using PreviousAnimalFunctions = std::vector&lt;std::function&lt;void(AnimalVector&amp;)&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>PreviousAnimalFunctions</name>
+        <briefdescription>
+<para>Functions to apply to animals before main processing. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalHabitat.h" line="84" column="1" bodyfile="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalHabitat.h" bodystart="84" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_animal_habitat_8h_1aed23cd2c4341e7bbc663456301765aec" prot="public" static="no">
+        <type>std::vector&lt; std::function&lt; void(<ref refid="class_available_resource" kindref="compound">AvailableResource</ref> &amp;, bool, const PointContinuous *const, const <ref refid="class_precise_double" kindref="compound">PreciseDouble</ref> &amp;)&gt; &gt;</type>
+        <definition>using ResourceFunctions = std::vector&lt;std::function&lt;void(AvailableResource&amp;, bool, const PointContinuous* const, const PreciseDouble&amp;)&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>ResourceFunctions</name>
+        <briefdescription>
+<para>Vector of functions to apply to resources. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalHabitat.h" line="108" column="1" bodyfile="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalHabitat.h" bodystart="108" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_animal_habitat_8h_1a98d88f746e65deb13a9d8c4699326da6" prot="public" static="no">
+        <type>std::vector&lt; <ref refid="class_dry_mass" kindref="compound">DryMass</ref> &gt;</type>
+        <definition>typedef std::vector&lt;DryMass&gt; ResourcesOnRadius</definition>
+        <argsstring></argsstring>
+        <name>ResourcesOnRadius</name>
+        <briefdescription>
+<para>Vector storing resource quantities within a search radius. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalHabitat.h" line="60" column="21" bodyfile="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalHabitat.h" bodystart="60" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_animal_habitat_8h_1a48e130d47921165af394cc7d287e6684" prot="public" static="no">
+        <type>std::pair&lt; std::unique_ptr&lt; PartialCoverageAnimals &gt;, std::unique_ptr&lt; FullCoverageAnimals &gt; &gt;</type>
+        <definition>typedef std::pair&lt;std::unique_ptr&lt;PartialCoverageAnimals&gt;, std::unique_ptr&lt;FullCoverageAnimals&gt; &gt; SearchableAnimals</definition>
+        <argsstring></argsstring>
+        <name>SearchableAnimals</name>
+        <briefdescription>
+<para>Pair of partial and full coverage animal vectors. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalHabitat.h" line="54" column="19" bodyfile="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalHabitat.h" bodystart="54" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_animal_habitat_8h_1a07cbd3e3c8185637b85d2c963418a043" prot="public" static="no">
+        <type>std::pair&lt; std::unique_ptr&lt; SearchableResources &gt;, SearchableAnimals &gt;</type>
+        <definition>typedef std::pair&lt;std::unique_ptr&lt;SearchableResources&gt;, SearchableAnimals&gt; SearchableEdibles</definition>
+        <argsstring></argsstring>
+        <name>SearchableEdibles</name>
+        <briefdescription>
+<para>Pair of searchable resources and searchable animals. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalHabitat.h" line="78" column="19" bodyfile="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalHabitat.h" bodystart="78" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_animal_habitat_8h_1a8a401055119d42783a3795d4869c63bf" prot="public" static="no">
+        <type>std::unordered_map&lt; <ref refid="class_cell_resource_interface" kindref="compound">CellResourceInterface</ref> *, <ref refid="class_dry_mass" kindref="compound">DryMass</ref> &gt;</type>
+        <definition>typedef std::unordered_map&lt;CellResourceInterface*, DryMass&gt; SearchableResources</definition>
+        <argsstring></argsstring>
+        <name>SearchableResources</name>
+        <briefdescription>
+<para><ref refid="class_map" kindref="compound">Map</ref> of resources with their biomass values for searching. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalHabitat.h" line="66" column="28" bodyfile="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalHabitat.h" bodystart="66" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>ANIMAL_HABITAT_H_</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ANIMAL_HABITAT_H_</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;vector&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;memory&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;functional&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;tuple&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;unordered_map&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;utility&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;App/Model/IBM/Landscape/Map/Points/PointContinuous.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;App/Model/IBM/Landscape/Map/Points/PointMap.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;App/Model/IBM/Landscape/LivingBeings/Search/AnimalSearchParams.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;App/Model/IBM/Landscape/LivingBeings/Search/ResourceSearchParams.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;Misc/Units/StructuralUnits.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;Misc/Units/TimeUnits.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;Misc/Maths/PreciseDouble.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="class_animal" kindref="compound">Animal</ref>;</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="class_animal_world" kindref="compound">AnimalWorld</ref>;</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="class_cell_resource_interface" kindref="compound">CellResourceInterface</ref>;</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="class_available_resource" kindref="compound">AvailableResource</ref>;</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/>std::vector&lt;const<sp/>Animal*&gt;<sp/>ConstAnimalVector;</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight></codeline>
+<codeline lineno="36"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/>std::vector&lt;Animal*&gt;<sp/>AnimalVector;</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight></codeline>
+<codeline lineno="42"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/>std::vector&lt;std::unique_ptr&lt;AnimalVector&gt;&gt;<sp/>PartialCoverageAnimals;</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"></highlight></codeline>
+<codeline lineno="48"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/>std::vector&lt;std::unique_ptr&lt;std::vector&lt;AnimalVector*&gt;&gt;&gt;<sp/>FullCoverageAnimals;</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"></highlight></codeline>
+<codeline lineno="54"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/>std::pair&lt;std::unique_ptr&lt;PartialCoverageAnimals&gt;,<sp/>std::unique_ptr&lt;FullCoverageAnimals&gt;&gt;<sp/>SearchableAnimals;</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"></highlight></codeline>
+<codeline lineno="60"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/>std::vector&lt;DryMass&gt;<sp/>ResourcesOnRadius;</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"></highlight></codeline>
+<codeline lineno="66"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/>std::unordered_map&lt;CellResourceInterface*,<sp/>DryMass&gt;<sp/>SearchableResources;</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"></highlight></codeline>
+<codeline lineno="72"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/>std::pair&lt;std::unique_ptr&lt;ResourcesOnRadius&gt;,<sp/>SearchableAnimals&gt;<sp/>EdiblesOnRadius;</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"></highlight></codeline>
+<codeline lineno="78"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/>std::pair&lt;std::unique_ptr&lt;SearchableResources&gt;,<sp/>SearchableAnimals&gt;<sp/>SearchableEdibles;</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"></highlight></codeline>
+<codeline lineno="84"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">PreviousAnimalFunctions<sp/>=<sp/>std::vector&lt;std::function&lt;void(AnimalVector&amp;)&gt;&gt;;</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"></highlight></codeline>
+<codeline lineno="90"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">IndividualFunctions<sp/>=<sp/>std::vector&lt;std::function&lt;void(<ref refid="class_animal" kindref="compound">Animal</ref>&amp;)&gt;&gt;;</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"></highlight></codeline>
+<codeline lineno="96"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">PostAnimalFunctions<sp/>=<sp/>std::vector&lt;std::function&lt;void(AnimalVector&amp;)&gt;&gt;;</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"></highlight></codeline>
+<codeline lineno="102"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">AnimalFunctions<sp/>=<sp/>std::tuple&lt;PreviousAnimalFunctions,<sp/>IndividualFunctions,<sp/>PostAnimalFunctions&gt;;</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"></highlight></codeline>
+<codeline lineno="108"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">ResourceFunctions<sp/>=<sp/>std::vector&lt;std::function&lt;void(<ref refid="class_available_resource" kindref="compound">AvailableResource</ref>&amp;,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal">,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>PointContinuous*<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="class_precise_double" kindref="compound">PreciseDouble</ref>&amp;)&gt;&gt;;</highlight></codeline>
+<codeline lineno="109"><highlight class="normal"></highlight></codeline>
+<codeline lineno="110"><highlight class="normal"></highlight></codeline>
+<codeline lineno="117" refid="class_animal_habitat" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="class_animal_habitat" kindref="compound">AnimalHabitat</ref><sp/>{</highlight></codeline>
+<codeline lineno="118"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/><ref refid="class_animal_habitat" kindref="compound">~AnimalHabitat</ref>()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="120"><highlight class="normal"></highlight></codeline>
+<codeline lineno="121"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>insertAnimal(<ref refid="class_animal_world" kindref="compound">AnimalWorld</ref>*<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>world,<sp/><ref refid="class_animal" kindref="compound">Animal</ref>*<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>newAnimal)<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="122"><highlight class="normal"></highlight></codeline>
+<codeline lineno="123"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>eraseAnimal(<ref refid="class_animal" kindref="compound">Animal</ref>*<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>animalToRemove)<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="124"><highlight class="normal"></highlight></codeline>
+<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>changeAnimalToSenesced(<ref refid="class_animal_world" kindref="compound">AnimalWorld</ref>*<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>world,<sp/><ref refid="class_animal" kindref="compound">Animal</ref>*<sp/>targetAnimal,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="class_time_step" kindref="compound">TimeStep</ref><sp/>numberOfTimeSteps)<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="126"><highlight class="normal"></highlight></codeline>
+<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>migrateAnimalTo(<ref refid="class_animal_world" kindref="compound">AnimalWorld</ref>*<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>world,<sp/><ref refid="class_animal" kindref="compound">Animal</ref>*<sp/>animalToMigrate,<sp/><ref refid="class_animal_habitat" kindref="compound">AnimalHabitat</ref>*<sp/>newHabitat,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>PointContinuous&amp;<sp/>newPosition)<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="128"><highlight class="normal"></highlight></codeline>
+<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/><ref refid="class_animal_habitat" kindref="compound">AnimalHabitat</ref>*<sp/>getCellAtSameResolution(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="class_point_map" kindref="compound">PointMap</ref>&amp;<sp/>dstPos)<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="130"><highlight class="normal"></highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>applyFunctionToEdiblesInRadius(</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>PointContinuous&amp;<sp/>sourcePosition,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="class_precise_double" kindref="compound">PreciseDouble</ref>&amp;<sp/>radius,</highlight></codeline>
+<codeline lineno="133"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::vector&lt;std::pair&lt;const<sp/>AnimalSearchParams&amp;,<sp/>AnimalFunctions&gt;&gt;&amp;<sp/>animalFunctions,</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::vector&lt;std::pair&lt;const<sp/>ResourceSearchParams&amp;,<sp/>ResourceFunctions&gt;&gt;&amp;<sp/>resourceFunctions,</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="class_precise_double" kindref="compound">PreciseDouble</ref>&amp;<sp/>animalBodySection</highlight></codeline>
+<codeline lineno="136"><highlight class="normal"><sp/><sp/><sp/><sp/>)<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="137"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="138"><highlight class="normal"></highlight></codeline>
+<codeline lineno="139"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">/*<sp/>ANIMAL_HABITAT_H_<sp/>*/</highlight><highlight class="preprocessor"></highlight></codeline>
+    </programlisting>
+    <location file="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalHabitat.h"/>
+  </compounddef>
+</doxygen>

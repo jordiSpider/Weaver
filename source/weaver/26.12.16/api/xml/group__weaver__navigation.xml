@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="group__weaver__navigation" kind="group">
+    <compoundname>weaver_navigation</compoundname>
+    <title>Animal navigation</title>
+    <innerclass refid="class_animal_navigation" prot="public">AnimalNavigation</innerclass>
+    <innerclass refid="class_a_star_route_planner" prot="public">AStarRoutePlanner</innerclass>
+    <innerclass refid="class_candidate_priority_route_selection_policy" prot="public">CandidatePriorityRouteSelectionPolicy</innerclass>
+    <innerclass refid="class_destination_selection_policy" prot="public">DestinationSelectionPolicy</innerclass>
+    <innerclass refid="class_euclidean_route_cost_policy" prot="public">EuclideanRouteCostPolicy</innerclass>
+    <innerclass refid="class_navigation_cell" prot="public">NavigationCell</innerclass>
+    <innerclass refid="class_navigation_environment" prot="public">NavigationEnvironment</innerclass>
+    <innerclass refid="struct_navigation_route" prot="public">NavigationRoute</innerclass>
+    <innerclass refid="struct_navigation_waypoint" prot="public">NavigationWaypoint</innerclass>
+    <innerclass refid="class_randomized_candidate_selection_policy" prot="public">RandomizedCandidateSelectionPolicy</innerclass>
+    <innerclass refid="class_route_candidate_generator" prot="public">RouteCandidateGenerator</innerclass>
+    <innerclass refid="class_route_collision_validator" prot="public">RouteCollisionValidator</innerclass>
+    <innerclass refid="class_route_cost_policy" prot="public">RouteCostPolicy</innerclass>
+    <innerclass refid="class_route_destination_selection_policy" prot="public">RouteDestinationSelectionPolicy</innerclass>
+    <innerclass refid="class_route_following_policy" prot="public">RouteFollowingPolicy</innerclass>
+    <innerclass refid="struct_route_following_result" prot="public">RouteFollowingResult</innerclass>
+    <innerclass refid="struct_route_goal" prot="public">RouteGoal</innerclass>
+    <innerclass refid="class_route_planner" prot="public">RoutePlanner</innerclass>
+    <innerclass refid="struct_route_plan_result" prot="public">RoutePlanResult</innerclass>
+    <innerclass refid="class_waypoint_route_following_policy" prot="public">WaypointRouteFollowingPolicy</innerclass>
+    <briefdescription>
+<para>Policies, route planning, and environment contracts for animal movement. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><verbatim>embed:rst:leading-asterisk
+* See the :ref:`animal navigation guide &lt;animal-navigation-guide&gt;`
+* for the navigation lifecycle, obstacle handling, and extension points.
+* </verbatim></para>
+    </detaileddescription>
+  </compounddef>
+</doxygen>

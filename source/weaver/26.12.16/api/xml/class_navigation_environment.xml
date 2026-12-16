@@ -1,0 +1,259 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_navigation_environment" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>NavigationEnvironment</compoundname>
+    <derivedcompoundref refid="class_map" prot="public" virt="non-virtual">Map</derivedcompoundref>
+    <includes refid="_navigation_environment_8h" local="no">NavigationEnvironment.h</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_navigation_environment_1a0c9912ceb56fa69dc2b0cb4f29dc2957" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual NavigationEnvironment::~NavigationEnvironment</definition>
+        <argsstring>()=default</argsstring>
+        <name>~NavigationEnvironment</name>
+        <qualifiedname>NavigationEnvironment::~NavigationEnvironment</qualifiedname>
+        <briefdescription>
+<para>Allows deletion through the environment interface. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/NavigationEnvironment.h" line="23" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="class_navigation_environment_1a78e75de6df707ef35a37d6bca101b66f" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>std::vector&lt; PointContinuous &gt;</type>
+        <definition>virtual std::vector&lt; PointContinuous &gt; NavigationEnvironment::generateRouteCandidatePositions</definition>
+        <argsstring>(const PreciseDouble &amp;animalBodySection) const =0</argsstring>
+        <name>generateRouteCandidatePositions</name>
+        <qualifiedname>NavigationEnvironment::generateRouteCandidatePositions</qualifiedname>
+        <reimplementedby refid="class_map_1a57c31663d9739e67543af1b3b1e68bbb">generateRouteCandidatePositions</reimplementedby>
+        <reimplementedby refid="class_spatial_tree_1a8a128cd2fe12b3be05fff8da22d768d5">generateRouteCandidatePositions</reimplementedby>
+        <param>
+          <type>const <ref refid="class_precise_double" kindref="compound">PreciseDouble</ref> &amp;</type>
+          <declname>animalBodySection</declname>
+        </param>
+        <briefdescription>
+<para>Generates candidate positions for route planning. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>animalBodySection</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="class_animal" kindref="compound">Animal</ref> body section used to filter candidates. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Candidate continuous positions in the environment. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/NavigationEnvironment.h" line="42" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="class_navigation_environment_1a3a21cf68303a3c270ba05dbe697af465" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="class_navigation_cell" kindref="compound">NavigationCell</ref> *</type>
+        <definition>virtual NavigationCell * NavigationEnvironment::getCell</definition>
+        <argsstring>(const PointContinuous &amp;position) const =0</argsstring>
+        <name>getCell</name>
+        <qualifiedname>NavigationEnvironment::getCell</qualifiedname>
+        <reimplementedby refid="class_map_1a96429f8d2275346b7b068f496fa07661">getCell</reimplementedby>
+        <reimplementedby refid="class_spatial_tree_1ae30aeedd86ebc4c3fccae7c4f98d34b2">getCell</reimplementedby>
+        <param>
+          <type>const PointContinuous &amp;</type>
+          <declname>position</declname>
+        </param>
+        <briefdescription>
+<para>Finds the cell containing a continuous position. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>position</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Continuous position to locate. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Pointer to the cell, or nullptr when no cell contains the position. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/NavigationEnvironment.h" line="47" column="24"/>
+      </memberdef>
+      <memberdef kind="function" id="class_navigation_environment_1a214cf6a61219d432a5ec6dc788441222" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="class_navigation_cell" kindref="compound">NavigationCell</ref> *</type>
+        <definition>virtual NavigationCell * NavigationEnvironment::getCell</definition>
+        <argsstring>(const PointMap &amp;position) const =0</argsstring>
+        <name>getCell</name>
+        <qualifiedname>NavigationEnvironment::getCell</qualifiedname>
+        <reimplementedby refid="class_map_1aa59c7f4798d3ca147268ee788ca9ef05">getCell</reimplementedby>
+        <reimplementedby refid="class_spatial_tree_1a1f8a01d26ce4795baad744d056a8dfa3">getCell</reimplementedby>
+        <param>
+          <type>const <ref refid="class_point_map" kindref="compound">PointMap</ref> &amp;</type>
+          <declname>position</declname>
+        </param>
+        <briefdescription>
+<para>Finds a cell from its discrete map position. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>position</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Discrete map position to locate. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Pointer to the cell, or nullptr when it is not present. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/NavigationEnvironment.h" line="52" column="24"/>
+      </memberdef>
+      <memberdef kind="function" id="class_navigation_environment_1a38f787a2368f0d641f49ae37262a8773" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
+        <definition>virtual bool NavigationEnvironment::isTraversable</definition>
+        <argsstring>(const PointContinuous &amp;position, const PreciseDouble &amp;animalBodySection) const =0</argsstring>
+        <name>isTraversable</name>
+        <qualifiedname>NavigationEnvironment::isTraversable</qualifiedname>
+        <reimplementedby refid="class_map_1afb509a1d29ef2f0ee793325627c75cdb">isTraversable</reimplementedby>
+        <reimplementedby refid="class_spatial_tree_1a4a0392f608cf3d22a21bf88bd203c2fe">isTraversable</reimplementedby>
+        <param>
+          <type>const PointContinuous &amp;</type>
+          <declname>position</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_precise_double" kindref="compound">PreciseDouble</ref> &amp;</type>
+          <declname>animalBodySection</declname>
+        </param>
+        <briefdescription>
+<para>Checks whether an animal can occupy a continuous position. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>position</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Position to check. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>animalBodySection</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="class_animal" kindref="compound">Animal</ref> body section used for clearance checks. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True if the position is traversable for the animal. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/NavigationEnvironment.h" line="30" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="class_navigation_environment_1a00ef52bb451bd8951faaf17aa7715383" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
+        <definition>virtual bool NavigationEnvironment::isTraversable</definition>
+        <argsstring>(const PointContinuous &amp;start, const PointContinuous &amp;end, const PreciseDouble &amp;animalBodySection) const =0</argsstring>
+        <name>isTraversable</name>
+        <qualifiedname>NavigationEnvironment::isTraversable</qualifiedname>
+        <reimplementedby refid="class_map_1a952f694777d3f11e3574c0b8f9b0bbe3">isTraversable</reimplementedby>
+        <reimplementedby refid="class_spatial_tree_1a585aa62e22d168697529b8bcbe3d1d64">isTraversable</reimplementedby>
+        <param>
+          <type>const PointContinuous &amp;</type>
+          <declname>start</declname>
+        </param>
+        <param>
+          <type>const PointContinuous &amp;</type>
+          <declname>end</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_precise_double" kindref="compound">PreciseDouble</ref> &amp;</type>
+          <declname>animalBodySection</declname>
+        </param>
+        <briefdescription>
+<para>Checks whether an animal can travel along a continuous segment. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>start</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Segment start position. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>end</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Segment end position. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>animalBodySection</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="class_animal" kindref="compound">Animal</ref> body section used for clearance checks. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True if the complete segment is traversable for the animal. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/NavigationEnvironment.h" line="37" column="14"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Provides the map operations required by animal navigation. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>A map implementation supplies traversability, candidate generation, and cell lookup without exposing its concrete map or terrain-cell types. </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>Map</label>
+        <link refid="class_map"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>NavigationEnvironment</label>
+        <link refid="class_navigation_environment"/>
+      </node>
+      <node id="3">
+        <label>SpatialTree</label>
+        <link refid="class_spatial_tree"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <location file="App/Model/IBM/Landscape/Map/Navigation/NavigationEnvironment.h" line="19" column="1" bodyfile="App/Model/IBM/Landscape/Map/Navigation/NavigationEnvironment.h" bodystart="20" bodyend="53"/>
+    <listofallmembers>
+      <member refid="class_navigation_environment_1a78e75de6df707ef35a37d6bca101b66f" prot="public" virt="pure-virtual"><scope>NavigationEnvironment</scope><name>generateRouteCandidatePositions</name></member>
+      <member refid="class_navigation_environment_1a3a21cf68303a3c270ba05dbe697af465" prot="public" virt="pure-virtual"><scope>NavigationEnvironment</scope><name>getCell</name></member>
+      <member refid="class_navigation_environment_1a214cf6a61219d432a5ec6dc788441222" prot="public" virt="pure-virtual"><scope>NavigationEnvironment</scope><name>getCell</name></member>
+      <member refid="class_navigation_environment_1a38f787a2368f0d641f49ae37262a8773" prot="public" virt="pure-virtual"><scope>NavigationEnvironment</scope><name>isTraversable</name></member>
+      <member refid="class_navigation_environment_1a00ef52bb451bd8951faaf17aa7715383" prot="public" virt="pure-virtual"><scope>NavigationEnvironment</scope><name>isTraversable</name></member>
+      <member refid="class_navigation_environment_1a0c9912ceb56fa69dc2b0cb4f29dc2957" prot="public" virt="virtual"><scope>NavigationEnvironment</scope><name>~NavigationEnvironment</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

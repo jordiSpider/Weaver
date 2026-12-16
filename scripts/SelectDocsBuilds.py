@@ -11,6 +11,7 @@ VERSION_PATTERN = re.compile(r"[A-Za-z0-9][A-Za-z0-9._+-]*\Z")
 GLOBAL_FILES = {"CMakeLists.txt", "CMakePresets.json", "requirements-docs.txt"}
 LANDING_SCRIPTS = {
 	"BuildLanding.py",
+	"SyncLatestDocs.py",
 	"UpdateReleaseCatalogs.py",
 	"UpdateVersionSelectors.py",
 }

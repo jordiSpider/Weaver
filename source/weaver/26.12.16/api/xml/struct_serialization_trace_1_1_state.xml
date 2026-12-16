@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="struct_serialization_trace_1_1_state" kind="struct" language="C++" prot="public">
+    <compoundname>SerializationTrace::State</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_serialization_trace_1_1_state_1a5a1134882d02acdcdfd7aa85ff7729e0" prot="public" static="no" mutable="no">
+        <type>std::ostream *</type>
+        <definition>std::ostream* SerializationTrace::State::archiveStream</definition>
+        <argsstring></argsstring>
+        <name>archiveStream</name>
+        <qualifiedname>SerializationTrace::State::archiveStream</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Misc/SerializationTrace.h" line="11" column="14" bodyfile="Misc/SerializationTrace.h" bodystart="11" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_serialization_trace_1_1_state_1a1c9241f3e34a1b830e4a0a085d6e1eeb" prot="public" static="no" mutable="no">
+        <type>std::uint64_t</type>
+        <definition>std::uint64_t SerializationTrace::State::fieldIndex</definition>
+        <argsstring></argsstring>
+        <name>fieldIndex</name>
+        <qualifiedname>SerializationTrace::State::fieldIndex</qualifiedname>
+        <initializer>= 0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Misc/SerializationTrace.h" line="12" column="15" bodyfile="Misc/SerializationTrace.h" bodystart="12" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_serialization_trace_1_1_state_1ad699094ef68a1bd4fc53ac5e5f5dd166" prot="public" static="no" mutable="no">
+        <type>std::ostream *</type>
+        <definition>std::ostream* SerializationTrace::State::traceStream</definition>
+        <argsstring></argsstring>
+        <name>traceStream</name>
+        <qualifiedname>SerializationTrace::State::traceStream</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Misc/SerializationTrace.h" line="10" column="14" bodyfile="Misc/SerializationTrace.h" bodystart="10" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Misc/SerializationTrace.h" line="9" column="1" bodyfile="Misc/SerializationTrace.h" bodystart="9" bodyend="13"/>
+    <listofallmembers>
+      <member refid="struct_serialization_trace_1_1_state_1a5a1134882d02acdcdfd7aa85ff7729e0" prot="public" virt="non-virtual"><scope>SerializationTrace::State</scope><name>archiveStream</name></member>
+      <member refid="struct_serialization_trace_1_1_state_1a1c9241f3e34a1b830e4a0a085d6e1eeb" prot="public" virt="non-virtual"><scope>SerializationTrace::State</scope><name>fieldIndex</name></member>
+      <member refid="struct_serialization_trace_1_1_state_1ad699094ef68a1bd4fc53ac5e5f5dd166" prot="public" virt="non-virtual"><scope>SerializationTrace::State</scope><name>traceStream</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,362 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_animal_world" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>AnimalWorld</compoundname>
+    <basecompoundref refid="class_edible_id_generator" prot="public" virt="non-virtual">EdibleIdGenerator</basecompoundref>
+    <derivedcompoundref refid="class_map_world" prot="public" virt="non-virtual">MapWorld</derivedcompoundref>
+    <includes refid="_animal_world_8h" local="no">AnimalWorld.h</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_animal_world_1afa185f42a3f9e04000b4bf2b3b98abf9" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual AnimalWorld::~AnimalWorld</definition>
+        <argsstring>()=default</argsstring>
+        <name>~AnimalWorld</name>
+        <qualifiedname>AnimalWorld::~AnimalWorld</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalWorld.h" line="25" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="class_animal_world_1a0ccca7ebb3cbe7a3df2356a8a8fb6d3d" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="class_dry_mass" kindref="compound">DryMass</ref></type>
+        <definition>virtual DryMass AnimalWorld::calculateMaxVoracityTimeStep</definition>
+        <argsstring>(const WetMass &amp;wetMass, const PreciseDouble &amp;conversionToWetMass, const bool hasCapitalBreeding, const DryMass &amp;basalMetabolicDryMassLoss, const PreciseDouble &amp;YodzisA, const PreciseDouble &amp;YodzisB) const =0</argsstring>
+        <name>calculateMaxVoracityTimeStep</name>
+        <qualifiedname>AnimalWorld::calculateMaxVoracityTimeStep</qualifiedname>
+        <reimplementedby refid="class_aquatic_landscape_1ae9931481ba7bfa9245f405eab8b858c5">calculateMaxVoracityTimeStep</reimplementedby>
+        <reimplementedby refid="class_arthropods_landscape_1aa2e8a4c7538d63fa14a6a869bd3575d1">calculateMaxVoracityTimeStep</reimplementedby>
+        <reimplementedby refid="class_dinosaurs_landscape_1ab9f79cf819b6fea80ecad75ed1b44d3a">calculateMaxVoracityTimeStep</reimplementedby>
+        <param>
+          <type>const <ref refid="class_wet_mass" kindref="compound">WetMass</ref> &amp;</type>
+          <declname>wetMass</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_precise_double" kindref="compound">PreciseDouble</ref> &amp;</type>
+          <declname>conversionToWetMass</declname>
+        </param>
+        <param>
+          <type>const bool</type>
+          <declname>hasCapitalBreeding</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_dry_mass" kindref="compound">DryMass</ref> &amp;</type>
+          <declname>basalMetabolicDryMassLoss</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_precise_double" kindref="compound">PreciseDouble</ref> &amp;</type>
+          <declname>YodzisA</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_precise_double" kindref="compound">PreciseDouble</ref> &amp;</type>
+          <declname>YodzisB</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalWorld.h" line="43" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="class_animal_world_1a526e6af52bdac2379d87392fb98fc93a" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="class_precise_double" kindref="compound">PreciseDouble</ref></type>
+        <definition>virtual PreciseDouble AnimalWorld::calculatePostTSpeed</definition>
+        <argsstring>(const PreciseDouble &amp;speedAfterAllometric, const WetMass &amp;wetMass) const =0</argsstring>
+        <name>calculatePostTSpeed</name>
+        <qualifiedname>AnimalWorld::calculatePostTSpeed</qualifiedname>
+        <reimplementedby refid="class_aquatic_landscape_1a77194efcbcd9060ad6bedbb89081e9b3">calculatePostTSpeed</reimplementedby>
+        <reimplementedby refid="class_arthropods_landscape_1a8fd9339c65fe6507f8a07343648af1c1">calculatePostTSpeed</reimplementedby>
+        <reimplementedby refid="class_dinosaurs_landscape_1a15aa18d0637f6168b28a8f23bc001e1e">calculatePostTSpeed</reimplementedby>
+        <param>
+          <type>const <ref refid="class_precise_double" kindref="compound">PreciseDouble</ref> &amp;</type>
+          <declname>speedAfterAllometric</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_wet_mass" kindref="compound">WetMass</ref> &amp;</type>
+          <declname>wetMass</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalWorld.h" line="45" column="23"/>
+      </memberdef>
+      <memberdef kind="function" id="class_animal_world_1a9beeab677ed346a360f05e4336870b94" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>id_type</type>
+        <definition>virtual id_type AnimalWorld::generateAnimalId</definition>
+        <argsstring>()=0</argsstring>
+        <name>generateAnimalId</name>
+        <qualifiedname>AnimalWorld::generateAnimalId</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalWorld.h" line="27" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="class_animal_world_1a3ac37a7bee5e4dbb740d987f866c3aed" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="class_dry_mass" kindref="compound">DryMass</ref></type>
+        <definition>virtual DryMass AnimalWorld::getBasalMetabolicDryMassLossPerTimeStep</definition>
+        <argsstring>(WetMass wetMass, const PreciseDouble &amp;actE_metValue, const bool actE_metThermallyDependent, const PreciseDouble &amp;met_rateValue, const bool met_rateThermallyDependent, const Temperature &amp;tempFromLab, const Temperature &amp;terrainCellTemperature, const PreciseDouble &amp;conversionToWetMass) const =0</argsstring>
+        <name>getBasalMetabolicDryMassLossPerTimeStep</name>
+        <qualifiedname>AnimalWorld::getBasalMetabolicDryMassLossPerTimeStep</qualifiedname>
+        <param>
+          <type><ref refid="class_wet_mass" kindref="compound">WetMass</ref></type>
+          <declname>wetMass</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_precise_double" kindref="compound">PreciseDouble</ref> &amp;</type>
+          <declname>actE_metValue</declname>
+        </param>
+        <param>
+          <type>const bool</type>
+          <declname>actE_metThermallyDependent</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_precise_double" kindref="compound">PreciseDouble</ref> &amp;</type>
+          <declname>met_rateValue</declname>
+        </param>
+        <param>
+          <type>const bool</type>
+          <declname>met_rateThermallyDependent</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_temperature" kindref="compound">Temperature</ref> &amp;</type>
+          <declname>tempFromLab</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_temperature" kindref="compound">Temperature</ref> &amp;</type>
+          <declname>terrainCellTemperature</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_precise_double" kindref="compound">PreciseDouble</ref> &amp;</type>
+          <declname>conversionToWetMass</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalWorld.h" line="47" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="class_animal_world_1a932d5d657800d8b55d8843763ddf6fde" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>const std::vector&lt; <ref refid="class_resource_species" kindref="compound">ResourceSpecies</ref> * &gt; &amp;</type>
+        <definition>virtual const std::vector&lt; ResourceSpecies * &gt; &amp; AnimalWorld::getExistingResourceSpecies</definition>
+        <argsstring>() const =0</argsstring>
+        <name>getExistingResourceSpecies</name>
+        <qualifiedname>AnimalWorld::getExistingResourceSpecies</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalWorld.h" line="39" column="27"/>
+      </memberdef>
+      <memberdef kind="function" id="class_animal_world_1a9c7fbcb8f3d0bd5de68b1c31e4e69972" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>const std::vector&lt; <ref refid="class_species" kindref="compound">Species</ref> * &gt; &amp;</type>
+        <definition>virtual const std::vector&lt; Species * &gt; &amp; AnimalWorld::getExistingSpecies</definition>
+        <argsstring>() const =0</argsstring>
+        <name>getExistingSpecies</name>
+        <qualifiedname>AnimalWorld::getExistingSpecies</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalWorld.h" line="37" column="27"/>
+      </memberdef>
+      <memberdef kind="function" id="class_animal_world_1adba8f60e42586a726f3c986028299596" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="class_dry_mass" kindref="compound">DryMass</ref></type>
+        <definition>virtual DryMass AnimalWorld::getMetabolicDryMassLossPerTimeStep</definition>
+        <argsstring>(WetMass wetMass, const PreciseDouble &amp;proportionOfTimeTheAnimalWasMoving, const PreciseDouble &amp;actE_metValue, const bool actE_metThermallyDependent, const PreciseDouble &amp;met_rateValue, const bool met_rateThermallyDependent, const PreciseDouble &amp;search_areaValue, const Temperature &amp;tempFromLab, const Temperature &amp;terrainCellTemperature, const PreciseDouble &amp;conversionToWetMass) const =0</argsstring>
+        <name>getMetabolicDryMassLossPerTimeStep</name>
+        <qualifiedname>AnimalWorld::getMetabolicDryMassLossPerTimeStep</qualifiedname>
+        <param>
+          <type><ref refid="class_wet_mass" kindref="compound">WetMass</ref></type>
+          <declname>wetMass</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_precise_double" kindref="compound">PreciseDouble</ref> &amp;</type>
+          <declname>proportionOfTimeTheAnimalWasMoving</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_precise_double" kindref="compound">PreciseDouble</ref> &amp;</type>
+          <declname>actE_metValue</declname>
+        </param>
+        <param>
+          <type>const bool</type>
+          <declname>actE_metThermallyDependent</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_precise_double" kindref="compound">PreciseDouble</ref> &amp;</type>
+          <declname>met_rateValue</declname>
+        </param>
+        <param>
+          <type>const bool</type>
+          <declname>met_rateThermallyDependent</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_precise_double" kindref="compound">PreciseDouble</ref> &amp;</type>
+          <declname>search_areaValue</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_temperature" kindref="compound">Temperature</ref> &amp;</type>
+          <declname>tempFromLab</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_temperature" kindref="compound">Temperature</ref> &amp;</type>
+          <declname>terrainCellTemperature</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_precise_double" kindref="compound">PreciseDouble</ref> &amp;</type>
+          <declname>conversionToWetMass</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalWorld.h" line="49" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="class_animal_world_1a25f01798ddbb69814435b936f0688ca5" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="class_precise_double" kindref="compound">PreciseDouble</ref></type>
+        <definition>virtual PreciseDouble AnimalWorld::getMinExploitableResource</definition>
+        <argsstring>() const =0</argsstring>
+        <name>getMinExploitableResource</name>
+        <qualifiedname>AnimalWorld::getMinExploitableResource</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalWorld.h" line="35" column="23"/>
+      </memberdef>
+      <memberdef kind="function" id="class_animal_world_1a3e9f7eafc7f90e318149027d50934a41" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="class_map" kindref="compound">Map</ref> *</type>
+        <definition>virtual Map * AnimalWorld::getMutableMap</definition>
+        <argsstring>()=0</argsstring>
+        <name>getMutableMap</name>
+        <qualifiedname>AnimalWorld::getMutableMap</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalWorld.h" line="41" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="class_animal_world_1a36cf0e133c8914ceabbf877348ee806c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>const <ref refid="class_precise_double" kindref="compound">PreciseDouble</ref> &amp;</type>
+        <definition>virtual const PreciseDouble &amp; AnimalWorld::getTimeStepsPerDay</definition>
+        <argsstring>() const =0</argsstring>
+        <name>getTimeStepsPerDay</name>
+        <qualifiedname>AnimalWorld::getTimeStepsPerDay</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalWorld.h" line="33" column="29"/>
+      </memberdef>
+      <memberdef kind="function" id="class_animal_world_1a848a6d2abd94ec42d9ac36375d21c681" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
+        <definition>virtual bool AnimalWorld::isDinosaurs</definition>
+        <argsstring>() const =0</argsstring>
+        <name>isDinosaurs</name>
+        <qualifiedname>AnimalWorld::isDinosaurs</qualifiedname>
+        <reimplementedby refid="class_dinosaurs_landscape_1a813a3e9b63a785f0aa64b518d33fafe9">isDinosaurs</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalWorld.h" line="31" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="class_animal_world_1a738739c820a8a28419d483b12fc9f4b1" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void AnimalWorld::registerAnimal</definition>
+        <argsstring>(AnimalNonStatistical *animal)=0</argsstring>
+        <name>registerAnimal</name>
+        <qualifiedname>AnimalWorld::registerAnimal</qualifiedname>
+        <param>
+          <type><ref refid="class_animal_non_statistical" kindref="compound">AnimalNonStatistical</ref> *</type>
+          <declname>animal</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalWorld.h" line="29" column="14"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Services an animal needs from the world it lives in. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Lets animals depend on this contract instead of on the concrete Landscape. </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>AnimalWorld</label>
+        <link refid="class_animal_world"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>EdibleIdGenerator</label>
+        <link refid="class_edible_id_generator"/>
+      </node>
+      <node id="3">
+        <label>MapWorld</label>
+        <link refid="class_map_world"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>AnimalWorld</label>
+        <link refid="class_animal_world"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>EdibleIdGenerator</label>
+        <link refid="class_edible_id_generator"/>
+      </node>
+    </collaborationgraph>
+    <location file="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalWorld.h" line="23" column="1" bodyfile="App/Model/IBM/Landscape/LivingBeings/Animals/AnimalWorld.h" bodystart="23" bodyend="50"/>
+    <listofallmembers>
+      <member refid="class_animal_world_1a0ccca7ebb3cbe7a3df2356a8a8fb6d3d" prot="public" virt="pure-virtual"><scope>AnimalWorld</scope><name>calculateMaxVoracityTimeStep</name></member>
+      <member refid="class_animal_world_1a526e6af52bdac2379d87392fb98fc93a" prot="public" virt="pure-virtual"><scope>AnimalWorld</scope><name>calculatePostTSpeed</name></member>
+      <member refid="class_animal_world_1a9beeab677ed346a360f05e4336870b94" prot="public" virt="pure-virtual"><scope>AnimalWorld</scope><name>generateAnimalId</name></member>
+      <member refid="class_edible_id_generator_1a924a7c5b40707edd284186d55f5186a5" prot="public" virt="pure-virtual"><scope>AnimalWorld</scope><name>generateEdibleId</name></member>
+      <member refid="class_animal_world_1a3ac37a7bee5e4dbb740d987f866c3aed" prot="public" virt="pure-virtual"><scope>AnimalWorld</scope><name>getBasalMetabolicDryMassLossPerTimeStep</name></member>
+      <member refid="class_animal_world_1a932d5d657800d8b55d8843763ddf6fde" prot="public" virt="pure-virtual"><scope>AnimalWorld</scope><name>getExistingResourceSpecies</name></member>
+      <member refid="class_animal_world_1a9c7fbcb8f3d0bd5de68b1c31e4e69972" prot="public" virt="pure-virtual"><scope>AnimalWorld</scope><name>getExistingSpecies</name></member>
+      <member refid="class_animal_world_1adba8f60e42586a726f3c986028299596" prot="public" virt="pure-virtual"><scope>AnimalWorld</scope><name>getMetabolicDryMassLossPerTimeStep</name></member>
+      <member refid="class_animal_world_1a25f01798ddbb69814435b936f0688ca5" prot="public" virt="pure-virtual"><scope>AnimalWorld</scope><name>getMinExploitableResource</name></member>
+      <member refid="class_animal_world_1a3e9f7eafc7f90e318149027d50934a41" prot="public" virt="pure-virtual"><scope>AnimalWorld</scope><name>getMutableMap</name></member>
+      <member refid="class_animal_world_1a36cf0e133c8914ceabbf877348ee806c" prot="public" virt="pure-virtual"><scope>AnimalWorld</scope><name>getTimeStepsPerDay</name></member>
+      <member refid="class_animal_world_1a848a6d2abd94ec42d9ac36375d21c681" prot="public" virt="pure-virtual"><scope>AnimalWorld</scope><name>isDinosaurs</name></member>
+      <member refid="class_animal_world_1a738739c820a8a28419d483b12fc9f4b1" prot="public" virt="pure-virtual"><scope>AnimalWorld</scope><name>registerAnimal</name></member>
+      <member refid="class_animal_world_1afa185f42a3f9e04000b4bf2b3b98abf9" prot="public" virt="virtual"><scope>AnimalWorld</scope><name>~AnimalWorld</name></member>
+      <member refid="class_edible_id_generator_1a3bbd6c8339c37a3bec1a2088239609b4" prot="public" virt="virtual"><scope>AnimalWorld</scope><name>~EdibleIdGenerator</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

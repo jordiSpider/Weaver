@@ -1,0 +1,177 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_route_collision_validator" kind="class" language="C++" prot="public">
+    <compoundname>RouteCollisionValidator</compoundname>
+    <includes refid="_route_collision_validator_8h" local="no">RouteCollisionValidator.h</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_route_collision_validator_1afbe8288bbab370ea3d135bcfe6b8f84f" prot="private" static="no" mutable="no">
+        <type>const <ref refid="class_navigation_environment" kindref="compound">NavigationEnvironment</ref> &amp;</type>
+        <definition>const NavigationEnvironment&amp; RouteCollisionValidator::map</definition>
+        <argsstring></argsstring>
+        <name>map</name>
+        <qualifiedname>RouteCollisionValidator::map</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/RouteCollisionValidator.h" line="35" column="29" bodyfile="App/Model/IBM/Landscape/Map/Navigation/RouteCollisionValidator.h" bodystart="35" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_route_collision_validator_1a386b417db50b436bedbcc7f64a838cb2" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>RouteCollisionValidator::RouteCollisionValidator</definition>
+        <argsstring>(const NavigationEnvironment &amp;map)</argsstring>
+        <name>RouteCollisionValidator</name>
+        <qualifiedname>RouteCollisionValidator::RouteCollisionValidator</qualifiedname>
+        <param>
+          <type>const <ref refid="class_navigation_environment" kindref="compound">NavigationEnvironment</ref> &amp;</type>
+          <declname>map</declname>
+        </param>
+        <briefdescription>
+<para>Creates a validator bound to a navigation environment. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>map</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Environment used for traversability checks; it must outlive this validator. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/RouteCollisionValidator.h" line="17" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_route_collision_validator_1a50ecb3d25d650081909cb6921a6d8a35" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool RouteCollisionValidator::isPositionTraversable</definition>
+        <argsstring>(const PointContinuous &amp;position, const PreciseDouble &amp;animalBodySection) const</argsstring>
+        <name>isPositionTraversable</name>
+        <qualifiedname>RouteCollisionValidator::isPositionTraversable</qualifiedname>
+        <param>
+          <type>const PointContinuous &amp;</type>
+          <declname>position</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_precise_double" kindref="compound">PreciseDouble</ref> &amp;</type>
+          <declname>animalBodySection</declname>
+        </param>
+        <briefdescription>
+<para>Checks whether an animal can occupy a position. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>position</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Position to validate. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>animalBodySection</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="class_animal" kindref="compound">Animal</ref> body section used for clearance checks. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True if the position is traversable. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/RouteCollisionValidator.h" line="24" column="6"/>
+      </memberdef>
+      <memberdef kind="function" id="class_route_collision_validator_1a0b8f052338fe74ea62b7574fb1e89293" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool RouteCollisionValidator::isSegmentTraversable</definition>
+        <argsstring>(const PointContinuous &amp;start, const PointContinuous &amp;end, const PreciseDouble &amp;animalBodySection) const</argsstring>
+        <name>isSegmentTraversable</name>
+        <qualifiedname>RouteCollisionValidator::isSegmentTraversable</qualifiedname>
+        <param>
+          <type>const PointContinuous &amp;</type>
+          <declname>start</declname>
+        </param>
+        <param>
+          <type>const PointContinuous &amp;</type>
+          <declname>end</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_precise_double" kindref="compound">PreciseDouble</ref> &amp;</type>
+          <declname>animalBodySection</declname>
+        </param>
+        <briefdescription>
+<para>Checks whether an animal can traverse a segment. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>start</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Segment start position. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>end</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Segment end position. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>animalBodySection</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="class_animal" kindref="compound">Animal</ref> body section used for clearance checks. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True if the complete segment is traversable. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/RouteCollisionValidator.h" line="32" column="6"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Checks route positions and segments against map traversability. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="2">
+        <label>NavigationEnvironment</label>
+        <link refid="class_navigation_environment"/>
+      </node>
+      <node id="1">
+        <label>RouteCollisionValidator</label>
+        <link refid="class_route_collision_validator"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>map</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="App/Model/IBM/Landscape/Map/Navigation/RouteCollisionValidator.h" line="11" column="1" bodyfile="App/Model/IBM/Landscape/Map/Navigation/RouteCollisionValidator.h" bodystart="12" bodyend="36"/>
+    <listofallmembers>
+      <member refid="class_route_collision_validator_1a50ecb3d25d650081909cb6921a6d8a35" prot="public" virt="non-virtual"><scope>RouteCollisionValidator</scope><name>isPositionTraversable</name></member>
+      <member refid="class_route_collision_validator_1a0b8f052338fe74ea62b7574fb1e89293" prot="public" virt="non-virtual"><scope>RouteCollisionValidator</scope><name>isSegmentTraversable</name></member>
+      <member refid="class_route_collision_validator_1afbe8288bbab370ea3d135bcfe6b8f84f" prot="private" virt="non-virtual"><scope>RouteCollisionValidator</scope><name>map</name></member>
+      <member refid="class_route_collision_validator_1a386b417db50b436bedbcc7f64a838cb2" prot="public" virt="non-virtual"><scope>RouteCollisionValidator</scope><name>RouteCollisionValidator</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

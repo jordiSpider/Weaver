@@ -1,0 +1,131 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_map_world" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>MapWorld</compoundname>
+    <basecompoundref refid="class_animal_world" prot="public" virt="non-virtual">AnimalWorld</basecompoundref>
+    <derivedcompoundref refid="class_landscape" prot="public" virt="non-virtual">Landscape</derivedcompoundref>
+    <includes refid="_map_world_8h" local="no">MapWorld.h</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_map_world_1a2ab9cf61a2540f3ca99cf60c0bf91be8" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual MapWorld::~MapWorld</definition>
+        <argsstring>()=default</argsstring>
+        <name>~MapWorld</name>
+        <qualifiedname>MapWorld::~MapWorld</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/MapWorld.h" line="14" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="class_map_world_1af1152ebb45f753f252ca951b3fb647a4" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>id_type</type>
+        <definition>virtual id_type MapWorld::generateResourceId</definition>
+        <argsstring>()=0</argsstring>
+        <name>generateResourceId</name>
+        <qualifiedname>MapWorld::generateResourceId</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/MapWorld.h" line="18" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="class_map_world_1af8d73caddb661d8a4cf9f3aea91adc1f" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
+        <definition>virtual bool MapWorld::getCompetitionAmongResourceSpecies</definition>
+        <argsstring>() const =0</argsstring>
+        <name>getCompetitionAmongResourceSpecies</name>
+        <qualifiedname>MapWorld::getCompetitionAmongResourceSpecies</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/MapWorld.h" line="20" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="class_map_world_1a7c1ac86b551d39904244fb53367fe072" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>const <ref refid="class_map" kindref="compound">Map</ref> *</type>
+        <definition>virtual const Map * MapWorld::getMap</definition>
+        <argsstring>() const =0</argsstring>
+        <name>getMap</name>
+        <qualifiedname>MapWorld::getMap</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/MapWorld.h" line="16" column="19"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Services the map, its terrain cells and patch appliers need from the world. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Lets the map layer depend on this contract instead of on the concrete Landscape. </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>AnimalWorld</label>
+        <link refid="class_animal_world"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>EdibleIdGenerator</label>
+        <link refid="class_edible_id_generator"/>
+      </node>
+      <node id="1">
+        <label>MapWorld</label>
+        <link refid="class_map_world"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>AnimalWorld</label>
+        <link refid="class_animal_world"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>EdibleIdGenerator</label>
+        <link refid="class_edible_id_generator"/>
+      </node>
+      <node id="1">
+        <label>MapWorld</label>
+        <link refid="class_map_world"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="App/Model/IBM/Landscape/Map/MapWorld.h" line="12" column="1" bodyfile="App/Model/IBM/Landscape/Map/MapWorld.h" bodystart="12" bodyend="21"/>
+    <listofallmembers>
+      <member refid="class_animal_world_1a0ccca7ebb3cbe7a3df2356a8a8fb6d3d" prot="public" virt="pure-virtual"><scope>MapWorld</scope><name>calculateMaxVoracityTimeStep</name></member>
+      <member refid="class_animal_world_1a526e6af52bdac2379d87392fb98fc93a" prot="public" virt="pure-virtual"><scope>MapWorld</scope><name>calculatePostTSpeed</name></member>
+      <member refid="class_animal_world_1a9beeab677ed346a360f05e4336870b94" prot="public" virt="pure-virtual"><scope>MapWorld</scope><name>generateAnimalId</name></member>
+      <member refid="class_edible_id_generator_1a924a7c5b40707edd284186d55f5186a5" prot="public" virt="pure-virtual"><scope>MapWorld</scope><name>generateEdibleId</name></member>
+      <member refid="class_map_world_1af1152ebb45f753f252ca951b3fb647a4" prot="public" virt="pure-virtual"><scope>MapWorld</scope><name>generateResourceId</name></member>
+      <member refid="class_animal_world_1a3ac37a7bee5e4dbb740d987f866c3aed" prot="public" virt="pure-virtual"><scope>MapWorld</scope><name>getBasalMetabolicDryMassLossPerTimeStep</name></member>
+      <member refid="class_map_world_1af8d73caddb661d8a4cf9f3aea91adc1f" prot="public" virt="pure-virtual"><scope>MapWorld</scope><name>getCompetitionAmongResourceSpecies</name></member>
+      <member refid="class_animal_world_1a932d5d657800d8b55d8843763ddf6fde" prot="public" virt="pure-virtual"><scope>MapWorld</scope><name>getExistingResourceSpecies</name></member>
+      <member refid="class_animal_world_1a9c7fbcb8f3d0bd5de68b1c31e4e69972" prot="public" virt="pure-virtual"><scope>MapWorld</scope><name>getExistingSpecies</name></member>
+      <member refid="class_map_world_1a7c1ac86b551d39904244fb53367fe072" prot="public" virt="pure-virtual"><scope>MapWorld</scope><name>getMap</name></member>
+      <member refid="class_animal_world_1adba8f60e42586a726f3c986028299596" prot="public" virt="pure-virtual"><scope>MapWorld</scope><name>getMetabolicDryMassLossPerTimeStep</name></member>
+      <member refid="class_animal_world_1a25f01798ddbb69814435b936f0688ca5" prot="public" virt="pure-virtual"><scope>MapWorld</scope><name>getMinExploitableResource</name></member>
+      <member refid="class_animal_world_1a3e9f7eafc7f90e318149027d50934a41" prot="public" virt="pure-virtual"><scope>MapWorld</scope><name>getMutableMap</name></member>
+      <member refid="class_animal_world_1a36cf0e133c8914ceabbf877348ee806c" prot="public" virt="pure-virtual"><scope>MapWorld</scope><name>getTimeStepsPerDay</name></member>
+      <member refid="class_animal_world_1a848a6d2abd94ec42d9ac36375d21c681" prot="public" virt="pure-virtual"><scope>MapWorld</scope><name>isDinosaurs</name></member>
+      <member refid="class_animal_world_1a738739c820a8a28419d483b12fc9f4b1" prot="public" virt="pure-virtual"><scope>MapWorld</scope><name>registerAnimal</name></member>
+      <member refid="class_animal_world_1afa185f42a3f9e04000b4bf2b3b98abf9" prot="public" virt="virtual"><scope>MapWorld</scope><name>~AnimalWorld</name></member>
+      <member refid="class_edible_id_generator_1a3bbd6c8339c37a3bec1a2088239609b4" prot="public" virt="virtual"><scope>MapWorld</scope><name>~EdibleIdGenerator</name></member>
+      <member refid="class_map_world_1a2ab9cf61a2540f3ca99cf60c0bf91be8" prot="public" virt="virtual"><scope>MapWorld</scope><name>~MapWorld</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

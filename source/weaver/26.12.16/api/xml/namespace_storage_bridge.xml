@@ -1,0 +1,310 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="namespace_storage_bridge" kind="namespace" language="C++">
+    <compoundname>StorageBridge</compoundname>
+    <sectiondef kind="var">
+      <memberdef kind="variable" id="namespace_storage_bridge_1a85ef3b6f14a125a4f6b2fa1da6d7d086" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool StorageBridge::diskOutputMockEnabled</definition>
+        <argsstring></argsstring>
+        <name>diskOutputMockEnabled</name>
+        <qualifiedname>StorageBridge::diskOutputMockEnabled</qualifiedname>
+        <initializer>= false</initializer>
+        <briefdescription>
+<para>When true, submitted buffers are discarded and no file is opened or written. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/IO/StorageBridge.h" line="32" column="13" bodyfile="App/IO/StorageBridge.h" bodystart="32" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_storage_bridge_1a40699f24efb47ee6ebd11f80074688a5" prot="public" static="no" mutable="no">
+        <type>std::unordered_map&lt; std::string, std::FILE * &gt;</type>
+        <definition>std::unordered_map&lt;std::string, std::FILE*&gt; StorageBridge::openFiles</definition>
+        <argsstring></argsstring>
+        <name>openFiles</name>
+        <qualifiedname>StorageBridge::openFiles</qualifiedname>
+        <briefdescription>
+<para>Streams currently open, keyed by path string. Not protected by a mutex. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/IO/StorageBridge.h" line="35" column="27" bodyfile="App/IO/StorageBridge.h" bodystart="35" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="namespace_storage_bridge_1ad5a9dc18abe884afbc70005826273ad9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void StorageBridge::setDiskOutputMockEnabled</definition>
+        <argsstring>(bool enabled)</argsstring>
+        <name>setDiskOutputMockEnabled</name>
+        <qualifiedname>StorageBridge::setDiskOutputMockEnabled</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>enabled</declname>
+        </param>
+        <briefdescription>
+<para>Enables or disables the disk-output mock mode. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>enabled</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>True to discard all output sent through the bridge. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/IO/StorageBridge.h" line="41" column="13" bodyfile="App/IO/StorageBridge.h" bodystart="41" bodyend="43"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_storage_bridge_1a3447d9c0824e383341591cbfc13745c2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void StorageBridge::writeClosePackToDisk</definition>
+        <argsstring>(const std::filesystem::path &amp;filePath)</argsstring>
+        <name>writeClosePackToDisk</name>
+        <qualifiedname>StorageBridge::writeClosePackToDisk</qualifiedname>
+        <param>
+          <type>const std::filesystem::path &amp;</type>
+          <declname>filePath</declname>
+        </param>
+        <briefdescription>
+<para>Closes a file previously opened through the bridge. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>filePath</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>File to close. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/IO/StorageBridge.h" line="65" column="6" declfile="App/IO/StorageBridge.h" declline="65" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_storage_bridge_1a2d20c6cfed32b59b600a98119de8d5c1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void StorageBridge::writeContentPackToDisk</definition>
+        <argsstring>(const std::filesystem::path &amp;filePath, fmt::memory_buffer &amp;formattedTextBlock)</argsstring>
+        <name>writeContentPackToDisk</name>
+        <qualifiedname>StorageBridge::writeContentPackToDisk</qualifiedname>
+        <param>
+          <type>const std::filesystem::path &amp;</type>
+          <declname>filePath</declname>
+        </param>
+        <param>
+          <type>fmt::memory_buffer &amp;</type>
+          <declname>formattedTextBlock</declname>
+        </param>
+        <briefdescription>
+<para>Appends a formatted block to a file and empties the buffer. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>filePath</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Destination file, opened if it is not already open. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>formattedTextBlock</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Text to write; cleared after the call so it can be reused. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/IO/StorageBridge.h" line="59" column="6" declfile="App/IO/StorageBridge.h" declline="59" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_storage_bridge_1aa5d91f711065b1b8309bedf65bd91a65" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void StorageBridge::writeFullFilePackToDisk</definition>
+        <argsstring>(const std::filesystem::path &amp;filePath, const std::string &amp;header, fmt::memory_buffer &amp;formattedTextBlock)</argsstring>
+        <name>writeFullFilePackToDisk</name>
+        <qualifiedname>StorageBridge::writeFullFilePackToDisk</qualifiedname>
+        <param>
+          <type>const std::filesystem::path &amp;</type>
+          <declname>filePath</declname>
+        </param>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>header</declname>
+        </param>
+        <param>
+          <type>fmt::memory_buffer &amp;</type>
+          <declname>formattedTextBlock</declname>
+        </param>
+        <briefdescription>
+<para>Writes header and content to a file and closes it. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>filePath</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Destination file. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>header</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Header text written when the file is opened by this call. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>formattedTextBlock</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Text to write; cleared after the call. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/IO/StorageBridge.h" line="73" column="6" declfile="App/IO/StorageBridge.h" declline="73" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_storage_bridge_1adc5fb01548a84f04aa87a378fc4fc1ec" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void StorageBridge::writeHeaderPackToDisk</definition>
+        <argsstring>(const std::filesystem::path &amp;filePath, const std::string &amp;header)</argsstring>
+        <name>writeHeaderPackToDisk</name>
+        <qualifiedname>StorageBridge::writeHeaderPackToDisk</qualifiedname>
+        <param>
+          <type>const std::filesystem::path &amp;</type>
+          <declname>filePath</declname>
+        </param>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>header</declname>
+        </param>
+        <briefdescription>
+<para>Opens a file for appending (if needed) and writes its header line. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>filePath</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Destination file. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>header</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Header text; a newline is added after it. The header is written only when this call opens the file. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/IO/StorageBridge.h" line="52" column="6" declfile="App/IO/StorageBridge.h" declline="52" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_storage_bridge_1a25b0641f17ed1d473da5f9cec29142c0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void StorageBridge::writePackToDisk</definition>
+        <argsstring>(const std::filesystem::path &amp;filePath, const std::string &amp;header, bool closeAfterWrite, fmt::memory_buffer &amp;formattedTextBlock)</argsstring>
+        <name>writePackToDisk</name>
+        <qualifiedname>StorageBridge::writePackToDisk</qualifiedname>
+        <param>
+          <type>const std::filesystem::path &amp;</type>
+          <declname>filePath</declname>
+        </param>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>header</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>closeAfterWrite</declname>
+        </param>
+        <param>
+          <type>fmt::memory_buffer &amp;</type>
+          <declname>formattedTextBlock</declname>
+        </param>
+        <briefdescription>
+<para>Common implementation of the write functions. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Does nothing but clear the buffer in mock mode. Otherwise it opens the file in append-binary mode with a 64 KiB stream buffer if needed, writes the header on opening, writes and clears the block, and optionally closes the file. A failure to open the file is reported through <computeroutput><ref refid="namespace_log_manager" kindref="compound">LogManager</ref></computeroutput> and the block is not written.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>filePath</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Destination file. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>header</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Header written only when the file is opened by this call; may be empty. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>closeAfterWrite</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>True to close the file after writing. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>formattedTextBlock</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Text to write; cleared after the call. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/IO/StorageBridge.h" line="89" column="6" declfile="App/IO/StorageBridge.h" declline="89" declcolumn="6"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Appends preformatted text blocks to files through shared open streams. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Worker threads format text into their own <computeroutput>fmt::memory_buffer</computeroutput> and the thread that ran the loop submits the buffers here once the loop has ended. The bridge is <bold>not thread-safe</bold>: its stream map and unlocked writes have no mutex, so calls must never run concurrently, even for different paths.</para>
+<para><verbatim>embed:rst:leading-asterisk
+* See :ref:`parallelization-guide` for the writing workflow.
+* </verbatim> </para>
+    </detaileddescription>
+    <location file="App/IO/StorageBridge.h" line="17" column="1"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_destination_selection_policy" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>DestinationSelectionPolicy</compoundname>
+    <derivedcompoundref refid="class_randomized_candidate_selection_policy" prot="public" virt="non-virtual">RandomizedCandidateSelectionPolicy</derivedcompoundref>
+    <includes refid="_destination_selection_policy_8h" local="no">DestinationSelectionPolicy.h</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_destination_selection_policy_1afcb34c29d29f0ec83e2b35ab61e6d92f" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual DestinationSelectionPolicy::~DestinationSelectionPolicy</definition>
+        <argsstring>()=default</argsstring>
+        <name>~DestinationSelectionPolicy</name>
+        <qualifiedname>DestinationSelectionPolicy::~DestinationSelectionPolicy</qualifiedname>
+        <briefdescription>
+<para>Allows deletion through the policy interface. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/DestinationSelectionPolicy.h" line="23" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="class_destination_selection_policy_1a0abdf02b3763a0cb3042417fac018ad8" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>std::vector&lt; size_t &gt;</type>
+        <definition>virtual std::vector&lt; size_t &gt; DestinationSelectionPolicy::rankCandidates</definition>
+        <argsstring>(size_t candidateCount, const std::function&lt; bool(size_t, size_t)&gt; &amp;isBetter) const =0</argsstring>
+        <name>rankCandidates</name>
+        <qualifiedname>DestinationSelectionPolicy::rankCandidates</qualifiedname>
+        <reimplementedby refid="class_randomized_candidate_selection_policy_1a891c0ac6d1f0a5100fd4a8a5e6da3972">rankCandidates</reimplementedby>
+        <param>
+          <type>size_t</type>
+          <declname>candidateCount</declname>
+        </param>
+        <param>
+          <type>const std::function&lt; bool(size_t, size_t)&gt; &amp;</type>
+          <declname>isBetter</declname>
+        </param>
+        <briefdescription>
+<para>Produces a preferred ordering of candidate indices. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>candidateCount</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="class_number" kindref="compound">Number</ref> of available candidates. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>isBetter</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Comparator defining which candidate is preferred. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Candidate indices in selection order. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/DestinationSelectionPolicy.h" line="29" column="21"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Ranks ecological destination candidates before route planning. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Implementations return candidate indices in the order they should be considered. This policy ranks animal decision candidates, not route goals. </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>DestinationSelectionPolicy</label>
+        <link refid="class_destination_selection_policy"/>
+      </node>
+      <node id="2">
+        <label>RandomizedCandidateSelectionPolicy</label>
+        <link refid="class_randomized_candidate_selection_policy"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <location file="App/Model/IBM/Landscape/Map/Navigation/DestinationSelectionPolicy.h" line="19" column="1" bodyfile="App/Model/IBM/Landscape/Map/Navigation/DestinationSelectionPolicy.h" bodystart="20" bodyend="30"/>
+    <listofallmembers>
+      <member refid="class_destination_selection_policy_1a0abdf02b3763a0cb3042417fac018ad8" prot="public" virt="pure-virtual"><scope>DestinationSelectionPolicy</scope><name>rankCandidates</name></member>
+      <member refid="class_destination_selection_policy_1afcb34c29d29f0ec83e2b35ab61e6d92f" prot="public" virt="virtual"><scope>DestinationSelectionPolicy</scope><name>~DestinationSelectionPolicy</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

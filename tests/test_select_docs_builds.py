@@ -64,6 +64,12 @@ class DetectPushTests(unittest.TestCase):
 		self.assertFalse(run_landing)
 		self.assertEqual(operation, "generate")
 
+	def test_latest_alias_helper_change_runs_landing_workflow(self):
+		versions, run_landing, operation = self.detect(["scripts/SyncLatestDocs.py"])
+		self.assertEqual(versions, {"weaver": [], "weaver-manager": []})
+		self.assertTrue(run_landing)
+		self.assertEqual(operation, "generate")
+
 
 @unittest.skipUnless(shutil.which("cmake") and shutil.which("ninja"), "CMake and Ninja are required")
 class ProductTargetTests(unittest.TestCase):
@@ -82,6 +88,7 @@ class ProductTargetTests(unittest.TestCase):
 					output = result.stdout.replace(os.sep, "/")
 					self.assertIn("scripts/BuildVersionedDocs.py", output)
 					self.assertIn("scripts/BuildLanding.py", output)
+					self.assertIn("scripts/SyncLatestDocs.py", output)
 
 
 if __name__ == "__main__":

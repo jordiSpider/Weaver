@@ -106,10 +106,17 @@ def refresh_selector_button(content, catalog, current_version):
 	return VERSION_SWITCHER_BUTTON.sub(replace_button, content)
 
 
+def version_directories(output_root):
+	return sorted(
+		path for path in output_root.iterdir()
+		if path.is_dir() and path.name != "latest"
+	)
+
+
 def refresh_selectors(product, catalog_path, output_root, source_root, default_language):
 	catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
 	updates = []
-	for version_dir in sorted(path for path in output_root.iterdir() if path.is_dir()):
+	for version_dir in version_directories(output_root):
 		version = version_dir.name
 		for page in version_dir.rglob("*.html"):
 			language = default_language

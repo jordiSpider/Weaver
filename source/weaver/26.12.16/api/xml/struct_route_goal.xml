@@ -1,0 +1,78 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="struct_route_goal" kind="struct" language="C++" prot="public">
+    <compoundname>RouteGoal</compoundname>
+    <includes refid="_route_planner_8h" local="no">RoutePlanner.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_route_goal_1a0039501af2c86cb94341400162364375" prot="public" static="no" mutable="no">
+        <type>const <ref refid="class_navigation_cell" kindref="compound">NavigationCell</ref> *</type>
+        <definition>const NavigationCell* RouteGoal::cell</definition>
+        <argsstring></argsstring>
+        <name>cell</name>
+        <qualifiedname>RouteGoal::cell</qualifiedname>
+        <briefdescription>
+<para>Cell containing the goal position; must remain valid during planning. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/RoutePlanner.h" line="24" column="22" bodyfile="App/Model/IBM/Landscape/Map/Navigation/RoutePlanner.h" bodystart="24" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_route_goal_1a29cba8c86c4bbe21b510ba1101c1ec00" prot="public" static="no" mutable="no">
+        <type>PointContinuous</type>
+        <definition>PointContinuous RouteGoal::position</definition>
+        <argsstring></argsstring>
+        <name>position</name>
+        <qualifiedname>RouteGoal::position</qualifiedname>
+        <briefdescription>
+<para>Exact continuous goal position. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/RoutePlanner.h" line="26" column="17" bodyfile="App/Model/IBM/Landscape/Map/Navigation/RoutePlanner.h" bodystart="26" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_route_goal_1a67ab4c87e0fb4fb2f2e262096405c577" prot="public" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t RouteGoal::priority</definition>
+        <argsstring></argsstring>
+        <name>priority</name>
+        <qualifiedname>RouteGoal::priority</qualifiedname>
+        <briefdescription>
+<para>Candidate ordering metadata used by the goal selection policy. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="App/Model/IBM/Landscape/Map/Navigation/RoutePlanner.h" line="28" column="8" bodyfile="App/Model/IBM/Landscape/Map/Navigation/RoutePlanner.h" bodystart="28" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Continuous destination candidate and its associated navigation cell. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="2">
+        <label>NavigationCell</label>
+        <link refid="class_navigation_cell"/>
+      </node>
+      <node id="1">
+        <label>RouteGoal</label>
+        <link refid="struct_route_goal"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>cell</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="App/Model/IBM/Landscape/Map/Navigation/RoutePlanner.h" line="21" column="1" bodyfile="App/Model/IBM/Landscape/Map/Navigation/RoutePlanner.h" bodystart="22" bodyend="29"/>
+    <listofallmembers>
+      <member refid="struct_route_goal_1a0039501af2c86cb94341400162364375" prot="public" virt="non-virtual"><scope>RouteGoal</scope><name>cell</name></member>
+      <member refid="struct_route_goal_1a29cba8c86c4bbe21b510ba1101c1ec00" prot="public" virt="non-virtual"><scope>RouteGoal</scope><name>position</name></member>
+      <member refid="struct_route_goal_1a67ab4c87e0fb4fb2f2e262096405c577" prot="public" virt="non-virtual"><scope>RouteGoal</scope><name>priority</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>
