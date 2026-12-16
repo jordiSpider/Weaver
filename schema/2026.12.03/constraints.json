@@ -213,6 +213,70 @@
       }
     },
     {
+      "id": "species-min-pupa-period-at-least-time-step",
+      "forEachFile": "animals/*.json",
+      "description": "The minimum pupa period time must be greater than or equal to the number of time steps per day.",
+      "code": "pupa_period_time_less_than_time_steps_per_day",
+      "path": "/animal/genetics/traits/definition/base/pupaPeriodTime",
+      "assert": {
+        "gte": [
+          {
+            "if": [
+              {
+                "eq": [
+                  {
+                    "ref": {
+                      "file": "$current",
+                      "path": "/animal/genetics/traits/definition/base/pupaPeriodTime/definitionType"
+                    }
+                  },
+                  "SpeciesLevel"
+                ]
+              },
+              {
+                "ref": {
+                  "file": "$current",
+                  "path": "/animal/genetics/traits/definition/base/pupaPeriodTime/speciesLevelParams/value"
+                }
+              },
+              {
+                "sub": [
+                  {
+                    "ref": {
+                      "file": "$current",
+                      "path": "/animal/genetics/traits/definition/base/pupaPeriodTime/individualLevelParams/ranges/min"
+                    }
+                  },
+                  {
+                    "mul": [
+                      {
+                        "ref": {
+                          "file": "$current",
+                          "path": "/animal/genetics/traits/definition/base/pupaPeriodTime/individualLevelParams/ranges/min"
+                        }
+                      },
+                      {
+                        "ref": {
+                          "file": "$current",
+                          "path": "/animal/genetics/traits/definition/base/pupaPeriodTime/individualLevelParams/limits/min"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "ref": {
+              "file": "simulation_params.json",
+              "path": "/simulation/timeStepsPerDay"
+            }
+          }
+        ]
+      }
+    },
+    {
       "id": "population-addition-must-add-individuals",
       "forEachFile": "population_changes/additions/*.json",
       "description": "At least one individual must be added.",
